@@ -352,6 +352,48 @@ def accessions_from(path: str, include_on_hold: bool = False) -> list[str]:
     return found
 
 
+def tickers_from(path: str) -> dict[str, str]:
+    """A cik -> ticker map from the same `config/filings.yaml`.
+
+    The Data team's `sec.companies` does not have a ticker for every company
+    (81 of 582 are null, Alphabet among them), and the loader reads the ticker
+    from there. A null ticker is not a cosmetic gap: `ticker` is the main
+    filter on this arm, so a filing with no ticker cannot be asked for by name
+    and the company silently answers nothing. The extraction pipeline does not
+    have the problem because it reads the ticker from this file, which is how
+    the two arms end up disagreeing about the same company.
+    """
+    import yaml
+
+    with open(os.path.expanduser(path)) as fh:
+        doc = yaml.safe_load(fh) or {}
+
+    out = {}
+    for f in doc.get("filings") or []:
+        cik, ticker = f.get("cik"), f.get("ticker")
+        if cik and ticker:
+            out[str(cik).zfill(10)] = ticker
+    return out
+
+
+def fill_tickers(records: list[dict], by_cik: dict[str, str]) -> list[str]:
+    """Give a record its ticker from the config when the database has none.
+
+    Returns the tickers filled in, so the caller can say what it did. The
+    config is only consulted for a gap; a ticker already on the record wins,
+    because the database is the one that knows about renames.
+    """
+    filled = set()
+    for r in records:
+        if r.get("ticker") or not r.get("cik"):
+            continue
+        ticker = by_cik.get(str(r["cik"]).zfill(10))
+        if ticker:
+            r["ticker"] = ticker
+            filled.add(ticker)
+    return sorted(filled)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -379,8 +421,10 @@ def main():
 
     if args.accessions and args.all_of:
         p.error("give --accessions or --all-of, not both")
+    ticker_by_cik = {}
     if args.all_of:
         args.accessions = accessions_from(args.all_of, args.include_on_hold)
+        ticker_by_cik = tickers_from(args.all_of)
         print(f"{len(args.accessions)} accessions from {args.all_of}")
     if not args.accessions:
         p.error("give --accessions or --all-of")
@@ -403,6 +447,17 @@ def main():
                 "check the accessions are the ones in sec.filings, and that your shell "
                 "passed them as separate arguments rather than one string.")
         raise SystemExit(f"no facts for those accessions in --source {args.source}. {hint}")
+
+    filled = fill_tickers(records, ticker_by_cik)
+    if filled:
+        print(f"  ticker filled in from {args.all_of} for {', '.join(filled)} "
+              f"(the database has none)")
+    missing = sorted({str(r.get("cik")) for r in records if not r.get("ticker")})
+    if missing:
+        # This arm filters on ticker. Say it here rather than let the company
+        # answer nothing later.
+        print(f"  WARNING: no ticker for cik {', '.join(missing)} — "
+              f"those filings cannot be filtered by ticker", file=sys.stderr)
 
     rows, unknown = to_rows(records, prefixes)
     rows = canonicalise(rows)
