@@ -158,3 +158,38 @@ def test_an_ambiguous_entity_names_what_it_matched():
     with pytest.raises(nb.EntityAmbiguous) as caught:
         nb.neighbours("Apple", ["OWNS"], 1, session=_Ambiguous())
     assert len(caught.value.matches) == 2
+
+
+def _edge_at(depth, name, sub_id, label="Subsidiary"):
+    return {
+        "relation_path": ["OWNS"] * depth,
+        "edge_props": [{"accession_number": "acc-1"}] * depth,
+        "outgoing_first": [True] * depth,
+        "labels": [label],
+        "props": {"sub_id": sub_id, "name": name},
+        "depth": depth,
+    }
+
+
+def test_the_second_hop_is_not_crowded_out_by_the_first():
+    """A cybersecurity theme has 3,951 claims one hop away and 20 entities two
+    hops away. Capped across the whole list and ordered by depth, the 200
+    nearest filled it and the second hop never appeared — so asking for
+    depth 2 silently returned depth 1."""
+    walk = ([_edge_at(1, f"Near {i}", f"n-{i}") for i in range(500)]
+            + [_edge_at(2, f"Far {i}", f"f-{i}") for i in range(5)])
+    session = _Session("Company", {"cik": "1", "ticker": "X"}, walk)
+    out = nb.neighbours("X", ["OWNS"], 2, session=session)
+    depths = {n["depth"] for n in out["neighbours"]}
+    assert depths == {1, 2}
+    assert len([n for n in out["neighbours"] if n["depth"] == 2]) == 5
+    assert out["counts_by_depth"] == {1: 500, 2: 5}
+    assert out["truncated_depths"] == [1]
+
+
+def test_counts_by_depth_reports_what_was_found_not_what_was_returned():
+    walk = [_edge_at(1, f"Near {i}", f"n-{i}") for i in range(500)]
+    session = _Session("Company", {"cik": "1", "ticker": "X"}, walk)
+    out = nb.neighbours("X", ["OWNS"], 1, session=session)
+    assert out["counts_by_depth"][1] == 500
+    assert len(out["neighbours"]) == nb.MAX_NEIGHBOURS

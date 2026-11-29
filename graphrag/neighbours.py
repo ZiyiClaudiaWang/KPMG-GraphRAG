@@ -216,7 +216,8 @@ def neighbours(entity: str, relation_types: list[str] | None = None,
                depth: int = 1, session: Any = None) -> dict:
     """What `entity` is connected to, following only named relationships.
 
-    Returns ``{entity, depth, relation_types, neighbours, truncated}``. Each
+    Returns ``{entity, depth, relation_types, neighbours, truncated,
+    truncated_depths, counts_by_depth}``. Each
     neighbour carries the relationship path that reached it, the direction of
     the first hop, and the provenance the edges hold — an accession number and
     a source URL for ownership, the mention text for a mention, the model and
@@ -267,10 +268,21 @@ def neighbours(entity: str, relation_types: list[str] | None = None,
         })
         entry["via"].extend(edges)
 
-    truncated = hit_edge_cap or len(grouped) > MAX_NEIGHBOURS
-    out = sorted(grouped.values(),
-                 key=lambda e: (e["depth"], e["relation_path"],
-                                str(_identity(e["node"]))))[:MAX_NEIGHBOURS]
+    # Cap per depth, not across the whole list. A single cap plus an
+    # ordering by depth makes the second hop invisible: a cybersecurity theme
+    # has thousands of claims one hop away, so 200 of those filled the list
+    # and the two entities those claims mention never appeared. Asking for
+    # depth 2 and silently getting depth 1 is worse than refusing.
+    by_depth: dict[int, list] = {}
+    for entry in sorted(grouped.values(),
+                        key=lambda e: (e["depth"], e["relation_path"],
+                                       str(_identity(e["node"])))):
+        by_depth.setdefault(entry["depth"], []).append(entry)
+
+    truncated_depths = sorted(d for d, rows in by_depth.items()
+                              if len(rows) > MAX_NEIGHBOURS)
+    out = [e for d in sorted(by_depth) for e in by_depth[d][:MAX_NEIGHBOURS]]
+    truncated = hit_edge_cap or bool(truncated_depths)
     return {
         "entity": start,
         "depth": depth,
@@ -279,4 +291,8 @@ def neighbours(entity: str, relation_types: list[str] | None = None,
         # Say it rather than hand back a quiet prefix. The same defect the
         # fulltext match cap exists to make visible.
         "truncated": truncated,
+        # Which hops were cut, so "I asked for depth 2 and got depth 1" is
+        # readable rather than something you work out from the counts.
+        "truncated_depths": truncated_depths,
+        "counts_by_depth": {d: len(rows) for d, rows in sorted(by_depth.items())},
     }
