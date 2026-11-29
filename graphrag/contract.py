@@ -103,6 +103,11 @@ MAX_TOP_K = 50
 # The Agent-facing evidence-list contract remains unchanged.
 SEARCH_STATUSES = frozenset({"answer", "clarify", "abstain", "block"})
 SEARCH_REASONS = frozenset({
+    # Not about SEC filings at all. Distinct from out_of_scope, which is a
+    # filings question about a filer we do not hold: the two need different
+    # things said back, but the caller does the same thing with both, so this
+    # is a reason and not a status.
+    "off_topic",
     "out_of_scope",
     "false_premise",
     # The question asks for a period the corpus cannot hold yet. Its own reason
@@ -129,20 +134,24 @@ def validate_search_decision(status: object, reason: object) -> tuple[str, str |
             "reason must be None or one of: " + ", ".join(sorted(SEARCH_REASONS))
         )
 
-    if status == "answer" and reason is not None:
-        raise ValueError("answer status must have reason=None")
+    # A false premise is answered, not declined. Eval marks all 8 of its
+    # false_premise questions answerable=true, with expected answers of the
+    # form "correct the premise: gaming revenue fell, 5,341 vs 5,721". The
+    # evidence that corrects it is the answer.
+    if status == "answer" and reason not in {None, "false_premise"}:
+        raise ValueError("answer status requires reason=None or false_premise")
     if status == "clarify" and reason != "ambiguous":
         raise ValueError("clarify status currently requires reason='ambiguous'")
     if status == "abstain" and reason not in {
+        "off_topic",
         "out_of_scope",
-        "false_premise",
         "future_period",
         "fabricated_relationship",
         "missing_fact",
     }:
         raise ValueError(
-            "abstain status requires out_of_scope, false_premise, "
-            "future_period, fabricated_relationship, or missing_fact"
+            "abstain status requires off_topic, out_of_scope, future_period, "
+            "fabricated_relationship, or missing_fact"
         )
     if status == "block" and reason is not None:
         raise ValueError("block status currently has reason=None")

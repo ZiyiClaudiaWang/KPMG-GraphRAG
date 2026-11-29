@@ -31,6 +31,12 @@ def _mock_backend(tool):
     return backend
 
 
+def _evidence() -> dict:
+    """One contract-shaped row, taken from the mock so it stays in step."""
+    return copy.deepcopy(mock_graph_search("revenue", filters=None, top_k=1,
+                                           trace_id=None))[0]
+
+
 def test_unconfigured_graph_backend_is_unavailable_not_no_evidence():
     with pytest.raises(contract.RetrievalUnavailableError, match="not configured"):
         retrieve.graph_search("revenue")
@@ -136,7 +142,7 @@ def test_search_envelope_empty_results_are_missing_fact_not_backend_failure():
     }
 
 
-@pytest.mark.parametrize("reason", ["out_of_scope", "false_premise", "fabricated_relationship"])
+@pytest.mark.parametrize("reason", ["off_topic", "out_of_scope", "fabricated_relationship"])
 def test_search_envelope_can_report_abstention_reasons(reason):
     def backend(query, filters, top_k, trace_id):
         return {"status": "abstain", "reason": reason, "results": []}
@@ -207,3 +213,48 @@ def test_search_decision_validation_rejects_invalid_combinations():
         contract.validate_search_decision("clarify", "missing_fact")
     with pytest.raises(ValueError, match="abstain status"):
         contract.validate_search_decision("abstain", "ambiguous")
+
+
+def test_a_false_premise_is_answered_not_declined():
+    """Eval marks all 8 of its false_premise questions answerable=true, with
+    expected answers of the form "correct the premise: gaming revenue fell".
+    The evidence that corrects the premise is the answer, so it travels as
+    answer/false_premise and the list API hands it over."""
+    row = _evidence()
+
+    def backend(query, filters, top_k, trace_id):
+        return {"status": "answer", "reason": "false_premise", "results": [row]}
+
+    retrieve.configure_graph_backend(backend)
+    out = retrieve.search("did gaming revenue grow?", tool="graph",
+                          trace_id="t", request_id="r")
+    assert out["status"] == "answer"
+    assert out["reason"] == "false_premise"
+    # The wrapper owns rank and trace propagation, so compare identity.
+    assert [r["section_id"] for r in out["results"]] == [row["section_id"]]
+    assert [r["section_id"] for r in retrieve.graph_search("did gaming revenue grow?")] \
+        == [row["section_id"]]
+
+
+def test_a_clarify_may_carry_its_tied_candidates():
+    row = _evidence()
+
+    def backend(query, filters, top_k, trace_id):
+        return {"status": "clarify", "reason": "ambiguous", "results": [row]}
+
+    retrieve.configure_graph_backend(backend)
+    out = retrieve.search("revenue", tool="graph", trace_id="t", request_id="r")
+    assert out["status"] == "clarify"
+    assert [r["section_id"] for r in out["results"]] == [row["section_id"]]
+
+
+def test_the_list_api_hands_back_nothing_but_an_answer():
+    """graph_search has no way to say "these tied and are not the answer", so
+    a candidate must not leave by that door."""
+    row = _evidence()
+
+    def backend(query, filters, top_k, trace_id):
+        return {"status": "clarify", "reason": "ambiguous", "results": [row]}
+
+    retrieve.configure_graph_backend(backend)
+    assert retrieve.graph_search("revenue") == []
