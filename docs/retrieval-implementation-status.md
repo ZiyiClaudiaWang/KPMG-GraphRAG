@@ -149,10 +149,15 @@ The Retrieval + Eval representation is now implemented as an additive internal
 
 Statuses:
 
-- `answer` — evidence is available;
+- `answer` — evidence is available, including evidence that corrects a `false_premise`;
 - `clarify` — the system needs disambiguation;
 - `abstain` — the system cannot support a reliable answer;
 - `block` — reserved for a disallowed operation such as a future Text2Cypher write guard.
+
+Four statuses, deliberately. A status says what the caller should do; a reason says
+why. `off_topic` is a reason rather than a fifth status because the caller does the
+same thing with it as with any other abstention — it just says something different
+back.
 
 Reasons:
 
@@ -161,6 +166,31 @@ Reasons:
 - `fabricated_relationship`;
 - `missing_fact`;
 - `ambiguous`.
+
+The decision mapping:
+
+| reason | status | meaning |
+|---|---|---|
+| `ambiguous` | `clarify` | more than one candidate answers this as asked |
+| `off_topic` | `abstain` | not a question about SEC filings |
+| `out_of_scope` | `abstain` | a filings question about a filer the corpus does not hold |
+| `missing_fact` | `abstain` | in scope, and the corpus does not have it |
+| `fabricated_relationship` | `abstain` | the question asserts a link that is not there |
+| `false_premise` | **`answer`** | answered by correcting it, with the evidence that corrects it |
+
+`false_premise` is the one that looks wrong and is not. Eval marks all eight of its
+false-premise questions `answerable: true`, with expected answers of the form
+*"answer by correcting the premise: gaming revenue fell, 5,341 vs 5,721"*. Declining
+them would fail all eight.
+
+`off_topic` and `out_of_scope` both decline, and the difference is what gets said
+back: *"I only answer questions about SEC filings"* against *"I do not hold that
+filer"*. Keep them apart for that reason alone.
+
+A `clarify / ambiguous` decision may carry the candidates that tied, so a rich
+consumer can say what needs disambiguating. `graph_search()` and `structured_search()`
+return evidence **only** for `answer`: those APIs have no way to mark a row as a
+candidate rather than an answer, so a candidate must not leave by that door.
 
 `search()` returns `{request_id, trace_id, status, reason, results}`. A legacy backend
 returning a non-empty evidence list maps to `answer`; a bare empty list maps to

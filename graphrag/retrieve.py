@@ -81,8 +81,13 @@ def _normalize_backend_outcome(raw: object, backend_name: str) -> tuple[str, str
         raise ValueError(f"{backend_name} backend decision results must be a list")
     if status == "answer" and not rows:
         raise ValueError(f"{backend_name} backend answer decision must include evidence")
-    if status != "answer" and rows:
-        raise ValueError(f"{backend_name} backend non-answer decision must have empty results")
+    if status in {"abstain", "block"} and rows:
+        raise ValueError(
+            f"{backend_name} backend {status} decision must have empty results"
+        )
+    # clarify/ambiguous is the exception: it may carry the candidates that tied,
+    # so a rich consumer can say what needs disambiguating. The list APIs below
+    # drop them, so a legacy caller cannot read a candidate as an answer.
     return status, reason, rows
 
 
@@ -218,7 +223,7 @@ def graph_search(
     trace_id: str | None = None,
 ) -> list[dict]:
     """Search graph retrieval using the unchanged Agent-facing evidence-list API."""
-    _, _, results = _run(
+    status, _, results = _run(
         backend=_graph_backend,
         backend_name="graph",
         query=query,
@@ -227,7 +232,9 @@ def graph_search(
         trace_id=trace_id,
         allowed_filters=contract.GRAPH_FILTERS,
     )
-    return results
+    # Only an answer leaves by this door. A clarify decision may hold tied
+    # candidates and this API has no way to say they are not the answer.
+    return results if status == "answer" else []
 
 
 def structured_search(
@@ -237,7 +244,7 @@ def structured_search(
     trace_id: str | None = None,
 ) -> list[dict]:
     """Search structured retrieval using the unchanged Agent-facing evidence-list API."""
-    _, _, results = _run(
+    status, _, results = _run(
         backend=_structured_backend,
         backend_name="structured",
         query=query,
@@ -246,7 +253,7 @@ def structured_search(
         trace_id=trace_id,
         allowed_filters=contract.STRUCTURED_FILTERS,
     )
-    return results
+    return results if status == "answer" else []
 
 
 def cypher_search(
