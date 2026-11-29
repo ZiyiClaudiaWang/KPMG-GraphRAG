@@ -42,12 +42,17 @@ import sys
 from pathlib import Path
 
 from . import retrieve
+from .neighbours import neighbours  # noqa: F401  (re-exported)
 from .retrieve import cypher_search, graph_search, structured_search  # noqa: F401  (re-exported)
 
 __all__ = [
     "configure_from_env",
     "cypher_search",
     "graph_search",
+    # Re-exported like the search entry points so a caller imports one module.
+    # It opens the graph driver itself from the same NEO4J_* variables, so it
+    # needs no registration of its own.
+    "neighbours",
     "structured_search",
     "status",
 ]

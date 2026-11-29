@@ -176,7 +176,7 @@ def server():
 def test_the_published_tools_are_the_ones_we_mean(server):
     import asyncio
     names = {t.name for t in asyncio.run(server.list_tools())}
-    assert names == {"graph_search", "structured_search",
+    assert names == {"graph_search", "structured_search", "graph_neighbours",
                      "describe_filters", "describe_corpus"}
 
 
@@ -385,3 +385,22 @@ def test_the_mock_server_describes_the_mock_corpus(server):
         retrieve.configure_structured_backend(None)
         for arm in ("graph", "structured"):
             corpus_module.configure_reader(arm, None)
+
+
+def test_graph_neighbours_publishes_a_schema_not_a_bare_object(server):
+    """A tool returning a plain dict publishes {"type": "object"} and nothing
+    else, which tells a caller nothing about the shape."""
+    import asyncio
+    tools = {t.name: t for t in asyncio.run(server.list_tools())}
+    schema = tools["graph_neighbours"].input_schema
+    assert set(schema["properties"]) == {"entity", "relation_types", "depth"}
+    assert schema["required"] == ["entity"]
+
+
+def test_graph_neighbours_names_why_an_entity_failed(server):
+    """The SDK masks every exception but ToolError to "Error executing tool"
+    with nothing after it, so an unknown entity has to be anticipated or the
+    caller cannot tell it from a crash."""
+    from graphrag import mcp_server, neighbours
+    assert neighbours.EntityNotFound in mcp_server.ANTICIPATED
+    assert neighbours.EntityAmbiguous in mcp_server.ANTICIPATED
