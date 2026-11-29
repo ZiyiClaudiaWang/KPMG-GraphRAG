@@ -334,7 +334,11 @@ def mention_rows(occurrences: list[dict]) -> dict[str, list[dict]]:
 
 
 def claim_link_rows() -> dict[str, list[dict]]:
-    """Step 9b links of the layers switched on in load.claim_links (all off by default)."""
+    """Step 9b links of the layers switched on in load.claim_links.
+
+    `exact` and `edit` are on, `semantic` is off: SAME_TEXT and NEAR_TEXT are
+    loaded, SIMILAR_TO is not. Read the setting rather than assuming.
+    """
     on = settings()["load"].get("claim_links") or {}
     out: dict[str, list[dict]] = {layer: [] for layer in ("exact", "edit", "semantic")}
     if not any(on.values()) or not Paths.claim_links().exists():
