@@ -5,3 +5,16 @@ pytest>=8.0
 # The structured arm. Without this the whole tests/ run fails at collection,
 # so nothing in structured/ was covered by CI at all.
 duckdb>=1.0
+
+# The dashboard only. Imported in tools/dashboard/app.py and nowhere else, so
+# the report stays importable from CI and the deck builder without them.
+streamlit>=1.40
+pandas>=2.0
+
+# The MCP endpoint (graphrag/mcp_server.py). Without it tests/test_mcp_server.py
+# skips its server half, and the layer that other teams call goes uncovered.
+mcp>=2.0
+
+# The structured loader's --all-of path reads config/filings.yaml, and the
+# test that it skips on-hold filings cannot run without it.
+PyYAML>=6.0

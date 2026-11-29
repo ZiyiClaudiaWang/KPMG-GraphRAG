@@ -1,6 +1,20 @@
 # Paths are relative to the pipeline folder.
 data_dir: ../data            # holds sections/ (input) and all pipeline outputs
 
+entity_catalog:                      # step 6b
+  fact_store: null                   # .duckdb with financial_facts_v1, for XBRL segments; relative to
+                                     # extraction_pipeline/. --facts or PIPELINE_FACT_STORE override it
+
+subsidiaries:                        # step 6a
+  # 10-Ks whose Exhibit 21 is incorporated by reference to an earlier 10-K (no EX-21 attached):
+  # accession -> the 10-K it points to. Its rows are that 10-K's list, under this 10-K (decided
+  # 27 Nov: the same list filed again, not missing data). Not flagged in the report.
+  ex21_by_reference:
+    0001628280-26-057139: 0000106040-25-000038   # WDC FY2026 -> FY2025 10-K (exhibit index, checked 27 Nov)
+  big_change_min_rows: 20             # report subsidiaries.big_year_changes: no flag below this many rows
+  big_change_reviewed:                 # 10-Ks whose big change is explained (report leaves them out)
+    0000076334-23-000042: Meggitt acquisition (Sept 2022)
+    0000106040-25-000038: Sandisk (flash business) separated Feb 2025
 clean:
   repeated_paragraph_min_count: 5   # a short paragraph seen this often in one filing is a page header
   repeated_paragraph_max_chars: 90
@@ -9,22 +23,33 @@ clean:
 segment:
   min_words: 4                       # shorter sentences are prefiltered as too_short
   max_heading_chars: 500             # longer paragraphs are never risk headings
+  lead_rule: fallback                # lead sentences from rule_heading: fallback = only in filings without
+                                     # HTML (step 3b); section = also in sections whose HTML shows no
+                                     # lead; union = everywhere
 
 label:
   model: gpt-4.1-mini                # any OpenAI model that supports structured outputs
   base_url: https://us.api.openai.com/v1   # US data-residency endpoint used in Claudia's run;
                                            # use https://api.openai.com/v1 if your key is refused
-  prompt_version: label_v2           # prompt file prompts/<prompt_version>.txt
-  prompt_id: kelly_label_v1_entity_mentions_batch_review_v3   # name recorded in Claim provenance;
-                                                             # kept from Claudia's run (same prompt text)
+  prompt_version: label_v3           # prompt file prompts/<prompt_version>.txt
+  prompt_id: kelly_label_v3          # name recorded in Claim provenance (label_v2 was Claudia's
+                                     # kelly_label_v1_entity_mentions_batch_review_v3)
   temperature: 0                     # sent only to gpt-4.1 and gpt-4o models
   batch_max_sentences: 15            # sentences labelled per request
   context_sentences: 4               # read-only units shown before each batch
+  reuse_repeats: label               # copy the label of the same sentence, 4 units before,
+                                     # section_path, form and list intro in an earlier filing of
+                                     # the company (checks/unit_repeats.py level label); null = send all
+  concurrency: 8                     # requests in flight at once (--workers overrides); 429s wait and retry
+  rate_limit_retries: 6              # waits after a 429 rate-limit reply (not billed) before stopping
   max_request_bytes: 35000           # a larger batch is halved until it fits
-  max_completion_tokens: 4000        # output limit per request
+  max_completion_tokens: 2000        # output limit per request (label_v2 used at most 1,295 for 15
+                                     # sentences, with entity mentions; label_v3 has fewer fields)
   max_retries: 0                     # per batch, when the reply fails validation
   stop_on_failure: true              # stop the run at a failed batch for a person to look
-  budget_usd: 3.0                    # stop before a request could take total spend past this
+  budget_usd: 30.0                    # step 7 only: stop before a request could take its spend past this
+  answer_tokens_per_sentence: 50     # typical output a sentence, for the dry run's typical cost
+                                     # (label_v2 measured 48)
   # USD per 1M tokens for the model above (published gpt-4.1-mini rates).
   # Check https://openai.com/api/pricing when changing the model. Left empty, only tokens are
   # reported and budget_usd is not enforced (the run logs a warning).
@@ -32,12 +57,135 @@ label:
   price_cached_input_per_1m: 0.10
   price_output_per_1m: 1.60
 
-review:
-  # Step 6 holds a Claim that starts with one of these names when a ":" intro is among the
-  # 4 units before it. Specific to Microsoft's FY2026 10-K Business section (README, [Validate]).
-  known_list_fragment_prefixes:
-    - "Windows and Devices,"
-    - "XBOX (formerly Gaming),"
+# Steps 2b and 5b each have their own model, budget and ledger (data/output/usage_<step>.jsonl),
+# separate from step 7. base_url is label.base_url unless set here. Prices come from prices: below.
+# reasoning_effort and max_reasoning_tokens apply to reasoning models only (gpt-5*, o*):
+# max_reasoning_tokens is extra output room per request; too little ends a reply early
+# ("Missing or incomplete completion"), and that reply is saved and not resent.
+# Compare models before a run:  python -m src.page_breaks --compare  (or src.risk.themes)
+page_breaks:                         # step 2b
+  model: gpt-5.4
+  reasoning_effort: low              # none | low | medium | high (gpt-5 itself: minimal instead of none)
+  max_reasoning_tokens: 2000
+  budget_usd: 1.0
+
+risk_themes:                         # step 5b: themes of each Item 1A risk factor (one request each)
+  model: gpt-4.1-mini                # per request about $0.001 typical / $0.005 worst (gpt-5.4-mini: 0.005 / 0.02);
+                                     # try both with --model ... --limit 20 against reference_labels.csv
+  reasoning_effort: low              # reasoning models only
+  max_reasoning_tokens: 2000
+  answer_tokens: 300                 # output room for the answer at least; 100 + 8 per sentence
+                                     # when larger (themes.answer_room), so long risk factors are not cut
+  max_units: 120                     # units of one risk factor shown at most (lead first)
+  concurrency: 8                     # requests in flight at once (--workers overrides); 429s wait and retry
+  rate_limit_retries: 6
+  budget_usd: 10.0                   # this step only; check the dry run's worst case first
+
+extract:                             # step 8b: entity mentions, metrics, event type of each Claim
+  model: gpt-4.1-mini                # batching (15 Claims, 4 context units) and reuse as in label:
+  prompt_version: extract_v1         # prompts/<prompt_version>.txt
+  answer_tokens_per_sentence: 120    # typical output a Claim, for the dry run's typical cost
+  max_completion_tokens: 4000        # output limit per request (the dry run's worst case); a reply
+                                     # cut short is rejected, so keep room for metric-heavy MD&A
+  concurrency: 8                     # requests in flight at once (--workers overrides); 429s wait and retry
+  rate_limit_retries: 6
+  stop_on_failure: true              # stop at a rejected reply (ids differ from the batch)
+  budget_usd: 35.0                   # this step only (output/usage_extract.jsonl)
+
+headings:                            # step 3b: heading levels from the EDGAR HTML (no LLM)
+  indent_tickers: [MCK]              # companies whose left indent marks a heading level
+  compare:                           # heading_html_diff.csv only (HTML headings vs step 4); no level changes
+    max_words: 20                    # an HTML block with more words is never heading-like
+    sentence_min_words: 8            # text_check "sentence": this many words and . ! ? at the end
+  leads:                             # lead sentences (headings/leads.py), read by step 4 for lead_unit_id
+    lead_min_words: 4                # a styled block of its own: a full sentence of this many words ...
+    lead_max_words: 100              # ... up to this many (WMT has 70-word lead sentences)
+    runin_min_words: 6               # a styled first sentence of a paragraph: at least this many words
+  tables:                            # HTML table kinds (headings/tables.py), read by step 4's prefilter
+    long_cell_words: 12              # a cell with this many words is running text
+    layout_long_share: 0.3           # layout table: at least this share of its cells is running text ...
+    layout_bullet_share: 0.5         # ... or at least this share of its rows opens with a bullet cell
+    definition_row_share: 0.6        # definition table: a layout table with this share of term | text rows
+
+# USD per 1M tokens, Standard tier, from https://openai.com/api/pricing (checked 2026-11-18).
+# regional_uplift: true = released on or after 2026-03-05, so 10% more on a data-residency
+# endpoint such as us.api.openai.com (label.base_url). Used by step 2b; step 7 still
+# uses the price_* keys in label:.
+regional_uplift: 0.10
+prices:
+  gpt-4.1-mini: {input: 0.40, cached_input: 0.10,  output: 1.60}
+  gpt-4.1:      {input: 2.00, cached_input: 0.50,  output: 8.00}
+  gpt-4o-mini:  {input: 0.15, cached_input: 0.075, output: 0.60}
+  gpt-5-mini:   {input: 0.25, cached_input: 0.025, output: 2.00}
+  gpt-5.1:      {input: 1.25, cached_input: 0.125, output: 10.00}
+  gpt-5.2:      {input: 1.75, cached_input: 0.175, output: 14.00}
+  gpt-5.4-nano: {input: 0.20, cached_input: 0.02,  output: 1.25,  regional_uplift: true}
+  gpt-5.4-mini: {input: 0.75, cached_input: 0.075, output: 4.50,  regional_uplift: true}
+  gpt-5.4:      {input: 2.50, cached_input: 0.25,  output: 15.00, regional_uplift: true}
+  gpt-5.5:      {input: 5.00, cached_input: 0.50,  output: 30.00, regional_uplift: true}
+
+claim_links:                         # step 9b: Claims with the same or similar text (src/claim_links.py)
+  edit:                              # NEAR_TEXT (Claudia's #111): difflib on tokens
+    min_similarity: 0.90             # a link at this token similarity or more (or one token changed)
+    report_min: 0.80                 # scores.csv also counts pairs down to this, to choose min_similarity
+    min_tokens: 6                    # shorter quotes are not compared
+    max_bucket: 500                  # a 3-token anchor shared by more earlier Claims is too common to use
+  semantic:                          # SIMILAR_TO: OpenAI embeddings (paid; base_url = label.base_url)
+    compute: false                   # true, or --semantic, to build it
+    model: text-embedding-3-small    # $0.02 per 1M tokens; text-embedding-3-large $0.13
+    price_per_1m: 0.02
+    budget_usd: 2.0                  # this layer only (output/usage_claim_links.jsonl)
+    batch: 256                       # texts per request
+    top_k: 5                         # nearest Claims kept per Claim
+    min_score: 0.85                  # cosine for a link; to be set from scores.csv
+    report_min: 0.70                 # scores.csv counts pairs down to this
 
 load:
   scope: kelly-extraction-pilot-v1   # stamped on every node and edge, so the pilot can be deleted cleanly
+  claim_links: {exact: false, edit: false, semantic: false}   # step 9b layers loaded into Neo4j
+
+report:                              # python -m src.checks.report (checks of steps 1-6, README "What to review"); read by no step
+  big_change_pct: 5                  # warn when one of these moves more than this % from the last report
+  big_change: [clean.paragraphs, filter.sections_keep, headings.headings, headings.level_1,
+               segment.units, segment.to_llm, subsidiaries.rows, risk_factors.categories,
+               risk_factors.item_1a_units_with_group, risk_factors.risk_factors]
+  checks:                            # number: max or min, level (error / warn / info), why it matters
+    fetch.exports_missing: {max: 0, level: error, why: "passed filings in filings.yaml with no export"}
+    subsidiaries.10k_unchecked: {max: 0, level: error, why: "10-Ks with no Exhibit 21 read: their subsidiaries are missing"}
+    subsidiaries.10k_not_ok: {max: 0, level: error, why: "Exhibit 21 not read cleanly (subsidiary_qa.csv status)"}
+    subsidiaries.renames_not_reviewed: {max: 0, level: warn, why: "possible renames between years, not decided"}
+    subsidiaries.big_year_changes: {max: 0, level: warn, why: "a 10-K's subsidiary count moved by more than half"}
+    entity_catalog.companies_without_segments: {max: 0, level: warn, why: "Claims of these companies cannot link to a segment"}
+    entity_catalog.companies_without_subsidiaries: {max: 0, level: warn, why: "Claims of these companies cannot link to a subsidiary"}
+    entity_catalog.heading_entities_missing: {max: 0, level: error, why: "no interim/heading_entities.jsonl: step 9 gives no Claim the entities named in its headings (rerun step 6b)"}
+    page_breaks.not_answered: {max: 0, level: warn, why: "gray page breaks with no answer stay unjoined"}
+    clean.filings_not_cleaned: {max: 0, level: error, why: "exported filings step 2 has not cleaned"}
+    clean.filings_without_paragraphs: {max: 0, level: error, why: "a cleaned filing with no text"}
+    clean.removed_pct: {max: 15, level: warn, why: "share of paragraphs removed as page furniture (10.5% on 26 Nov)"}
+    filter.filings_lacking_a_section: {max: 0, level: error, why: "a 10-K without Item 1, 1A or 7, or a 10-Q without its MD&A"}
+    filter.sections_review: {max: 0, level: info, why: "sections kept out until decided in sections.yaml (Item 1C)"}
+    headings.filings_without_html: {max: 0, level: error, why: "no HTML: every heading of the filing is a sibling"}
+    headings.min_found_in_html_pct: {min: 90, level: warn, why: "a company whose headings are often not found in its HTML"}
+    headings.level_4plus_pct: {max: 3, level: warn, why: "deep nesting is usually a misread level"}
+    headings.sentence_level: {max: 0, level: info, why: "level -1 headings may be sentences: flagged only (25 Nov)"}
+    segment.segmentation_versions: {max: 1, level: error, why: "sentences.jsonl mixes segmentation versions"}
+    segment.filings_without_units: {max: 0, level: error, why: "exported filings with no unit"}
+    segment.filings_without_units_to_llm: {max: 0, level: error, why: "filings with nothing for the LLM to label"}
+    segment.prefilter_too_short: {max: 50, level: warn, why: "too_short is a residual (decided 26 Nov): each kind should be caught by its own rule"}
+    segment.check_lowercase_start_per_1k: {max: 0.5, level: warn, why: "missed page-break joins or bad splits"}
+    segment.check_no_end_punct_per_1k: {max: 2, level: warn, why: "cut sentences or missed headings sent to the LLM"}
+    segment.check_very_long_per_1k: {max: 0.5, level: warn, why: "missed sentence splits"}
+    segment.check_single_pipe_per_1k: {max: 1.5, level: warn, why: "table rows sent to the LLM as text (1.17 on 27 Nov: WMT officers, PH product names, NTAP header rows; checked, fine to send)"}
+    segment.check_long_heading: {max: 50, level: warn, why: "sentences read as headings never reach the LLM"}
+    segment.check_risk_section_no_category: {max: 0, level: warn, why: "10-K Item 1A sections with no category heading: their Claims get no heading_risk_group"}
+    segment.check_outlier_filings: {max: 15, level: warn, why: "filings at 3x a check's usual rate: usually one company's format (14 on 27 Nov, all single_pipe table rows: checked, fine)"}
+    risk_factors.unmapped: {max: 0, level: warn, why: "Item 1A categories missing from risk_taxonomy/risk_category_map.csv"}
+    risk_factors.item_1a_in_risk_factor_pct: {min: 80, level: info, why: "share of Item 1A units that can be members (no prefilter, list_intro, heading) in a risk factor: the rest (intros, no material changes) get no theme (decided)"}
+    risk_themes.risk_factors_not_classified: {max: 0, level: warn, why: "risk factors with no answer from step 5b (run risk_themes; a changed unit list needs it again)"}
+    risk_themes.risk_factors_unknown: {max: 0, level: info, why: "risk factors the model found no theme for"}
+    risk_themes.risk_factors_differs_from_reference: {max: 0, level: info, why: "primary theme differs from reference_labels.csv: review these rows of risk_factor_themes.csv"}
+    risk_themes.risk_factors_overrules_heading: {max: 0, level: info, why: "primary theme's group is not one the heading names"}
+    risk_factors.check_year_gap: {max: 0, level: warn, why: "a category the neighbouring filings have is missing: a missed level-1 heading?"}
+    risk_factors.check_summary_mismatch: {max: 0, level: warn, why: "a category in the risk factor summary has no level-1 heading in the full text"}
+    risk_factors.check_risk_heading_below_1: {max: 0, level: warn, why: "a heading naming a group of risks sits below level 1"}
+    risk_factors.check_suspect_category: {max: 0, level: info, why: "a level-1 heading that may not be a category (few units, no 'risk')"}

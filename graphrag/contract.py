@@ -68,6 +68,25 @@ SHARED_FILTERS = frozenset({
 })
 GRAPH_FILTERS = SHARED_FILTERS | {"max_hops"}
 STRUCTURED_FILTERS = SHARED_FILTERS | {"concept", "segment", "basis"}
+# The generated-Cypher arm takes the same keys as the graph arm. It is a
+# separate name because the two arms answer differently, not because they are
+# filtered differently, and a caller should not have to know which is which to
+# write a filter.
+#
+# Taking a key is not the same as applying it. The adapter must raise
+# FilterNotSupportedError for any key it cannot put into the generated query,
+# the way the graph arm refuses is_table and max_hops. Ignoring one returns
+# unfiltered rows that still pass validation, which is worse than an error
+# because nothing says it happened.
+CYPHER_FILTERS = GRAPH_FILTERS
+
+# The value each arm writes to metadata.retrieval_method. The wrapper checks it,
+# so a row can never claim to come from an arm that did not produce it.
+RETRIEVAL_METHODS = {
+    "graph": "neo4j_fulltext_claim",
+    "structured": "duckdb_concept_match",
+    "cypher": "neo4j_text2cypher",
+}
 
 # Old names that turned up in earlier drafts. Hint rather than guess.
 RENAMED_FILTERS = {
@@ -79,6 +98,47 @@ RENAMED_FILTERS = {
 }
 
 MAX_TOP_K = 50
+
+# Retrieval-level decision taxonomy for the Eval/CLI search envelope.
+# The Agent-facing evidence-list contract remains unchanged.
+SEARCH_STATUSES = frozenset({"answer", "clarify", "abstain", "block"})
+SEARCH_REASONS = frozenset({
+    "out_of_scope",
+    "false_premise",
+    "fabricated_relationship",
+    "missing_fact",
+    "ambiguous",
+})
+
+
+def validate_search_decision(status: object, reason: object) -> tuple[str, str | None]:
+    """Validate the high-level retrieval decision used by the Eval envelope."""
+    if status not in SEARCH_STATUSES:
+        raise ValueError(
+            "status must be one of: " + ", ".join(sorted(SEARCH_STATUSES))
+        )
+    if reason is not None and reason not in SEARCH_REASONS:
+        raise ValueError(
+            "reason must be None or one of: " + ", ".join(sorted(SEARCH_REASONS))
+        )
+
+    if status == "answer" and reason is not None:
+        raise ValueError("answer status must have reason=None")
+    if status == "clarify" and reason != "ambiguous":
+        raise ValueError("clarify status currently requires reason='ambiguous'")
+    if status == "abstain" and reason not in {
+        "out_of_scope",
+        "false_premise",
+        "fabricated_relationship",
+        "missing_fact",
+    }:
+        raise ValueError(
+            "abstain status requires out_of_scope, false_premise, "
+            "fabricated_relationship, or missing_fact"
+        )
+    if status == "block" and reason is not None:
+        raise ValueError("block status currently has reason=None")
+    return status, reason
 
 
 class RetrievalUnavailableError(RuntimeError):
@@ -96,6 +156,14 @@ class FilterNotSupportedError(ValueError):
     different handling. An outage is worth retrying and scores as
     infrastructure noise. A filter an arm does not hold never becomes
     serveable, so retrying it only hides the gap.
+    """
+
+
+class QueryGenerationError(RuntimeError):
+    """The model wrote a query that cannot run (bad syntax, unknown label...).
+
+    Not an outage: retrying the same question will usually fail the same way,
+    and Eval counts it against the generator, not against the infrastructure.
     """
 
 

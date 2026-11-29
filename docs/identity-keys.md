@@ -90,7 +90,7 @@ schema record is explicit that we adopt their natural keys rather than hashing o
 | Whose | Where | How it decides |
 | --- | --- | --- |
 | Alison | `graphrag/entity_resolution.py` | returns `match`, `no_match` or `ambiguous`; refuses to merge without evidence. The only one measured — precision 1.000, recall 0.789 with Exhibit 21 provenance |
-| Alina | `ex21_pipeline/ex21/normalize.py` | strips legal suffixes and merges on the remaining core |
+| Alina | `extraction_pipeline/src/ex21/normalize.py` (`entity_key`) | strips legal suffixes and merges on the remaining core; stored on each Subsidiary node to spot renames across years |
 | Kelly | `extraction_pipeline/src/entity_annotation.py` | exact normalised name or alias against its own `entity_catalog.json`, scoped to `issuer_cik` + accession |
 
 All three are conservative and there are **no bad merges in the current corpus**. This is a
@@ -304,7 +304,7 @@ can only be one of five:
 | `context_ids` | earlier sentences a reader needs to understand this one |
 | `subject_scope` | what the statement is about when it is not the company |
 | `annotation_note` | mixed content or ambiguity worth recording |
-| `is_risk_heading` | Item 1A only: is this the sentence that names a risk |
+| `is_risk_heading` | Item 1A only: is this the sentence that names a risk. No longer read: lead sentences (`is_lead_sentence`, `lead_unit_id`) come from the filing's HTML in step 4 |
 | `entity_mentions` | segments and subsidiaries named, as exact substrings of the sentence |
 
 The three claim types are an ontology decision (2.3). The other two are pipeline-only:

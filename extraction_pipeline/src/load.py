@@ -1,19 +1,63 @@
-"""Step 8 - Load: write Claims and their provenance into Neo4j.
+"""Step 10 - Load: write Claims and their provenance into Neo4j.
 
-Input : data/output/claims.jsonl (one line per occurrence, step 7b), data/output/sentences.jsonl,
-        config/risk_themes.csv, data/interim/clean/*.jsonl
+Input : data/output/claims.jsonl (one line per occurrence, step 9), data/output/sentences.jsonl,
+        config/risk_taxonomy/ (groups.csv, themes.csv), data/interim/clean/*.jsonl,
+        data/output/subsidiaries.jsonl (the subsidiaries step; optional),
+        data/entity_catalog.json (step 6b; optional: the segments)
 Output: nodes and relationships in Neo4j, or data/output/load_preview.cypher with --dry-run
 
 Each Claim node is one statement at one place (claim_id = the unit's position id, #45), so
 the same sentence twice in a section is two Claim nodes. Rows that share a claim_id (only
 in files built with the old text-keyed claim_id) still become one node; the SUPPORTS
-relationship then keeps every occurrence's source spans. A Claim gets one CONCERNS_RISK edge per risk
-theme of any of its occurrences; RiskFactor nodes are the themes of config/risk_themes.csv
-that some Claim uses, keyed by risk_id. Claudia's candidate_occurrences.jsonl has
+relationship then keeps every occurrence's source spans. Claudia's candidate_occurrences.jsonl has
 the same format, so her results load by copying that file to data/output/claims.jsonl.
 
+Risk themes: every RiskTheme (32, keyed by theme_id) and RiskGroup (7, keyed by group_id) of
+config/risk_taxonomy/ is loaded, each theme with one IN_RISK_GROUP edge. A Claim gets one
+HAS_RISK_THEME edge per theme in its risk_themes (step 9): {rank: primary | secondary,
+scope: risk_factor | sentence, source, agrees_with_heading (primary only), model,
+taxonomy_version}. There is no node per risk factor: risk_factor_id (the lead's unit_id),
+risk_category_text, risk_category_unit_id, heading_risk_group and risk_theme_status
+("unknown" when the model found no theme) are Claim properties.
+
 Graph (names from the ontology):
-  (Company)-[:FILES]->(Filing)-[:CONTAINS]->(Section)-[:SUPPORTS]->(Claim)-[:CONCERNS_RISK]->(RiskFactor)
+  (Company)-[:FILES]->(Filing)-[:CONTAINS]->(Section)-[:SUPPORTS]->(Claim)-[:HAS_RISK_THEME]->(RiskTheme)
+  (RiskTheme)-[:IN_RISK_GROUP]->(RiskGroup)
+  (Company)-[:OWNS]->(Subsidiary)
+  (Company)-[:HAS_SEGMENT]->(Segment)
+  (Claim)-[:MENTIONS]->(Subsidiary | Segment)
+  (Claim)-[:SAME_TEXT | NEAR_TEXT | SIMILAR_TO]->(Claim)   step 9b, only layers switched on
+
+Claim links (step 9b, data/output/claim_links.jsonl): a layer is loaded only when
+load.claim_links.<layer> is true (exact, edit, semantic; all false by default). The edge points
+from the later Claim to the earlier one and carries layer, same_company, the two accessions and
+the layer's score (similarity + changes as JSON text for NEAR_TEXT, score + model for SIMILAR_TO).
+
+Segment nodes come from the XBRL segment members in data/entity_catalog.json (step 6b), keyed
+by segment_id (uuid5 of cik + normalised name). Like OWNS, HAS_SEGMENT is one edge per filing
+whose facts report the segment, keyed by accession_number, so a reorganisation shows by year.
+
+MENTIONS (#91 P3) is one edge per Claim and entity it links to: the Claim's related_subsidiary_ids
+and related_segment_ids (step 9 keeps only matched / matched_auto links there). The edge
+carries what was matched: mention_text, match_status, found_by (dictionary, model or both),
+entity_annotation_version. An entity named only in a heading above the Claim (heading_entity_links,
+step 6b) gives a MENTIONS edge with found_by ["heading"] and heading_unit_id. A link whose Subsidiary or Segment node is not loaded is skipped by
+the MATCH, so load the subsidiaries and the catalog with the Claims.
+
+Subsidiary nodes are keyed by sub_id (parent CIK + normalised name), so one subsidiary listed
+in several 10-Ks is one node; each also stores entity_key (legal form removed), for spotting
+renames across years. Each 10-K that lists a subsidiary gives one OWNS edge, keyed by the
+10-K's accession_number and the edge's two ends (Company, Subsidiary); row_order is kept on
+the edge but is not part of the key. The edge carries what that exhibit says (name as filed,
+jurisdiction, nesting) and the filing's reporting_period_end, the name the Filing node uses.
+OWNS has no section_id: Exhibit 21 is a separate document of the filing, not a section of the
+Data team's export. It cites its source by accession_number + source_url (the Exhibit 21
+document on EDGAR) + evidence = 'Exhibit 21'.
+
+The parent Company is matched by CIK. Loading subsidiaries never sets the Company's name: a
+Company first created by the subsidiaries carries cik and ticker only, and gets its name when
+the Claims load (company_name from the Data team's export). Each run loads the claims, the
+subsidiaries, or both, whichever files exist.
 
 Every node and relationship carries pipeline_scope (config/settings.yaml), and
 nodes are merged on their key plus that scope. The pilot therefore never
@@ -39,7 +83,8 @@ import json
 import os
 
 from .common import Paths, filings, load_env, log, read_jsonl, settings
-from .risk_factors import theme_library
+from .risk import taxonomy as risk_taxonomy
+from .entities.subsidiaries import read_rows as subsidiary_rows
 
 STEP = "load"
 BATCH = 500
@@ -66,33 +111,112 @@ SET s.section_key = r.section_key, s.section_type = r.section_type, s.title = r.
 WITH s, r
 MATCH (f:Filing {accession_number: r.accession_number, pipeline_scope: $scope})
 MERGE (f)-[x:CONTAINS {pipeline_scope: $scope}]->(s)""",
-    "risk_factors": """
+    "risk_groups": """
 UNWIND $rows AS r
-MERGE (k:RiskFactor {risk_id: r.risk_id, pipeline_scope: $scope})
-SET k.name = r.name, k.definition = r.definition, k.extraction_status = 'needs_review'""",
+MERGE (g:RiskGroup {group_id: r.group_id, pipeline_scope: $scope})
+SET g.definition = r.definition, g.taxonomy_version = r.taxonomy_version""",
+    "risk_themes": """
+UNWIND $rows AS r
+MERGE (k:RiskTheme {theme_id: r.theme_id, pipeline_scope: $scope})
+SET k.group_id = r.group_id, k.definition = r.definition, k.ey_2016_category = r.ey_2016_category,
+    k.taxonomy_version = r.taxonomy_version
+WITH k, r
+MATCH (g:RiskGroup {group_id: r.group_id, pipeline_scope: $scope})
+MERGE (k)-[x:IN_RISK_GROUP {pipeline_scope: $scope}]->(g)""",
     "claims": """
 UNWIND $rows AS r
 MERGE (c:Claim {claim_id: r.claim_id, pipeline_scope: $scope})
 SET c.quote = r.quote, c.claim_type = r.claim_type, c.accession_number = r.accession_number,
     c.section_id = r.section_id, c.extraction_status = r.extraction_status, c.context = r.context,
     c.subject_scope = r.subject_scope, c.annotation_note = r.annotation_note,
-    c.risk_lead_sentence = r.risk_lead_sentence, c.risk_summary = r.risk_summary,
-    c.multi_fragment = r.multi_fragment
+    c.is_lead_sentence = r.is_lead_sentence, c.risk_summary = r.risk_summary,
+    c.multi_fragment = r.multi_fragment, c.risk_factor_id = r.risk_factor_id,
+    c.risk_category_text = r.risk_category_text, c.risk_category_unit_id = r.risk_category_unit_id,
+    c.heading_risk_group = r.heading_risk_group, c.risk_theme_status = r.risk_theme_status,
+    c.is_boilerplate = r.is_boilerplate, c.time_reference = r.time_reference, c.event_type = r.event_type,
+    c.affected_object = r.affected_object, c.metrics_json = r.metrics_json,
+    c.typed_mentions_json = r.typed_mentions_json
 WITH c, r
 MATCH (s:Section {section_id: r.section_id, pipeline_scope: $scope})
 MERGE (s)-[x:SUPPORTS {pipeline_scope: $scope}]->(c)
 SET x += r.provenance
 WITH c, r
-UNWIND r.risk_ids AS risk_id
-MATCH (k:RiskFactor {risk_id: risk_id, pipeline_scope: $scope})
-MERGE (c)-[y:CONCERNS_RISK {pipeline_scope: $scope}]->(k)""",
+UNWIND r.risk_themes AS t
+MATCH (k:RiskTheme {theme_id: t.theme_id, pipeline_scope: $scope})
+MERGE (c)-[y:HAS_RISK_THEME {pipeline_scope: $scope}]->(k)
+SET y.rank = t.rank, y.scope = t.scope, y.source = t.source, y.agrees_with_heading = t.agrees_with_heading,
+    y.model = t.model, y.taxonomy_version = t.taxonomy_version, y.extraction_status = 'needs_review'""",
+    "subsidiaries": """
+UNWIND $rows AS r
+MERGE (s:Subsidiary {sub_id: r.sub_id, pipeline_scope: $scope})
+SET s.name = r.name, s.normalised_name = r.normalised_name, s.entity_key = r.entity_key,
+    s.parent_cik = r.parent_cik, s.jurisdiction_raw = r.jurisdiction_raw, s.country = r.country,
+    s.state_or_region = r.state_or_region, s.extraction_status = 'needs_review'
+WITH s, r
+MERGE (c:Company {cik: r.parent_cik, pipeline_scope: $scope})
+SET c.ticker = r.parent_ticker
+MERGE (c)-[o:OWNS {accession_number: r.accession_number, pipeline_scope: $scope}]->(s)
+SET o.reporting_period_end = r.reporting_period_end, o.name_as_filed = r.name,
+    o.jurisdiction_raw = r.jurisdiction_raw, o.row_order = r.row_order, o.country = r.country,
+    o.state_or_region = r.state_or_region, o.ownership_pct = r.ownership_pct, o.level = r.level,
+    o.immediate_parent = r.immediate_parent, o.relationship = r.relationship,
+    o.parse_method = r.parse_method, o.flags = r.flags, o.source_url = r.source_url,
+    o.source_file = r.source_file, o.parser_version = r.parser_version,
+    o.evidence = 'Exhibit 21', o.extraction_status = 'needs_review'""",
+    "segments": """
+UNWIND $rows AS r
+MERGE (g:Segment {segment_id: r.segment_id, pipeline_scope: $scope})
+SET g.name = r.name, g.aliases = r.aliases, g.cik = r.cik, g.xbrl_members = r.members,
+    g.extraction_status = 'needs_review'
+WITH g, r
+MERGE (c:Company {cik: r.cik, pipeline_scope: $scope})
+MERGE (c)-[h:HAS_SEGMENT {accession_number: r.accession_number, pipeline_scope: $scope}]->(g)
+SET h.evidence = 'XBRL StatementBusinessSegmentsAxis', h.xbrl_members = r.members,
+    h.extraction_status = 'needs_review'""",
+    "mentions_subsidiary": """
+UNWIND $rows AS r
+MATCH (c:Claim {claim_id: r.claim_id, pipeline_scope: $scope})
+MATCH (s:Subsidiary {sub_id: r.entity_id, pipeline_scope: $scope})
+MERGE (c)-[m:MENTIONS {pipeline_scope: $scope}]->(s)
+SET m += r.props""",
+    "mentions_segment": """
+UNWIND $rows AS r
+MATCH (c:Claim {claim_id: r.claim_id, pipeline_scope: $scope})
+MATCH (g:Segment {segment_id: r.entity_id, pipeline_scope: $scope})
+MERGE (c)-[m:MENTIONS {pipeline_scope: $scope}]->(g)
+SET m += r.props""",
 }
+# Step 9b Claim links: one query per layer (a relationship type cannot be a parameter).
+for _layer, _rel in (("exact", "SAME_TEXT"), ("edit", "NEAR_TEXT"), ("semantic", "SIMILAR_TO")):
+    QUERIES[f"claim_links_{_layer}"] = f"""
+UNWIND $rows AS r
+MATCH (a:Claim {{claim_id: r.from_claim_id, pipeline_scope: $scope}})
+MATCH (b:Claim {{claim_id: r.to_claim_id, pipeline_scope: $scope}})
+MERGE (a)-[x:{_rel} {{pipeline_scope: $scope}}]->(b)
+SET x += r.props"""
 
 COUNT_QUERY = """
 MATCH (n {pipeline_scope: $scope})
 RETURN labels(n)[0] AS label, count(*) AS n ORDER BY label"""
 
-WIPE_QUERY = "MATCH (n {pipeline_scope: $scope}) DETACH DELETE n"
+MENTIONS_COUNT = "MATCH (:Claim {pipeline_scope: $scope})-[m:MENTIONS]->() RETURN count(m) AS n"
+
+# In batches: one transaction for ~100k nodes can run out of memory on Aura Free.
+WIPE_QUERY = """
+MATCH (n {pipeline_scope: $scope})
+CALL (n) { DETACH DELETE n } IN TRANSACTIONS OF 5000 ROWS"""
+
+# Every MERGE and MATCH above looks a node up by its key and pipeline_scope. Without an index each
+# lookup scans every node of the label (about 100k Claims): the load would take hours. A composite
+# range index serves the equality on both properties (all Neo4j 5 editions, Aura Free included).
+INDEX_KEYS = {"Company": "cik", "Filing": "accession_number", "Section": "section_id", "Claim": "claim_id",
+              "RiskGroup": "group_id", "RiskTheme": "theme_id", "Subsidiary": "sub_id", "Segment": "segment_id"}
+INDEX_QUERIES = [f"CREATE INDEX load_{label.lower()}_key IF NOT EXISTS FOR (n:{label}) ON (n.{key}, n.pipeline_scope)"
+                 for label, key in INDEX_KEYS.items()]
+
+# AuraDB Free holds at most 200,000 nodes and 400,000 relationships (Neo4j, "AuraDB quotas and limits").
+AURA_FREE = {"nodes": 200_000, "relationships": 400_000}
+NODE_ROWS = ("companies", "filings", "sections", "risk_groups", "risk_themes", "claims")
 
 
 def merge_occurrences(occurrences: list[dict], roles: dict[str, str]) -> list[dict]:
@@ -108,21 +232,34 @@ def merge_occurrences(occurrences: list[dict], roles: dict[str, str]) -> list[di
             prov = claim["provenance"]
             prov["raw_spans"].append(p["raw_spans"])
             claim["multi_fragment"] = claim["multi_fragment"] or bool(occ.get("multi_fragment"))
-            claim["risk_ids"] += [x for x in occ.get("risk_ids") or [] if x not in claim["risk_ids"]]
-            claim["risk_lead_sentence"] = claim["risk_lead_sentence"] or bool(occ.get("risk_lead_sentence"))
+            have = {t["theme_id"] for t in claim["risk_themes"]}
+            claim["risk_themes"] += [t for t in occ.get("risk_themes") or [] if t["theme_id"] not in have]
+            claim["is_lead_sentence"] = claim["is_lead_sentence"] or bool(occ.get("is_lead_sentence"))
             claim["risk_summary"] = claim["risk_summary"] and bool(occ.get("risk_summary"))
             continue
         claims[occ["claim_id"]] = {
             **{k: occ.get(k) for k in ("claim_id", "quote", "claim_type", "accession_number", "section_id",
                                        "extraction_status", "context", "subject_scope", "annotation_note")},
-            "risk_ids": list(occ.get("risk_ids") or []),
-            "risk_lead_sentence": bool(occ.get("risk_lead_sentence")),
+            **{k: occ.get(k) for k in ("risk_factor_id", "risk_category_text", "risk_category_unit_id",
+                                       "risk_theme_status")},
+            "heading_risk_group": list(occ.get("heading_risk_group") or []),
+            # step 7 (label_v3) and 8b fields; a label_v2 subject_scope string becomes a list
+            "subject_scope": (occ.get("subject_scope") if isinstance(occ.get("subject_scope"), list)
+                              else [occ["subject_scope"]] if occ.get("subject_scope") else []),
+            "is_boilerplate": occ.get("is_boilerplate"), "time_reference": occ.get("time_reference"),
+            "event_type": occ.get("event_type"), "affected_object": list(occ.get("affected_object") or []),
+            # Neo4j: no maps in lists, so metrics and the typed mentions are JSON text
+            "metrics_json": json.dumps(occ.get("metrics") or [], ensure_ascii=False),
+            "typed_mentions_json": json.dumps(occ.get("typed_mentions") or [], ensure_ascii=False),
+            "risk_themes": [dict(t) for t in occ.get("risk_themes") or []],
+            "is_lead_sentence": bool(occ.get("is_lead_sentence")),
             "risk_summary": bool(occ.get("risk_summary")),
             "multi_fragment": bool(occ.get("multi_fragment")),
             "provenance": {
                 "section_key": p["section_key"],
                 "section_path": p["section_path"],
-                "risk_lead_unit_id": p.get("risk_lead_unit_id"),
+                "lead_unit_id": p.get("lead_unit_id"),
+                "lead_source": p.get("lead_source"),
                 "role": roles.get(occ["claim_id"], "body"),
                 "context_unit_ids": p.get("context_unit_ids") or [],
                 "raw_spans": [p["raw_spans"]],
@@ -140,7 +277,8 @@ def flat_provenance(p: dict) -> dict:
     return {
         "section_key": p["section_key"],
         "section_path": p["section_path"],
-        "risk_lead_unit_id": p["risk_lead_unit_id"],
+        "lead_unit_id": p["lead_unit_id"],
+        "lead_source": p["lead_source"],
         "role": p["role"],
         "context_unit_ids": p["context_unit_ids"],
         "raw_spans_json": json.dumps(p["raw_spans"]),
@@ -152,13 +290,78 @@ def flat_provenance(p: dict) -> dict:
     }
 
 
+def segment_rows() -> list[dict]:
+    """One row per segment and filing that reports it (HAS_SEGMENT is keyed by accession)."""
+    path = Paths.entity_catalog()
+    if not path.exists():
+        return []
+    rows = []
+    for e in json.loads(path.read_text(encoding="utf-8")):
+        if e["entity_type"] != "segment":
+            continue
+        for accession in e["accessions"]:
+            rows.append({"segment_id": e["entity_id"], "name": e["name"], "aliases": e["aliases"],
+                         "members": e.get("members") or [], "cik": e["issuer_cik"],
+                         "accession_number": accession})
+    return rows
+
+
+def mention_rows(occurrences: list[dict]) -> dict[str, list[dict]]:
+    """MENTIONS edges by target label: one per (claim_id, entity_id) in related_*_ids."""
+    out: dict[str, dict[tuple, dict]] = {"subsidiary": {}, "segment": {}}
+    for occ in occurrences:
+        for kind in ("subsidiary", "segment"):
+            for entity_id in occ.get(f"related_{kind}_ids") or []:
+                key = (occ["claim_id"], entity_id)
+                if key in out[kind]:
+                    continue
+                m = next((m for m in occ.get("entity_mentions") or []
+                          if entity_id in (m.get("candidate_entity_ids") or [])), {})
+                out[kind][key] = {"claim_id": occ["claim_id"], "entity_id": entity_id, "props": {
+                    "mention_text": m.get("mention_text"), "match_status": m.get("match_status"),
+                    "found_by": m.get("found_by") or [m.get("origin") or "model"],
+                    "entity_annotation_version": occ.get("entity_annotation_version"),
+                    "extraction_status": "needs_review"}}
+        for link in occ.get("heading_entity_links") or []:          # entities named in a heading above
+            key = (occ["claim_id"], link["entity_id"])
+            if link["entity_type"] in out and key not in out[link["entity_type"]]:
+                out[link["entity_type"]][key] = {"claim_id": occ["claim_id"], "entity_id": link["entity_id"], "props": {
+                    "mention_text": link["mention_text"], "match_status": link["match_status"],
+                    "found_by": ["heading"], "heading_unit_id": link["heading_unit_id"],
+                    "entity_annotation_version": occ.get("entity_annotation_version"),
+                    "extraction_status": "needs_review"}}
+    return {k: list(v.values()) for k, v in out.items()}
+
+
+def claim_link_rows() -> dict[str, list[dict]]:
+    """Step 9b links of the layers switched on in load.claim_links (all off by default)."""
+    on = settings()["load"].get("claim_links") or {}
+    out: dict[str, list[dict]] = {layer: [] for layer in ("exact", "edit", "semantic")}
+    if not any(on.values()) or not Paths.claim_links().exists():
+        return out
+    for l in read_jsonl(Paths.claim_links()):
+        if on.get(l["layer"]):
+            props = {k: v for k, v in l.items() if k not in ("from_claim_id", "to_claim_id", "relationship")}
+            if "changes" in props:
+                props["changes"] = json.dumps(props["changes"], ensure_ascii=False)   # Neo4j: no maps in lists
+            out[l["layer"]].append({"from_claim_id": l["from_claim_id"], "to_claim_id": l["to_claim_id"],
+                                    "props": props})
+    return out
+
+
 def build_rows() -> dict[str, list[dict]]:
     roles = {u["unit_id"]: u["role"] for u in read_jsonl(Paths.sentences())} \
         if Paths.sentences().exists() else {}
-    claims = merge_occurrences(list(read_jsonl(Paths.claims())), roles)
+    subsidiaries = subsidiary_rows()
+    if not Paths.claims().exists() and not subsidiaries:
+        raise SystemExit(f"Nothing to load: neither {Paths.claims()} nor the subsidiaries output exists.")
+    occurrences = list(read_jsonl(Paths.claims())) if Paths.claims().exists() else []
+    if not occurrences:
+        log(STEP, f"no Claims to load ({Paths.claims()} missing or empty); loading subsidiaries only")
+    claims = merge_occurrences(occurrences, roles)
     used_sections = {c["section_id"] for c in claims}
     sections, filing_rows, companies = {}, {}, {}
-    for f in filings():
+    for f in filings() if claims else []:
         for sec in read_jsonl(Paths.cleaned(f)):
             if sec["section_id"] not in used_sections:
                 continue
@@ -176,17 +379,26 @@ def build_rows() -> dict[str, list[dict]]:
             }
             companies[sec["cik"]] = {"cik": sec["cik"], "name": sec["company_name"], "ticker": sec["ticker"]}
 
-    used_themes = {x for c in claims for x in c["risk_ids"]}
-    factors = [row for risk_id, row in theme_library().items() if risk_id in used_themes]
+    version = risk_taxonomy.version() if claims else None
+    groups = [{"group_id": g, "definition": row["definition"], "taxonomy_version": version}
+              for g, row in risk_taxonomy.groups().items()] if claims else []
+    themes = [{"theme_id": t, "group_id": row["group_id"], "definition": row["definition"],
+               "ey_2016_category": row.get("ey_2016_category"), "taxonomy_version": version}
+              for t, row in risk_taxonomy.themes().items()] if claims else []
 
     claim_rows = [{**{k: v for k, v in c.items() if k != "provenance"},
                    "provenance": flat_provenance(c["provenance"])} for c in claims]
-    return {"companies": list(companies.values()), "filings": list(filing_rows.values()),
-            "sections": list(sections.values()), "risk_factors": factors, "claims": claim_rows}
+    mentions = mention_rows(occurrences)
+    links = claim_link_rows()
+    return {**{f"claim_links_{layer}": rows for layer, rows in links.items()},"companies": list(companies.values()), "filings": list(filing_rows.values()),
+            "sections": list(sections.values()), "risk_groups": groups, "risk_themes": themes,
+            "claims": claim_rows,
+            "subsidiaries": subsidiaries, "segments": segment_rows(),
+            "mentions_subsidiary": mentions["subsidiary"], "mentions_segment": mentions["segment"]}
 
 
 def write_preview(rows: dict[str, list[dict]], scope: str) -> None:
-    lines = [f"// pipeline_scope = {scope}"]
+    lines = [f"// pipeline_scope = {scope}", "", "// key indexes, created first"] + [q + ";" for q in INDEX_QUERIES]
     for name, query in QUERIES.items():
         sample = json.dumps(rows[name][:1], ensure_ascii=False, indent=1)
         lines += [f"\n// {name}: {len(rows[name])} rows; first row:", "// " + sample.replace("\n", "\n// "),
@@ -207,6 +419,19 @@ def connect():
     return driver, os.environ.get("NEO4J_DATABASE") or None
 
 
+def expected_size(rows: dict[str, list[dict]]) -> tuple[int, int]:
+    """Nodes and relationships the rows create at most (before MERGE folds repeats)."""
+    subsidiaries = len({r["sub_id"] for r in rows["subsidiaries"]})
+    segments = len({r["segment_id"] for r in rows["segments"]})
+    nodes = sum(len(rows[k]) for k in NODE_ROWS) + subsidiaries + segments
+    themes = sum(len(c.get("risk_themes") or []) for c in rows["claims"])
+    relationships = (len(rows["filings"]) + len(rows["sections"]) + len(rows["claims"]) + themes
+                     + len(rows["risk_themes"]) + len(rows["subsidiaries"]) + len(rows["segments"])
+                     + len(rows["mentions_subsidiary"]) + len(rows["mentions_segment"])
+                     + sum(len(v) for k, v in rows.items() if k.startswith("claim_links_")))
+    return nodes, relationships
+
+
 def run(dry_run: bool = False, wipe: bool = False) -> None:
     scope = settings()["load"]["scope"]
     if wipe:
@@ -220,11 +445,24 @@ def run(dry_run: bool = False, wipe: bool = False) -> None:
     counts = ", ".join(f"{k}={len(v)}" for k, v in rows.items())
     if dry_run:
         write_preview(rows, scope)
-        log(STEP, f"dry run: {counts} -> {Paths.cypher()}")
+        nodes, relationships = expected_size(rows)
+        log(STEP, f"dry run: {counts}; about {nodes:,} nodes, {relationships:,} relationships "
+                  f"(AuraDB Free: {AURA_FREE['nodes']:,} / {AURA_FREE['relationships']:,}) -> {Paths.cypher()}")
         return
+
+    nodes, relationships = expected_size(rows)
+    log(STEP, f"about {nodes:,} nodes and {relationships:,} relationships to load "
+              f"(AuraDB Free: {AURA_FREE['nodes']:,} / {AURA_FREE['relationships']:,})")
+    if nodes > AURA_FREE["nodes"] or relationships > AURA_FREE["relationships"]:
+        log(STEP, "more than AuraDB Free holds: on a Free instance the load will fail part way "
+                  "(switch off claim_links layers in settings.yaml load.claim_links)")
 
     driver, database = connect()
     with driver, driver.session(database=database) as session:
+        for q in INDEX_QUERIES:
+            session.run(q).consume()
+        session.run("CALL db.awaitIndexes(600)").consume()
+        log(STEP, f"{len(INDEX_QUERIES)} key indexes in place")
         for name, query in QUERIES.items():       # order matters: parents before children
             data = rows[name]
             for i in range(0, len(data), BATCH):
@@ -232,6 +470,10 @@ def run(dry_run: bool = False, wipe: bool = False) -> None:
             log(STEP, f"{name}: {len(data)} rows merged")
         result = session.run(COUNT_QUERY, scope=scope)
         log(STEP, "in the graph: " + ", ".join(f"{r['label']}={r['n']}" for r in result))
+        n = session.run(MENTIONS_COUNT, scope=scope).single()["n"]
+        expected = len(rows["mentions_subsidiary"]) + len(rows["mentions_segment"])
+        log(STEP, f"MENTIONS edges: {n}" + (f" (of {expected} links; the rest point at a Subsidiary "
+                                            "or Segment that is not loaded)" if n < expected else ""))
 
 
 def main() -> None:

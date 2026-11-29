@@ -20,11 +20,12 @@ FIXTURES = HERE / "fixtures"
 TMP = Path(tempfile.mkdtemp(prefix="pipeline-test-"))
 os.environ["PIPELINE_DATA_DIR"] = str(TMP)
 os.environ["PIPELINE_FILINGS"] = str(FIXTURES / "filings.yaml")
-os.environ["PIPELINE_RISK_THEME_MAP"] = str(FIXTURES / "risk_theme_map.csv")
+os.environ["PIPELINE_RISK_CATEGORY_MAP"] = str(FIXTURES / "risk_category_map.csv")
 os.environ.setdefault("OPENAI_API_KEY", "test-key-not-used")
 shutil.copytree(FIXTURES / "sections", TMP / "sections")
 
-from src import build_claims, clean, filter_sections, label, load, risk_factors, segment, validate  # noqa: E402
+from src import build_claims, clean, extract, filter_sections, label, load, segment, validate  # noqa: E402
+from src.risk import factors as risk_factors, themes as risk_themes  # noqa: E402
 from src.clean import ONE_FOR_ONE  # noqa: E402
 from src import common  # noqa: E402
 from src.common import Paths, read_jsonl  # noqa: E402
@@ -67,7 +68,7 @@ class FakeResponse:
 
 
 def use_fake_openai(reply):
-    """Replace the openai package for label.py; works without the package installed."""
+    """Replace the openai package for the label package; works without the package installed."""
     import sys
     import types
     FakeOpenAI.reply, FakeOpenAI.calls = staticmethod(reply), []
@@ -122,7 +123,7 @@ class CheckReply(unittest.TestCase):
 
 
 class ReviewRules(unittest.TestCase):
-    """Step 6 rules (Claudia's source_review and review_entry)."""
+    """Step 8 rules (Claudia's source_review and review_entry)."""
     source = {"content": "", "cik": "0000320193", "accession_number": "A", "section_type": "mda",
               "source_locator": None, "processing_set_id": "p"}
 
@@ -130,42 +131,33 @@ class ReviewRules(unittest.TestCase):
         return {"unit_id": uid, "text": text, "raw_spans": spans or [[0, len(text)]],
                 "section_type": "mda", "accession_number": "A"}
 
-    def entry(self, unit, label, units=None, neighbours=None, prefixes=()):
-        result = {"label": label, "context_ids": [], "subject_scope": None, "annotation_note": None,
-                  "is_risk_heading": False, "entity_mentions": []}
+    def entry(self, unit, label, units=None):
+        result = {"label": label, "context_ids": [], "subject_scope": [], "annotation_note": None,
+                  "is_boilerplate": False, "time_reference": None, "entity_mentions": []}
         if units:
             result["context_ids"] = list(units)                       # unit ids
         source = dict(self.source, content=unit["text"])
-        return validate.review_entry(unit, result, units or {}, neighbours or [unit], source, [], [], prefixes)
+        return validate.review_entry(unit, result, source)
 
-    def test_mixed_tense_held(self):
+    def test_mixed_tense_flagged_not_held(self):
         got = self.entry(self.unit("Several jurisdictions have passed laws, and others are considering more."),
                          "stated_fact")
         self.assertEqual(got["claim_review_flags"], ["mixed_existing_and_prospective_statement_review"])
-        self.assertEqual(got["reason"], validate.HELD_RULE_REASON)
+        self.assertTrue(got["candidate_retained"])
 
     def test_not_a_claim_never_held(self):
         unit = self.unit("Several jurisdictions have passed laws, and others are considering more.")
         self.assertIsNone(self.entry(unit, "not_a_claim"))
 
-    def test_list_intro_held(self):
+    def test_list_item_citing_its_intro_is_a_claim(self):
         units = {"u1": {"text": "Revenue is affected by:", "unit_id": "u1"}}
-        got = self.entry(self.unit("Growth of the AI PC category."), "stated_fact", units)
-        self.assertEqual(got["claim_review_flags"], ["list_intro_dependency_boundary_review"])
-        self.assertEqual((got["unit_id"], got["intro_unit_ids"]), ("u2", ["u1"]))
-        self.assertNotIn("sentence_id", got)
+        self.assertIsNone(self.entry(self.unit("Growth of the AI PC category."), "stated_fact", units))
 
     def test_page_break_not_held(self):
         # several fragments are not a reason to hold a labelled unit; needs_review still is
         unit = self.unit("Growth of the AI PC category.", spans=[[0, 10], [11, 29]])
         self.assertIsNone(self.entry(unit, "stated_fact"))
         self.assertEqual(self.entry(unit, "needs_review")["reason"], validate.HELD_UNCERTAIN_REASON)
-
-    def test_known_list_fragment(self):
-        intro = self.unit("This segment primarily comprises:", "u1")
-        unit = self.unit("XBOX (formerly Gaming), including XBOX hardware.")
-        got = self.entry(unit, "stated_fact", neighbours=[intro, unit], prefixes=("XBOX (formerly Gaming),",))
-        self.assertEqual(got["claim_review_flags"], ["known_product_list_fragment_boundary_review"])
 
     def test_segment_vocabulary_and_entity_review(self):
         from src.source_review import entity_review, source_vocabulary
@@ -182,7 +174,7 @@ class ReviewRules(unittest.TestCase):
 
 
 class ListIntroContext(unittest.TestCase):
-    """README Remaining issues 2.3: a split list item always sees its intro in step 5."""
+    """README Remaining issues 2.3: a split list item always sees its intro in step 7."""
     cfg = {"context_sentences": 4}
 
     def section(self):
@@ -216,7 +208,7 @@ class ListIntroContext(unittest.TestCase):
 
 
 class EndToEnd(unittest.TestCase):
-    """Runs every step on the fixture; step 5 uses a fake model instead of OpenAI."""
+    """Runs every step on the fixture; step 7 uses a fake model instead of OpenAI."""
 
     @classmethod
     def setUpClass(cls):
@@ -228,13 +220,11 @@ class EndToEnd(unittest.TestCase):
         def reply(payload, request):
             """Labels everything stated_fact. The first reply leaves its last sentence out and
             cites a later sentence as context for its first one."""
-            by_text = {u["text"]: u for u in EndToEnd.units}
-            row = {"label": "stated_fact", "context_ids": [], "subject_scope": None, "annotation_note": None,
-                   "is_risk_heading": False, "entity_mentions": []}
+            row = {"label": "stated_fact", "context_ids": [], "subject_scope": ["company"], "annotation_note": None,
+                   "is_boilerplate": False, "time_reference": None}
             if "repair_1" in payload:                                  # the targeted repair request
                 return {"repairs": {key: row for key in payload}}
-            results = [dict(row, id=s["id"], is_risk_heading=bool(by_text[s["text"]]["rule_heading"]))
-                       for s in payload["sentences"]]
+            results = [dict(row, id=s["id"]) for s in payload["sentences"]]
             if len(FakeOpenAI.calls) == 1:
                 EndToEnd.dropped = payload["sentences"][-1]["text"]
                 EndToEnd.bad_context = payload["sentences"][0]["text"]
@@ -257,10 +247,58 @@ class EndToEnd(unittest.TestCase):
         finally:
             restore()
         cls.errors = validate.run()
+
+        def extracts(payload, request):
+            """Asia is a geography; "Atlantis" is not in any sentence, so code drops it."""
+            EndToEnd.extract_texts += [s["text"] for s in payload["sentences"]]
+            out = []
+            for s in payload["sentences"]:
+                found = [{"mention_text": "Asia", "entity_type": "geography", "role": "location",
+                          "reference_kind": "named", "evidence_quote": "Asia"}] if "Asia" in s["text"] else []
+                found.append({"mention_text": "Atlantis", "entity_type": "geography", "role": "location",
+                              "reference_kind": "named", "evidence_quote": "Atlantis"})
+                out.append({"id": s["id"], "entity_mentions": found, "metrics": [], "event_type": None,
+                            "affected_object": ["revenue", "revenue"]})
+            return out
+        cls.extract_texts = []
+        restore = use_fake_openai(extracts)
+        try:
+            extract.run()
+        finally:
+            restore()
+
+        def themes(payload, request):
+            """Every risk factor: competition, and costs_pricing_margins on its second sentence."""
+            EndToEnd.theme_requests.append(payload["risk_factor"])
+            second = ["s2"] if len(payload["risk_factor"]) > 1 else []
+            return {"result": {"primary_theme": "competition", "secondary_themes": [
+                {"theme_id": "costs_pricing_margins", "sentence_ids": second},
+                {"theme_id": "competition", "sentence_ids": ["s1"]}]}}       # repeats the primary: dropped
+        cls.theme_requests = []
         risk_factors.run()
+        restore = use_fake_openai(themes)
+        try:
+            risk_themes.run(send=False)                     # a default run: sends nothing
+            cls.theme_calls_unnamed = len(FakeOpenAI.calls)
+            risk_themes.run()
+            cls.theme_calls = len(FakeOpenAI.calls)
+            risk_themes.run()                               # second run: from the saved replies
+            cls.theme_rerun_calls = len(FakeOpenAI.calls) - cls.theme_calls
+        finally:
+            restore()
         build_claims.run()
         load.run(dry_run=True)
         cls.claims = list(read_jsonl(Paths.claims()))
+
+    def test_extract_sends_only_claims_and_checks_quotes(self):
+        quotes = {c["quote"] for c in self.claims}
+        self.assertTrue(self.extract_texts)
+        self.assertEqual(set(self.extract_texts), quotes)            # not_a_claim and held: never sent
+        typed = [m for c in self.claims for m in c["typed_mentions"]]
+        self.assertTrue(typed)
+        self.assertEqual({m["mention_text"] for m in typed}, {"Asia"})   # "Atlantis" dropped
+        self.assertTrue(all(c["affected_object"] == ["revenue"] for c in self.claims))
+        self.assertTrue(all(c["subject_scope"] == ["company"] for c in self.claims))
 
     def test_clean_removes_headers_and_joins_page_breaks(self):
         sections = {s["section_key"]: s for s in read_jsonl(Paths.cleaned({"ticker": "TEST",
@@ -281,7 +319,8 @@ class EndToEnd(unittest.TestCase):
 
     def test_segment_roles_and_prefilter(self):
         by_text = {u["text"]: u for u in self.units}
-        self.assertEqual(by_text["Industry Risks"]["role"], "category_heading")
+        self.assertEqual((by_text["Industry Risks"]["role"], by_text["Industry Risks"]["heading_level"]), ("heading", 1))
+        self.assertEqual(by_text["Industry Risks"]["category"], "Industry Risks")
         self.assertEqual(by_text["The Company faces intense competition, which could harm its results."]
                          ["rule_heading"], "high")
         self.assertIsNone(by_text["Such pressures may continue for several years."]["rule_heading"])
@@ -308,7 +347,8 @@ class EndToEnd(unittest.TestCase):
             self.assertTrue(required <= set(c))
             self.assertEqual(c["extraction_status"], "needs_review")
         body = next(c for c in self.claims if c["quote"].startswith("Competitors may cut prices."))
-        self.assertEqual(body["risk_ids"], ["macro_industry", "business_operations"])   # from "Industry Risks"
+        self.assertEqual(body["heading_risk_group"], ["external", "strategy_market"])   # from "Industry Risks"
+        self.assertEqual(body["risk_category_text"], "Industry Risks")
         self.assertFalse(body["risk_summary"])
         self.assertEqual(body["quote"], body["source_fragments"][0]["quote"])
         self.assertEqual(body["provenance"]["section_path"], "Part I Item 1A > Industry Risks")
@@ -364,16 +404,65 @@ class EndToEnd(unittest.TestCase):
     def test_load_preview_written(self):
         self.assertIn("MERGE (s)-[x:SUPPORTS", Paths.cypher().read_text(encoding="utf-8"))
 
-    def test_claims_concern_risk_themes(self):
+    def test_risk_themes_requests(self):
+        self.assertTrue(self.theme_calls)
+        self.assertEqual(self.theme_rerun_calls, 0)                       # saved replies are reused
+        self.assertEqual(self.theme_calls_unnamed, 0)                     # not named: nothing sent
+        for sentences in self.theme_requests:                              # text only, no unit ids
+            self.assertEqual([s["id"] for s in sentences], [f"s{k + 1}" for k in range(len(sentences))])
+        rows = list(read_jsonl(Paths.risk_themes()))
+        self.assertEqual(len(rows), self.theme_calls)
+        for r in rows:
+            self.assertNotIn("competition", [s["theme_id"] for s in r["secondary_themes"]])
+            self.assertTrue(r["notes"])                                     # the repeat was noted
+
+    def test_claims_have_risk_themes(self):
         rows = load.build_rows()
-        self.assertEqual({r["risk_id"] for r in rows["risk_factors"]}, {"macro_industry", "business_operations"})
-        under = [c for c in rows["claims"] if c["risk_ids"]]
+        self.assertEqual(len(rows["risk_themes"]), 32)
+        self.assertEqual(len(rows["risk_groups"]), 7)
+        leads = {u["unit_id"]: u for u in self.units if u["lead_source"] and u["section_type"] == "risk_factors"}
+        under = [c for c in rows["claims"] if c["risk_themes"]]
         self.assertTrue(under)
+        for c in under:
+            primary = [t for t in c["risk_themes"] if t["rank"] == "primary"]
+            self.assertEqual([(t["theme_id"], t["scope"], t["source"]) for t in primary],
+                             [("competition", "risk_factor", "llm")])
+            self.assertTrue(primary[0]["agrees_with_heading"])            # strategy_market is a heading group
+            self.assertIn(c["risk_factor_id"], leads)
+            self.assertEqual(c["risk_theme_status"], "classified")
+        secondary = [c for c in rows["claims"] if any(t["rank"] == "secondary" for t in c["risk_themes"])]
+        for c in secondary:                                                # only on the sentence given (s2)
+            self.assertNotEqual(c["claim_id"], c["risk_factor_id"])
         outside = [c for c in rows["claims"] if c["provenance"]["section_key"] != "part-i-item-1a"]
-        self.assertTrue(outside and all(c["risk_ids"] == [] for c in outside))     # MD&A: no theme
-        self.assertIn("MERGE (c)-[y:CONCERNS_RISK", Paths.cypher().read_text(encoding="utf-8"))
+        self.assertTrue(outside and all(c["risk_themes"] == [] and c["risk_theme_status"] is None
+                                        for c in outside))                 # MD&A: no theme
+        cypher = Paths.cypher().read_text(encoding="utf-8")
+        self.assertIn("MERGE (c)-[y:HAS_RISK_THEME", cypher)
+        self.assertIn("MERGE (k)-[x:IN_RISK_GROUP", cypher)
+        self.assertNotIn("RiskFactor", cypher)
         categories = list(csv.DictReader(open(Paths.risk_categories(), encoding="utf-8")))
-        self.assertEqual([(c["category_text"], c["map_status"]) for c in categories], [("Industry Risks", "mapped")])
+        self.assertEqual([(c["category_text"], c["map_status"]) for c in categories], [("Industry Risks", "group")])
+        factors = list(csv.DictReader(open(risk_themes.factors_path(), encoding="utf-8")))
+        self.assertEqual(len(factors), len(leads))
+
+    def test_claims_take_leads_from_step_4(self):
+        # patch 7c: is_lead_sentence and lead_unit_id / lead_source come from the step 4 unit,
+        # in every section, whatever the model's is_risk_heading says
+        units = {u["unit_id"]: u for u in self.units}
+        for c in self.claims:
+            unit = units[c["claim_id"]]
+            self.assertEqual(c["is_lead_sentence"], bool(unit["lead_source"]))
+            self.assertEqual((c["provenance"]["lead_unit_id"], c["provenance"]["lead_source"]),
+                             (unit["lead_unit_id"], unit["lead_source"]))
+            self.assertNotIn("risk_lead_sentence", c)
+            self.assertNotIn("risk_lead_unit_id", c["provenance"])
+        self.assertTrue(any(c["is_lead_sentence"] for c in self.claims))
+        under = [c for c in self.claims if c["provenance"]["lead_unit_id"]]
+        self.assertTrue(under)
+        rows = {r["claim_id"]: r for r in load.build_rows()["claims"]}
+        for c in under:
+            self.assertEqual(rows[c["claim_id"]]["provenance"]["lead_unit_id"], c["provenance"]["lead_unit_id"])
+        self.assertIn("c.is_lead_sentence = r.is_lead_sentence", Paths.cypher().read_text(encoding="utf-8"))
 
     def test_no_half_quotes(self):
         # #35 review, point 1: a multi-span unit must not be quoted by its first fragment only
@@ -442,9 +531,9 @@ class FailedReply(unittest.TestCase):
         shutil.copytree(FIXTURES / "sections", tmp / "sections")
         bad = [{"id": "s9999", "label": "maybe"}]                   # off the schema
         restore = use_fake_openai(lambda payload, request: bad)
-        original_settings = label.settings
-        cfg = dict(original_settings()["label"], max_retries=max_retries)
-        label.settings = lambda: {**original_settings(), "label": cfg}
+        original_settings = label.step.settings
+        cfg = dict(original_settings()["label"], max_retries=max_retries, concurrency=1)   # serial: counts the calls
+        label.step.settings = lambda: {**original_settings(), "label": cfg}
         os.environ["PIPELINE_DATA_DIR"] = str(tmp)
         try:
             clean.run()
@@ -454,7 +543,7 @@ class FailedReply(unittest.TestCase):
             return list(read_jsonl(Paths.labels())), list(FakeOpenAI.calls)
         finally:
             restore()
-            label.settings = original_settings
+            label.step.settings = original_settings
             os.environ["PIPELINE_DATA_DIR"] = str(TMP)
 
     def test_default_stops(self):
@@ -470,3 +559,37 @@ class FailedReply(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class LabelOverrides(unittest.TestCase):
+    """Step 8: config/label_overrides.csv sets a unit's label by hand (validate.reviewed_labels)."""
+
+    def test_override_releases_and_drops(self):
+        labels = [{"unit_id": "a", "label": "not_a_claim", "source": "llm"},
+                  {"unit_id": "b", "label": "stated_fact", "source": "llm"},
+                  {"unit_id": "c", "label": "not_a_claim", "source": "rule:too_short"},
+                  {"unit_id": "d", "label": "hedged_risk", "source": "llm"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "overrides.csv"
+            path.write_text("unit_id,label,reviewer,note\na,stated_fact,KZ,real statement\n"
+                            "b,not_a_claim,KZ,\nc,forward_looking,,\nd,hedged_risk,,same\n", encoding="utf-8")
+            os.environ["PIPELINE_LABEL_OVERRIDES"] = str(path)
+            try:
+                got = {l["unit_id"]: l for l in validate.reviewed_labels(labels)}
+                path.write_text("unit_id,label\na,maybe\n", encoding="utf-8")
+                with self.assertRaises(SystemExit):
+                    validate.read_overrides()
+            finally:
+                os.environ.pop("PIPELINE_LABEL_OVERRIDES")
+        self.assertEqual((got["a"]["label"], got["a"]["source"], got["a"]["model_label"], got["a"]["reviewer"]),
+                         ("stated_fact", "manual", "not_a_claim", "KZ"))
+        self.assertEqual(got["b"]["label"], "not_a_claim")
+        self.assertEqual((got["c"]["label"], got["c"]["model_source"]), ("forward_looking", "rule:too_short"))
+        self.assertEqual(got["d"]["source"], "llm")                    # same label: unchanged
+
+    def test_no_file_changes_nothing(self):
+        labels = [{"unit_id": "a", "label": "not_a_claim"}]
+        os.environ["PIPELINE_LABEL_OVERRIDES"] = str(TMP / "none.csv")
+        try:
+            self.assertEqual(validate.reviewed_labels(labels), labels)
+        finally:
+            os.environ.pop("PIPELINE_LABEL_OVERRIDES")
