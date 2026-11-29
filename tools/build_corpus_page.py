@@ -25,6 +25,8 @@ import json
 import re
 from pathlib import Path
 
+from kpmg_pages import NAV_CSS, nav_html
+
 CSS = """
 body{font:15px/1.55 -apple-system,BlinkMacSystemFont,sans-serif;margin:0;background:#fafafa;color:#1a1a1a}
 header{background:#fff;border-bottom:1px solid #ddd;padding:16px 20px}
@@ -147,7 +149,7 @@ def checks_from(report: dict) -> list[list]:
     return rows
 
 
-def build(report: dict, generated_on: str) -> str:
+def build(report: dict, generated_on: str, filename: str) -> str:
     graph = report.get("graph") or {}
     store = report.get("store") or {}
 
@@ -156,9 +158,10 @@ def build(report: dict, generated_on: str) -> str:
         "<meta name=viewport content=\"width=device-width,initial-scale=1\">",
         "<meta name=robots content=\"noindex,nofollow\">",
         f"<title>Corpus report {esc(generated_on)}</title>",
-        f"<style>{CSS}</style>",
+        f"<style>{CSS}{NAV_CSS}</style>",
         "<header>",
         f"<h1>What is loaded in each arm — {esc(generated_on)}</h1>",
+        nav_html(filename),
         "<div class=prov>" + "<br>".join(esc(shorten_paths(line)) for line in report["provenance"]) + "</div>",
         "<p class=sub>A snapshot, not a live view. Every number below was read at "
         "the time in the title and will not change. The live tool runs locally and "
@@ -273,8 +276,8 @@ def main() -> None:
     args = parser.parse_args()
 
     report = json.loads(Path(args.report).expanduser().read_text())
-    page = build(report, args.dated)
     out = Path(args.output).expanduser()
+    page = build(report, args.dated, out.name)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)
     print(f"{out}  ({len(page):,} bytes)")
