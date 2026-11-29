@@ -33,7 +33,8 @@ These are contract asks on other teams, not givens. All four ride messages alrea
 (:Segment {segment_id})
 (:Fact {fact_id, concept, period_end})        -- pointer only, no value
 (:Claim {claim_id, quote, claim_type})
-(:RiskFactor {risk_id})
+(:RiskTheme {theme_id, definition, taxonomy_version, ey_2016_category})
+(:RiskGroup {group_id, definition})
 
 (Company)-[:FILES]->(Filing)
 (Filing)-[:AMENDS]->(Filing)
@@ -43,7 +44,7 @@ These are contract asks on other teams, not givens. All four ride messages alrea
 (Company)-[:HAS_SEGMENT]->(Segment)
 (Subsidiary)-[:CONSOLIDATED_INTO]->(Segment)
 (Segment)-[:SCOPES]->(Fact)
-(Section)-[:SUPPORTS]->(Claim)-[:CONCERNS_RISK]->(RiskFactor)
+(Section)-[:SUPPORTS]->(Claim)-[:HAS_RISK_THEME]->(RiskTheme)-[:IN_RISK_GROUP]->(RiskGroup)
 ```
 
 Six corrections against the first draft, each one a settled decision rather than a preference:
@@ -55,7 +56,7 @@ Six corrections against the first draft, each one a settled decision rather than
 | `(:Executive)` | Excluded from v1 | 2.5 |
 | `(Company)-[:FILED]->` | `FILES` | Part 0 |
 | `(Fact)-[:FOR_SEGMENT]->(Segment)` | `(Segment)-[:SCOPES]->(Fact)` | — |
-| `(Filing)-[:DISCLOSES]->(RiskFactor)` | `Section -[:SUPPORTS]-> Claim -[:CONCERNS_RISK]-> RiskFactor` | 2.3, 2.4 |
+| `(Filing)-[:DISCLOSES]->(RiskFactor)` | `Section -[:SUPPORTS]-> Claim -[:HAS_RISK_THEME]-> RiskTheme` | 2.3, 2.4 (`RiskFactor` superseded 26 Nov) |
 
 The chunk row is the one to read twice. Data re-chunks between W6 and W9. A chunk-keyed edge gets a new key on every re-parse, so the same relationship extracted from the same unchanged sentence MERGEs as a second edge and the graph silently doubles. Nine tests in `tests/test_toy_graph_fixture.py` enforce it.
 
@@ -105,7 +106,9 @@ About three years of filings, roughly twelve documents. Company follows whicheve
 | **E7** | Retriever comparison | Vector / VectorCypher / Hybrid / HybridCypher / Text2Cypher | Accuracy by question type, latency |
 | **E8** | Expansion depth | 1 / 2 / 3 hops in the VectorCypher retrieval query | Answer quality vs. context size. ⚠️ **Cannot run on our graph arm as it stands.** `max_hops` is refused by name: the arm walks a fixed three hops upward to fill the evidence envelope, so there is no depth to sweep. A varying depth needs `neighbours()` (#95) or `neo4j-graphrag`'s VectorCypher, which is not installed |
 
-E6 kept, and cheaper than it looks: it is M06 in `eval-ask.md` — "which risk factors appear in X's FY2023 10-K that were absent in FY2021" — and the `Section -[:SUPPORTS]-> Claim -[:CONCERNS_RISK]-> RiskFactor` structure that answers it is exactly what decisions 2.3 and 2.4 settled. It is a set difference across two Item 1As once two years of one company are loaded.
+E6 kept, and cheaper than it looks: it is M06 in `eval-ask.md` — "which risk factors appear in X's FY2023 10-K that were absent in FY2021" — and the `Section -[:SUPPORTS]-> Claim -[:HAS_RISK_THEME]-> RiskTheme` structure that answers it is exactly what decisions 2.3 and 2.4 settled. It is a set difference across two Item 1As.
+
+⚠️ **Re-pointed 29 Nov.** This was written against `CONCERNS_RISK` and `RiskFactor`, which no longer exist — as written, E6 could not run. The replacement is a better fit, not a workaround: 32 themes with written definitions and a 7-group rollup give the set difference somewhere to land when two years word the same risk differently. **Two things make it cheaper than it was.** The corpus is now 313 filings across 14 companies, so "two years of one company" is no longer a precondition — there are six years. And `SAME_TEXT` (#139) already links claims with identical text across filings of the same company, which is the boilerplate E6 has to discount to find a real change. `reference_labels.csv` also carries a `risk_cluster` column grouping rewordings of the same risk across years.
 
 ### Dropped, and why
 

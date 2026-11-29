@@ -3,6 +3,8 @@
 Status: Agreed CW/AL, 17 Oct, for Part 0 and decisions 2.1–2.8, with the follow-ups recorded below.
 Updated by CW on 2026-10-18 to incorporate [Alina's review](https://github.com/ZiyiClaudiaWang/KPMG-GraphRAG/pull/10#pullrequestreview-5560444469). Document / Table / Cell, list boundaries and production contract alignment remain open. This agreement does not approve individual Claim classifications or establish full extraction completeness.
 
+> ⚠️ **`RiskFactor` was superseded by `RiskTheme` + `RiskGroup` on 26 Nov 2026** — see decision 2.4 below. This document is the decision record and is deliberately not rewritten; read [`schema-ids-operations.md`](./schema-ids-operations.md) for the current ontology.
+
 Summary: Agree on eight node types — Company, Filing, Section, Segment, Fact, Subsidiary, Claim and RiskFactor. Exclude SourceChunk, FinancialMetric, MetricObservation and Executive/Officer as separate nodes in v1. Use section-based Claim evidence and a separate CONSOLIDATED_INTO relationship. Document, Table and Cell remain unresolved. The schema probe and selected real-filing Claim paths have recorded technical checks; production loader/contract alignment and semantic validation remain open.
 
 We have two documents describing the same thing, and they disagree.
@@ -389,6 +391,16 @@ Validation status: Claim representation was implemented in the 26-node/30-relati
 The other document called this doubtful, because no question needed it. Use Case B
 in the proposal is that question: how a company's supply chain risk disclosures
 changed between two years. That is the justification that was missing.
+
+> ⚠️ **Superseded 26 Nov 2026 by `RiskTheme` + `RiskGroup`.** The decision below stands as
+> reasoning — it asked for stable cross-year themes and that is what shipped — but the node
+> and edge it names no longer exist. `RiskFactor` is now `RiskTheme` (32, keyed `theme_id`)
+> rolling up into `RiskGroup` (7, keyed `group_id`), and `CONCERNS_RISK` is `HAS_RISK_THEME`.
+> The "small, documented set of manually reviewed themes" it asks for is now a published one:
+> EY / IRRCi (2016), with the deliberate differences written down in
+> [`extraction_pipeline/config/risk_taxonomy/README.md`](../extraction_pipeline/config/risk_taxonomy/README.md).
+> Shipped in `504063d`. Recorded here rather than rewritten, because this decision was
+> initialled by two people and the history is the point.
 
 Answer: **Keep `RiskFactor` as a specific risk theme, distinct from the section-level `risk_factors` label.** Agreed CW/AL, 17 Oct. Connect `Claim -[:CONCERNS_RISK]-> RiskFactor`. For the prototype, use a small, documented set of manually reviewed themes rather than creating a new theme for every wording variation. Retain the original claims and their provenance.
 

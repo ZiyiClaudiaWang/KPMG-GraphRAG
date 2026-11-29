@@ -12,7 +12,7 @@ Three layers, deliberately separate. Merging them is the most common way a knowl
 
 | Store | Holds | Does not hold |
 |---|---|---|
-| **Neo4j** | Entities and relationships — Company, Filing, Section, Subsidiary, Segment, Claim, RiskFactor, and the edges between them | Numbers |
+| **Neo4j** | Entities and relationships — Company, Filing, Section, Subsidiary, Segment, Claim, RiskTheme, RiskGroup, and the edges between them | Numbers |
 | **DuckDB** | XBRL facts — concept, value, unit, period, basis, dimensions | Relationships |
 
 They join on `cik` and `fact_id`. The graph stores `(Company {cik})-[:REPORTS]->(Fact {fact_id})` — a pointer. The value lives in DuckDB.
@@ -85,6 +85,7 @@ Found 2026-10-13:
 > decisions 2.1 to 2.8, initialled CW/AL. Node names are PascalCase, relationship types
 > are UPPER_SNAKE, and company-to-segment is `HAS_SEGMENT`. The tables below absorbed
 > the substance of 2.1 to 2.8 on 22 Oct: `Claim` and `RiskFactor` are in Settled,
+> (`RiskFactor` superseded by `RiskTheme` on 26 Nov — see Closed, below)
 > and `FinancialMetric` and `Executive` / `Officer` are recorded as excluded from v1
 > rather than contested. The worksheet still carries the reasoning and the validation
 > status for each decision; read it as authoritative where the two disagree.
@@ -105,7 +106,8 @@ it is now a column.
 | **Segment** | `segment_id` | M11 — "Which of X's segments contributed most to revenue growth between FY2022 and FY2023?" Dimensional facts, total versus part |
 | **Subsidiary** | `sub_id` | M01 — "Which subsidiaries does X list in Exhibit 21, and how many are incorporated outside the United States?" Settled in the reconciliation worksheet, 2.6 |
 | **Claim** | `claim_id` | "Which statements in X's risk disclosures state a present fact, which express a future expectation, and which hedge a possible outcome, and what wording supports each one?" Decision 2.3. The loader assigns `claim_id` from source and statement identity — never the model, never a chunk ID. Required properties are `quote`, `claim_type`, `accession_number`, `section_id` and `extraction_status`; evidence hangs off `Section -[:SUPPORTS]-> Claim` |
-| **RiskFactor** | `risk_id` | M06 — "Which risk factors appear in X's FY2023 10-K that were absent in FY2021?" Decision 2.4, which reverses the 13 Oct cut below. The `risk_factors` section code says where risk disclosure sits; it does not give a theme that holds its identity across companies and years, which is what the comparison needs. Themes come from a documented list, not from each extracted phrase |
+| **RiskTheme** | `theme_id` | M06 — "Which risk factors appear in X's FY2023 10-K that were absent in FY2021?" The fine theme. 32 of them, each carrying `definition`, `taxonomy_version` and `ey_2016_category`. Reached by `Claim -[:HAS_RISK_THEME]-> RiskTheme`. **Replaces `RiskFactor`/`risk_id`, 26 Nov** — see the superseded row below. The key is `theme_id`; there is no `name` property |
+| **RiskGroup** | `group_id` | The coarse rollup over `RiskTheme`, 7 of them, reached by `RiskTheme -[:IN_RISK_GROUP]-> RiskGroup`. M18 — "which risk themes do X and Y have in common?" — is answerable at either resolution and which one it should use is open (#140) |
 | **Document** | `accession_number` + `role` | **Unnamed.** Added 13 Oct from reading Data's `source_documents`. The argument is that Exhibit 21 has its own offset space, which is a reason it is *correct*, not a question it answers |
 | **Table** | `accession_number` + `table_key` | **Unnamed.** Added 13 Oct. Ex-21 and the segment note are tables rather than prose, but no question yet needs the table as an addressable thing |
 | **Cell** | `table_key` + `cell_key` | **Unnamed.** Added 13 Oct. Carries a required XPath in Data's schema. The candidate is citing a rendered figure and its XBRL fact together — nobody has written it as a question |
@@ -131,7 +133,7 @@ Alina closes both, or cuts them, by naming the question each answers.
 
 | Candidate | Outcome | Why |
 |---|---|---|
-| **RiskFactor** | **Kept.** Decision 2.4, now in Settled above | Reverses the 13 Oct cut, which argued Data's `risk_factors` section code made the node redundant. It does not: the code says where risk disclosure sits, and M06 needs a theme that keeps its identity across companies and years. The cut entry stood here until 22 Oct and was the one place this document contradicted the worksheet |
+| **RiskFactor** | **Superseded by `RiskTheme` + `RiskGroup`, 26 Nov 2026.** Was: kept, decision 2.4 | Decision 2.4 kept `RiskFactor` on 17 Oct, reversing a 13 Oct cut. What shipped on 26 Nov (`504063d`) does what 2.4 asked for and goes further: themes that keep their identity across companies and years, now two-level and sourced from a published taxonomy rather than a hand-drawn list. The node and `CONCERNS_RISK` no longer exist. **Nothing was lost** — the question 2.4 was protecting, M06, is still the named question, now against `RiskTheme`. Rationale and the deliberate differences from the source taxonomy are in [`extraction_pipeline/config/risk_taxonomy/README.md`](../extraction_pipeline/config/risk_taxonomy/README.md) |
 | **Executive / Officer** | **Excluded from v1.** Decision 2.5 | No agreed question needs it, and two people with the same name cannot be told apart without fuzzy matching. Revisit when a question, a source and a resolution approach all exist |
 | **FinancialMetric** | **Excluded from v1.** Decision 2.1 | Settled by writing the Use Case A query both ways. The metric node adds a node type and a traversal without reducing the numeric work — values, units, periods and dimensions stay in the fact table either way. Revisit if concept hierarchies are ever needed |
 
@@ -146,7 +148,8 @@ erDiagram
   Section  ||--o{ Section : CONTAINS
   Section  ||--o{ Table : CONTAINS
   Section  ||--o{ Claim : SUPPORTS
-  Claim    }o--o| RiskFactor : CONCERNS_RISK
+  Claim    }o--o| RiskTheme : HAS_RISK_THEME
+  RiskTheme }o--|| RiskGroup : IN_RISK_GROUP
   Table    ||--o{ Cell : HAS_CELL
   Cell     }o--o{ Fact : EVIDENCES
   Filing   ||--o{ Fact : REPORTS
@@ -166,11 +169,21 @@ which hands back every segment the company has.
 `SUPPORTS` carries the provenance for a Claim — the accession number, the section
 reference and the quote — which is how a Claim stays anchored without `SourceChunk`
 being a node (decision 2.2). A Claim can span several HTML blocks, so its evidence is
-an ordered array of fragments rather than one XPath and span. `CONCERNS_RISK` points
-at a theme from the documented theme list. **Neither edge is loaded yet.** The
-three-filing prototype holds Company, Filing, Section and Claim only; the theme list
-is CW's draft with AL reviewing by Fri 23 Oct, so no `CONCERNS_RISK` edge has been
-inferred from a real filing.
+an ordered array of fragments rather than one XPath and span.
+
+`HAS_RISK_THEME` points at one of the 32 themes, and `IN_RISK_GROUP` rolls a theme up
+into one of 7 groups. **Both are loaded.** Measured on the canonical instance,
+29 Nov 2026: `HAS_RISK_THEME` 59,585, `IN_RISK_GROUP` 32, `RiskTheme` 32,
+`RiskGroup` 7, across 14 companies and 313 filings. A risk factor is classified once
+into a primary theme, which every Claim of that risk factor carries; up to two
+secondary themes attach to their supporting sentences only.
+
+Two edges in the diagram above are **not** loaded: `AMENDS` and `PEER_OF`.
+
+The claim-to-claim layers `SAME_TEXT` (79,085) and `NEAR_TEXT` (32,323) are also
+loaded and are **not** in this contract yet — see #139. They are almost entirely
+within one company across filings, so they are a year-over-year primitive rather than
+a cross-company similarity layer.
 
 `PEER_OF` is sourced from the SIC code in EDGAR metadata, which is free and reliable. Self-declared peer groups live in DEF 14A proxies, which are not in scope. Sourced from SIC and stated as such, or it does not go in.
 
