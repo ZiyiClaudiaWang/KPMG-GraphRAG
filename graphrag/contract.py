@@ -105,6 +105,13 @@ SEARCH_STATUSES = frozenset({"answer", "clarify", "abstain", "block"})
 SEARCH_REASONS = frozenset({
     "out_of_scope",
     "false_premise",
+    # The question asks for a period the corpus cannot hold yet. Its own reason
+    # rather than a kind of false premise: Eval marks all 26 of its
+    # `future_period` questions answerable=false, and all 8 of its
+    # `false_premise` ones answerable=true, because a false premise is answered
+    # by correcting it. Folding the two would file 26 questions under a reason
+    # that means the opposite of what they expect.
+    "future_period",
     "fabricated_relationship",
     "missing_fact",
     "ambiguous",
@@ -129,12 +136,13 @@ def validate_search_decision(status: object, reason: object) -> tuple[str, str |
     if status == "abstain" and reason not in {
         "out_of_scope",
         "false_premise",
+        "future_period",
         "fabricated_relationship",
         "missing_fact",
     }:
         raise ValueError(
             "abstain status requires out_of_scope, false_premise, "
-            "fabricated_relationship, or missing_fact"
+            "future_period, fabricated_relationship, or missing_fact"
         )
     if status == "block" and reason is not None:
         raise ValueError("block status currently has reason=None")

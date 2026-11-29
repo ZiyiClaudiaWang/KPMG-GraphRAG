@@ -204,3 +204,19 @@ def test_evidence_rejects_undocumented_fields():
     item["surprise"] = 1
     with pytest.raises(ValueError, match="undocumented fields"):
         contract.validate_evidence(item)
+
+
+def test_future_period_is_its_own_abstain_reason():
+    """Eval marks all 26 of its future_period questions answerable=false and
+    all 8 false_premise ones answerable=true, because a false premise is
+    answered by correcting it. Folded together, 26 questions would carry a
+    reason meaning the opposite of what they expect."""
+    assert "future_period" in contract.SEARCH_REASONS
+    assert contract.validate_search_decision("abstain", "future_period") == (
+        "abstain", "future_period")
+
+
+def test_future_period_cannot_be_an_answer():
+    import pytest
+    with pytest.raises(ValueError):
+        contract.validate_search_decision("answer", "future_period")
