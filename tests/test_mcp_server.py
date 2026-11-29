@@ -393,7 +393,7 @@ def test_graph_neighbours_publishes_a_schema_not_a_bare_object(server):
     import asyncio
     tools = {t.name: t for t in asyncio.run(server.list_tools())}
     schema = tools["graph_neighbours"].input_schema
-    assert set(schema["properties"]) == {"entity", "relation_types", "depth"}
+    assert set(schema["properties"]) == {"entity", "relation_types", "depth", "as_of"}
     assert schema["required"] == ["entity"]
 
 
