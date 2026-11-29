@@ -261,16 +261,29 @@ def score_fact(terms: list[str], concept: object, dimensions: object,
 
     matched = 0
     unasked = 0
+    # A filer may tag one member on two axes. NIKE's older 10-Qs put
+    # nke:ConverseSegmentMember on both ProductOrServiceAxis and
+    # StatementBusinessSegmentsAxis, because for Converse the product line and
+    # the segment are the same thing. The question still only asked for
+    # Converse once, so paying the bonus twice ranks those facts above the
+    # fact that carries the member on the one axis the question meant.
+    paid = set()
     for entry in _dimension_entries(dimensions):
         if str(entry.get("axis", "")) in STRUCTURAL_AXES:
             continue
-        words = concept_words(entry.get("member", ""))
+        member = str(entry.get("member", ""))
+        words = concept_words(member)
         hits = [t for t in asked if _matches(t, words)]
         # Charge per axis, not once for the whole fact. One named axis used to
         # excuse every other axis, so a three-axis slice of a segment tied with
         # the segment itself and the fact id decided which one was returned.
         if hits:
-            matched += len(hits)
+            # Per axis, but once per member: a repeat of a member already paid
+            # for is the same answer to the same word.
+            for term in hits:
+                if (term, member) not in paid:
+                    paid.add((term, member))
+                    matched += 1
         else:
             unasked += 1
 
