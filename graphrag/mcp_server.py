@@ -259,6 +259,7 @@ class NeighboursResponse(TypedDict):
 
     entity: NeighbourNode
     depth: int
+    as_of: str | None
     relation_types: list[str]
     neighbours: list[Neighbour]
     truncated: bool
@@ -396,6 +397,7 @@ def graph_neighbours(
     entity: str,
     relation_types: list[str] | None = None,
     depth: int = 1,
+    as_of: str | None = None,
 ) -> NeighboursResponse:
     """What a company, segment, risk theme or subsidiary is connected to.
 
@@ -419,11 +421,16 @@ def graph_neighbours(
     neighbour cannot crowd out a far one; `counts_by_depth` reports what was
     found and `truncated_depths` which hops were cut.
 
+    `as_of` is a four-digit year and keeps only the edges that year's filings
+    support. Use it for anything asking about one annual report: Exhibit 21 is
+    filed every year and a filer adds and drops subsidiaries, so Micron is 27
+    subsidiaries across the corpus and 21 in FY2026.
+
     ⚠️ Returns nodes, not evidence. A subsidiary has no quote and no section,
     so there is nothing to cite the way a claim is cited — `via[].provenance`
     carries the accession number and source URL instead.
     """
-    report = neighbours_module.neighbours(entity, relation_types, depth)
+    report = neighbours_module.neighbours(entity, relation_types, depth, as_of)
     report["counts_by_depth"] = {str(k): v for k, v in report["counts_by_depth"].items()}
     report["graphrag_commit"] = commit()
     return report

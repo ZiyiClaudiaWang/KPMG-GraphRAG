@@ -193,3 +193,43 @@ def test_counts_by_depth_reports_what_was_found_not_what_was_returned():
     out = nb.neighbours("X", ["OWNS"], 1, session=session)
     assert out["counts_by_depth"][1] == 500
     assert len(out["neighbours"]) == nb.MAX_NEIGHBOURS
+
+
+def _dated_edge(name, sub_id, year):
+    return {
+        "relation_path": ["OWNS"],
+        "edge_props": [{"accession_number": f"acc-{year}",
+                        "reporting_period_end": f"{year}-09-30"}],
+        "outgoing_first": [True],
+        "labels": ["Subsidiary"],
+        "props": {"sub_id": sub_id, "name": name},
+        "depth": 1,
+    }
+
+
+def test_as_of_keeps_only_the_year_asked_for():
+    """Exhibit 21 is filed annually and a filer adds and drops subsidiaries.
+    Without a year the answer is the union of every year held: Micron is 27
+    subsidiaries across six years and 21 in FY2026, and the benchmark asks
+    the second question."""
+    walk = [_dated_edge("Kept Ltd", "s1", 2025), _dated_edge("Kept Ltd", "s1", 2026),
+            _dated_edge("Dropped Ltd", "s2", 2025)]
+    session = _Session("Company", {"cik": "1", "ticker": "MU"}, walk)
+    out = nb.neighbours("MU", ["OWNS"], 1, as_of="2026", session=session)
+    names = [n["node"]["name"] for n in out["neighbours"]]
+    assert names == ["Kept Ltd"]
+    assert len(out["neighbours"][0]["via"]) == 1
+    assert out["as_of"] == "2026"
+
+
+def test_without_as_of_every_year_is_included():
+    walk = [_dated_edge("Kept Ltd", "s1", 2026), _dated_edge("Dropped Ltd", "s2", 2025)]
+    session = _Session("Company", {"cik": "1", "ticker": "MU"}, walk)
+    out = nb.neighbours("MU", ["OWNS"], 1, session=session)
+    assert len(out["neighbours"]) == 2
+    assert out["as_of"] is None
+
+
+def test_as_of_must_be_a_year():
+    with pytest.raises(ValueError, match="four-digit year"):
+        nb.neighbours("MU", ["OWNS"], 1, as_of="FY2026", session=_Session())

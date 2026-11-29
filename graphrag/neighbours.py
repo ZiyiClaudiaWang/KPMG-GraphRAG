@@ -15,6 +15,7 @@ we cannot.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from . import contract
@@ -213,7 +214,8 @@ def _entity_key(node: dict) -> tuple[str, str]:
 
 
 def neighbours(entity: str, relation_types: list[str] | None = None,
-               depth: int = 1, session: Any = None) -> dict:
+               depth: int = 1, as_of: str | None = None,
+               session: Any = None) -> dict:
     """What `entity` is connected to, following only named relationships.
 
     Returns ``{entity, depth, relation_types, neighbours, truncated,
@@ -223,16 +225,25 @@ def neighbours(entity: str, relation_types: list[str] | None = None,
     a source URL for ownership, the mention text for a mention, the model and
     taxonomy version for a risk theme.
 
+    `as_of` keeps only the edges a given year's filings support, matched on
+    the provenance year. Without it the answer is the union of every year we
+    hold, which is a different question: Exhibit 21 is filed annually and a
+    filer adds and drops subsidiaries, so "which subsidiaries does Micron
+    list" is 27 across six years and 21 in FY2026. Both are right answers to
+    different questions, and the benchmark asks the second one.
+
     This is not `search`. It answers "what is connected to this", not "what
     does the corpus say about this", and it returns nodes rather than
     contract Evidence because a subsidiary has no quote and no section.
     """
     relations = _check(relation_types, depth)
+    if as_of is not None and not re.fullmatch(r"\d{4}", str(as_of)):
+        raise ValueError("as_of must be a four-digit year")
     if session is None:
         from . import graph_backend
         driver = graph_backend.connect()
         with driver.session(database=graph_backend._database) as opened:
-            return neighbours(entity, relations, depth, session=opened)
+            return neighbours(entity, relations, depth, as_of, session=opened)
 
     start = resolve(session, entity)
     key, value = _entity_key(start)
@@ -268,6 +279,18 @@ def neighbours(entity: str, relation_types: list[str] | None = None,
         })
         entry["via"].extend(edges)
 
+    if as_of is not None:
+        # Drop a neighbour whose every edge comes from another year. An edge
+        # with no provenance year cannot be shown to belong to this one.
+        for key in list(grouped):
+            kept = [e for e in grouped[key]["via"]
+                    if str(e["provenance"].get("reporting_period_end", ""))[:4] == str(as_of)
+                    or str(e["provenance"].get("filing_date", ""))[:4] == str(as_of)]
+            if kept:
+                grouped[key]["via"] = kept
+            else:
+                del grouped[key]
+
     # Cap per depth, not across the whole list. A single cap plus an
     # ordering by depth makes the second hop invisible: a cybersecurity theme
     # has thousands of claims one hop away, so 200 of those filled the list
@@ -286,6 +309,7 @@ def neighbours(entity: str, relation_types: list[str] | None = None,
     return {
         "entity": start,
         "depth": depth,
+        "as_of": as_of,
         "relation_types": relations,
         "neighbours": out,
         # Say it rather than hand back a quiet prefix. The same defect the
