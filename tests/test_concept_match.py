@@ -328,3 +328,39 @@ def test_a_fact_with_no_number_is_still_returned_when_nothing_else_matches(no_st
     ranked = structured_query_v1.rank_records(
         [address], "Microsoft address line", {}, 10)
     assert len(ranked) == 1
+
+
+def test_one_member_on_two_axes_is_paid_for_once():
+    """NIKE's older 10-Qs tag nke:ConverseSegmentMember on both
+    ProductOrServiceAxis and StatementBusinessSegmentsAxis, because for
+    Converse the product line and the segment are the same thing. The question
+    asked for Converse once. Paid twice, those facts scored 1.1 and swept the
+    top five, pushing the fact tagged on the one axis the question meant
+    (1.05) off the list entirely."""
+    terms = concept_match.question_terms("Converse revenue")
+    alias = concept_match.aliased_concept(terms)
+    concept = "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+    once = json.dumps([
+        {"axis": "srt:ConsolidationItemsAxis", "member": "us-gaap:OperatingSegmentsMember"},
+        {"axis": "us-gaap:StatementBusinessSegmentsAxis", "member": "nke:ConverseSegmentMember"}])
+    twice = json.dumps([
+        {"axis": "srt:ConsolidationItemsAxis", "member": "us-gaap:OperatingSegmentsMember"},
+        {"axis": "srt:ProductOrServiceAxis", "member": "nke:ConverseSegmentMember"},
+        {"axis": "us-gaap:StatementBusinessSegmentsAxis", "member": "nke:ConverseSegmentMember"}])
+    assert (concept_match.score_fact(terms, concept, twice, alias)
+            == concept_match.score_fact(terms, concept, once, alias))
+
+
+def test_two_different_members_are_still_paid_for_separately():
+    """The per-axis charge stays. Only a repeat of the same member is free,
+    or a three-axis slice would tie with the segment itself again."""
+    terms = concept_match.question_terms("Converse footwear revenue")
+    alias = concept_match.aliased_concept(terms)
+    concept = "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+    one = json.dumps([
+        {"axis": "us-gaap:StatementBusinessSegmentsAxis", "member": "nke:ConverseSegmentMember"}])
+    two = json.dumps([
+        {"axis": "srt:ProductOrServiceAxis", "member": "nke:FootwearMember"},
+        {"axis": "us-gaap:StatementBusinessSegmentsAxis", "member": "nke:ConverseSegmentMember"}])
+    assert (concept_match.score_fact(terms, concept, two, alias)
+            > concept_match.score_fact(terms, concept, one, alias))
