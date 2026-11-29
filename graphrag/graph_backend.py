@@ -26,6 +26,7 @@ import datetime
 import json
 import logging
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -449,8 +450,83 @@ def _to_evidence(row: dict, trace_id: str | None) -> dict[str, Any]:
     }
 
 
+
+# The sentence forms that ask whether one company owns another. Three rather
+# than one: "is Y a subsidiary of X" is the same question as "does X own Y"
+# and a reader would be surprised to get a different answer. The second form
+# names the pair the other way round, which `_parse_ownership_question`
+# normalises to (owner, subsidiary).
+_OWNERSHIP_PATTERNS = (
+    (re.compile(r"^\s*does\s+(?P<owner>.+?)\s+own\s+(?P<sub>.+?)\s*[?.]?\s*$", re.I), False),
+    (re.compile(r"^\s*is\s+(?P<sub>.+?)\s+a\s+subsidiary\s+of\s+(?P<owner>.+?)\s*[?.]?\s*$", re.I), False),
+    (re.compile(r"^\s*does\s+(?P<owner>.+?)\s+have\s+a\s+subsidiary\s+(?:called|named)\s+(?P<sub>.+?)\s*[?.]?\s*$", re.I), False),
+)
+
+
+def _parse_ownership_question(query: str) -> tuple[str, str] | None:
+    """Return ``(owner, subsidiary)`` for a question asking about ownership."""
+    for pattern, _ in _OWNERSHIP_PATTERNS:
+        match = pattern.match(query or "")
+        if match is None:
+            continue
+        owner = (match.group("owner") or "").strip(" \t\r\n?.")
+        sub = (match.group("sub") or "").strip(" \t\r\n?.")
+        if owner and sub:
+            return owner, sub
+    return None
+
+
+def _ownership_guard(session: Any, owner: str, subsidiary: str) -> dict[str, Any] | None:
+    """Abstain only when the company resolves and the OWNS edge is absent.
+
+    Reads the graph through `neighbours`, the Layer 2 traversal, rather than
+    its own Cypher. The question "does X own Y" is one filter over "what does
+    X own", and writing it twice is how the two drift apart.
+
+    Everything uncertain falls through to ordinary retrieval. A company we
+    cannot resolve, or resolve to several nodes, is not an answer about
+    either. A subsidiary name we have never seen is not the same as one we
+    know is not owned, and only the second is a fabricated relationship.
+    """
+    from . import neighbours as neighbours_module
+
+    try:
+        owned = neighbours_module.neighbours(
+            owner, ["OWNS"], 1, session=session)
+    except (neighbours_module.EntityNotFound, neighbours_module.EntityAmbiguous):
+        return None
+
+    wanted = subsidiary.strip().lower()
+    names = set()
+    for entry in owned["neighbours"]:
+        node = entry["node"]
+        for key in ("name", "normalised_name"):
+            if node.get(key):
+                names.add(str(node[key]).strip().lower())
+    if wanted in names:
+        return None
+    if not names:
+        # No Exhibit 21 loaded for this filer: absence here is our gap.
+        return None
+    # The company does not list it. That is only a fabricated relationship if
+    # the subsidiary is one we hold at all — Exhibit 21 names significant
+    # subsidiaries, not every one, so a name we have never seen anywhere is a
+    # question we cannot answer rather than a claim we can deny.
+    try:
+        found = neighbours_module.resolve(session, subsidiary)
+    except (neighbours_module.EntityNotFound, neighbours_module.EntityAmbiguous):
+        return None
+    if found.get("label") != "Subsidiary":
+        return None
+    return {
+        "status": "abstain",
+        "reason": "fabricated_relationship",
+        "results": [],
+    }
+
+
 def search(query: str, filters: dict | None = None, top_k: int = 10,
-           trace_id: str | None = None) -> list[dict[str, Any]]:
+           trace_id: str | None = None) -> list[dict[str, Any]] | dict[str, Any]:
     """Find Claims matching the query. Matches `retrieve.Backend`.
 
     Call it through `retrieve.graph_search`, which owns input validation,
@@ -459,6 +535,7 @@ def search(query: str, filters: dict | None = None, top_k: int = 10,
     """
     filters = filters or {}
     _check_filters(filters)
+    ownership = _parse_ownership_question(query)
 
     lucene = _lucene_safe(query)
     if not lucene:
@@ -472,6 +549,11 @@ def search(query: str, filters: dict | None = None, top_k: int = 10,
 
     try:
         with driver.session(database=_database) as session:
+            if ownership is not None:
+                decision = _ownership_guard(session, *ownership)
+                if decision is not None:
+                    return decision
+
             if where:
                 # Every claim the query matches, so the filter chooses from all
                 # of them rather than from whichever happened to rank highest

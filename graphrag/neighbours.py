@@ -123,25 +123,41 @@ RETURN labels(n) AS labels, properties(n) AS props
 LIMIT 5
 """
 
+# A second pass, only when nothing matched exactly. People write "Microsoft",
+# and the node is called "Microsoft Corporation". The trailing space matters:
+# without it "Apple" also prefixes "Applebee's", and a prefix that is not a
+# whole first word is a different company more often than the same one.
+_RESOLVE_PREFIX_CYPHER = """
+MATCH (n)
+WHERE $label IN labels(n)
+  AND any(p IN $props WHERE n[p] IS NOT NULL
+          AND toLower(toString(n[p])) STARTS WITH $value + ' ')
+RETURN labels(n) AS labels, properties(n) AS props
+LIMIT 5
+"""
+
 
 def resolve(session: Any, entity: str) -> dict:
     """One node, or an error saying which. Never a best guess.
 
     Tried label by label in ENTRY_POINTS order, so a ticker wins over a
-    subsidiary that happens to share the string.
+    subsidiary that happens to share the string. An exact match on any label
+    beats a prefix match on any other, so "Apple" is Apple Inc. and not a
+    subsidiary whose name merely begins with it.
     """
     value = str(entity).strip().lower()
     if not value:
         raise EntityNotFound("entity must not be empty")
-    for label, props in ENTRY_POINTS:
-        rows = session.run(
-            _RESOLVE_CYPHER, label=label, props=list(props), value=value
-        ).data()
-        if not rows:
-            continue
-        if len(rows) > 1:
-            raise EntityAmbiguous(entity, [_node(r) for r in rows])
-        return _node(rows[0])
+    for cypher in (_RESOLVE_CYPHER, _RESOLVE_PREFIX_CYPHER):
+        for label, props in ENTRY_POINTS:
+            rows = session.run(
+                cypher, label=label, props=list(props), value=value
+            ).data()
+            if not rows:
+                continue
+            if len(rows) > 1:
+                raise EntityAmbiguous(entity, [_node(r) for r in rows])
+            return _node(rows[0])
     raise EntityNotFound(f"no Company, Segment, RiskTheme, RiskGroup or "
                          f"Subsidiary matches {entity!r}")
 
