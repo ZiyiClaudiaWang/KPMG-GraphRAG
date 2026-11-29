@@ -68,13 +68,14 @@ try:
 except ImportError:  # pragma: no cover - 3.12+ without typing_extensions
     from typing import TypedDict
 
-from . import backends, contract, corpus as corpus_module, retrieve, vocabulary
+from . import (backends, contract, corpus as corpus_module,
+               neighbours as neighbours_module, retrieve, vocabulary)
 
 _ROOT = Path(__file__).resolve().parent.parent
 
 SERVER_NAME = "kpmg-graphrag"
 
-INSTRUCTIONS = """Retrieval over SEC filings, in two arms.
+INSTRUCTIONS = """Retrieval over SEC filings, in two arms plus one traversal.
 
 `graph_search` searches claims extracted from filing prose and returns the
 sentence a filer wrote, with the filing and section it came from. Ask it what a
@@ -83,12 +84,20 @@ company said.
 `structured_search` searches an XBRL fact table and returns a tagged number
 with its concept, period and dimensions. Ask it what a company reported.
 
+`graph_neighbours` follows named relationships from a company, segment, risk
+theme or subsidiary: ownership from Exhibit 21, segments, risk themes. Ask it
+what something is connected to. Neither search arm can answer that — the
+absence of a sentence is not the absence of a relationship, so "does X own Y"
+asked of `graph_search` returns whatever reads closest.
+
 Call `describe_filters` before sending filters. An arm applies, ignores or
 refuses each key, and only the first does what you expect.
 
-Both return evidence, not answers. Compose the answer yourself, and cite the
-provenance key each item carries: `section_id` for the graph arm,
-`metadata.fact_id` for the structured arm. Exactly one is populated."""
+The two search arms return evidence, not answers. Compose the answer yourself,
+and cite the provenance key each item carries: `section_id` for the graph arm,
+`metadata.fact_id` for the structured arm. Exactly one is populated.
+`graph_neighbours` returns nodes rather than evidence, and its provenance sits
+on each hop in `via[].provenance`."""
 
 
 def commit() -> str:
@@ -207,6 +216,55 @@ class CorpusResponse(TypedDict):
 
     graph: ArmCorpus
     structured: ArmCorpus
+    graphrag_commit: str
+
+
+class NeighbourEdge(TypedDict):
+    """One hop, and where the graph says it came from."""
+
+    relation: str
+    direction: str
+    provenance: dict[str, str]
+
+
+class NeighbourNode(TypedDict, total=False):
+    """A node, trimmed to the fields that identify it to a reader."""
+
+    label: str
+    cik: str
+    ticker: str
+    name: str
+    sub_id: str
+    segment_id: str
+    theme_id: str
+    group_id: str
+    claim_id: str
+    quote: str
+    definition: str
+    jurisdiction_raw: str
+    country: str
+
+
+class Neighbour(TypedDict):
+    """One connected node, with every edge that reached it."""
+
+    node: NeighbourNode
+    depth: int
+    relation_path: list[str]
+    via: list[NeighbourEdge]
+
+
+class NeighboursResponse(TypedDict):
+    """What `graph_neighbours` returns."""
+
+    entity: NeighbourNode
+    depth: int
+    as_of: str | None
+    relation_types: list[str]
+    neighbours: list[Neighbour]
+    truncated: bool
+    truncated_depths: list[int]
+    counts_by_depth: dict[str, int]
     graphrag_commit: str
 
 
@@ -335,7 +393,51 @@ def describe_corpus() -> CorpusResponse:
     return report
 
 
-TOOLS = (graph_search, structured_search, describe_filters, describe_corpus)
+def graph_neighbours(
+    entity: str,
+    relation_types: list[str] | None = None,
+    depth: int = 1,
+    as_of: str | None = None,
+) -> NeighboursResponse:
+    """What a company, segment, risk theme or subsidiary is connected to.
+
+    This is not `graph_search`. It answers "what is connected to this",
+    following named relationships, rather than "what does the corpus say about
+    this". Use it for ownership, segments and risk themes, where the answer is
+    a structure rather than a sentence — `graph_search` cannot answer those,
+    because the absence of a sentence is not the absence of the relationship.
+
+    `entity` is a ticker, cik, segment_id, theme_id, group_id or a subsidiary
+    name. If it matches more than one node the call fails naming the matches,
+    rather than picking one.
+
+    `relation_types` defaults to all of them: OWNS (company to subsidiary, from
+    Exhibit 21), HAS_SEGMENT, MENTIONS (claim to subsidiary or segment),
+    HAS_RISK_THEME (claim to one of 32 themes), IN_RISK_GROUP (theme to one of
+    7 groups). Any other value is refused by name. Relationships are followed
+    in both directions, and each neighbour says which way each hop went.
+
+    `depth` is 1 or 2. Each depth is capped separately at 200, so a near
+    neighbour cannot crowd out a far one; `counts_by_depth` reports what was
+    found and `truncated_depths` which hops were cut.
+
+    `as_of` is a four-digit year and keeps only the edges that year's filings
+    support. Use it for anything asking about one annual report: Exhibit 21 is
+    filed every year and a filer adds and drops subsidiaries, so Micron is 27
+    subsidiaries across the corpus and 21 in FY2026.
+
+    ⚠️ Returns nodes, not evidence. A subsidiary has no quote and no section,
+    so there is nothing to cite the way a claim is cited — `via[].provenance`
+    carries the accession number and source URL instead.
+    """
+    report = neighbours_module.neighbours(entity, relation_types, depth, as_of)
+    report["counts_by_depth"] = {str(k): v for k, v in report["counts_by_depth"].items()}
+    report["graphrag_commit"] = commit()
+    return report
+
+
+TOOLS = (graph_search, structured_search, graph_neighbours,
+         describe_filters, describe_corpus)
 
 
 # What the arms raise on purpose, and a caller can act on: a filter this arm
@@ -344,6 +446,12 @@ TOOLS = (graph_search, structured_search, describe_filters, describe_corpus)
 ANTICIPATED = (
     contract.FilterNotSupportedError,
     contract.RetrievalUnavailableError,
+    # An entity that matches nothing, or matches several things, is something
+    # the caller can act on by giving an id instead of a name. Both are
+    # LookupError, so neither is covered by ValueError below, and without
+    # them the SDK would mask the reason to "Error executing tool".
+    neighbours_module.EntityNotFound,
+    neighbours_module.EntityAmbiguous,
     ValueError,
 )
 
