@@ -136,10 +136,10 @@ Detail and rationale follow below.
 
 | Metric | What it catches |
 | --- | --- |
-| Nodes by label, relationships by type | The baseline. Today: Claim 10,774, Section 48, Filing 20, Company 10, RiskFactor 10; SUPPORTS 10,774, CONCERNS_RISK 6,198, CONTAINS 48, FILES 20 |
+| Nodes by label, relationships by type | The baseline. Measured on canonical 29 Nov 2026, scope `kelly-extraction-pilot-v2`: Claim 137,966, Subsidiary 1,186, Section 671, Filing 313, Segment 55, RiskTheme 32, Company 14, RiskGroup 7; SUPPORTS 137,966, SAME_TEXT 79,085, HAS_RISK_THEME 59,585, NEAR_TEXT 32,323, MENTIONS 14,380, OWNS 4,901, HAS_SEGMENT 823, CONTAINS 671, FILES 313, IN_RISK_GROUP 32. ⚠️ The previous figures here (Claim 10,774, Filing 20, Company 10, RiskFactor 10) were the pilot-v1 graph, which no longer exists |
 | Subsidiary coverage | 10-Ks with an Exhibit 21 against 10-Ks with Subsidiary nodes, and subsidiaries per parent. Instance 1 reads 10 and 0 |
 | Distinct `pipeline_scope` | More than one means two runs are superimposed in one database |
-| Orphans | Claims with no SUPPORTS, Sections with no Claims, Filings with no Sections, RiskFactors with no CONCERNS_RISK, Subsidiaries with no OWNS |
+| Orphans | Claims with no SUPPORTS, Sections with no Claims, Filings with no Sections, RiskThemes with no HAS_RISK_THEME, RiskThemes with no IN_RISK_GROUP, Subsidiaries with no OWNS |
 | Claims per section, min / median / max | A section with 400 claims beside one with 2 means the extractor behaved differently. At scale this is where recall dies |
 | Claims per filing | A filing that extracted thin |
 | Claims per risk theme | Whether the ten-theme library is evenly used or collapsing into two buckets |
@@ -213,7 +213,7 @@ makes eval scores incomparable and nothing surfaces it today. RAG's column
 stays empty until we need it — we are not asking them for a counts hook yet.
 
 **Graph structure.** Counts by label and relationship type. Orphans: Claims
-with no SUPPORTS, Sections with no Claims, RiskFactors with no CONCERNS_RISK.
+with no SUPPORTS, Sections with no Claims, RiskThemes with no HAS_RISK_THEME.
 Claims-per-section spread — a section with 400 claims beside one with 2 means
 the extractor behaved differently on them, and at scale that is where recall
 dies.

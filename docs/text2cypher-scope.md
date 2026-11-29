@@ -7,6 +7,15 @@ it asks for is to build `neighbours()` first and move Text2Cypher behind it. The
 15 November scope is kept below the line, because the reasoning in it is still
 good and only one of its premises turned out to be false.
 
+> ⚠️ **Every census figure in this document is from the pilot-v1 graph and is dead
+> (noted 29 Nov 2026).** The 313-filing run replaced it: Claim 137,966 not 10,774,
+> Subsidiary 1,186 not 752, Filing 313 not 20, Company 14 not 10. `RiskFactor` and
+> `CONCERNS_RISK` no longer exist at all — the 6,198 `CONCERNS_RISK` edges this
+> document calls "a traversal nothing reads" are now 59,585 `HAS_RISK_THEME` edges
+> over 32 themes. **The argument is unaffected and arguably stronger** — the arm
+> still walks none of them, and there is now more to walk. Only the numbers need
+> rereading. Current census: [`neo4j-instances.md`](./neo4j-instances.md).
+
 ## What changed
 
 Three things, all measured since the scope was written.

@@ -117,7 +117,8 @@ erDiagram
   Filing     ||--o{ Fact : REPORTS
   Section    ||--o{ Section : CONTAINS
   Section    ||--o{ Claim : SUPPORTS
-  Claim      }o--o| RiskFactor : CONCERNS_RISK
+  Claim      }o--o| RiskTheme : HAS_RISK_THEME
+  RiskTheme  }o--|| RiskGroup : IN_RISK_GROUP
   Subsidiary ||--o| Segment : CONSOLIDATED_INTO
   Segment    ||--o{ Fact : SCOPES
 ```

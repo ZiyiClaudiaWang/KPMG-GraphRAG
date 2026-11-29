@@ -20,10 +20,26 @@ repo and never through a transcript.
 | `KPMG GraphRAG` | `extraction_pipeline/.env` | The one Eval and Agents are given. Score against this. |
 | `KPMG - GraphRAG - 2` | `.env.internal` | Ours. A second copy to load into without disturbing the first. |
 
-## What they held, measured 18 November
+## What the canonical instance holds, measured 29 November
+
+Scope `kelly-extraction-pilot-v2`, and it is the **only** scope present — the
+20-filing pilot is gone rather than sitting alongside it.
+
+Claim 137,966 · Subsidiary 1,186 · Section 671 · Filing 313 · Segment 55 ·
+RiskTheme 32 · Company 14 · RiskGroup 7.
+
+`claim_quote_fulltext` is ONLINE on `Claim.quote`, so the graph arm answers.
+
+⚠️ `RiskFactor` and `CONCERNS_RISK` no longer exist — superseded by `RiskTheme`,
+`RiskGroup`, `HAS_RISK_THEME` and `IN_RISK_GROUP` on 26 November. Two claim-to-claim
+layers, `SAME_TEXT` and `NEAR_TEXT`, were also loaded and are not yet in the contract.
+
+### What they held, measured 18 November (superseded)
 
 Both, identically: 10,774 `Claim`, 752 `Subsidiary`, and the labels `Company`,
-`Filing`, `Section`, `Claim`, `RiskFactor`, `Subsidiary`.
+`Filing`, `Section`, `Claim`, `RiskFactor`, `Subsidiary`. Those figures describe a
+graph that no longer exists; they are kept only so a number quoted from this page
+before 29 November can be traced.
 
 The Exhibit 21 load has run on both. The carried-over item in the W9 plan
 saying the shared instance has no `Subsidiary` label is out of date.
