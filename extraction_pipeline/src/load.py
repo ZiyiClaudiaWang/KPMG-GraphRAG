@@ -33,6 +33,11 @@ load.claim_links.<layer> is true (exact, edit, semantic; all false by default). 
 from the later Claim to the earlier one and carries layer, same_company, the two accessions and
 the layer's score (similarity + changes as JSON text for NEAR_TEXT, score + model for SIMILAR_TO).
 
+Fiscal time (src/fiscal.py, the RAG team's fiscal_label()): Filing gets fiscal_year,
+fiscal_period, fiscal_year_end ('MMDD') and the filing's own dei_fiscal_year_focus /
+dei_fiscal_period_focus; Claim, OWNS and HAS_SEGMENT get fiscal_year and fiscal_period of their
+filing. Dates (filing_date, reporting_period_end) stay 'YYYY-MM-DD' strings.
+
 Segment nodes come from the XBRL segment members in data/entity_catalog.json (step 6b), keyed
 by segment_id (uuid5 of cik + normalised name). Like OWNS, HAS_SEGMENT is one edge per filing
 whose facts report the segment, keyed by accession_number, so a reorganisation shows by year.
@@ -82,6 +87,7 @@ import argparse
 import json
 import os
 
+from . import fiscal
 from .common import Paths, filings, load_env, log, read_jsonl, settings
 from .risk import taxonomy as risk_taxonomy
 from .entities.subsidiaries import read_rows as subsidiary_rows
@@ -98,7 +104,9 @@ SET c.name = r.name, c.ticker = r.ticker""",
 UNWIND $rows AS r
 MERGE (f:Filing {accession_number: r.accession_number, pipeline_scope: $scope})
 SET f.form = r.form, f.filing_date = r.filing_date, f.reporting_period_end = r.reporting_period_end,
-    f.cik = r.cik
+    f.cik = r.cik, f.fiscal_year = r.fiscal_year, f.fiscal_period = r.fiscal_period,
+    f.fiscal_year_end = r.fiscal_year_end, f.dei_fiscal_year_focus = r.dei_fiscal_year_focus,
+    f.dei_fiscal_period_focus = r.dei_fiscal_period_focus
 WITH f, r
 MATCH (c:Company {cik: r.cik, pipeline_scope: $scope})
 MERGE (c)-[x:FILES {pipeline_scope: $scope}]->(f)""",
@@ -135,7 +143,8 @@ SET c.quote = r.quote, c.claim_type = r.claim_type, c.accession_number = r.acces
     c.heading_risk_group = r.heading_risk_group, c.risk_theme_status = r.risk_theme_status,
     c.is_boilerplate = r.is_boilerplate, c.time_reference = r.time_reference, c.event_type = r.event_type,
     c.affected_object = r.affected_object, c.metrics_json = r.metrics_json,
-    c.typed_mentions_json = r.typed_mentions_json
+    c.typed_mentions_json = r.typed_mentions_json, c.fiscal_year = r.fiscal_year,
+    c.fiscal_period = r.fiscal_period
 WITH c, r
 MATCH (s:Section {section_id: r.section_id, pipeline_scope: $scope})
 MERGE (s)-[x:SUPPORTS {pipeline_scope: $scope}]->(c)
@@ -162,6 +171,7 @@ SET o.reporting_period_end = r.reporting_period_end, o.name_as_filed = r.name,
     o.immediate_parent = r.immediate_parent, o.relationship = r.relationship,
     o.parse_method = r.parse_method, o.flags = r.flags, o.source_url = r.source_url,
     o.source_file = r.source_file, o.parser_version = r.parser_version,
+    o.fiscal_year = r.fiscal_year, o.fiscal_period = r.fiscal_period,
     o.evidence = 'Exhibit 21', o.extraction_status = 'needs_review'""",
     "segments": """
 UNWIND $rows AS r
@@ -172,6 +182,7 @@ WITH g, r
 MERGE (c:Company {cik: r.cik, pipeline_scope: $scope})
 MERGE (c)-[h:HAS_SEGMENT {accession_number: r.accession_number, pipeline_scope: $scope}]->(g)
 SET h.evidence = 'XBRL StatementBusinessSegmentsAxis', h.xbrl_members = r.members,
+    h.fiscal_year = r.fiscal_year, h.fiscal_period = r.fiscal_period,
     h.extraction_status = 'needs_review'""",
     "mentions_subsidiary": """
 UNWIND $rows AS r
@@ -290,6 +301,12 @@ def flat_provenance(p: dict) -> dict:
     }
 
 
+def with_fiscal(rows: list[dict], labels: dict[str, dict]) -> list[dict]:
+    """Each row with its filing's fiscal_year / fiscal_period (None when unknown), by accession_number."""
+    return [{**r, "fiscal_year": (labels.get(r["accession_number"]) or {}).get("fiscal_year"),
+             "fiscal_period": (labels.get(r["accession_number"]) or {}).get("fiscal_period")} for r in rows]
+
+
 def segment_rows() -> list[dict]:
     """One row per segment and filing that reports it (HAS_SEGMENT is keyed by accession)."""
     path = Paths.entity_catalog()
@@ -364,6 +381,7 @@ def build_rows() -> dict[str, list[dict]]:
         log(STEP, f"no Claims to load ({Paths.claims()} missing or empty); loading subsidiaries only")
     claims = merge_occurrences(occurrences, roles)
     used_sections = {c["section_id"] for c in claims}
+    labels = fiscal.labels()
     sections, filing_rows, companies = {}, {}, {}
     for f in filings() if claims else []:
         for sec in read_jsonl(Paths.cleaned(f)):
@@ -379,7 +397,7 @@ def build_rows() -> dict[str, list[dict]]:
             filing_rows[sec["accession_number"]] = {
                 "accession_number": sec["accession_number"], "form": sec["form"],
                 "filing_date": str(sec["filing_date"]), "reporting_period_end": str(sec["reporting_period_end"]),
-                "cik": sec["cik"],
+                "cik": sec["cik"], **fiscal.graph_props(labels.get(sec["accession_number"])),
             }
             companies[sec["cik"]] = {"cik": sec["cik"], "name": sec["company_name"], "ticker": sec["ticker"]}
 
@@ -390,14 +408,14 @@ def build_rows() -> dict[str, list[dict]]:
                "ey_2016_category": row.get("ey_2016_category"), "taxonomy_version": version}
               for t, row in risk_taxonomy.themes().items()] if claims else []
 
-    claim_rows = [{**{k: v for k, v in c.items() if k != "provenance"},
-                   "provenance": flat_provenance(c["provenance"])} for c in claims]
+    claim_rows = with_fiscal([{**{k: v for k, v in c.items() if k != "provenance"},
+                              "provenance": flat_provenance(c["provenance"])} for c in claims], labels)
     mentions = mention_rows(occurrences)
     links = claim_link_rows()
     return {**{f"claim_links_{layer}": rows for layer, rows in links.items()},"companies": list(companies.values()), "filings": list(filing_rows.values()),
             "sections": list(sections.values()), "risk_groups": groups, "risk_themes": themes,
             "claims": claim_rows,
-            "subsidiaries": subsidiaries, "segments": segment_rows(),
+            "subsidiaries": with_fiscal(subsidiaries, labels), "segments": with_fiscal(segment_rows(), labels),
             "mentions_subsidiary": mentions["subsidiary"], "mentions_segment": mentions["segment"]}
 
 
@@ -446,6 +464,9 @@ def run(dry_run: bool = False, wipe: bool = False) -> None:
         return
 
     rows = build_rows()
+    checked = fiscal.write_check()
+    log(STEP, f"fiscal labels: {checked['filings']} filings, {checked['no_label']} without a label, "
+              f"{checked['differs_from_dei']} differ from DEI -> {fiscal.checks_dir(fiscal.STEP) / 'fiscal_labels.csv'}")
     counts = ", ".join(f"{k}={len(v)}" for k, v in rows.items())
     if dry_run:
         write_preview(rows, scope)

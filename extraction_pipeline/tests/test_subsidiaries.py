@@ -243,7 +243,7 @@ class TestLoad(Ex21Case):
         self.assertIn("o.reporting_period_end = r.reporting_period_end", query)
         self.assertIn("s.entity_key = r.entity_key", query)
         self.assertNotIn("c.name", query)
-        self.assertNotIn("fiscal_year", query)
+        self.assertIn("o.fiscal_year = r.fiscal_year", query)      # the filing's label (src/fiscal.py)
 
     def test_nothing_to_load_says_so(self):
         with self.assertRaises(SystemExit):
