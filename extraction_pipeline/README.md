@@ -31,9 +31,9 @@ flowchart LR
 ```mermaid
 flowchart LR
     CO["<b>Company</b><br/>cik<br/>name<br/>ticker"]
-    FI["<b>Filing</b><br/>accession_number<br/>cik<br/>form<br/>filing_date<br/>reporting_period_end"]
+    FI["<b>Filing</b><br/>accession_number<br/>cik<br/>form<br/>filing_date<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period<br/>fiscal_year_end<br/>dei_fiscal_year_focus<br/>dei_fiscal_period_focus"]
     SE["<b>Section</b><br/>section_id<br/>accession_number<br/>section_key<br/>section_type<br/>title<br/>part<br/>item<br/>xpath<br/>processing_set_id"]
-    CL["<b>Claim</b><br/>claim_id (= unit_id)<br/>quote<br/>claim_type<br/>multi_fragment<br/>accession_number<br/>section_id<br/>extraction_status<br/>context<br/>annotation_note<br/>subject_scope<br/>is_boilerplate<br/>time_reference<br/>event_type<br/>affected_object<br/>metrics_json<br/>typed_mentions_json<br/>is_lead_sentence<br/>risk_summary<br/>risk_factor_id<br/>risk_category_text<br/>risk_category_unit_id<br/>heading_risk_group<br/>risk_theme_status"]
+    CL["<b>Claim</b><br/>claim_id (= unit_id)<br/>quote<br/>claim_type<br/>multi_fragment<br/>accession_number<br/>section_id<br/>extraction_status<br/>context<br/>annotation_note<br/>subject_scope<br/>is_boilerplate<br/>time_reference<br/>event_type<br/>affected_object<br/>metrics_json<br/>typed_mentions_json<br/>is_lead_sentence<br/>risk_summary<br/>risk_factor_id<br/>risk_category_text<br/>risk_category_unit_id<br/>heading_risk_group<br/>risk_theme_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"]
     RT["<b>RiskTheme</b><br/>theme_id<br/>group_id<br/>definition<br/>ey_2016_category<br/>taxonomy_version"]
     RG["<b>RiskGroup</b><br/>group_id<br/>definition<br/>taxonomy_version"]
     SU["<b>Subsidiary</b><br/>sub_id<br/>name<br/>normalised_name<br/>entity_key<br/>parent_cik<br/>jurisdiction_raw<br/>country<br/>state_or_region<br/>extraction_status"]
@@ -44,8 +44,8 @@ flowchart LR
     SE -->|"<b>SUPPORTS</b><br/>section_key<br/>section_path<br/>role<br/>lead_unit_id<br/>lead_source<br/>context_unit_ids<br/>raw_spans_json<br/>xpath<br/>source_file<br/>processing_set_id<br/>model<br/>prompt_version"| CL
     CL -->|"<b>HAS_RISK_THEME</b><br/>rank<br/>scope<br/>source<br/>agrees_with_heading<br/>model<br/>taxonomy_version<br/>extraction_status"| RT
     RT -->|"<b>IN_RISK_GROUP</b>"| RG
-    CO -->|"<b>OWNS</b> (one per 10-K)<br/>accession_number<br/>reporting_period_end<br/>name_as_filed<br/>jurisdiction_raw<br/>country<br/>state_or_region<br/>ownership_pct<br/>level<br/>immediate_parent<br/>relationship<br/>row_order<br/>parse_method<br/>flags<br/>source_url<br/>source_file<br/>parser_version<br/>evidence<br/>extraction_status"| SU
-    CO -->|"<b>HAS_SEGMENT</b> (one per filing)<br/>accession_number<br/>xbrl_members<br/>evidence<br/>extraction_status"| SG
+    CO -->|"<b>OWNS</b> (one per 10-K)<br/>accession_number<br/>reporting_period_end<br/>name_as_filed<br/>jurisdiction_raw<br/>country<br/>state_or_region<br/>ownership_pct<br/>level<br/>immediate_parent<br/>relationship<br/>row_order<br/>parse_method<br/>flags<br/>source_url<br/>source_file<br/>parser_version<br/>fiscal_year<br/>fiscal_period<br/>evidence<br/>extraction_status"| SU
+    CO -->|"<b>HAS_SEGMENT</b> (one per filing)<br/>accession_number<br/>reporting_period_end<br/>xbrl_members<br/>fiscal_year<br/>fiscal_period<br/>evidence<br/>extraction_status"| SG
     CL -->|"<b>MENTIONS</b><br/>mention_text<br/>match_status<br/>found_by (dictionary / model / heading)<br/>heading_unit_id<br/>entity_annotation_version<br/>extraction_status"| SU
     CL -->|"<b>MENTIONS</b><br/>(same properties)"| SG
     CL -.->|"<b>SAME_TEXT / NEAR_TEXT / SIMILAR_TO</b><br/>layer<br/>same_company<br/>from_accession<br/>to_accession<br/>similarity (NEAR_TEXT)<br/>single_token<br/>changes<br/>score (SIMILAR_TO)"| CL
@@ -55,8 +55,12 @@ flowchart LR
   edges have `extraction_status: needs_review`.
 - No node per risk factor or heading: those are Claim properties (`risk_factor_id`, …).
 - Dotted: step 9b Claim links, loaded only for the layers switched on in `load.claim_links`.
+- `fiscal_year` / `fiscal_period`: the RAG team's `fiscal_label()` (fiscal year = the calendar year
+  the fiscal year ends; [`fiscal.py`](src/fiscal.py)), on Filing and copied to Claim, OWNS and
+  HAS_SEGMENT, together with `reporting_period_end` (no hop to Filing needed). Filing also keeps the cover page's `dei_fiscal_year_focus` /
+  `dei_fiscal_period_focus` to cross-check. Dates stay `YYYY-MM-DD` strings.
 - Not in the graph yet: `context_unit_ids` and `lead_unit_id` are properties on SUPPORTS, not
-  Claim→Claim edges; `fiscal_year` / `fiscal_period` (planned on Filing and Claim).
+  Claim→Claim edges.
 
 ## Contents
 
@@ -432,6 +436,15 @@ Each module's docstring has the full rules; below is what each step does and wha
   (`python -m src.load --wipe` deletes them, 5,000 nodes per transaction).
 - First creates one composite index per node key (`claim_id` + `pipeline_scope`, ...): without
   them every MERGE scans all nodes of its label.
+- Fiscal time from [`src/fiscal.py`](src/fiscal.py): `fiscal_label()` copied unchanged from the RAG
+  team's [`rag/ingest.py`][rag-ingest] (agreed 23 Nov). Its inputs are the filing's
+  `reporting_period_end` and form, and the company's fiscal year end (`MMDD`): the cover page's
+  `dei:CurrentFiscalYearEndDate` in its latest filing (the step 3b copy in `data/edgar/primary/`,
+  like EDGAR's company-level `fiscalYearEnd`). Writes `checks/fiscal/fiscal_labels.csv` (label,
+  DEI values, the label with the filing's own fiscal year end); `python -m src.fiscal` writes it
+  alone. On the 313 filings: no filing without a label, the same label with each filing's own
+  fiscal year end, 4 differ from DEI where DEI is a year early (NTAP 10-Q Jul / Oct 2025 and
+  Jul 2026) or a quarter early (TTWO 10-Q Dec 2021).
 - Logs the expected node and relationship counts against AuraDB Free (200,000 / 400,000,
   [Aura limits][aura-limits]); the Claim link layers can pass it.
 
@@ -673,6 +686,7 @@ where they are named).
 [openai-data]: https://developers.openai.com/api/docs/guides/your-data
 [py-uuid5]: https://docs.python.org/3/library/uuid.html#uuid.uuid5
 [neo4j-merge]: https://neo4j.com/docs/cypher-manual/current/clauses/merge/
+[rag-ingest]: https://github.com/Rachel-xs/KPMG_RAG/blob/contract-v0/kpmg-rag-retrieval/rag/ingest.py
 [aura-limits]: https://neo4j.com/docs/aura/quotas-and-limits/
 [pr-34]: https://github.com/ZiyiClaudiaWang/KPMG-GraphRAG/issues/34
 [pr-45]: https://github.com/ZiyiClaudiaWang/KPMG-GraphRAG/issues/45
