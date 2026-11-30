@@ -1,0 +1,50 @@
+{
+  "request_hash": "cc1cdc2275c36fd678bf0f25b85115f61a3343e1a4d0589823b4194240f42941",
+  "raw_response": {
+    "id": "chatcmpl-EovhGaLbdySCwSZVzPokug6me6m6X",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Instruction to read other sections; not a claim about the company.\",\"is_boilerplate\":true,\"time_reference\":\"for the fiscal year ended December 31, 2023, including Part I, Item 1A \\\"Risk Factors,\\\" as updated in our Quarterly Report on Form 10-Q for the quarter ended March 31, 2024 and in this Quarterly Report on Form 10-Q\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Cross-reference to another note; no claim made.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795806894,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 232,
+      "prompt_tokens": 1419,
+      "total_tokens": 1651,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_60023c1642d348ae8bc6355555a7650c",
+  "latency_ms": 3622
+}

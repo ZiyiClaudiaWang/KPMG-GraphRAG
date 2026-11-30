@@ -1,0 +1,50 @@
+{
+  "request_hash": "34045696fe81cd9a0e25fd32fad26a25b613f28be757e36e156a45faed79a908",
+  "raw_response": {
+    "id": "chatcmpl-Eou6zw8tuMLJvZ47nDX8xZSh0khpF",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c3\"],\"subject_scope\":[\"company\",\"suppliers\",\"customers\"],\"annotation_note\":\"Describes possible future laws and their potential effects; includes suppliers and customers as affected parties.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"suppliers\",\"customers\"],\"annotation_note\":\"Describes possible requirements and costs that may be imposed by future laws or standards.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Potential adverse impact on results and financial condition is a possible outcome, not asserted as certain.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists possible adverse events that could result from the risk factor described in s1.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States current insurance coverage limitations and exclusions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible inadequacy or unavailability of insurance coverage is a risk, not asserted as fact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":\"Possible material adverse effect from compliance failures by company or third parties.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible inability to generate cash or obtain financing is a risk, not asserted as fact.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800801,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 457,
+      "prompt_tokens": 1900,
+      "total_tokens": 2357,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_9ae9cee2a8694adea786f0746ecbf0f3",
+  "latency_ms": 5576
+}

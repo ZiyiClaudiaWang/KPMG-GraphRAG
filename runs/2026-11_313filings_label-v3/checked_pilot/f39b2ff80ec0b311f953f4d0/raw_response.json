@@ -1,0 +1,50 @@
+{
+  "request_hash": "f39b2ff80ec0b311f953f4d0648c24d928ce5099310c615b2379f2cc88703673",
+  "raw_response": {
+    "id": "chatcmpl-EovEowTg5cL1AshE22PAIUKTtLDZF",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse event of harm to business due to non-compliance.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions ongoing and future changes in laws.\",\"is_boilerplate\":true,\"time_reference\":\"for the foreseeable future\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible negative impact or material change to sales and marketing approach due to complexity in compliance.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"in May 2018\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions penalties have been imposed, so past and current fact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":\"on February 17, 2024\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes requirements imposed by the DSA.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse outcomes of fines and lawsuits due to noncompliance with DSA.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes existing laws in U.S. states.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible impact on data collection and use, especially for players under 18.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"States that other states are considering laws that may apply to the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Possible future laws related to AI and advertising being considered.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805130,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 712,
+      "prompt_tokens": 2180,
+      "total_tokens": 2892,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a40de3bf16af4ed199618645ab5c7cc1",
+  "latency_ms": 15173
+}

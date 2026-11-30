@@ -1,0 +1,50 @@
+{
+  "request_hash": "740939bae881543fffc9f4a6098ca722c40c6cf2b6211186efbc704d79cc6efb",
+  "raw_response": {
+    "id": "chatcmpl-EoxyoeBCFsM3Shyg1y1ADxSCN6SCn",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"share_repurchase\",\n      \"affected_object\": [\n        \"stock_price\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"share_repurchase\",\n      \"affected_object\": [\n        \"stock_price\",\n        \"liquidity\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"share repurchase authorization\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"our share repurchase authorization\"\n        },\n        {\n          \"mention_text\": \"CHIPS Act direct funding agreements\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"CHIPS Act direct funding agreements\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"share_repurchase\",\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815670,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 793,
+      "prompt_tokens": 1819,
+      "total_tokens": 2612,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_8677cb8a577d4b6f9ef1f9b5185253af",
+  "latency_ms": 9085
+}

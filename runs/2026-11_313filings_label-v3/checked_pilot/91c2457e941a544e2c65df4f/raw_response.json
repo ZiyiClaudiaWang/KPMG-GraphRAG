@@ -1,0 +1,50 @@
+{
+  "request_hash": "91c2457e941a544e2c65df4f21fab7d631fd07f5072827a12e010d8cd881f319",
+  "raw_response": {
+    "id": "chatcmpl-Eou37AJabXL1ONlHg3YRym4wuDx3v",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Possible adverse events include shortages and higher costs due to increasing demand, supply constraints, inflation, and other market conditions.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse events include delays and cost increases due to difficulties in obtaining labor, skilled sub-contractors, service providers, or other resources.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\",\"macro\"],\"annotation_note\":\"States a current condition about fab building frequency in certain regions.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Describes current competition for construction talent in the semiconductor industry.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\",\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse event is more challenges in expanding production capacity in certain regions compared to others.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Introductory sentence to a list of risks; no standalone claim.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse event is inability to meet capital expenditure requirements due to challenging industry conditions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse event is unavailability of necessary funding, including external sources.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Possible adverse event is inability to realize expected government incentives and grants.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"government\"],\"annotation_note\":\"Possible adverse event is potential changes in laws or provisions affecting grants and incentives.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Possible adverse event is delays and restrictions related to environmental regulations or permits.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Possible adverse event is potential restrictions on expanding in certain geographies.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800561,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 782,
+      "prompt_tokens": 2042,
+      "total_tokens": 2824,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2355a0a81dad43f98f57686171b8e6e9",
+  "latency_ms": 7811
+}

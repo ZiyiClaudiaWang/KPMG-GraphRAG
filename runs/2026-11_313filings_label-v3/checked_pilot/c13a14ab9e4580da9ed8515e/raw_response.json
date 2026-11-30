@@ -1,0 +1,50 @@
+{
+  "request_hash": "c13a14ab9e4580da9ed8515e785164b525dcf0a3ed2a0bd9aef5380419c01502",
+  "raw_response": {
+    "id": "chatcmpl-Eoug5i6mwVJpRf8heqPYvpvfnnAVp",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes difficulties and uncertainties in establishing vendor relationships and forecasting demand, implying possible adverse outcomes but not asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current inventory levels and past or ongoing sales challenges.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that any of the previously described inventory risk factors may adversely affect operating results, indicating possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is a heading, not a statement.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795802977,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 273,
+      "prompt_tokens": 1547,
+      "total_tokens": 1820,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_11860eb57add4df0875b4857a5cebad0",
+  "latency_ms": 3734
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "4a34a0603f1ab931d7a7827cf37123c726113b30432e9f44fe0cab3ab918b01c",
+  "raw_response": {
+    "id": "chatcmpl-EouAGALXoAULljrlG6YPRvr5ZgC3q",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"other\"],\"annotation_note\":\"Refers to the dealer locations mentioned in context c4.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the three-months ended July 31, 2022\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"As of July 31, 2022\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes seasonal business pattern and typical customer behavior.\",\"is_boilerplate\":false,\"time_reference\":\"during the first and second fiscal quarters (May-October)\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the first quarter of fiscal 2023\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"For the same quarter a year-ago\"},{\"id\":\"s9\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Introduces a table, not a claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes ongoing adaptation to COVID-19 challenges.\",\"is_boilerplate\":false,\"time_reference\":\"Throughout the last two years\"},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse event: difficulty in hiring and retaining staff.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes actions taken in response to labor challenges.\",\"is_boilerplate\":false,\"time_reference\":\"during the prior fiscal year\"},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Indicates wage pressure as a contributing factor to increased expenses, implying risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"forward_looking\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explicit expectation about continuation of labor challenges.\",\"is_boilerplate\":false,\"time_reference\":\"throughout the 2023 fiscal year\"},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"States ongoing supply chain pressure as a risk without asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801004,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 744,
+      "prompt_tokens": 2054,
+      "total_tokens": 2798,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_9c1b1bd71f26415ca8640945167c4a18",
+  "latency_ms": 8342
+}

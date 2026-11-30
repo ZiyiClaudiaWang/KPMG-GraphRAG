@@ -1,0 +1,50 @@
+{
+  "request_hash": "10bd11c5196218929ee8a60470ad4efbc7e62c7c888fd7ea9508739435843173",
+  "raw_response": {
+    "id": "chatcmpl-Eou2L2gZ6ze0sRCvl5u8ojAw5I7T6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the first six months of 2024 from negative 4% for the first six months of 2023\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"in the second and third quarters of 2023\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"in subsequent periods\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for each period\"},{\"id\":\"s5\",\"label\":\"not_a_claim\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence introduces a summary table of impacts; it is not a claim itself.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is a generic note about rounding, not a claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence introduces a list of revenue changes; it is not a claim itself.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Describes revenue increase and reasons for CNBU segment.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter of 2024 as compared to the first quarter of 2024\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Describes revenue increase and reasons for MBU segment.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter of 2024 as compared to the first quarter of 2024\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Describes revenue increase and reasons for EBU segment.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter of 2024 as compared to the first quarter of 2024\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Describes revenue increase and reasons for SBU segment.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter of 2024 as compared to the first quarter of 2024\"},{\"id\":\"s12\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence introduces a list of revenue changes comparing 2024 to 2023; it is not a claim itself.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Describes revenue increase and reasons for CNBU segment comparing 2024 to 2023.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter and first six months of 2024 as compared to the corresponding periods of 2023\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Describes revenue increase and reasons for MBU segment comparing 2024 to 2023.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter and first six months of 2024 as compared to the corresponding periods of 2023\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Describes changes in average selling prices for MBU segment comparing 2024 to 2023.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter of 2024 as compared to the second quarter of 2023 and decreased slightly for the first six months of 2024 as compared to the first six months of 2023\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800513,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 941,
+      "prompt_tokens": 2294,
+      "total_tokens": 3235,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ce2b6045921d447897b1b3bb47719a35",
+  "latency_ms": 9896
+}

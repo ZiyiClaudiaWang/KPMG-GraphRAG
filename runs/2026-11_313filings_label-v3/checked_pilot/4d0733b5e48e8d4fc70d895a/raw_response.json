@@ -1,0 +1,50 @@
+{
+  "request_hash": "4d0733b5e48e8d4fc70d895a351a88499a2b8bc0a132dab738e987be8e963824",
+  "raw_response": {
+    "id": "chatcmpl-Eoth0NLL0axoU4fN6CsWdJNdtBb9T",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible adverse effects of changes in U.S. government policies, indicating risk without asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"macro\"],\"annotation_note\":\"Mentions increased risks due to disease outbreaks and conflicts, indicating possible adverse events.\",\"is_boilerplate\":false,\"time_reference\":\"including the recent COVID-19 pandemic\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible impacts on manufacturing, costs, and sales, indicating potential adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that adverse effects could occur if certain factors make business undesirable or impractical, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists possible changes in trade measures that could adversely affect results, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States current policies and potential for violations by various parties, mixing fact with potential risk but primarily stated_fact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse consequences of violations, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[\"s13\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes a possible significant disruption in supply or inability to find alternatives, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799190,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_2430eaf3a3",
+    "usage": {
+      "completion_tokens": 753,
+      "prompt_tokens": 2299,
+      "total_tokens": 3052,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2266f774a5164c95b102ccb8f6e026e6",
+  "latency_ms": 10271
+}

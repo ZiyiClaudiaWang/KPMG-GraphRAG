@@ -1,0 +1,50 @@
+{
+  "request_hash": "ae8c8ed6b43d5384f82bdecd7dd5f7e82b030447b15138936cdd406bc8bb31d7",
+  "raw_response": {
+    "id": "chatcmpl-EoyXF6YkWICRcZvCtFHOKZlHy6FrZ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"our customers\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our customers\"},{\"mention_text\":\"partners\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"partners\"},{\"mention_text\":\"regulators\",\"entity_type\":\"government\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"regulators\"},{\"mention_text\":\"the public\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the public\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\",\"legal_or_regulatory\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"our customers\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our customers\"}],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"operations\",\"technology\",\"costs\",\"reputation\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"operations\",\"technology\",\"reputation\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"partners and customers\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"partners and customers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"technology\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"generative AI models\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"generative AI models\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"technology\"]},{\"id\":\"s8\",\"entity_mentions\":[{\"mention_text\":\"emerging cybersecurity regulations\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"emerging cybersecurity regulations in jurisdictions worldwide\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817805,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1294,
+      "prompt_tokens": 2102,
+      "total_tokens": 3396,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_93d0b7bc875543abae0d4cfd3432e97d",
+  "latency_ms": 15675
+}

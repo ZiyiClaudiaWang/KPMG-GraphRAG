@@ -1,0 +1,50 @@
+{
+  "request_hash": "196e16a31765a2e75fcb9876b278b962d03c910871effb90a833329e3063df1f",
+  "raw_response": {
+    "id": "chatcmpl-EotqsMJ7Rhz0jqR0cS1ZFlFRWAvd9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible future requirement if the EU Digital Markets Act is enacted, indicating a potential adverse event without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible changes that could occur if the legislative initiatives are enacted, indicating potential adverse outcomes without asserting certainty.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States current investigations and the possible materially adverse impact, indicating risk without asserting it has occurred.\",\"is_boilerplate\":false,\"time_reference\":\"currently\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse findings and consequences that could materially adversely affect the company, indicating risk without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions past litigation resulting in changes and possibility of future changes; primary label is stated_fact with future aspect noted.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\"],\"subject_scope\":[\"company\",\"partners\",\"industry\"],\"annotation_note\":\"States possible adverse effects from investigations and litigation against partners, indicating risk without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":\"Describes current revenue arrangements and ongoing investigations involving partners; factual statement with risk context.\",\"is_boilerplate\":false,\"time_reference\":\"currently\"},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\",\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explicitly states no assurance against materially adverse effects from investigations, litigation or regulatory changes, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible negative impacts on reputation and business from changes to comply with laws, indicating risk without asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes legislative activity in various jurisdictions; factual statement about laws and pending laws.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"government\"],\"annotation_note\":\"States ongoing development and inconsistency of laws across jurisdictions; factual statement.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799802,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 834,
+      "prompt_tokens": 2217,
+      "total_tokens": 3051,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c095a027a4d0449483eb17791261e7bc",
+  "latency_ms": 11426
+}

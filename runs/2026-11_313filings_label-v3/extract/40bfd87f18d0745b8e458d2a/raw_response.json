@@ -1,0 +1,50 @@
+{
+  "request_hash": "40bfd87f18d0745b8e458d2a820143026a079b5950075a14096d3f80168ff247",
+  "raw_response": {
+    "id": "chatcmpl-EozRJazqAK78O78k8aYiTgU6zxTde",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"the U.S. Tax Cuts and Jobs Act\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S. Tax Cuts and Jobs Act\"}],\"metrics\":[{\"metric_text\":\"income taxes payable\",\"value_text\":\"$2.7 billion\",\"value\":2700000000,\"unit\":\"USD\",\"period_text\":\"As of December 31, 2024\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"long-term taxes payable\",\"value_text\":\"$8.8 billion\",\"value\":8800000000,\"unit\":\"USD\",\"period_text\":\"as of December 31, 2024\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"material purchase commitments and other contractual obligations\",\"value_text\":\"$55.4 billion\",\"value\":55400000000,\"unit\":\"USD\",\"period_text\":\"As of December 31, 2024\",\"direction\":\"none\"},{\"metric_text\":\"of which $32.5 billion was short-term\",\"value_text\":\"$32.5 billion\",\"value\":32500000000,\"unit\":\"USD\",\"period_text\":\"As of December 31, 2024\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"technical infrastructure\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"purchase orders for certain technical infrastructure\"},{\"mention_text\":\"content licenses\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"including content licenses\"},{\"mention_text\":\"inventory\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"inventory\"},{\"mention_text\":\"network capacity\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"network capacity\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"costs\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"financial_condition\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"costs\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821281,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1493,
+      "prompt_tokens": 1888,
+      "total_tokens": 3381,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 960,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_6eaa116b598b4b5b9188736ecca717a7",
+  "latency_ms": 13392
+}

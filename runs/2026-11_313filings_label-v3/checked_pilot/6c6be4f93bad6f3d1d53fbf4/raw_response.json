@@ -1,0 +1,50 @@
+{
+  "request_hash": "6c6be4f93bad6f3d1d53fbf4ec8577cff361b6514dad8229648e09c7d52cee55",
+  "raw_response": {
+    "id": "chatcmpl-EotlRk1OKquACt4JeT6YELiNyekr2",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse event (failing to meet market expectations causing stock price decline).\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions analysts' opinions about future performance but the sentence itself states a fact about reports including historical results and opinions.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse event (stock price decline if results are below expectations), with past and future references.\",\"is_boilerplate\":false,\"time_reference\":\"recently happened in the past and could happen in the future\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible future involvement in litigation is a hedged risk.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse outcomes of litigation are stated as risks.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799465,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 371,
+      "prompt_tokens": 1761,
+      "total_tokens": 2132,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_90a327e5a177401bab1523bcc61f8914",
+  "latency_ms": 5202
+}

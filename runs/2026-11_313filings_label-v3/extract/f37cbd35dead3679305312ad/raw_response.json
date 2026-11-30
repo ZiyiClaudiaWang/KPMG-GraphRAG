@@ -1,0 +1,50 @@
+{
+  "request_hash": "f37cbd35dead3679305312ad29fee3df78956d6588e7cebf875c2c2d755d94ee",
+  "raw_response": {
+    "id": "chatcmpl-EozSycBcaexXpUmpeJrM3CaZSeLjV",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Class A\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Class A\"},{\"mention_text\":\"Class C shares\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Class C shares\"}],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\",\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"April 2025\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"April 2025\"},{\"mention_text\":\"Board of Directors\",\"entity_type\":\"organization\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"the company's Board of Directors\"},{\"mention_text\":\"Class A and Class C shares\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Class A and Class C shares\"}],\"metrics\":[{\"metric_text\":\"share repurchase program\",\"value_text\":\"$70.0 billion\",\"value\":70000000000,\"unit\":\"USD\",\"period_text\":\"April 2025\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\",\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"March 31, 2026\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"March 31, 2026\"},{\"mention_text\":\"Class A and Class C\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Class A and Class C\"}],\"metrics\":[{\"metric_text\":\"remained available for Class A and Class C share repurchases\",\"value_text\":\"$69.5 billion\",\"value\":69500000000,\"unit\":\"USD\",\"period_text\":\"As of March 31, 2026\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\",\"cash_flow\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821384,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1017,
+      "prompt_tokens": 1666,
+      "total_tokens": 2683,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_be0529f64985406c80cac3ffa16e6b66",
+  "latency_ms": 9716
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "b1ea11d6d53b5ee5b4617f076eb39223e2ab553ff4e2b4896d67caacf530c5ae",
+  "raw_response": {
+    "id": "chatcmpl-Eou4cLaJ7LqSC3ye0PVXPr3etV814",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse effect (could adversely affect) on the company due to evolving sustainability and governance expectations or failure to achieve goals.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states current focus areas from stakeholders; no future prediction or risk asserted.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states current management actions and past announcements; mentions possible future refinement but primarily states current facts.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence hedges the achievement of goals by stating they are not guarantees; it expresses a possible failure without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states that achieving goals may entail significant costs, which is a possible adverse outcome, hedged by 'may'.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence lists various risks that could have material adverse impacts, hedged by 'could'.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence is an introduction to a list of risks, not a claim itself.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800654,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 414,
+      "prompt_tokens": 1801,
+      "total_tokens": 2215,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_206afcdd6715451d9cd1717cb489737a",
+  "latency_ms": 4450
+}

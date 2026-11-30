@@ -1,0 +1,50 @@
+{
+  "request_hash": "2796e933ae7459eaa5cec4dbff96ed0fdad248b1814a7d065ae204842e28032e",
+  "raw_response": {
+    "id": "chatcmpl-EovAlK5jNSH9mTI0AKhE8XWs5QTau",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence introduces risks related to acquisitions and investments, listing possible adverse outcomes without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is a specific risk related to acquisitions mentioned in the previous sentence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is another specific risk related to acquisitions mentioned in the previous sentence.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804879,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 176,
+      "prompt_tokens": 1525,
+      "total_tokens": 1701,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a224b1aa223742df93f0b6d34a3f61d9",
+  "latency_ms": 2829
+}

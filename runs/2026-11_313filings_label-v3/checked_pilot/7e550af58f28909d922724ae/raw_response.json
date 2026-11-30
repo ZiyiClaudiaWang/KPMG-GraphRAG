@@ -1,0 +1,50 @@
+{
+  "request_hash": "7e550af58f28909d922724ae7954c04399e4c5f5ef6a87e1fc5eb251167fe2f5",
+  "raw_response": {
+    "id": "chatcmpl-EouDhW5QDTvIdRAJXs3DOVrWok1nM",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c3\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"The sentence states possible adverse effects on the company and industry due to governmental actions and regulations, without asserting these effects will occur.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse effect on operating results due to wholesale cost and tax increases, without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"over the past three fiscal years\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse effect on unit demand due to cost or tax increases, without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":\"currently\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"industry\"],\"annotation_note\":\"The sentence states uncertainty about continuation of rebate programs, implying a possible adverse event if rebates end.\",\"is_boilerplate\":false,\"time_reference\":\"currently\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence predicts an increase in wholesale costs if rebates end or decrease.\",\"is_boilerplate\":false,\"time_reference\":\"In the event these rebates are no longer offered or decreased\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801217,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 398,
+      "prompt_tokens": 1852,
+      "total_tokens": 2250,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a047c5ad84c34641b5eed91feeaaf669",
+  "latency_ms": 4445
+}

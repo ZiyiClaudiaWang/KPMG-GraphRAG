@@ -1,0 +1,50 @@
+{
+  "request_hash": "fbcaa1c5fcb3dc853acae26063b917da5a73c923572d71fe3edfa0d339a06f6d",
+  "raw_response": {
+    "id": "chatcmpl-EoyX8oGmzI1WCWdeYRfCXOHWsUibZ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"cash received from customers\"},{\"mention_text\":\"suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"cash paid to suppliers\"},{\"mention_text\":\"employees\",\"entity_type\":\"person\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"cash paid to suppliers and employees\"}],\"metrics\":[{\"metric_text\":\"Cash from operations increased\",\"value_text\":\"$7.0 billion\",\"value\":7000000000,\"unit\":\"USD\",\"period_text\":\"for the six months ended December 31, 2024\",\"direction\":\"increase\"},{\"metric_text\":\"Cash from operations\",\"value_text\":\"$56.5 billion\",\"value\":56500000000,\"unit\":\"USD\",\"period_text\":\"for the six months ended December 31, 2024\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"revenue\",\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Cash used in financing increased\",\"value_text\":\"$32.4 billion\",\"value\":32400000000,\"unit\":\"USD\",\"period_text\":\"for the six months ended December 31, 2024\",\"direction\":\"increase\"},{\"metric_text\":\"Cash used in financing\",\"value_text\":\"$27.8 billion\",\"value\":27800000000,\"unit\":\"USD\",\"period_text\":\"for the six months ended December 31, 2024\",\"direction\":\"none\"},{\"metric_text\":\"$6.7 billion in cash used for repayments of debt\",\"value_text\":\"$6.7 billion\",\"value\":6700000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"$23.6 billion in proceeds from the issuance of debt\",\"value_text\":\"$23.6 billion\",\"value\":23600000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"financing\",\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Cash used in investing decreased\",\"value_text\":\"$42.1 billion\",\"value\":42100000000,\"unit\":\"USD\",\"period_text\":\"for the six months ended December 31, 2024\",\"direction\":\"decrease\"},{\"metric_text\":\"Cash used in investing\",\"value_text\":\"$29.3 billion\",\"value\":29300000000,\"unit\":\"USD\",\"period_text\":\"for the six months ended December 31, 2024\",\"direction\":\"none\"},{\"metric_text\":\"a $63.0 billion decrease in cash used for acquisitions of companies, net of cash acquired, and purchases of intangible and other assets\",\"value_text\":\"$63.0 billion\",\"value\":63000000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"},{\"metric_text\":\"an $11.1 billion increase in additions to property and equipment\",\"value_text\":\"$11.1 billion\",\"value\":11100000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"an $8.5 billion decrease in cash from net investment purchases, sales, and maturities\",\"value_text\":\"$8.5 billion\",\"value\":8500000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"cash_flow\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817798,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1805,
+      "prompt_tokens": 1954,
+      "total_tokens": 3759,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1024,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_82d97c40a8ac4a36bb32de8a7745abaf",
+  "latency_ms": 21974
+}

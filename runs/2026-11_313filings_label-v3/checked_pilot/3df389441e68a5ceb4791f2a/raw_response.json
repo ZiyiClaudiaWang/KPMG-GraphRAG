@@ -1,0 +1,50 @@
+{
+  "request_hash": "3df389441e68a5ceb4791f2a9484769f3aef6ab5d20c49f9a5e1785cf0451329",
+  "raw_response": {
+    "id": "chatcmpl-Eou37HRJjQFa71A2KamyRIBB166Ep",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Mentions emerging technologies and uncertain long-term demand, indicating possible fluctuations in demand as a risk.\",\"is_boilerplate\":false,\"time_reference\":\"long-term\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"States that product demand forecasts may be significantly impacted by customers' strategic actions, indicating a possible adverse outcome.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes a current requirement for product specification decisions made years in advance; no explicit future prediction or risk.\",\"is_boilerplate\":false,\"time_reference\":\"multiple years in advance\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"States the importance of timely delivery with advanced performance characteristics; describes current operational expectations.\",\"is_boilerplate\":false,\"time_reference\":\"at the time our customers are designing and evaluating samples for their products\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Indicates a possible adverse outcome if product design schedules are not met, without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800561,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 316,
+      "prompt_tokens": 1582,
+      "total_tokens": 1898,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5d34dfd7e8d44875b0323f8ecd17fe89",
+  "latency_ms": 3687
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "2cf94376a599f2b16cb7d2b32bf8f91a31ca7e9fccaaa1622f09fb8c355560e4",
+  "raw_response": {
+    "id": "chatcmpl-EoyOWeCgtDcMuoeTsTDSMNrEXF7bn",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"average headcount\",\"value_text\":\"9%\",\"value\":9,\"unit\":\"percent\",\"period_text\":\"in the first quarter of fiscal 2023 compared to the corresponding period of the prior year\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"workforce\",\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"technology\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"reduction in our global workforce\",\"value_text\":\"less than 1%\",\"value\":null,\"unit\":\"percent\",\"period_text\":\"In the first quarter of fiscal 2023\",\"direction\":\"decrease\"}],\"event_type\":\"restructuring\",\"affected_object\":[\"workforce\",\"costs\",\"operations\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"Cork, Ireland\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"international headquarters in Cork, Ireland\"}],\"metrics\":[],\"event_type\":\"restructuring\",\"affected_object\":[\"costs\",\"legal_or_regulatory\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"Instaclustr, Inc.\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"our acquisition of Instaclustr, Inc.\"}],\"metrics\":[{\"metric_text\":\"Acquisition-related expenses\",\"value_text\":\"$10 million\",\"value\":10000000,\"unit\":\"USD\",\"period_text\":\"in the first quarter of fiscal 2023\",\"direction\":\"none\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"costs\",\"cash_flow\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817264,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1232,
+      "prompt_tokens": 1911,
+      "total_tokens": 3143,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e4102911a6ea462ea6037b831407fe38",
+  "latency_ms": 12873
+}

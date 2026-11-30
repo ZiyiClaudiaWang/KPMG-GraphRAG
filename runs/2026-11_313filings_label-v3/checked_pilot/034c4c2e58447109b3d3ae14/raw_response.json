@@ -1,0 +1,50 @@
+{
+  "request_hash": "034c4c2e58447109b3d3ae1428a0aa9d6a94de6b96b47c564ebd506e8ae1e090",
+  "raw_response": {
+    "id": "chatcmpl-EotYdaAfJ5m7AaRLkP7sn0E4hWbux",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"forward_looking\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions possible future financing actions and conditions.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse outcomes regarding financing availability and terms.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses belief about sufficiency of cash and credit facilities for future periods.\",\"is_boilerplate\":false,\"time_reference\":\"at least the next twelve months and for the foreseeable future thereafter\"},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses belief about ability to access debt capital markets in the future.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions risks affecting working capital position, referencing risk factors section.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"Includes specific updated expenditure estimates for company and joint venture.\",\"is_boilerplate\":false,\"time_reference\":\"for 2023\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"Details reduced expected net cash outflow after financing and cash flow considerations.\",\"is_boilerplate\":false,\"time_reference\":\"during 2023\"},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\",\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that total cash used could vary depending on project timing and financing terms.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"Reports specific cash amounts held by foreign subsidiaries at two dates.\",\"is_boilerplate\":false,\"time_reference\":\"as of December 30, 2022 and December 31, 2021\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States no material unaccrued tax consequences on repatriation of cash.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes primary investments of cash equivalents.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes additional types of investments made from time to time.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798671,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 696,
+      "prompt_tokens": 2187,
+      "total_tokens": 2883,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_faf6b1a7ae09418ea0f339366604ef4a",
+  "latency_ms": 7806
+}

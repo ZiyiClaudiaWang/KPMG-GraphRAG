@@ -1,0 +1,50 @@
+{
+  "request_hash": "b778f96d28b9c352b813de365539f277b72c109f8fec31e8ed9dffc58e20844d",
+  "raw_response": {
+    "id": "chatcmpl-EozDLE8TZ7QFjqcNH4PBju6XeRSMT",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"hardware platform manufacturer\",\n          \"entity_type\": \"organization\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"a hardware platform manufacturer\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"platform providers\",\n          \"entity_type\": \"organization\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"platform providers\"\n        },\n        {\n          \"mention_text\": \"Sony\",\n          \"entity_type\": \"organization\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Sony\"\n        },\n        {\n          \"mention_text\": \"Microsoft\",\n          \"entity_type\": \"organization\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Microsoft\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"platform providers\",\n          \"entity_type\": \"organization\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"The control that these platform providers have\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"margin\",\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"these platform providers\",\n          \"entity_type\": \"organization\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"The networks provided by these platform providers\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"supply_chain\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"the platform provider\",\n          \"entity_type\": \"organization\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"If the platform provider establishes terms\"\n        },\n        {\n          \"mention_text\": \"its platform\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"location\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"its platform\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"financial_condition\",\n        \"demand\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820415,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1227,
+      "prompt_tokens": 1856,
+      "total_tokens": 3083,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_d8d3be50f85741b5b31a1d7f41da539f",
+  "latency_ms": 12720
+}

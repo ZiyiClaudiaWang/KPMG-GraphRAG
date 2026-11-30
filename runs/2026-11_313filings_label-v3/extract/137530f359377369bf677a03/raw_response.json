@@ -1,0 +1,50 @@
+{
+  "request_hash": "137530f359377369bf677a03e770d4421509b25ea4f96b819547044145006948",
+  "raw_response": {
+    "id": "chatcmpl-Eoyddeds94PD6SQUOYSOHWEseUi9M",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"GAAP\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"GAAP\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"GAAP\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"GAAP\"},{\"mention_text\":\"Company\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Company\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[] }]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818201,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 623,
+      "prompt_tokens": 1712,
+      "total_tokens": 2335,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0bf448cf5b8043c884c260c6e047bc66",
+  "latency_ms": 10123
+}

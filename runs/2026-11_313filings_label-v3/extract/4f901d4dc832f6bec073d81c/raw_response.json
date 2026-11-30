@@ -1,0 +1,50 @@
+{
+  "request_hash": "4f901d4dc832f6bec073d81ccacdd004cc2a40cf13a367787aefcd8f7042781e",
+  "raw_response": {
+    "id": "chatcmpl-EoxnRERDwiy6abebJqsRbTeHJOO5f",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Google LLC (\\\"Google\\\")\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"named\",\"evidence_quote\":\"licensing arrangements with Google LLC (“Google”) and other companies\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Google\",\"entity_type\":\"organization\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Google was found to have violated U.S. antitrust laws.\"},{\"mention_text\":\"U.S. antitrust laws\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"violated U.S. antitrust laws.\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"legal_or_regulatory\",\"reputation\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"the DOJ\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the DOJ has proposed remedies\"},{\"mention_text\":\"Google\",\"entity_type\":\"organization\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"changes to Google’s products, services and business models.\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"operations\",\"revenue\",\"technology\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Google\",\"entity_type\":\"organization\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"imposing significant restrictions on Google’s licensing agreements to prohibiting Google from offering the Company commercial terms for search distribution for up to 10 years.\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"revenue\",\"legal_or_regulatory\",\"operations\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"revenue\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]},{\"id\":\"s7\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\",\"demand\",\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795814965,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1228,
+      "prompt_tokens": 2027,
+      "total_tokens": 3255,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 768,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_9b90f89724a24403b7a85de2f35dc471",
+  "latency_ms": 13079
+}

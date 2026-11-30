@@ -1,0 +1,50 @@
+{
+  "request_hash": "46e942608f3fb3ccb2bb643e00dc9fac57fe2c27b101c616eebdd0e73c60c80a",
+  "raw_response": {
+    "id": "chatcmpl-EouuUIdGlR3MxlJpUTMx0jDWil98d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse event (negative impact on product adoption and quality) due to scrutiny and perceptions, without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":\"will continue to be under scrutiny\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence elaborates on the complexity of developing new technologies by stating a fact about long development and testing periods.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\",\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse event (adverse effect on revenue) due to delays or problems, without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":\"Significant delays in new releases or significant problems\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse event (adverse effect on business) due to acquisitions, joint ventures, and alliances, without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795803870,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 330,
+      "prompt_tokens": 1553,
+      "total_tokens": 1883,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a192fdc55813478eb7cf122a0044e336",
+  "latency_ms": 4149
+}

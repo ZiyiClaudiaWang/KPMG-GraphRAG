@@ -1,0 +1,50 @@
+{
+  "request_hash": "9d625a2a7f1e2fdfc5f97f135cd50a78bd378b240e65d3637e1133ec33374777",
+  "raw_response": {
+    "id": "chatcmpl-Eou88bQ4hKkOfpU1wLHKxys0EwPwt",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes multiple possible adverse impacts due to international trade disputes and related measures; hedged risk because it states possible negative outcomes without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible future government actions that could restrict market access or sales; hedged risk due to uncertainty and potential adverse effects.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports a past regulatory decision and its impact on revenue; factual statement about current condition.\",\"is_boilerplate\":false,\"time_reference\":\"following the May 2023 decision\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible future adverse impacts from further government actions; hedged risk due to uncertainty and potential negative outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses inability to predict future regulatory actions and their effects; hedged risk due to uncertainty and possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible negative impacts from changes in trade policy and supply restrictions; hedged risk because it states potential adverse effects without certainty.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible restrictions and impacts due to geopolitical tensions and export controls; hedged risk due to uncertainty and potential adverse effects.\",\"is_boilerplate\":false,\"time_reference\":\"in turn, restrict future sales\"},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible impacts of new tariffs on selling costs and demand; hedged risk due to uncertainty and potential negative outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Reports a factual announcement of an investigation initiation by a government agency.\",\"is_boilerplate\":false,\"time_reference\":\"On April 14, 2025\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Describes the scope of the investigation; factual statement about the investigation's coverage.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse impacts from investigation results; hedged risk due to uncertainty about outcomes.\",\"is_boilerplate\":false,\"time_reference\":\"currently\"},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible negative consequences including reputational harm and competitive impacts; hedged risk due to uncertainty.\",\"is_boilerplate\":false,\"time_reference\":\"long-term\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Reports a factual announcement of new trade investigations initiation.\",\"is_boilerplate\":false,\"time_reference\":\"On February 20, 2026\"},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s13\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse impacts from potential investigations; hedged risk due to uncertainty about scope and outcomes.\",\"is_boilerplate\":false,\"time_reference\":\"currently\"},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse consequences of mitigation actions; hedged risk because it states potential negative outcomes without certainty.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800872,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 909,
+      "prompt_tokens": 2449,
+      "total_tokens": 3358,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ff38f1b760c54221822c9ca2453fa366",
+  "latency_ms": 9551
+}

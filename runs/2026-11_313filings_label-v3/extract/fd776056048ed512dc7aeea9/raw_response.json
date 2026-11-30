@@ -1,0 +1,50 @@
+{
+  "request_hash": "fd776056048ed512dc7aeea91ff6221f65eb8e0661fc537ef9d959f02fdf72eb",
+  "raw_response": {
+    "id": "chatcmpl-EoyF2bihjVyvjzvgONR12bcshaTAU",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Corporate\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Corporate, which consists of income and expenses associated with administrative functions and projects and the results of certain investments.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"reportable segments\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"reportable segments\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"operating segments\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"operating segments\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816676,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 711,
+      "prompt_tokens": 1674,
+      "total_tokens": 2385,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b77e2c97b3b7465788433101841ab979",
+  "latency_ms": 7274
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "51179bccdc8742f23fdfe62181eab734504ef444228c59ae6d7ac1e95769ee54",
+  "raw_response": {
+    "id": "chatcmpl-EotZnUB9i1XNOpYzJiIghkYaAnBv4",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"References other sections for additional details; primarily a stated fact about information availability.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\",\"macro\"],\"annotation_note\":\"Describes current market conditions affecting company and customers.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"Describes current supply-demand imbalance and its effects.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Notes recent signs of stabilization but ongoing dynamic environment.\",\"is_boilerplate\":false,\"time_reference\":\"recently\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\",\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes actions taken to adapt to market conditions.\",\"is_boilerplate\":false,\"time_reference\":\"since the beginning of 2023\"},{\"id\":\"s6\",\"label\":\"forward_looking\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Combines past charges with expectation of continued negative near-term impact.\",\"is_boilerplate\":false,\"time_reference\":\"near-term\"},{\"id\":\"s7\",\"label\":\"forward_looking\",\"context_ids\":[\"s2\",\"s3\",\"s5\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"Expresses belief about long-term growth and positioning to capitalize on future market improvements.\",\"is_boilerplate\":false,\"time_reference\":\"long-term\"},{\"id\":\"s8\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Indicates potential future responsive actions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Introduces financial data tables.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"not_a_claim\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Clarifies rounding in tables; not a substantive claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Introduces segment information table.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Introduces disaggregated revenue table.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\",\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explains revenue decrease due to supply-demand imbalance and macroeconomic pressures.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended September 29, 2023\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Details Flash revenue decrease and causes.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended September 29, 2023\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Details HDD revenue decrease and cause related to customer shipments.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended September 29, 2023\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798743,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 801,
+      "prompt_tokens": 2363,
+      "total_tokens": 3164,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_92522bb477a845e2b3e122f72182f85d",
+  "latency_ms": 8877
+}

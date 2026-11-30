@@ -1,0 +1,50 @@
+{
+  "request_hash": "732a57f0be107c90aa43471c44312cb667a456939afa52833323c086b3115d16",
+  "raw_response": {
+    "id": "chatcmpl-EoxBtoBDK2Cp4VFtYFNnKAFO5r8xz",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"major customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"major customers\"},{\"mention_text\":\"suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"suppliers\"},{\"mention_text\":\"distributors\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"distributors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"new development programs\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"new development programs\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"strategic acquisition targets\",\"entity_type\":\"unknown\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"generic\",\"evidence_quote\":\"strategic acquisition targets\"}],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[\"financial_condition\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"acquisitions\",\"entity_type\":\"unknown\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"generic\",\"evidence_quote\":\"acquisitions\"}],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[\"operations\",\"financial_condition\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"divestitures\",\"entity_type\":\"unknown\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"generic\",\"evidence_quote\":\"divestitures\"}],\"metrics\":[],\"event_type\":\"divestiture\",\"affected_object\":[\"revenue\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"business realignment activities\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"business realignment activities\"}],\"metrics\":[],\"event_type\":\"restructuring\",\"affected_object\":[\"costs\"]},{\"id\":\"s8\",\"entity_mentions\":[{\"mention_text\":\"share repurchases\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"share repurchases\"}],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"cash_flow\",\"stock_price\"]},{\"id\":\"s9\",\"entity_mentions\":[{\"mention_text\":\"raw materials\",\"entity_type\":\"unknown\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"raw materials\"},{\"mention_text\":\"component products\",\"entity_type\":\"product\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"component products\"},{\"mention_text\":\"commodities\",\"entity_type\":\"product\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"commodities\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"costs\"]},{\"id\":\"s10\",\"entity_mentions\":[{\"mention_text\":\"insurance\",\"entity_type\":\"unknown\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"insurance\"},{\"mention_text\":\"employee retirement and health care benefits\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"employee retirement and health care benefits\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"workforce\"]},{\"id\":\"s11\",\"entity_mentions\":[{\"mention_text\":\"environmental protection\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"environmental protection\"},{\"mention_text\":\"government\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"government actions\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"legal_or_regulatory\",\"costs\",\"supply_chain\"]},{\"id\":\"s12\",\"entity_mentions\":[{\"mention_text\":\"international conflicts\",\"entity_type\":\"geography\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"international conflicts\"}],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"reputation\",\"technology\"]},{\"id\":\"s13\",\"entity_mentions\":[{\"mention_text\":\"outstanding legal proceedings\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"outstanding legal proceedings\"},{\"mention_text\":\"appeals\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"appeals\"}],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\",\"reputation\"]},{\"id\":\"s14\",\"entity_mentions\":[{\"mention_text\":\"U.S. trade policies\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. trade policies\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"demand\",\"revenue\"]},{\"id\":\"s15\",\"entity_mentions\":[{\"mention_text\":\"air travel\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"air travel trends\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812637,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1574,
+      "prompt_tokens": 2291,
+      "total_tokens": 3865,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_01e758d434d94b3b8d5182960d9dab67",
+  "latency_ms": 26080
+}

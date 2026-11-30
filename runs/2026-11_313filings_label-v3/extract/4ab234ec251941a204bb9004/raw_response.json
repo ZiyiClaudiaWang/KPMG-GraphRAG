@@ -1,0 +1,50 @@
+{
+  "request_hash": "4ab234ec251941a204bb9004da26c499dd3301e975ff125645899068a9a0babd",
+  "raw_response": {
+    "id": "chatcmpl-EoxCfiBhqcSgUEvtj55McQxPd25Pa",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"credit rating agencies\",\n          \"entity_type\": \"organization\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"the credit rating agencies engaged by the Company\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"suppliers\",\n          \"entity_type\": \"organization\",\n          \"role\": \"supplier\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"our suppliers\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"liquidity\",\n        \"cash_flow\",\n        \"supply_chain\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"supply chain financing (\\\"SCF\\\") programs\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"supply chain financing (\\\"SCF\\\") programs\"\n        },\n        {\n          \"mention_text\": \"financial intermediaries\",\n          \"entity_type\": \"organization\",\n          \"role\": \"partner\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"financial intermediaries\"\n        },\n        {\n          \"mention_text\": \"suppliers\",\n          \"entity_type\": \"organization\",\n          \"role\": \"supplier\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"certain suppliers\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"supply_disruption\",\n      \"affected_object\": [\n        \"liquidity\",\n        \"cash_flow\",\n        \"supply_chain\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812685,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1074,
+      "prompt_tokens": 1695,
+      "total_tokens": 2769,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_20991dfac71d4cddb793e100be68052c",
+  "latency_ms": 10498
+}

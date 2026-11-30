@@ -1,0 +1,50 @@
+{
+  "request_hash": "a9adb7afe2b5053ac7b6b457ca2ba81b01afbc00e892e51f79fa7eedc21a8b47",
+  "raw_response": {
+    "id": "chatcmpl-EouBehKYQMD9Mg3rSB52jNgxd8lNm",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence lists risk factors that could cause actual results to differ materially from forward-looking statements, indicating possible adverse outcomes.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence lists multiple possible adverse events and outcomes that could affect the company, all stated as risks without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Lists possible adverse effects from governmental actions and regulations, stated as risks.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"industry\",\"macro\"],\"annotation_note\":\"Lists possible adverse effects from industry and macroeconomic conditions, stated as risks.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse outcome related to growth strategies.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Lists possible adverse outcomes related to common stock and market price volatility.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that other unidentified factors may adversely affect the company in the future, a possible risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Warns against undue reliance on forward-looking statements, implying uncertainty and risk about future views.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States no obligation to update forward-looking statements, implying risk that statements may become outdated or inaccurate.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801090,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_4ed30fd522",
+    "usage": {
+      "completion_tokens": 544,
+      "prompt_tokens": 2674,
+      "total_tokens": 3218,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_3bd0f7eab00a4407b9fde92514d2b4d7",
+  "latency_ms": 6003
+}

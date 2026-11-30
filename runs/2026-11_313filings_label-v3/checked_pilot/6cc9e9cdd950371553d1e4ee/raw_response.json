@@ -1,0 +1,50 @@
+{
+  "request_hash": "6cc9e9cdd950371553d1e4eeeb4ef3cf4c35b633f2f2c9c6cc9f443f961eb47b",
+  "raw_response": {
+    "id": "chatcmpl-EovjnYSHl2LLQkICnumkhqKFwYHuC",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions possible future investments but primarily states current actions taken.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current complexity and challenges due to AI's demands.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses uncertainty about achieving expected results, a possible adverse outcome.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists possible adverse legal and regulatory events that could harm the company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States current exposures to various claims and proceedings without asserting outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports existing lawsuits filed against the company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible negative consequences if lawsuits are unsuccessful; cites s7 for context.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports a specific lawsuit filed against the company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports court rulings and judgments with specific dates; cites s9 for context.\",\"is_boilerplate\":false,\"time_reference\":\"In August 2024, ... December 2025\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports company's appeal and actions regarding the judgment; cites s10 for context.\",\"is_boilerplate\":false,\"time_reference\":\"In January 2026\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"named_organization\",\"government\"],\"annotation_note\":\"Reports DOJ and state Attorneys General appeal; cites s10 for context.\",\"is_boilerplate\":false,\"time_reference\":\"In February 2026\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"named_organization\",\"government\"],\"annotation_note\":\"Reports a lawsuit filed by state Attorneys General with date and location.\",\"is_boilerplate\":false,\"time_reference\":\"In December 2020\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"named_organization\",\"government\"],\"annotation_note\":\"Reports a lawsuit filed by DOJ and state Attorneys General with date and location.\",\"is_boilerplate\":false,\"time_reference\":\"In January 2023\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"company\"],\"annotation_note\":\"Reports a court ruling with mixed decisions and dates.\",\"is_boilerplate\":false,\"time_reference\":\"In April 2025\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795807051,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 784,
+      "prompt_tokens": 2414,
+      "total_tokens": 3198,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_505b1bf3f9a54250bd2a99542249a3d6",
+  "latency_ms": 9288
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "9c95939a6a5ed519e01562ee05a9215635f91748385a1f96ceaf9de53fd15f1b",
+  "raw_response": {
+    "id": "chatcmpl-EozTKk4qioAZxC8SyVMOFIemp32XA",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"a private company\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"a private company\"},{\"mention_text\":\"equity derivative\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"accounted for as an equity derivative\"}],\"metrics\":[{\"metric_text\":\"future capital funding commitments\",\"value_text\":\"$20.0 billion\",\"value\":20000000000,\"unit\":\"USD\",\"period_text\":\"As of June 30, 2026\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821406,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 609,
+      "prompt_tokens": 1647,
+      "total_tokens": 2256,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ad2dd3c569904d179e9d32326f6ed819",
+  "latency_ms": 6657
+}

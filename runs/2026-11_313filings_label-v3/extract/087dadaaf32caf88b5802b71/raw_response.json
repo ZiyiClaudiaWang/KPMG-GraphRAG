@@ -1,0 +1,50 @@
+{
+  "request_hash": "087dadaaf32caf88b5802b71fd898f908aa3509ecd8f024799aed59f63ee911f",
+  "raw_response": {
+    "id": "chatcmpl-EozGGSWFksHjRJqNJmUrXqDGfAk3s",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Western Digital Technologies, Inc.\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Western Digital Technologies, Inc.\"\n        },\n        {\n          \"mention_text\": \"Guarantor\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"“Guarantor”\"\n        },\n        {\n          \"mention_text\": \"Obligor Group\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the “Obligor Group”\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"liquidity\",\n        \"cash_flow\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"our subsidiaries\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"our subsidiaries\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Obligor Group\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the Obligor Group’s\"\n        },\n        {\n          \"mention_text\": \"non-guarantor subsidiaries\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"non-guarantor subsidiaries\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820596,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1229,
+      "prompt_tokens": 1885,
+      "total_tokens": 3114,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5adb305f699e42efb71514fec20c9dfe",
+  "latency_ms": 19286
+}

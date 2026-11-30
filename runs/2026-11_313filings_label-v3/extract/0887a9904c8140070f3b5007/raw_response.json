@@ -1,0 +1,50 @@
+{
+  "request_hash": "0887a9904c8140070f3b5007aea09f066ce9eca7f15cc2e7fd50735acb3297d8",
+  "raw_response": {
+    "id": "chatcmpl-Eoy7xvOkDSd2i3t4VOcvMdK4oLs4L",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Management\",\"entity_type\":\"person\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Management believes\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"stock_price\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Fikes acquisition\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"Fikes acquisition\"}],\"metrics\":[{\"metric_text\":\"Cash provided by financing\",\"value_text\":\"$1,157,278\",\"value\":1157278,\"unit\":\"USD\",\"period_text\":\"from the comparable period of the prior year\",\"direction\":\"increase\"},{\"metric_text\":\"proceeds from long-term debt\",\"value_text\":\"$1,100,000\",\"value\":1100000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"cash_flow\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816237,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 921,
+      "prompt_tokens": 1720,
+      "total_tokens": 2641,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f39671b699c544ab95fec0ccc67efba5",
+  "latency_ms": 10620
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "97b94237fc1998928cf22cf6ec5d359000e946653da31ac27ffe561bdd7b76c8",
+  "raw_response": {
+    "id": "chatcmpl-EoybfLe45Th2HivTx2S7ZPv8HeGjp",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Sales\",\"value_text\":\"15%\",\"value\":15,\"unit\":\"percent\",\"period_text\":\"Q3 2022\",\"direction\":\"increase\"},{\"metric_text\":\"Sales\",\"value_text\":\"10%\",\"value\":10,\"unit\":\"percent\",\"period_text\":\"the nine months ended September 30, 2022\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"net sales\",\"value_text\":\"$(5.0) billion\",\"value\":-5000000000,\"unit\":\"USD\",\"period_text\":\"Q3 2022\",\"direction\":\"decrease\"},{\"metric_text\":\"net sales\",\"value_text\":\"$(10.5) billion\",\"value\":-10500000000,\"unit\":\"USD\",\"period_text\":\"the nine months ended September 30, 2022\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818079,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 613,
+      "prompt_tokens": 1626,
+      "total_tokens": 2239,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b705e8d30b0d4599afbac1dc66e3c276",
+  "latency_ms": 7249
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "4e763373f20496b748ae6bd80186ed5863c30f784dcea7c1481b70b1bf7b0254",
+  "raw_response": {
+    "id": "chatcmpl-Eou2SphzLO7OrRoJi3S6Q73hz4ZOj",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence lists a possible adverse event related to government incentives compliance, not asserting it will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence describes possible risks related to availability and quality of materials and dependency on third parties, without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"macro\"],\"annotation_note\":\"The sentence states a possible adverse economic downturn, not asserting it will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence describes possible disruptions to manufacturing from various causes, without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c5\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"The sentence states dependency on key customers as a possible risk, not asserting it will cause harm.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800520,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 297,
+      "prompt_tokens": 1475,
+      "total_tokens": 1772,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f6ec39008b8f4648bb8e6951d71aa3f3",
+  "latency_ms": 3537
+}

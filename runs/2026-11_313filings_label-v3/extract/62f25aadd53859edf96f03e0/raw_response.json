@@ -1,0 +1,50 @@
+{
+  "request_hash": "62f25aadd53859edf96f03e0bd7e189ee064e58eefcc2deb39ed48cd9d2665fc",
+  "raw_response": {
+    "id": "chatcmpl-EoxwnQvNjty7xRFoHVwdBqsyShAT7",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"consolidated gross margin percentage\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"Our consolidated gross margin percentage improved to 10% for the first six months of 2024 from negative 4% for the first six months of 2023\"},{\"mention_text\":\"NRV write-downs\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"cost reductions resulting from the effects of NRV write-downs as presented in the table below\"},{\"mention_text\":\"DRAM\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"declines in average selling prices for both DRAM and NAND\"},{\"mention_text\":\"NAND\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"declines in average selling prices for both DRAM and NAND\"}],\"metrics\":[{\"metric_text\":\"consolidated gross margin percentage\",\"value_text\":\"10%\",\"value\":10,\"unit\":\"percent\",\"period_text\":\"for the first six months of 2024\",\"direction\":\"increase\"},{\"metric_text\":\"consolidated gross margin percentage\",\"value_text\":\"negative 4%\",\"value\":-4,\"unit\":\"percent\",\"period_text\":\"for the first six months of 2023\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Inventory NRV write-downs\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Inventory NRV write-downs: Our consolidated gross margin was impacted by charges in the second and third quarters of 2023 to write inventories down to their estimated NRV as a result of declines in average selling prices for both DRAM and NAND.\"},{\"mention_text\":\"consolidated gross margin\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"Our consolidated gross margin was impacted by charges in the second and third quarters of 2023\"},{\"mention_text\":\"DRAM\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"declines in average selling prices for both DRAM and NAND\"},{\"mention_text\":\"NAND\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"declines in average selling prices for both DRAM and NAND\"}],\"metrics\":[],\"event_type\":\"impairment\",\"affected_object\":[\"margin\",\"costs\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"inventory NRV write-downs\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"The impact of inventory NRV write-downs for each period reflects (1) inventory write-downs in that period, offset by (2) lower costs in that period on the sale of inventory written down in prior periods.\"}],\"metrics\":[],\"event_type\":\"impairment\",\"affected_object\":[\"costs\",\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815545,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1375,
+      "prompt_tokens": 1952,
+      "total_tokens": 3327,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2242d805b7214a16ab544c3bd11131fc",
+  "latency_ms": 14869
+}

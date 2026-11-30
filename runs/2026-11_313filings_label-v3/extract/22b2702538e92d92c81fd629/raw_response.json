@@ -1,0 +1,50 @@
+{
+  "request_hash": "22b2702538e92d92c81fd629f393cbe5bf86f135c37a4a1e402e87dce5b2c698",
+  "raw_response": {
+    "id": "chatcmpl-EoxtmnxhrgG4AxjyPs552KORbk7CI",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"securities and other analysts\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"securities and other analysts\"},{\"mention_text\":\"our competitors\",\"entity_type\":\"organization\",\"role\":\"competitor\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our competitors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"stock_price\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"stock_price\",\"financial_condition\",\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"stock_price\",\"financial_condition\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"securities class action litigation matters\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"securities class action litigation matters\"}],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\",\"costs\",\"operations\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815358,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1028,
+      "prompt_tokens": 1911,
+      "total_tokens": 2939,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 768,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_65a19c8455e74a7a9ceb16153c4e6677",
+  "latency_ms": 13795
+}

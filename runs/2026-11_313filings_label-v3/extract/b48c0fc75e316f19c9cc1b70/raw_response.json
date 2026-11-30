@@ -1,0 +1,50 @@
+{
+  "request_hash": "b48c0fc75e316f19c9cc1b709ec74f35a6b9c6ae629fc0af9c8b77b8f7dc71ae",
+  "raw_response": {
+    "id": "chatcmpl-EowrHkI8So0Gjzgy2S4uqvV5sSV6V",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"COVID-19\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"the impact of the global outbreak of COVID-19\"},{\"mention_text\":\"governmental and other actions\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"governmental and other actions taken in response\"}],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"supply_chain\",\"operations\",\"demand\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"major customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"major customers\"},{\"mention_text\":\"suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"suppliers\"},{\"mention_text\":\"distributors\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"distributors\"}],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"revenue\",\"supply_chain\",\"demand\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"contract terms\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"disputes regarding contract terms\"},{\"mention_text\":\"new development programs\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"new development programs\"}],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"revenue\",\"legal_or_regulatory\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Lord\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"integration of Lord\"},{\"mention_text\":\"Exotic\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"integration of Lord and Exotic\"},{\"mention_text\":\"Meggitt\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"proposed acquisition of Meggitt\"}],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[\"operations\",\"financial_condition\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"divestiture\",\"entity_type\":\"unknown\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"generic\",\"evidence_quote\":\"divest businesses planned for divestiture\"}],\"metrics\":[],\"event_type\":\"divestiture\",\"affected_object\":[\"revenue\",\"financial_condition\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"business realignment activities\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"business realignment activities\"}],\"metrics\":[],\"event_type\":\"restructuring\",\"affected_object\":[\"costs\",\"operations\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"capital allocation initiatives\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"capital allocation initiatives\"},{\"mention_text\":\"share repurchases\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"share repurchases\"}],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\"]},{\"id\":\"s8\",\"entity_mentions\":[{\"mention_text\":\"raw materials\",\"entity_type\":\"product\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"raw materials\"},{\"mention_text\":\"component products\",\"entity_type\":\"product\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"component products\"},{\"mention_text\":\"commodities\",\"entity_type\":\"product\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"commodities\"}],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"costs\",\"supply_chain\"]},{\"id\":\"s9\",\"entity_mentions\":[{\"mention_text\":\"insurance\",\"entity_type\":\"product\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"costs related to insurance\"},{\"mention_text\":\"employee retirement and health care benefits\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"employee retirement and health care benefits\"}],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"costs\",\"workforce\"]},{\"id\":\"s10\",\"entity_mentions\":[{\"mention_text\":\"legal and regulatory developments and changes\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"legal and regulatory developments and changes\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"legal_or_regulatory\",\"reputation\"]},{\"id\":\"s11\",\"entity_mentions\":[{\"mention_text\":\"tax rates\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"changes in tax rates\"},{\"mention_text\":\"income tax liabilities\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"exposure to additional income tax liabilities\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"financial_condition\",\"costs\"]},{\"id\":\"s12\",\"entity_mentions\":[{\"mention_text\":\"intellectual property\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"intellectual property and know-how\"}],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"technology\",\"financial_condition\"]},{\"id\":\"s13\",\"entity_mentions\":[{\"mention_text\":\"leverage\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"leverage\"},{\"mention_text\":\"future debt service obligations\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"future debt service obligations\"}],\"metrics\":[],\"event_type\":\"financing\",\"affected_object\":[\"liquidity\",\"financial_condition\"]},{\"id\":\"s14\",\"entity_mentions\":[{\"mention_text\":\"impairment of goodwill\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"potential impairment of goodwill\"}],\"metrics\":[],\"event_type\":\"impairment\",\"affected_object\":[\"financial_condition\",\"margin\"]},{\"id\":\"s15\",\"entity_mentions\":[{\"mention_text\":\"environmental laws and regulations\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"environmental laws and regulations\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"costs\",\"legal_or_regulatory\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795811359,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1766,
+      "prompt_tokens": 2360,
+      "total_tokens": 4126,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_46ebf8bee63b446588283bf4f5717f1e",
+  "latency_ms": 17593
+}

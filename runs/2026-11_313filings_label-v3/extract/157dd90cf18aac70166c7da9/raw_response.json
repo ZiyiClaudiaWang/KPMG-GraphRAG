@@ -1,0 +1,50 @@
+{
+  "request_hash": "157dd90cf18aac70166c7da953a4e7ffeeb3f9b81b3632b1815b51e44fa0cec9",
+  "raw_response": {
+    "id": "chatcmpl-EozPZisYguNgKp6TLzcmesCGz13j7",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"the IRS\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the IRS\"},{\"mention_text\":\"the regulations in effect prior to 2022 related to U.S. federal foreign tax credits\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"the regulations in effect prior to 2022 related to U.S. federal foreign tax credits\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"legal_or_regulatory\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"effective tax rate\",\"value_text\":\"13.9%\",\"value\":13.9,\"unit\":\"percent\",\"period_text\":\"for the year ended December 31, 2023\",\"direction\":\"none\"}],\"event_type\":\"other\",\"affected_object\":[\"financial_condition\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Repurchases of Class A and Class C shares\",\"value_text\":\"$62.2 billion\",\"value\":62200000000,\"unit\":\"USD\",\"period_text\":\"for the year ended December 31, 2023\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"cash_flow\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821173,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 887,
+      "prompt_tokens": 1821,
+      "total_tokens": 2708,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4d296ab34edc4c9a8bcf8d5e5b8cbe83",
+  "latency_ms": 8469
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "ce5054ecc1b6891bc376d9efe84a71fa2a65539b7bbabaf4f5260560c1574c9b",
+  "raw_response": {
+    "id": "chatcmpl-EotgwMWCCGOOvMS02hvGb5sNZ3NI9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses a possible adverse outcome that the company's investments may not have the desired impact, indicating risk rather than a fact or plan.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a dependency and implies risk if the company fails to adapt, indicating a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explicitly states a possible adverse impact if objectives are not met, a hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states that brand value depends on maintaining positive perception, implying risk if not maintained.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"States possible serious damage from negative claims or publicity, explicitly hedging risk regardless of claim accuracy.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"States a current fact about supplier compliance requirements and lack of control over their practices.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799186,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 375,
+      "prompt_tokens": 1599,
+      "total_tokens": 1974,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2af46d4fe0824c7092d926c27814c01a",
+  "latency_ms": 3921
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "8a78209a28c3d4ce6bacb96d6023ad78fb24f85d0c7a1e1ff722e0fca8e7faf1",
+  "raw_response": {
+    "id": "chatcmpl-EoyxmSKcT3rf0ctzm5FqudGeqh7v5",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Swiss Cantonal\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"Swiss Cantonal\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"IRS Appellate\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"IRS Appellate\"},{\"mention_text\":\"U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819450,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 639,
+      "prompt_tokens": 1779,
+      "total_tokens": 2418,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_96f3086a72584fa199f0019929c9c3f8",
+  "latency_ms": 7824
+}

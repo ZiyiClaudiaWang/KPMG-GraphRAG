@@ -1,0 +1,50 @@
+{
+  "request_hash": "7145678714078379f69dc151a295ef95b05378b27adf29f3c13e6ea94470048c",
+  "raw_response": {
+    "id": "chatcmpl-EotzG4YuHfuYaimyxLQ1JKwCUOyQ8",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\",\"suppliers\",\"customers\"],\"annotation_note\":\"Mentions possible adverse events (natural occurrences, climate changes) that could increase costs or disrupt operations, without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"States possible physical risks from climate change including extreme weather events that could cause supply delays or disruptions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Mentions possible adverse events (political or public health crises) that may affect production capabilities, without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Acknowledges past occurrences of such events and possibility of future occurrences.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse financial impacts (increased insurance premiums, inability to recover losses) as a result of disruptions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse outcomes from production disruption, including yield impact and customer loss.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse financial and business impacts resulting from production disruptions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\",\"suppliers\",\"partners\"],\"annotation_note\":\"Mentions possible losses from breaches of security systems without asserting they have occurred.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible unauthorized access and adverse consequences without asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"competitors\"],\"annotation_note\":\"Mentions risk exacerbation due to competitors attempting to hire employees, implying possible adverse impact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions possible cyberattacks that may obtain unauthorized access, without asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"suppliers\",\"partners\"],\"annotation_note\":\"Mentions past and possible future cyberattacks on suppliers and partners that could impact operations.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800322,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 837,
+      "prompt_tokens": 2256,
+      "total_tokens": 3093,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b2b4f3f172c045adba0e7f9140508d53",
+  "latency_ms": 8512
+}

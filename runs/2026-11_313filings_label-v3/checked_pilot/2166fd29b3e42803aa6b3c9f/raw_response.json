@@ -1,0 +1,50 @@
+{
+  "request_hash": "2166fd29b3e42803aa6b3c9f5cabff602a2a119197208fd22b8a9b2fe94b41c4",
+  "raw_response": {
+    "id": "chatcmpl-Eou0o4nxT51ugNM53GNqq1tqiLPob",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Contains a stated fact about a regulatory decision and an expectation about future impact; primary label is stated_fact because the main assertion is the regulatory decision and its current effect.\",\"is_boilerplate\":false,\"time_reference\":\"Following the May 21, 2023 conclusion\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible impact on revenue is a risk, not asserted as fact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes expected future impacts and mitigation efforts, with hedged risk elements about possible lower prices or margins.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible future adverse impacts without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse effects on operations are hedged risks.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States past production output and possible impact of loss of output; the loss is a hedged risk but the sentence primarily states a fact about production and potential impact.\",\"is_boilerplate\":false,\"time_reference\":\"in 2022\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\",\"industry\"],\"annotation_note\":\"Possible adverse effects on customers and industry supply chain are hedged risks.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"company\"],\"annotation_note\":\"States past and possible future government actions; the future possibility is hedged risk but primary label is stated_fact as it reports past and current conditions.\",\"is_boilerplate\":false,\"time_reference\":\"in the past\"},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\",\"competitors\",\"customers\"],\"annotation_note\":\"Possible future restrictions affecting sales and market share are hedged risks.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800418,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_2430eaf3a3",
+    "usage": {
+      "completion_tokens": 550,
+      "prompt_tokens": 1837,
+      "total_tokens": 2387,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_63e6fb8cb4054e2f91b1018becac8da7",
+  "latency_ms": 7105
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "9718e745e2dcb992a9b66f6cd87e944b7c3984b3ef08020005a6ce7d084522d3",
+  "raw_response": {
+    "id": "chatcmpl-Eou7TMWpGpTxgw3CEw4ieenPPoQ2O",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"competitors\"],\"annotation_note\":\"Mentions possible future increase in capital expenditures by competitors, indicating a possible adverse event.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\",\"competitors\"],\"annotation_note\":\"Describes plans by the company and competitors to increase supply in response to demand.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse outcome if demand does not increase or remain stable.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes a possible adverse effect of rapid technological change on product life cycles and prices.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"competitors\"],\"annotation_note\":\"States a possible adverse outcome if competitors succeed in technology development.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800831,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 346,
+      "prompt_tokens": 1729,
+      "total_tokens": 2075,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4e4d02bfa7bb48f883d76ce89ccbb1e3",
+  "latency_ms": 4231
+}

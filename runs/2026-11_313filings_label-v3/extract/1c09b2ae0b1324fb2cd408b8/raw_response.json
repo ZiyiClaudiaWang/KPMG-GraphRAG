@@ -1,0 +1,50 @@
+{
+  "request_hash": "1c09b2ae0b1324fb2cd408b8de8e735f057f173c256ee3465135e5375862e3db",
+  "raw_response": {
+    "id": "chatcmpl-Eoys26NVC8fGJZvPDqJFVBKZyLWOa",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Gross margin percentage\",\"value_text\":\"decreased slightly\",\"value\":null,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"each of our segments\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"each of our segments\"}],\"metrics\":[{\"metric_text\":\"gross margin percentage\",\"value_text\":\"2 points\",\"value\":2,\"unit\":\"percentage_points\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Microsoft Cloud\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Microsoft Cloud\"}],\"metrics\":[{\"metric_text\":\"Microsoft Cloud gross margin percentage\",\"value_text\":\"70%\",\"value\":70,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"change in accounting estimate\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"change in accounting estimate\"},{\"mention_text\":\"Microsoft Cloud\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Microsoft Cloud\"},{\"mention_text\":\"Azure\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Azure\"}],\"metrics\":[{\"metric_text\":\"Microsoft Cloud gross margin percentage\",\"value_text\":\"3 points\",\"value\":3,\"unit\":\"percentage_points\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"cloud engineering\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"cloud engineering\"},{\"mention_text\":\"LinkedIn\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"LinkedIn\"},{\"mention_text\":\"Gaming\",\"entity_type\":\"segment\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Gaming\"}],\"metrics\":[{\"metric_text\":\"Operating expenses\",\"value_text\":\"$4.5 billion\",\"value\":4500000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"Operating expenses\",\"value_text\":\"14%\",\"value\":14,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"cash_flow\",\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819094,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1524,
+      "prompt_tokens": 1858,
+      "total_tokens": 3382,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 960,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_41b1b2bf2c1f46309cf6b304fb6b7612",
+  "latency_ms": 19305
+}

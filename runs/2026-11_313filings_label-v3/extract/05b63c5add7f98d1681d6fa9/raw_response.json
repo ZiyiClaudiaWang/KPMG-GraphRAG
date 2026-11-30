@@ -1,0 +1,50 @@
+{
+  "request_hash": "05b63c5add7f98d1681d6fa922f3d846a3aef0d9bb6e50290146cf3018b3e62c",
+  "raw_response": {
+    "id": "chatcmpl-Eoxpr7HQa4j93PaDY8qfUFUq4xCk5",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"U.S. Bureau of Industry and Security (“BIS”)\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. Bureau of Industry and Security (“BIS”) has recently enacted increasingly broad trade restrictions\"},{\"mention_text\":\"Huawei\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"named\",\"evidence_quote\":\"Huawei (which represented approximately 10% of our revenue in the fourth quarter of 2020 and 12% in 2019)\"}],\"metrics\":[{\"metric_text\":\"approximately 10% of our revenue in the fourth quarter of 2020\",\"value_text\":\"approximately 10%\",\"value\":10,\"unit\":\"percent\",\"period_text\":\"the fourth quarter of 2020\",\"direction\":\"none\"},{\"metric_text\":\"12% in 2019\",\"value_text\":\"12%\",\"value\":12,\"unit\":\"percent\",\"period_text\":\"in 2019\",\"direction\":\"none\"}],\"event_type\":\"regulatory_action\",\"affected_object\":[\"revenue\",\"supply_chain\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"the BIS\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the BIS will grant us or others licenses to ship products to Huawei\"},{\"mention_text\":\"other U.S. or foreign government entities\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the BIS or other U.S. or foreign government entities will enact similar restrictions\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"supply_chain\",\"revenue\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"The United States\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"The United States has also imposed other restrictions on the export of U.S. regulated products and technology\"},{\"mention_text\":\"U.S. regulated products and technology\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"the export of U.S. regulated products and technology\"},{\"mention_text\":\"Chinese technology companies\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"to certain Chinese technology companies, including certain of our customers\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"supply_chain\",\"revenue\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"such companies\",\"entity_type\":\"organization\",\"role\":\"competitor\",\"reference_kind\":\"generic\",\"evidence_quote\":\"lead such companies to develop or adopt technologies that compete with our products\"}],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"revenue\",\"reputation\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815115,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1889,
+      "prompt_tokens": 1996,
+      "total_tokens": 3885,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1280,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c681b0761d814b839d84150224033bdb",
+  "latency_ms": 22982
+}

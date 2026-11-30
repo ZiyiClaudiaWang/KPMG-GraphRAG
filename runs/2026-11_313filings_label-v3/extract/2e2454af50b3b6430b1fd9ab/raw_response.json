@@ -1,0 +1,50 @@
+{
+  "request_hash": "2e2454af50b3b6430b1fd9ab58a982d82021a8e94c615c34b8373046caf80aeb",
+  "raw_response": {
+    "id": "chatcmpl-EoyUVR5Z8a15LuCy7ytgluIjFHAWI",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"contract manufacturers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"contract manufacturers\"}],\"metrics\":[{\"metric_text\":\"Accounts payable\",\"value_text\":\"$123 million\",\"value\":123000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"supply_chain\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Accrued expenses\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Accrued expenses\"},{\"mention_text\":\"employee compensation accruals\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"employee compensation accruals\"},{\"mention_text\":\"incentive compensation and commissions plans\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"incentive compensation and commissions plans\"}],\"metrics\":[{\"metric_text\":\"Accrued expenses\",\"value_text\":\"$113 million\",\"value\":113000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"workforce\",\"costs\",\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"cash from operating activities\",\"value_text\":\"$1.1 billion\",\"value\":1100000000,\"unit\":\"USD\",\"period_text\":\"During fiscal 2023\",\"direction\":\"none\"},{\"metric_text\":\"net income\",\"value_text\":\"$1.3 billion\",\"value\":1300000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"non-cash deferred tax benefits\",\"value_text\":\"$606 million\",\"value\":606000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"},{\"metric_text\":\"non-cash depreciation and amortization expense\",\"value_text\":\"$248 million\",\"value\":248000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"non-cash stock-based compensation expense\",\"value_text\":\"$312 million\",\"value\":312000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817635,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1068,
+      "prompt_tokens": 1824,
+      "total_tokens": 2892,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_8071869b8a044a31b40e4901282a7288",
+  "latency_ms": 12980
+}

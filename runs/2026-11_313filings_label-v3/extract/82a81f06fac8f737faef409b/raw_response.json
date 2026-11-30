@@ -1,0 +1,50 @@
+{
+  "request_hash": "82a81f06fac8f737faef409b316e62ca60a9b7f5077c012f4587f00a05047641",
+  "raw_response": {
+    "id": "chatcmpl-EoyfWnYub2MCkPEFyILt9pwPwMqPk",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Sales\",\"value_text\":\"13%\",\"value\":13,\"unit\":\"percent\",\"period_text\":\"Q3 2025\",\"direction\":\"increase\"},{\"metric_text\":\"Sales\",\"value_text\":\"12%\",\"value\":12,\"unit\":\"percent\",\"period_text\":\"the nine months ended September 30, 2025\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"foreign exchange rates\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"foreign exchange rates\"}],\"metrics\":[{\"metric_text\":\"net sales\",\"value_text\":\"$1.5 billion\",\"value\":1500000000,\"unit\":\"USD\",\"period_text\":\"Q3 2025\",\"direction\":\"increase\"},{\"metric_text\":\"net sales\",\"value_text\":\"$1.6 billion\",\"value\":1600000000,\"unit\":\"USD\",\"period_text\":\"the nine months ended September 30, 2025\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818318,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 765,
+      "prompt_tokens": 1624,
+      "total_tokens": 2389,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c500008377fd48be9e3363bc43599062",
+  "latency_ms": 9288
+}

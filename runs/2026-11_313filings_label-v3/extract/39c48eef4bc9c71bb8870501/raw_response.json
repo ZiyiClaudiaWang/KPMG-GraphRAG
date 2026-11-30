@@ -1,0 +1,50 @@
+{
+  "request_hash": "39c48eef4bc9c71bb8870501b1004712b2d61849edde3fb0a5dc970441adf499",
+  "raw_response": {
+    "id": "chatcmpl-EozBKtwPHPWXiFwUl0UbKmaU4ndmp",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"April 2023\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"In April 2023\"},{\"mention_text\":\"Senior Notes issued in fiscal 2024\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Senior Notes issued in fiscal 2024\"},{\"mention_text\":\"Senior Notes issued in fiscal 2023\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Senior Notes issued in fiscal 2023\"},{\"mention_text\":\"Senior Notes\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"the “Senior Notes”\"}],\"metrics\":[{\"metric_text\":\"aggregate principal amount\",\"value_text\":\"$1,000.0 aggregate principal amount\",\"value\":1000.0,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"proceeds\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"proceeds from the Senior Notes issued in fiscal 2024\"},{\"mention_text\":\"Senior Notes issued in fiscal 2024\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Senior Notes issued in fiscal 2024\"},{\"mention_text\":\"$350.0 Term Loan\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"the $350.0 Term Loan\"}],\"metrics\":[{\"metric_text\":\"$350.0 Term Loan\",\"value_text\":\"$350.0\",\"value\":350.0,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":\"financing\",\"affected_object\":[\"liquidity\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"tender offer\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"we commenced a tender offer\"},{\"mention_text\":\"our outstanding 3.300% Senior Notes due March 2024\",\"entity_type\":\"product\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"our outstanding 3.300% Senior Notes due March 2024\"}],\"metrics\":[{\"metric_text\":\"aggregate principal amount\",\"value_text\":\"$500.0 aggregate principal amount\",\"value\":500.0,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"3.300%\",\"value_text\":\"3.300%\",\"value\":3.3,\"unit\":\"percent\",\"period_text\":\"due March 2024\",\"direction\":\"none\"}],\"event_type\":\"financing\",\"affected_object\":[\"liquidity\",\"cash_flow\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820290,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1124,
+      "prompt_tokens": 1775,
+      "total_tokens": 2899,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f3675d8614d6409582c2016b00b0c8bb",
+  "latency_ms": 11072
+}

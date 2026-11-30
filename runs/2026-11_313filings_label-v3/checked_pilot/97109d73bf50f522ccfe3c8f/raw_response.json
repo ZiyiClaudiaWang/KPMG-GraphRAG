@@ -1,0 +1,50 @@
+{
+  "request_hash": "97109d73bf50f522ccfe3c8f195a98ee3fa82ad6ffc1002df2231b6022a3db5f",
+  "raw_response": {
+    "id": "chatcmpl-EotZRgix0eMB5em2ISDpezrvDllk8",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Describes possible adverse demands from customers that could increase costs or risk allocation to the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses an expectation about the company's future performance dependent on customer relationships.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\",\"customers\",\"competitors\",\"government\"],\"annotation_note\":\"Lists possible adverse events affecting the company, including loss or restriction of key customers and competitor actions.\",\"is_boilerplate\":true,\"time_reference\":\"may in the future\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that past and possible future events may impact operating results and financial condition.\",\"is_boilerplate\":true,\"time_reference\":\"may in the future\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"government\",\"customers\"],\"annotation_note\":\"States a possible future government action that could significantly change customer business or operating models.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798721,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 297,
+      "prompt_tokens": 1599,
+      "total_tokens": 1896,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_180d53da90d846dd96d5daeb963341c8",
+  "latency_ms": 3746
+}

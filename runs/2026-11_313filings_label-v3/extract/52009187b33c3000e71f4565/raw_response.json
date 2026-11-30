@@ -1,0 +1,50 @@
+{
+  "request_hash": "52009187b33c3000e71f4565217997e74b5027fdfbb4613a3343424ae745a2d2",
+  "raw_response": {
+    "id": "chatcmpl-EoygUa35zsp5MkUhXVo3wJYYInSQk",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"first-in, first-out method\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"first-in, first-out method\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"margin\",\n        \"costs\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"an additional cost of sales\",\n          \"value_text\": \"approximately $405 million\",\n          \"value\": 405000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"as of June 30, 2026\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"margin\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s6\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s7\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818378,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1020,
+      "prompt_tokens": 1910,
+      "total_tokens": 2930,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4efd6255626d427e9ea1c7e5f20bb0fb",
+  "latency_ms": 12308
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "d352dc1d3b5f406942462c803714214b633bf58f3b7e5f23d7944033fd1a76db",
+  "raw_response": {
+    "id": "chatcmpl-EozTzBJGRRrbpzYE1jELN4SNBtgCK",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Revenues\",\n          \"value_text\": \"9%\",\n          \"value\": 9,\n          \"unit\": \"percent\",\n          \"period_text\": \"For the second quarter of fiscal 2021\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"Revenues\",\n          \"value_text\": \"$11.2 billion\",\n          \"value\": 11200000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"For the second quarter of fiscal 2021\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Revenues\",\n          \"value_text\": \"7%\",\n          \"value\": 7,\n          \"unit\": \"percent\",\n          \"period_text\": null,\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821447,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 668,
+      "prompt_tokens": 1681,
+      "total_tokens": 2349,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ebdf4f04833a4b0a8b250a3c88c89bf8",
+  "latency_ms": 6633
+}

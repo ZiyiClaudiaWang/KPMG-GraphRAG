@@ -1,0 +1,50 @@
+{
+  "request_hash": "0a5e923586bc7469e51d1dda38526e258823fa7c8466321e1e816fb05307e0e5",
+  "raw_response": {
+    "id": "chatcmpl-Eoy7E6wskHVaamesVSWKwA53mpJcZ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"cheese\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"cheese\"},{\"mention_text\":\"proteins\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"proteins\"},{\"mention_text\":\"coffee\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"coffee\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"costs\",\"demand\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"agricultural industry\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"agricultural industry\"},{\"mention_text\":\"higher fuel prices\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"higher fuel prices\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\",\"revenue\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"financial_condition\",\"operations\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"fuel efficiency\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"fuel efficiency\"},{\"mention_text\":\"fuel conservation practices\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"fuel conservation practices\"},{\"mention_text\":\"climate change\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"climate change\"},{\"mention_text\":\"motor fuel\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"motor fuel\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816192,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1238,
+      "prompt_tokens": 1932,
+      "total_tokens": 3170,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b532243556b4403cb9985251dc541d4d",
+  "latency_ms": 12786
+}

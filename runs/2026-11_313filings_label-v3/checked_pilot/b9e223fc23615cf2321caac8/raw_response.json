@@ -1,0 +1,50 @@
+{
+  "request_hash": "b9e223fc23615cf2321caac8263a4678aec8db7b9cd3f9c83d581600f886fcf2",
+  "raw_response": {
+    "id": "chatcmpl-EouGyMDxFZ9T1vpVdnjus2HUYxGJt",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence includes a past fact (compliance at Dec 31, 2021) and a belief about future ability; primary label is stated_fact because the future ability is expressed as belief, not explicit plan or prediction.\",\"is_boilerplate\":false,\"time_reference\":\"At December 31, 2021\"},{\"id\":\"s2\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"during the nine months ended December 31, 2021 and 2020\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes factors that can impact cash flows; stated as factual conditions, not predictions or risks.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes factors affecting working capital as factual information.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes factors affecting operating activities as factual past events and adjustments.\",\"is_boilerplate\":false,\"time_reference\":\"for the nine months ended December 31, 2021\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Further details on operating activities for the same period; references prior sentence for context.\",\"is_boilerplate\":false,\"time_reference\":\"for the nine months ended December 31, 2021\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Mentions specific segment (Medical-Surgical Solutions) and non-cash items affecting net income; factual past adjustments.\",\"is_boilerplate\":false,\"time_reference\":\"for the nine months ended December 31, 2021\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes past operating activities and working capital management effects.\",\"is_boilerplate\":false,\"time_reference\":\"for the nine months ended December 31, 2020\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"during the nine months ended December 31, 2021 and 2020\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Details capital expenditures included in investing activities for two periods.\",\"is_boilerplate\":false,\"time_reference\":\"for the nine months ended December 31, 2021 and 2020\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":\"Describes a past transaction involving a joint venture with WBA (partner).\",\"is_boilerplate\":false,\"time_reference\":\"for the nine months ended December 31, 2020\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"during the nine months ended December 31, 2021 and 2020\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes a completed tender offer and note redemptions with specific amounts and dates; factual past event.\",\"is_boilerplate\":false,\"time_reference\":\"In July 2021\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801420,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 874,
+      "prompt_tokens": 2523,
+      "total_tokens": 3397,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_609f613864384a98a607fc4a3de3c050",
+  "latency_ms": 9516
+}

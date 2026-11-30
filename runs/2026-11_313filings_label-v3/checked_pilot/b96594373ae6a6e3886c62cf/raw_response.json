@@ -1,0 +1,50 @@
+{
+  "request_hash": "b96594373ae6a6e3886c62cf55a66c476df43660b85270b1362e845f19d1c5b1",
+  "raw_response": {
+    "id": "chatcmpl-EovIoTQ7XF9Hd0c2UeJrxm80WlI76",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"The sentence states a possible adverse effect on the company's revenues and results due to industry consolidation and ASC prevalence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"The sentence predicts increased competition as a result of industry consolidation.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Describes current effect of consolidation creating larger enterprises with greater negotiating power.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"industry\"],\"annotation_note\":\"States a possible adverse effect (downward pricing pressure) due to movement of procedures to ASCs or lower-cost sites.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse effects on the company if prices must be reduced or customers lost due to consolidation or site shifts.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse effect on sales due to healthcare industry cost-containment measures.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\",\"customers\"],\"annotation_note\":\"Describes current reliance of customers and healthcare providers on third-party payors.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"government\",\"industry\",\"customers\"],\"annotation_note\":\"Possible adverse outcome that patients may be unable to obtain coverage and payment approval due to cost containment efforts.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Possible adverse effect on sales and purchases if third-party payor coverage and payment approval is not obtained.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse effect on company's profitability due to cost-containment measures by healthcare providers.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\",\"company\"],\"annotation_note\":\"Describes current effects of negotiated volume discounts and concentrated purchasing decisions causing downward pricing pressure.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"industry\",\"company\",\"customers\"],\"annotation_note\":\"Possible adverse effects including administrative burden, reimbursement uncertainty, and patient access delays due to utilization management programs.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States current dependency of product development on maintaining strong relationships with healthcare professionals.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse effect on earnings and profitability if relationships with healthcare professionals are not maintained.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805378,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 837,
+      "prompt_tokens": 2155,
+      "total_tokens": 2992,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c566ef9206a949fea13a165653aeb694",
+  "latency_ms": 12102
+}

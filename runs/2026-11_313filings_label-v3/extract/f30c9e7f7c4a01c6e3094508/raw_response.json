@@ -1,0 +1,50 @@
+{
+  "request_hash": "f30c9e7f7c4a01c6e30945087692237a334f30c7bac726d2ddf71c1ee2310798",
+  "raw_response": {
+    "id": "chatcmpl-EozCv4auTWIhindaczByWY8qTBd8h",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"share_repurchase\",\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"a total of 11.7 shares of our common stock\",\n          \"value_text\": \"11.7 shares\",\n          \"value\": 11.7,\n          \"unit\": \"shares\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"10.0 shares of our common stock remained available for repurchase under the share repurchase program\",\n          \"value_text\": \"10.0 shares\",\n          \"value\": 10.0,\n          \"unit\": \"shares\",\n          \"period_text\": \"as of December 31, 2023\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"share_repurchase\",\n      \"affected_object\": []\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820389,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 631,
+      "prompt_tokens": 1676,
+      "total_tokens": 2307,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_edc0142b07ab41258e81418bf541adef",
+  "latency_ms": 6828
+}

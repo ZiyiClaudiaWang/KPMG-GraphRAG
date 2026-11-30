@@ -1,0 +1,50 @@
+{
+  "request_hash": "b587308cea750c12964f0e0f3a31462bf988da32cc12b25b623d7281affa1782",
+  "raw_response": {
+    "id": "chatcmpl-EoySz3eyJjVWaAeYPjlja0YweR6yY",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"advocacy groups\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"advocacy groups\"},{\"mention_text\":\"regulators\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"regulators\"},{\"mention_text\":\"competitors\",\"entity_type\":\"organization\",\"role\":\"competitor\",\"reference_kind\":\"generic\",\"evidence_quote\":\"competitors\"},{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers\"},{\"mention_text\":\"other stakeholders\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other stakeholders\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"customer\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customer expectations\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\",\"legal_or_regulatory\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\",\"reputation\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817541,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 906,
+      "prompt_tokens": 1805,
+      "total_tokens": 2711,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_398f34be877442bf918c75bc98d520c0",
+  "latency_ms": 11241
+}

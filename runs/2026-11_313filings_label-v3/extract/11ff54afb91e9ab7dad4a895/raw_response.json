@@ -1,0 +1,50 @@
+{
+  "request_hash": "11ff54afb91e9ab7dad4a89576bc83811e255930d95bef4bc16d3a3ac934f524",
+  "raw_response": {
+    "id": "chatcmpl-EoyPWmOcfTUOc6gvnVKQAPgROWPBN",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Cash from operations\",\"value_text\":\"$58.8 billion\",\"value\":58800000000,\"unit\":\"USD\",\"period_text\":\"for the nine months ended March 31, 2023\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Cash used in financing\",\"value_text\":\"$32.5 billion\",\"value\":32500000000,\"unit\":\"USD\",\"period_text\":\"for the nine months ended March 31, 2023\",\"direction\":\"decrease\"}],\"event_type\":\"financing\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"stock_price\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Cash used in investing\",\"value_text\":\"$13.5 billion\",\"value\":13500000000,\"unit\":\"USD\",\"period_text\":\"for the nine months ended March 31, 2023\",\"direction\":\"decrease\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"cash_flow\",\"supply_chain\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"financing\",\"affected_object\":[\"liquidity\",\"financial_condition\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"financing\",\"affected_object\":[\"cash_flow\",\"operations\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817326,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1537,
+      "prompt_tokens": 1974,
+      "total_tokens": 3511,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1216,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ebf83947821a48e9b39c82fd9e5077c9",
+  "latency_ms": 14825
+}

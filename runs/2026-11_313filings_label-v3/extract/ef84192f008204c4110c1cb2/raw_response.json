@@ -1,0 +1,50 @@
+{
+  "request_hash": "ef84192f008204c4110c1cb275eab61012f03008f2d42b0ba14523bd7bd19348",
+  "raw_response": {
+    "id": "chatcmpl-EozOHBKFIG0Wtu1LPuxCOxbbthsqo",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"our servers\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our servers\"},{\"mention_text\":\"certain network equipment\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"certain network equipment\"}],\"metrics\":[{\"metric_text\":\"estimated useful life\",\"value_text\":\"six years\",\"value\":6,\"unit\":\"other\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"depreciation expense\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"depreciation expense\"},{\"mention_text\":\"cost of revenues\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"cost of revenues\"},{\"mention_text\":\"R&D expenses\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"R&D expenses\"}],\"metrics\":[{\"metric_text\":\"reduction in depreciation expense\",\"value_text\":\"$988 million\",\"value\":988000000,\"unit\":\"USD\",\"period_text\":\"for the first quarter of 2023\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"costs\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821093,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 801,
+      "prompt_tokens": 1700,
+      "total_tokens": 2501,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c5c235475dfc4a03a1f8719755bf07c4",
+  "latency_ms": 8751
+}

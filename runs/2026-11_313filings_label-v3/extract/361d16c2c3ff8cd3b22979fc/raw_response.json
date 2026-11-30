@@ -1,0 +1,50 @@
+{
+  "request_hash": "361d16c2c3ff8cd3b22979fc595c5da54e36f6d177e69b5a777ca5968a0e4aca",
+  "raw_response": {
+    "id": "chatcmpl-EoxusfsCBCxXk0aYnIzmY3HMC8PKm",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Inventory NRV write-downs\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Inventory NRV write-downs\"},{\"mention_text\":\"DRAM\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"DRAM\"},{\"mention_text\":\"NAND\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"NAND\"}],\"metrics\":[],\"event_type\":\"impairment\",\"affected_object\":[\"margin\",\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"charges to write down inventories\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"charges to write down inventories\"},{\"mention_text\":\"costs of goods sold\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"costs of goods sold\"}],\"metrics\":[],\"event_type\":\"impairment\",\"affected_object\":[\"costs\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"inventory NRV write-downs\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"The impact of inventory NRV write-downs\"},{\"mention_text\":\"inventory write-downs\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"inventory write-downs\"},{\"mention_text\":\"sale of inventory written down\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"the sale of inventory written down in prior periods\"}],\"metrics\":[],\"event_type\":\"impairment\",\"affected_object\":[\"costs\",\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815426,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 685,
+      "prompt_tokens": 1864,
+      "total_tokens": 2549,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 320,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a7b3bdff2ce64e8aa7238646101ac623",
+  "latency_ms": 9650
+}

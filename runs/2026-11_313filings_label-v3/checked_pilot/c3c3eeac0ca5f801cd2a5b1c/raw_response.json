@@ -1,0 +1,50 @@
+{
+  "request_hash": "c3c3eeac0ca5f801cd2a5b1ce85258bbc79878a30bf4035e98f6c4586cb6d2d9",
+  "raw_response": {
+    "id": "chatcmpl-Eou04g28zG1TjNEgTc25aOMSmdjAl",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\",\"suppliers\",\"customers\"],\"annotation_note\":\"States possible adverse events (natural occurrences, climate changes) that may increase costs or disrupt operations; hedged risk because it does not assert these will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Possible physical risks from climate change to manufacturing and suppliers' facilities; hedged risk due to possibility and uncertainty.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Possible adverse events from political or public health crises affecting production capabilities; hedged risk as it states possibility without asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Acknowledges past occurrences and possibility of future events; primary label hedged risk due to future possibility.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible increase in insurance premiums or inability to recover losses; hedged risk as it states possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c3\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Possible adverse effects on manufacturing yields and customer purchases; hedged risk because it states possibility without asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible material adverse effects on business from increased costs, loss of revenue, or damaged relationships; hedged risk due to conditional language.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800372,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_21a621df3c",
+    "usage": {
+      "completion_tokens": 477,
+      "prompt_tokens": 1802,
+      "total_tokens": 2279,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_dbf59be64079488488ab3679da04d530",
+  "latency_ms": 5017
+}

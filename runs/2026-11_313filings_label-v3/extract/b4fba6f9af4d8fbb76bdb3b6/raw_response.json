@@ -1,0 +1,50 @@
+{
+  "request_hash": "b4fba6f9af4d8fbb76bdb3b69a95d053cfe02890b9d0e5fb2c67db1bfad257b1",
+  "raw_response": {
+    "id": "chatcmpl-EoysDo0x4uqVagUaBW5YdEhgNwOkO",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"our customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our customers\"},{\"mention_text\":\"cloud-based versions of our products and services\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"cloud-based versions of our products and services\"},{\"mention_text\":\"transaction-based products and services\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"transaction-based products and services\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"we repurchased 67 million shares\",\"value_text\":\"67 million\",\"value\":67000000,\"unit\":\"shares\",\"period_text\":\"For the nine months ended March 31, 2022\",\"direction\":\"none\"},{\"metric_text\":\"we repurchased 77 million shares\",\"value_text\":\"77 million\",\"value\":77000000,\"unit\":\"shares\",\"period_text\":\"For the nine months ended March 31, 2021\",\"direction\":\"none\"},{\"metric_text\":\"$20.2 billion\",\"value_text\":\"$20.2 billion\",\"value\":20200000000,\"unit\":\"USD\",\"period_text\":\"For the nine months ended March 31, 2022\",\"direction\":\"none\"},{\"metric_text\":\"$16.8 billion\",\"value_text\":\"$16.8 billion\",\"value\":16800000000,\"unit\":\"USD\",\"period_text\":\"For the nine months ended March 31, 2021\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"cash_flow\",\"stock_price\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819105,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1184,
+      "prompt_tokens": 1763,
+      "total_tokens": 2947,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 768,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_dba8febce8004f3f85fc3e31ff1f9068",
+  "latency_ms": 14907
+}

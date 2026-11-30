@@ -1,0 +1,50 @@
+{
+  "request_hash": "361403c0800b6c9492e78406119a8b31b1cd9e47adbaff96b25f0667bfd439e5",
+  "raw_response": {
+    "id": "chatcmpl-EotZwNHp90fTw9ePou0jOqBYzyREL",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"as of September 29, 2023\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reference to earlier note for details; '2028 Convertible Notes' issuance is a stated fact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"Describes terms and conditions of credit facilities and guarantees.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Cross-reference to other notes and reports, no standalone claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes financial covenants required by loan agreements.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Compliance status with financial covenants as of a specific date.\",\"is_boilerplate\":false,\"time_reference\":\"As of September 29, 2023\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"subsidiary\",\"company\"],\"annotation_note\":\"Describes Flash Ventures' leasing arrangements and company guarantees.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"subsidiary\",\"company\"],\"annotation_note\":\"Describes lease covenants and cancellation events related to Flash Ventures and guarantors.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"Possible adverse event: cancellation event could accelerate lease obligations and trigger guarantees.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Compliance status with lease covenants as of a specific date.\",\"is_boilerplate\":false,\"time_reference\":\"As of September 29, 2023\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Describes normal course purchase order activity with suppliers.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Details terms of purchase orders including forecast, liability recognition, and cancellation rights.\",\"is_boilerplate\":false,\"time_reference\":\"during the next quarter\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Describes long-term supplier agreements with fixed future commitments contingent on conditions.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798752,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 711,
+      "prompt_tokens": 2167,
+      "total_tokens": 2878,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_cb6901f2c8504e83a9a4c998b56a4a9e",
+  "latency_ms": 10209
+}

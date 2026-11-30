@@ -1,0 +1,50 @@
+{
+  "request_hash": "d91d7316b344c84cf827668599b0b4427b95b98123545505e09e7ec4fec64627",
+  "raw_response": {
+    "id": "chatcmpl-EoytyNDMHtaHYf4WnF9qmAaBp6Vsn",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Government regulatory actions\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"Government regulatory actions\"\n        },\n        {\n          \"mention_text\": \"court decisions\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"court decisions\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"revenue\",\n          \"value_text\": \"the revenue that comes from them\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": null,\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"revenue\",\n        \"demand\",\n        \"reputation\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"competition law actions\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"competition law actions\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"legal_or_regulatory\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"certain geographies\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"certain geographies\"\n        },\n        {\n          \"mention_text\": \"government rulings\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"government rulings\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"operations\",\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"revenue\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819214,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1207,
+      "prompt_tokens": 1852,
+      "total_tokens": 3059,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_bcb615b38e3b4cc2b30d8c0f25f0daee",
+  "latency_ms": 14183
+}

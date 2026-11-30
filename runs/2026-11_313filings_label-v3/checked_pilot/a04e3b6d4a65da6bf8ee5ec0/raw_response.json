@@ -1,0 +1,50 @@
+{
+  "request_hash": "a04e3b6d4a65da6bf8ee5ec010581d50ab0b7c2bef6578f6bcd1b448371dabea",
+  "raw_response": {
+    "id": "chatcmpl-EouPiE9mmv4awf9bD1jqR6M06R9Dr",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"segment\",\"company\"],\"annotation_note\":\"Mixed content: states past charges and references future restructuring initiatives; primary is stated_fact about past charges.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended June 30, 2026\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"segment\",\"company\"],\"annotation_note\":\"Mentions planned separation (future event) but primary assertion is past net charges; mixed content but labeled stated_fact.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended June 30, 2026\"},{\"id\":\"s3\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\",\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States past charges for restructuring initiatives; references future restructuring initiatives but primary is stated_fact.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended June 30, 2026 and 2025\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\",\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a credit related to estimated liability; references contingent liabilities but primary is stated_fact about credit.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended June 30, 2026\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\",\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States past net charges related to planned separation; mixed content but primary is stated_fact.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended June 30, 2026\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\",\"company\"],\"annotation_note\":\"Describes reasons for operating profit increase; all about past period.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended June 30, 2026 compared to the same prior year period\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\",\"company\"],\"annotation_note\":\"Describes reasons for operating profit increase; all about past period.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended June 30, 2026 compared to the same prior year period\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\",\"company\"],\"annotation_note\":\"Describes reasons for operating profit decrease; all about past period.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended June 30, 2026 compared to the same prior year period\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\",\"company\"],\"annotation_note\":\"Describes reasons for operating profit decrease; all about past period.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended June 30, 2026 compared to the same prior year period\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes reasons for corporate expenses decrease; all about past period.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended June 30, 2026 compared to the same prior year period\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes inclusion of new accounting pronouncements in financial notes; factual statement about reporting.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explicit expectation about sufficiency of cash and liquidity to fund future needs.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States current capitalization and access to liquidity; factual statement about present condition.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States current compliance and belief about future ability to meet debt covenants; mixes past fact and future expectation, primary is forward_looking.\",\"is_boilerplate\":false,\"time_reference\":\"At June 30, 2026\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801962,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 972,
+      "prompt_tokens": 2684,
+      "total_tokens": 3656,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_fd187f7938af419a9da652cdf188e200",
+  "latency_ms": 11509
+}

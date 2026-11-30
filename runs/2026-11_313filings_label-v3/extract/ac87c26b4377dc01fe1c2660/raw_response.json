@@ -1,0 +1,50 @@
+{
+  "request_hash": "ac87c26b4377dc01fe1c2660a898ca633ee41208d4077475a0572215c19a1e29",
+  "raw_response": {
+    "id": "chatcmpl-EoxbVZRO9cnoMG0aoQQCxY2SnAC8T",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"consolidated NIKE, Inc.\",\"entity_type\":\"organization\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"consolidated NIKE, Inc.\"},{\"mention_text\":\"APLA\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"APLA\"}],\"metrics\":[{\"metric_text\":\"revenue growth\",\"value_text\":\"will be reduced\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"selling and administrative expenses\",\"value_text\":\"reduce selling and administrative expenses\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"costs\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795814225,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 719,
+      "prompt_tokens": 1684,
+      "total_tokens": 2403,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f9bc56a3390043c2975691626ece54ce",
+  "latency_ms": 15115
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "b922baa05384d3d213b7347d6646054d3e9c516e284fef4de2d94125353bc54e",
+  "raw_response": {
+    "id": "chatcmpl-EoxyB9G6pa5yNzdSCxO1fRAaiGTiR",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"a 5% decrease in future average selling prices\",\n          \"value_text\": \"5%\",\n          \"value\": 5,\n          \"unit\": \"percent\",\n          \"period_text\": null,\n          \"direction\": \"decrease\"\n        },\n        {\n          \"metric_text\": \"the estimated net realizable value of our finished goods and work in process inventories\",\n          \"value_text\": \"$700 million\",\n          \"value\": 700000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"as of August 29, 2024\",\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\",\n        \"other\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"U.S. GAAP\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"U.S. GAAP provides for products to be grouped into categories in order to compare costs to net realizable values.\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"DRAM\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"categorize all inventories (including DRAM, NAND, and other memory) as a single group\"\n        },\n        {\n          \"mention_text\": \"NAND\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"categorize all inventories (including DRAM, NAND, and other memory) as a single group\"\n        },\n        {\n          \"mention_text\": \"other memory\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"categorize all inventories (including DRAM, NAND, and other memory) as a single group\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Property, plant, and equipment\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Property, plant, and equipment: We periodically assess the estimated useful lives of our property, plant, and equipment based on technology node transitions, capital spending, and equipment re-use rates.\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815631,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1147,
+      "prompt_tokens": 1830,
+      "total_tokens": 2977,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_26e781484399454894c768f641549c58",
+  "latency_ms": 13999
+}

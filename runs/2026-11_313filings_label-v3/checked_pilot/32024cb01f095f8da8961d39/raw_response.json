@@ -1,0 +1,50 @@
+{
+  "request_hash": "32024cb01f095f8da8961d3938a61e4e629a6e6836a457f4f0644db5fdeb18af",
+  "raw_response": {
+    "id": "chatcmpl-EouMhmCLpkVllOKxHEK1XkNu8HvJQ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"For the nine months ended December 31, 2024\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"For the nine months ended December 31, 2024\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"For the three and nine months ended December 31, 2024\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"This sentence explains how amounts in s3 were recorded, so it depends on s3 for context.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"On September 10, 2024\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence depends on s5 for context about the note issuance.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\",\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence describes use of proceeds from the note issuance described in s5 and s6.\",\"is_boilerplate\":false,\"time_reference\":\"During the nine months ended December 31, 2024\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"During the nine months ended December 31, 2024\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"In July 2024\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"at December 31, 2024\"},{\"id\":\"s11\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\",\"subsidiary\"],\"annotation_note\":\"The sentence states an agreement to acquire a controlling interest, which is a future transaction subject to adjustments.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"forward_looking\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"This sentence describes the future status and reporting of Core Ventures after the transaction in s11 completes.\",\"is_boilerplate\":false,\"time_reference\":\"Following the completion of the transaction\"},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The transaction is subject to customary closing conditions, including regulatory clearance, which is a possible condition for completion.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"This sentence states a fact about receiving a request from the FTC related to the transaction in s11.\",\"is_boilerplate\":false,\"time_reference\":\"On November 6, 2024\"},{\"id\":\"s15\",\"label\":\"forward_looking\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"This sentence states the company's plan to respond and cooperate with the FTC review, which is a future action.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801775,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 846,
+      "prompt_tokens": 2353,
+      "total_tokens": 3199,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_6e155e3afaa14497ac0d5ecb1124b706",
+  "latency_ms": 10117
+}

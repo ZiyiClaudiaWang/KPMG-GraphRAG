@@ -1,0 +1,50 @@
+{
+  "request_hash": "4642748bc05127ee2c8c9c9c12b6e71c34b08010fcd810d301bf56898cefcf51",
+  "raw_response": {
+    "id": "chatcmpl-EoyjeLoNX4kT1mduVbjxqaR7AwfOQ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Public Cloud revenues\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Public Cloud revenues increased in fiscal 2026 and fiscal 2025 compared to the respective prior years primarily due to higher customer demand, driven by NetApp’s diversified cloud offerings and overall growth in the cloud market.\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"our Spot by NetApp business\",\n          \"entity_type\": \"organization\",\n          \"role\": \"acquired_or_divested\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"The smaller increase in fiscal 2026 reflects the loss of revenue from our Spot by NetApp business which we sold in the fourth quarter of fiscal 2025.\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"divestiture\",\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818574,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 676,
+      "prompt_tokens": 1665,
+      "total_tokens": 2341,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_549a182acaf24cefa42d3f495ca66c42",
+  "latency_ms": 7078
+}

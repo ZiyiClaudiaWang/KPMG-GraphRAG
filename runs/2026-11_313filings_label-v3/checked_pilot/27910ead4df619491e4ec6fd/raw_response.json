@@ -1,0 +1,50 @@
+{
+  "request_hash": "27910ead4df619491e4ec6fd6c4c72f2d242dd84cffa7ac5b93758c4c31a8a57",
+  "raw_response": {
+    "id": "chatcmpl-Eoukj8BNyMMySKwWQzVbBY8N8KbXt",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible adverse outcomes if certain challenges occur, indicating risk rather than a fact or plan.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible financial and operational risks related to new product introduction, not asserting these have occurred.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Discusses potential negative impact on customer uptake and forecasting due to delays or postponements, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\",\"competitors\",\"partners\"],\"annotation_note\":\"Lists uncertainties and risks related to competition and partner investment, indicating possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\",\"s3\",\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible significant adverse impacts if risks are not managed effectively, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\",\"competitors\"],\"annotation_note\":\"Indicates likely increased demands and exposure to competition as a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible struggle to provide competitive products and support, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795803265,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_21a621df3c",
+    "usage": {
+      "completion_tokens": 433,
+      "prompt_tokens": 1855,
+      "total_tokens": 2288,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2d4c412952f6472389c6f218cf5fee59",
+  "latency_ms": 6965
+}

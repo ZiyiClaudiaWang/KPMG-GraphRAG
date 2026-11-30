@@ -1,0 +1,50 @@
+{
+  "request_hash": "aa59c366fb2f5ffd2876b3885abcd106d0778eecf02eb514f24698a3ddfd9a9b",
+  "raw_response": {
+    "id": "chatcmpl-EoyCPpTmDTYEcmV7yvBCOnxcC2URR",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"the U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"cash held outside the U.S.\"},{\"mention_text\":\"foreign withholding taxes\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"subject us to foreign withholding taxes\"},{\"mention_text\":\"state income taxes\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"and state income taxes\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"the 2017 Tax Cuts and Jobs Act\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"Following enactment of the 2017 Tax Cuts and Jobs Act\"},{\"mention_text\":\"the U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"repatriation of cash to the U.S.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"financial_condition\",\"legal_or_regulatory\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816513,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 863,
+      "prompt_tokens": 1791,
+      "total_tokens": 2654,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f272b953f9494d8a92afc2bf58d0e6cf",
+  "latency_ms": 11432
+}

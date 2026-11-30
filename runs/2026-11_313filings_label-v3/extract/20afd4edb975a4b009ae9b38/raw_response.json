@@ -1,0 +1,50 @@
+{
+  "request_hash": "20afd4edb975a4b009ae9b3850a7892aef2afc642ed73ae6d9618dd88f0924b1",
+  "raw_response": {
+    "id": "chatcmpl-EoyMbGhVLbjSaj7WueU98ofy66JSa",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"excise taxes\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the amount accrued for excise taxes\"\n        },\n        {\n          \"mention_text\": \"Other accrued liabilities\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"“Other accrued liabilities”\"\n        },\n        {\n          \"mention_text\": \"Consolidated Balance Sheets\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"our Consolidated Balance Sheets\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"the amount accrued for excise taxes\",\n          \"value_text\": \"$40 million\",\n          \"value\": 40000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"As of March 31, 2026\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"the amount accrued for excise taxes\",\n          \"value_text\": \"$26 million\",\n          \"value\": 26000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"March 31, 2025\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"liquidity\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817145,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 937,
+      "prompt_tokens": 1623,
+      "total_tokens": 2560,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_71f1247953624103ac651ec075ddb15b",
+  "latency_ms": 9583
+}

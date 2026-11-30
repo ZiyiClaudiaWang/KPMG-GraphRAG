@@ -1,0 +1,50 @@
+{
+  "request_hash": "0a68e400ba504d223da554977f930d35e48767f3f1f2dae43641857548528e0f",
+  "raw_response": {
+    "id": "chatcmpl-EozPcd63iyRoeJDzRPg5sHJaOIxIM",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Sales and marketing expenses\",\"value_text\":\"$1.4 billion\",\"value\":1400000000,\"unit\":\"USD\",\"period_text\":\"from 2022 to 2023\",\"direction\":\"increase\"},{\"metric_text\":\"compensation expenses\",\"value_text\":\"$1.6 billion\",\"value\":1600000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"advertising and promotional activities\",\"value_text\":\"$441 million\",\"value\":441000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"margin\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"compensation expenses\",\"value_text\":\"$1.6 billion\",\"value\":1600000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"employee severance charges\",\"value_text\":\"$497 million\",\"value\":497000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"workforce\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821176,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 772,
+      "prompt_tokens": 1622,
+      "total_tokens": 2394,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_611ddbecbb40487c840d1ad9ca6db025",
+  "latency_ms": 8180
+}

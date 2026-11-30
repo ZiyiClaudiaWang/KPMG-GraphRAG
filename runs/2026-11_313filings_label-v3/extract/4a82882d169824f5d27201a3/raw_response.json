@@ -1,0 +1,50 @@
+{
+  "request_hash": "4a82882d169824f5d27201a38ce651262b949f3a31c16d15a069faf8e3ddbb31",
+  "raw_response": {
+    "id": "chatcmpl-Eoxu1e8XzIi4h0Nw6lFgqQ89zDiPF",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"CNBU\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"CNBU revenue decreased 40% primarily due to declines in DRAM average selling prices and decreases in bit shipments reflecting weakness across markets.\"\n        },\n        {\n          \"mention_text\": \"DRAM\",\n          \"entity_type\": \"product\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"declines in DRAM average selling prices\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"revenue\",\n          \"value_text\": \"40%\",\n          \"value\": 40,\n          \"unit\": \"percent\",\n          \"period_text\": null,\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"MBU\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"MBU revenue decreased 57% primarily due to decreases in bit shipments and declines in average selling prices for both DRAM and NAND.\"\n        },\n        {\n          \"mention_text\": \"DRAM\",\n          \"entity_type\": \"product\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"declines in average selling prices for both DRAM and NAND\"\n        },\n        {\n          \"mention_text\": \"NAND\",\n          \"entity_type\": \"product\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"declines in average selling prices for both DRAM and NAND\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"revenue\",\n          \"value_text\": \"57%\",\n          \"value\": 57,\n          \"unit\": \"percent\",\n          \"period_text\": null,\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"EBU\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"EBU revenue decreased 23% primarily due to decreases in bit shipments and declines in DRAM average selling prices.\"\n        },\n        {\n          \"mention_text\": \"DRAM\",\n          \"entity_type\": \"product\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"declines in DRAM average selling prices\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"revenue\",\n          \"value_text\": \"23%\",\n          \"value\": 23,\n          \"unit\": \"percent\",\n          \"period_text\": null,\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"SBU\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"SBU revenue decreased 24% primarily due to declines in average selling prices for NAND.\"\n        },\n        {\n          \"mention_text\": \"NAND\",\n          \"entity_type\": \"product\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"declines in average selling prices for NAND\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"revenue\",\n          \"value_text\": \"24%\",\n          \"value\": 24,\n          \"unit\": \"percent\",\n          \"period_text\": null,\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"demand\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815373,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1286,
+      "prompt_tokens": 1713,
+      "total_tokens": 2999,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 320,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_be9e22308023464d9afa85ea81a6a867",
+  "latency_ms": 13141
+}

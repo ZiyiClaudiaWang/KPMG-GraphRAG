@@ -1,0 +1,50 @@
+{
+  "request_hash": "935b914055af9a5e69cc8e08dd2e3e1d20bda467d738adf7fb836f352f865da2",
+  "raw_response": {
+    "id": "chatcmpl-EozQAJzqtHdCpgYMnbKBld92C8z82",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Sales and marketing expenses\",\n          \"value_text\": \"$11 million\",\n          \"value\": 11000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from the three months ended June 30, 2023 to the three months ended June 30, 2024\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"Sales and marketing expenses\",\n          \"value_text\": \"$96 million\",\n          \"value\": 96000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from the six months ended June 30, 2023 to the six months ended June 30, 2024\",\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821210,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 417,
+      "prompt_tokens": 1614,
+      "total_tokens": 2031,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 192,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b93a28971cb449e685f9ab70b68eaa87",
+  "latency_ms": 4204
+}

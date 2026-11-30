@@ -1,0 +1,50 @@
+{
+  "request_hash": "9048bc3383db1e985e5c16184a339412ddae6870baa6cc08465343a4e31a50b2",
+  "raw_response": {
+    "id": "chatcmpl-EoxyiNw4l8bonYHdeJacP6D8jnTmL",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"government authorities\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"requirements imposed by government authorities in connection with the regulatory review of a transaction\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"operations\",\"legal_or_regulatory\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[\"revenue\",\"costs\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"revenue\",\"operations\",\"reputation\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"legal_or_regulatory\",\"operations\",\"workforce\",\"financial_condition\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"impairment\",\"affected_object\":[\"financial_condition\",\"stock_price\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815664,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 785,
+      "prompt_tokens": 1843,
+      "total_tokens": 2628,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e575b1b936654614a454b3ee54c5408f",
+  "latency_ms": 10025
+}

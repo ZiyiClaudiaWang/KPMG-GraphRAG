@@ -1,0 +1,50 @@
+{
+  "request_hash": "98c61bd79d224ee4a8e109efbe80b459cc1cf14fc5d5e091aed7a49f150ed5c0",
+  "raw_response": {
+    "id": "chatcmpl-EoxLfcidwUrOaBwwF5cScqg0o423e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Western Digital Technologies, Inc.\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"our 100% owned domestic subsidiary, Western Digital Technologies, Inc.\"\n        },\n        {\n          \"mention_text\": \"Guarantor\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"“Guarantor”\"\n        },\n        {\n          \"mention_text\": \"Obligor Group\",\n          \"entity_type\": \"organization\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the “Obligor Group”\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"subsidiaries\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"our subsidiaries\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Obligor Group\",\n          \"entity_type\": \"organization\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the Obligor Group’s cash flow\"\n        },\n        {\n          \"mention_text\": \"non-guarantor subsidiaries\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"the earnings of the non-guarantor subsidiaries\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Obligor Group\",\n          \"entity_type\": \"organization\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the Obligor Group.\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813243,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1197,
+      "prompt_tokens": 1984,
+      "total_tokens": 3181,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0a063346a6934f49b31609aefc542a54",
+  "latency_ms": 11926
+}

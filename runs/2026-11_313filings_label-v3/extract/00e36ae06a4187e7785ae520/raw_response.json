@@ -1,0 +1,50 @@
+{
+  "request_hash": "00e36ae06a4187e7785ae5207a8c76629838d5247de36e2fe93f0b6dc90293a5",
+  "raw_response": {
+    "id": "chatcmpl-EoyZMJMeE6pk2YZHYcB2AbaerX431",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"third parties\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"third parties.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"reputation\",\"other\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"reputation\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"customers and users\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers and users.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"operations\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"technology\",\"reputation\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"employees\",\"entity_type\":\"person\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"employees\"},{\"mention_text\":\"third parties\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"third parties\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"reputation\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817936,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1190,
+      "prompt_tokens": 2012,
+      "total_tokens": 3202,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_060478d710794e788f8e248e6b4a554e",
+  "latency_ms": 16067
+}

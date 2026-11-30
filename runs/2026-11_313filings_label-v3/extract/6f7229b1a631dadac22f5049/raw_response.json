@@ -1,0 +1,50 @@
+{
+  "request_hash": "6f7229b1a631dadac22f5049a08275a74036bd4269ae72b2b1ee05a6d1dc36e5",
+  "raw_response": {
+    "id": "chatcmpl-EoyPDhWITbIg03odre7lDQJlQ6Vhj",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"the various countries and states in which we do business\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the various countries and states in which we do business\"},{\"mention_text\":\"tax laws\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"changes to the tax laws in such jurisdictions\"},{\"mention_text\":\"income tax audits\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the outcome of income tax audits\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"legal_or_regulatory\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817307,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 660,
+      "prompt_tokens": 1651,
+      "total_tokens": 2311,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_37086f7149284946a8d32940b6307b53",
+  "latency_ms": 7838
+}

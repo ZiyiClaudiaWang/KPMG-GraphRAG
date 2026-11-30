@@ -1,0 +1,50 @@
+{
+  "request_hash": "f2cc459f6df50417cad4c61899b9932603a6698d416fc09adf3f302d72b869db",
+  "raw_response": {
+    "id": "chatcmpl-EoyHXyiHqVcw7res5X5cCuaBJCRKb",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"quarterly LIFO adjustment\",\"entity_type\":\"regulation\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Our quarterly LIFO adjustment\"},{\"mention_text\":\"annual LIFO adjustment\",\"entity_type\":\"regulation\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"estimates of the annual LIFO adjustment\"},{\"mention_text\":\"manufacturer pricing practices\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"manufacturer pricing practices\"},{\"mention_text\":\"market\",\"entity_type\":\"geography\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"market\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"LIFO method\",\"entity_type\":\"regulation\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"LIFO method\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816831,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 707,
+      "prompt_tokens": 1713,
+      "total_tokens": 2420,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_694188a05ae1413f8b5e818b3cdf2c7e",
+  "latency_ms": 7870
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "b6b3c7718994e1ec3e12782fa2beeee124e3045cc011492d7035ce4ca5998875",
+  "raw_response": {
+    "id": "chatcmpl-Eoy9KjAgFEN6yuA0SiSeb7a2l0UPy",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"retail fuel\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"retail fuel revenues\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"retail fuel revenues\",\n          \"value_text\": \"approximately 62%\",\n          \"value\": 62,\n          \"unit\": \"percent\",\n          \"period_text\": \"Over the past three fiscal years\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"retail fuel revenue less cost of goods sold (excluding depreciation and amortization)\",\n          \"value_text\": \"approximately 34%\",\n          \"value\": 34,\n          \"unit\": \"percent\",\n          \"period_text\": \"Over the past three fiscal years\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Crude oil\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Crude oil\"\n        },\n        {\n          \"mention_text\": \"domestic wholesale petroleum markets\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"domestic wholesale petroleum markets\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Middle East\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the Middle East\"\n        },\n        {\n          \"mention_text\": \"South America\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"South America\"\n        },\n        {\n          \"mention_text\": \"Europe\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Europe\"\n        },\n        {\n          \"mention_text\": \"oil producing regions\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"oil producing regions\"\n        },\n        {\n          \"mention_text\": \"oil producing nations\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"oil producing nations\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"supply_chain\",\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"United States\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"United States oil refineries\"\n        },\n        {\n          \"mention_text\": \"fuel\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"supply of fuel\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"supply_chain\",\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"petroleum products\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"petroleum products\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"demand\",\n        \"revenue\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816322,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1433,
+      "prompt_tokens": 1876,
+      "total_tokens": 3309,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_64e812bbe61746a986606c6c935f0435",
+  "latency_ms": 14530
+}

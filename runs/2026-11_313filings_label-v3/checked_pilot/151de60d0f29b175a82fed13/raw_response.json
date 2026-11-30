@@ -1,0 +1,50 @@
+{
+  "request_hash": "151de60d0f29b175a82fed138bd4ddb5c9af81bb28019070ccd22cdad6b0c94e",
+  "raw_response": {
+    "id": "chatcmpl-Eotv7xgyVvnUQZ7MHANqoH5Q8Flol",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Compares substantive allegations in Canadian cases to U.S. cases; factual statement about similarity.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"named_organization\"],\"annotation_note\":\"States a past notification event by SAMR to Micron about an investigation.\",\"is_boilerplate\":false,\"time_reference\":\"On May 15, 2018\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\",\"named_organization\"],\"annotation_note\":\"Describes specific investigative actions by SAMR at Micron's offices.\",\"is_boilerplate\":false,\"time_reference\":\"On May 31, 2018\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\",\"s3\"],\"subject_scope\":[\"company\",\"named_organization\"],\"annotation_note\":\"Company states cooperation with SAMR investigation.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\",\"s3\",\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses inability to predict outcome and estimate losses, indicating risk without asserting outcome.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Potential adverse effect on business and financial condition is a possible negative outcome, not asserted as certain.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States existence of risks related to former joint venture with Intel.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":\"States a past acquisition event of Intel's interest in IMFT joint venture.\",\"is_boilerplate\":false,\"time_reference\":\"On October 31, 2019\"},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Mentions risks including underutilization of MTU facility as possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":\"States existence of arbitration proceeding and mutual claims for damages.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Cross-reference to another section for more information; not a claim itself.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Potential material adverse effect is a possible negative outcome, not asserted as certain.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse effects from IP infringement claims or license failures; risk statement.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"States that others have asserted or may assert IP infringement claims; possible future risk.\",\"is_boilerplate\":true,\"time_reference\":\"from time to time\"},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Inability to predict outcome of assertions indicates risk without certainty.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800065,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 850,
+      "prompt_tokens": 2147,
+      "total_tokens": 2997,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ea8d1cde494a44d0800f57a7d3f23ee0",
+  "latency_ms": 9015
+}

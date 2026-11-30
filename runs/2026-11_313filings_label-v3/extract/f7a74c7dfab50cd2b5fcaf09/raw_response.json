@@ -1,0 +1,50 @@
+{
+  "request_hash": "f7a74c7dfab50cd2b5fcaf09dc8d4f79c911a7cdcb9cf6c4e66fc3c5173aee9f",
+  "raw_response": {
+    "id": "chatcmpl-EoyRjuJLADaFPWd0NbvrCO8awYIF1",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"the \\\"Program\\\"\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the “Program”\"\n        },\n        {\n          \"mention_text\": \"unsecured commercial paper notes\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"unsecured commercial paper notes\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"the Program\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the Program\"\n        },\n        {\n          \"mention_text\": \"the notes\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"the notes\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"the aggregate face or principal amount of the notes outstanding under the Program at any time not to exceed $1.0 billion\",\n          \"value_text\": \"$1.0 billion\",\n          \"value\": 1000000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"The maturities of the notes can vary but may not exceed 397 days from the date of issue\",\n          \"value_text\": \"397 days\",\n          \"value\": 397,\n          \"unit\": \"other\",\n          \"period_text\": \"from the date of issue\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": []\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817463,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 931,
+      "prompt_tokens": 1670,
+      "total_tokens": 2601,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_11c6b7b889cb4496bfac5d2b3db84ed0",
+  "latency_ms": 13491
+}

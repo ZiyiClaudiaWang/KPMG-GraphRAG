@@ -1,0 +1,50 @@
+{
+  "request_hash": "2dec106c552696da0f000a6ad4af7a492398ec9a13eefd1a69b618854eceb068",
+  "raw_response": {
+    "id": "chatcmpl-EowrYlFdy0QwMRyhC1OI9jzc7JAib",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"individual segments\",\"entity_type\":\"segment\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"its individual segments\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"margin\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"individual markets\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"individual markets\"},{\"mention_text\":\"segment performance\",\"entity_type\":\"segment\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"segment performance\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795811376,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 610,
+      "prompt_tokens": 1706,
+      "total_tokens": 2316,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4b75822a004247408c059b8e1d1f6f37",
+  "latency_ms": 7894
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "ddafbb713daa3aca7449916ddbc8eea67b00883c5b3143d9a722d380e60bbc6a",
+  "raw_response": {
+    "id": "chatcmpl-EotKVlfgNNqAGywbTJwkcv3NaVMVB",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists possible adverse events related to government actions and natural phenomena, including climate change; does not assert occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions increased cyber security threats and computer crime as possible adverse events; no assertion that they have occurred.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Refers to the success of future business and operating initiatives, an explicit expectation about the future.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Statement about the date of the filing and the company's obligation to update statements; factual about the filing process.\",\"is_boilerplate\":true,\"time_reference\":\"as of the date of the filing of its Quarterly Report on Form 10-Q for the quarter ended September 30, 2022\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795797795,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 268,
+      "prompt_tokens": 1507,
+      "total_tokens": 1775,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_9d24dd9de3234127a78448e652f39f57",
+  "latency_ms": 3838
+}

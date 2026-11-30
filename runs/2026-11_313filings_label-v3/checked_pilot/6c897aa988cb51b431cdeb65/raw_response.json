@@ -1,0 +1,50 @@
+{
+  "request_hash": "6c897aa988cb51b431cdeb6585d62ba06943df69249a1f35d8b867e75bd47b70",
+  "raw_response": {
+    "id": "chatcmpl-EouQ1eFdNoUDARdb0iD8W6F7Ez5dJ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"from fiscal 2020 through the second quarter of fiscal 2022\"},{\"id\":\"s2\",\"label\":\"forward_looking\",\"context_ids\":[\"s1\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Combines current benefits received with expectations about future benefits; primary label is forward_looking due to expectation about future.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse events and outcomes related to acquisitions without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse financial outcome if acquisition benefits are not achieved.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that expenses may be difficult to reduce quickly if demand declines, indicating a possible adverse outcome.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801981,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 284,
+      "prompt_tokens": 1638,
+      "total_tokens": 1922,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_8b94f9c122e24030aabe608c5a40a9d0",
+  "latency_ms": 4618
+}

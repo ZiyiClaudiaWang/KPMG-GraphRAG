@@ -1,0 +1,50 @@
+{
+  "request_hash": "8fe1b896f1f26caa0ab7daadd3f0d895d2a03f0aacb60348efbedd31b99f5842",
+  "raw_response": {
+    "id": "chatcmpl-Eosx2kC3bbjDjr1x3GZZJYCw7bUcd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"forward_looking\",\"context_ids\":[\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Combines current compliance (stated_fact) with expectation to remain compliant (forward_looking).\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"General description of forward-looking statements; meta statement about the filing, not a company claim.\",\"is_boilerplate\":true,\"time_reference\":\"in the future\"},{\"id\":\"s3\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Definition of forward-looking statements; meta statement about the filing, not a company claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Explicit expectation about future performance and projections with qualifiers about possible differences.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s5\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expectation about future impact of tax law changes on performance and earnings.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Possible adverse effect of economic changes on segment performance, stated as possibility.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s7\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Introduction to a list of factors; no standalone claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"macro\",\"company\"],\"annotation_note\":\"Lists possible adverse factors affecting future performance, stated as possibilities.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse outcomes related to acquisitions and divestitures, stated as possibilities.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible challenges managing expanded operations, stated as possibility.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible risks related to business realignment activities and cost savings, stated as possibilities.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible increased cybersecurity threats, stated as possibility.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\",\"customers\",\"suppliers\"],\"annotation_note\":\"Possible risks related to business relationships and shipments, stated as possibilities.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible risks related to new product development and investment, stated as possibility.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Possible risks related to raw material availability and cost increases, stated as possibilities.\",\"is_boilerplate\":false,\"time_reference\":\"future\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795796340,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 811,
+      "prompt_tokens": 2329,
+      "total_tokens": 3140,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_6e9b9d0140284f09b82baaf7b31898c1",
+  "latency_ms": 10334
+}

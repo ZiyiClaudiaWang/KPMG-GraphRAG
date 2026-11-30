@@ -1,0 +1,50 @@
+{
+  "request_hash": "c9c88c1d42c79439f504e7b1b60968b0e693cf080a9b80e815ef22c69e5f98d0",
+  "raw_response": {
+    "id": "chatcmpl-Eouy0atSFVuiV2p6txLfB5V6F0lrN",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Instruction to reader to consult other documents, not a statement by the company about itself.\",\"is_boilerplate\":true,\"time_reference\":\"for the fiscal year ended April 30, 2021\"},{\"id\":\"s2\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Instruction to reader to consult other documents, not a statement by the company about itself.\",\"is_boilerplate\":true,\"time_reference\":\"for the three months ended July 30, 2021\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes how reported amounts are computed and rounding effects; factual statement about reporting.\",\"is_boilerplate\":true,\"time_reference\":\"within this quarterly report\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Factual statement about rounding effects in tables.\",\"is_boilerplate\":true,\"time_reference\":\"within tables\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes use of certain financial measures and their relation to GAAP; factual statement about company practices.\",\"is_boilerplate\":true,\"time_reference\":\"Throughout this Management’s Discussion and Analysis\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804088,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 296,
+      "prompt_tokens": 1557,
+      "total_tokens": 1853,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_78c89c08c0e94cbc842385b5bd5fcb56",
+  "latency_ms": 3913
+}

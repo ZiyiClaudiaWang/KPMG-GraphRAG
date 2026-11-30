@@ -1,0 +1,50 @@
+{
+  "request_hash": "36dab260b8515df3d252fec2cd3df9c22f0452bbd8d59411d3548232e511ff6b",
+  "raw_response": {
+    "id": "chatcmpl-Eoy8CJfXu5cObcF4p5XCw9uAhS9mb",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Fikes transaction\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"the recent Fikes transaction\"}],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"motor fuel\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"transporting and storing motor fuel\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"government\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"government imposed fines or clean-up obligations\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"legal_or_regulatory\",\"operations\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"operations\",\"other\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816252,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1008,
+      "prompt_tokens": 1819,
+      "total_tokens": 2827,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 768,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a97bf00a93a84651a5e4428fa1b88837",
+  "latency_ms": 11771
+}

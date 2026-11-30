@@ -1,0 +1,50 @@
+{
+  "request_hash": "ba3603fa3fdca28977fcba1a62c9b0c6e1943ea9ae467a911ff755f1b2fed182",
+  "raw_response": {
+    "id": "chatcmpl-EoxwAHMSkpSlHK0Tz46MeWrQPmpAL",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"CNBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"CNBU revenue increased 45% primarily due to increases in bit shipments driven by strong demand in data center and client end markets.\"},{\"mention_text\":\"data center\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"strong demand in data center and client end markets\"},{\"mention_text\":\"client end markets\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"strong demand in data center and client end markets\"}],\"metrics\":[{\"metric_text\":\"CNBU revenue\",\"value_text\":\"45%\",\"value\":45,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"demand\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"MBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"MBU revenue increased 7% primarily due to increases in average selling prices and NAND bit shipments, driven by improved end market demand.\"},{\"mention_text\":\"NAND\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"NAND bit shipments\"}],\"metrics\":[{\"metric_text\":\"MBU revenue\",\"value_text\":\"7%\",\"value\":7,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"demand\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"EBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"EBU revenue increased 21% primarily due to increases in bit shipments reflecting growth across most end markets.\"},{\"mention_text\":\"end markets\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"reflecting growth across most end markets\"}],\"metrics\":[{\"metric_text\":\"EBU revenue\",\"value_text\":\"21%\",\"value\":21,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"demand\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"SBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"SBU revenue decreased 12% primarily due to declines in component NAND sales, partially offset by increases in SSD sales.\"},{\"mention_text\":\"NAND\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"component NAND sales\"},{\"mention_text\":\"SSD\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"SSD sales\"}],\"metrics\":[{\"metric_text\":\"SBU revenue\",\"value_text\":\"12%\",\"value\":12,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815506,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1010,
+      "prompt_tokens": 1715,
+      "total_tokens": 2725,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1036a58875de4dc68a6ef36703eb4cd1",
+  "latency_ms": 12464
+}

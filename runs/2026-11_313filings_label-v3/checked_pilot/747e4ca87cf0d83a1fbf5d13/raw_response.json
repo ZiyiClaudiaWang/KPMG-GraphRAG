@@ -1,0 +1,50 @@
+{
+  "request_hash": "747e4ca87cf0d83a1fbf5d13d3c5176434cb2eaad49e5fdec7db66eb495f24da",
+  "raw_response": {
+    "id": "chatcmpl-EovfoaYeGqMtunRvn6QiPzAbolNwD",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence reports a change in financial results comparing two periods, stating facts about unrealized gains/losses and interest income.\",\"is_boilerplate\":false,\"time_reference\":\"from the nine months ended September 30, 2022 to the nine months ended September 30, 2023\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"In the nine months ended September 30, 2023\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence partially offsets the previous statement about interest income with losses on non-marketable equity securities.\",\"is_boilerplate\":false,\"time_reference\":\"In the nine months ended September 30, 2023\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"In the nine months ended September 30, 2022\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence partially offsets the previous statement about unrealized losses with interest income.\",\"is_boilerplate\":false,\"time_reference\":\"In the nine months ended September 30, 2022\"},{\"id\":\"s6\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence introduces a table and does not make a claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"company\"],\"annotation_note\":\"The sentence states a fact about IRS rule changes affecting taxpayers including the company.\",\"is_boilerplate\":false,\"time_reference\":\"On July 21, 2023\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence clarifies the scope of the IRS announcement related to the company's fiscal years.\",\"is_boilerplate\":false,\"time_reference\":\"in our fiscal years 2022 and 2023\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"company\"],\"annotation_note\":\"The sentence states a fact about another IRS rule change and interim guidance.\",\"is_boilerplate\":false,\"time_reference\":\"on September 8, 2023\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\",\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a fact about a one-time adjustment recorded due to tax rule changes.\",\"is_boilerplate\":false,\"time_reference\":\"in the third quarter of 2023\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a fact about the effective tax rate decrease and its causes.\",\"is_boilerplate\":false,\"time_reference\":\"from the three months ended September 30, 2022 to the three months ended September 30, 2023\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence explains a partial offset to the tax rate decrease.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a fact about the effective tax rate decrease over nine months and its causes.\",\"is_boilerplate\":false,\"time_reference\":\"from the nine months ended September 30, 2022 to the nine months ended September 30, 2023\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[\"s13\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence explains partial offsets to the tax rate decrease over nine months.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"As of September 30, 2023\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795806804,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_21a621df3c",
+    "usage": {
+      "completion_tokens": 921,
+      "prompt_tokens": 2159,
+      "total_tokens": 3080,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0fd156eb955d48499a94f72cf843c90f",
+  "latency_ms": 11944
+}

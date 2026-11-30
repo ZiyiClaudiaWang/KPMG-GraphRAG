@@ -1,0 +1,50 @@
+{
+  "request_hash": "9be172d966a21e3a42a145a1b9ca12ad1306151b64908020e7d1c6611176dae0",
+  "raw_response": {
+    "id": "chatcmpl-EouWBMUG9MOnrButEfUvp5z7APCLB",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\",\"customers\",\"partners\"],\"annotation_note\":\"States a possible adverse event (credit and non-payment risk) that could result in material losses; includes economic uncertainty and tight credit markets as conditions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\",\"customers\",\"macro\"],\"annotation_note\":\"States a possible adverse event (increased losses due to customers unable to pay) particularly in the current macroeconomic environment; includes a hedged risk about liquidity limitations.\",\"is_boilerplate\":false,\"time_reference\":\"current macroeconomic environment\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\",\"partners\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795802363,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 246,
+      "prompt_tokens": 1513,
+      "total_tokens": 1759,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f14fbe4be31141b282e5b57c0c9399cf",
+  "latency_ms": 2945
+}

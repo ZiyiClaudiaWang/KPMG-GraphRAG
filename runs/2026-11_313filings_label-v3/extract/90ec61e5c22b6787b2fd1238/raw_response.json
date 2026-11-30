@@ -1,0 +1,50 @@
+{
+  "request_hash": "90ec61e5c22b6787b2fd123821d4c62b51104d1159a2283abe5ceca067d06b22",
+  "raw_response": {
+    "id": "chatcmpl-Eoz8tLgMCLrJyFWw9yWYLlOZ2lbzL",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Sony\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"named\",\"evidence_quote\":\"with Sony and Microsoft each accounting for more than 10.0%.\"},{\"mention_text\":\"Microsoft\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"named\",\"evidence_quote\":\"with Sony and Microsoft each accounting for more than 10.0%.\"}],\"metrics\":[{\"metric_text\":\"79.0% of our net revenue\",\"value_text\":\"79.0%\",\"value\":79.0,\"unit\":\"percent\",\"period_text\":\"during the fiscal year ended March 31, 2022\",\"direction\":\"none\"},{\"metric_text\":\"each accounting for more than 10.0%\",\"value_text\":\"more than 10.0%\",\"value\":null,\"unit\":\"percent\",\"period_text\":\"during the fiscal year ended March 31, 2022\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"revenue\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"AO\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"rated \\\"AO\\\" (age 18 and over)\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"revenue\",\"operations\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"margin\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820139,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 944,
+      "prompt_tokens": 1812,
+      "total_tokens": 2756,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_cc960787339b41fdbeb04a73e911b6c0",
+  "latency_ms": 9231
+}

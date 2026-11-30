@@ -1,0 +1,50 @@
+{
+  "request_hash": "1f3d7e5d5423cefb753e16a59098df80e09977b39e6ac222bfe5a87647afa488",
+  "raw_response": {
+    "id": "chatcmpl-Eov9ULzOqGojrjXicXSo6zKzFopof",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions multiple factors affecting future impact, indicating uncertainty and possible outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"forward_looking\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses expectation about future tax payable and deferred tax assets if legislation is not passed.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"On March 11, 2021\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes provisions included in ARPA.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"government\",\"company\"],\"annotation_note\":\"Specifies effective date for the company.\",\"is_boilerplate\":false,\"time_reference\":\"Effective for tax years starting after December 31, 2026 (April 1, 2027 for the Company)\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports impact on financial statements for a specific period.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended June 30, 2022\"},{\"id\":\"s7\",\"label\":\"forward_looking\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Indicates ongoing evaluation of potential future impact.\",\"is_boilerplate\":false,\"time_reference\":\"in future periods\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports net loss and comparison to prior period.\",\"is_boilerplate\":false,\"time_reference\":\"For the three months ended June 30, 2022\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports diluted loss per share and comparison to prior period.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended June 30, 2022\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explains reason for increase in weighted average shares.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists primary cash requirements of the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses expectation about sources to satisfy working capital needs.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports amount and nature of short-term investments as of a specific date.\",\"is_boilerplate\":false,\"time_reference\":\"As of June 30, 2022\"},{\"id\":\"s14\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Indicates possible future purchases depending on market conditions and liquidity needs.\",\"is_boilerplate\":false,\"time_reference\":\"From time to time\"},{\"id\":\"s15\",\"label\":\"forward_looking\",\"context_ids\":[\"s13\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Anticipates increase in investment yields and future interest income based on recent central bank actions and economic conditions.\",\"is_boilerplate\":false,\"time_reference\":\"As of June 30, 2022\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804800,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_21a621df3c",
+    "usage": {
+      "completion_tokens": 824,
+      "prompt_tokens": 2545,
+      "total_tokens": 3369,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f5f67da675fd4dfa9d70bf80d867168b",
+  "latency_ms": 8052
+}

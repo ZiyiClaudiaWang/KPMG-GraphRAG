@@ -1,0 +1,50 @@
+{
+  "request_hash": "6cfe3ef2a4221f4f209968d6e93a98326d6d62145a9db1a95cf13a12ba308086",
+  "raw_response": {
+    "id": "chatcmpl-Eou4B7wL5xYhxMQDRP4eb1NqhsTAo",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible future adverse effects due to government actions; hedged risk with examples of potential impacts.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Reports a past government decision and its impact on revenue; factual statement about a past event.\",\"is_boilerplate\":false,\"time_reference\":\"following the May 2023 decision\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Describes possible future adverse impacts from further government actions; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Expresses uncertainty about future government actions and retaliations; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible future adverse effects on production, costs, margins, competitiveness, and supply; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Possible future export controls and sales restrictions due to geopolitical tensions; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":\"in the past and could in the future\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\",\"industry\"],\"annotation_note\":\"Possible reputational harm, competitive technology development, supply chain changes, and negative customer impacts; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s3\",\"s4\",\"s5\",\"s6\",\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Summarizes possible material adverse effects described in prior risk statements; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\",\"company\"],\"annotation_note\":\"States current industry conditions and their effect on company exposure; stated fact about present situation.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Acknowledges possibility of violations despite controls; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800627,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_2430eaf3a3",
+    "usage": {
+      "completion_tokens": 605,
+      "prompt_tokens": 2110,
+      "total_tokens": 2715,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_3bcddb31760b4946815425ca26215760",
+  "latency_ms": 9189
+}

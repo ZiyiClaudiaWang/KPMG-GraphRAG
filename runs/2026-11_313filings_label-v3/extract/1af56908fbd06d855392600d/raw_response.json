@@ -1,0 +1,50 @@
+{
+  "request_hash": "1af56908fbd06d855392600d62cae986bcf9d288816f29cd350179aafce79919",
+  "raw_response": {
+    "id": "chatcmpl-EozM4bKrlO0tm8X0bK2hcAfMQKYQx",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"advertising\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"advertising\"},{\"mention_text\":\"advertising revenue growth rate\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"advertising revenue growth rate\"}],\"metrics\":[{\"metric_text\":\"advertising revenue growth rate\",\"value_text\":\"\" ,\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"our products, services, and technologies\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our products, services, and technologies\"},{\"mention_text\":\"devices\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"devices\"}],\"metrics\":[{\"metric_text\":\"revenue growth rate\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"hardware\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"hardware\"},{\"mention_text\":\"Google Cloud\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Google Cloud\"},{\"mention_text\":\"subscription products\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"subscription products\"},{\"mention_text\":\"Other Bets\",\"entity_type\":\"segment\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Other Bets\"}],\"metrics\":[{\"metric_text\":\"operating margin\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"financial_condition\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"operating margins\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"costs\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"historical revenue growth rate\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"historical operating margin\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"margin\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820956,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1007,
+      "prompt_tokens": 1897,
+      "total_tokens": 2904,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_7972a648fa9e45e39f26471b47735054",
+  "latency_ms": 11246
+}

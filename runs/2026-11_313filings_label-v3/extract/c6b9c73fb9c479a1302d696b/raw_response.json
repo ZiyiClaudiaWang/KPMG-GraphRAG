@@ -1,0 +1,50 @@
+{
+  "request_hash": "c6b9c73fb9c479a1302d696b56f04e8272ce178a2803f6b2d051dc84fff9dd76",
+  "raw_response": {
+    "id": "chatcmpl-EoyKLt9Evntr4VOAo8BxYS4zBctLU",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"supplier partners\",\"entity_type\":\"unknown\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our supplier partners are not able to deliver products\"}],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"supply_chain\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"ClarusONE\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"named\",\"evidence_quote\":\"ClarusONE, our joint venture with Walmart Inc.\"},{\"mention_text\":\"Walmart Inc.\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"named\",\"evidence_quote\":\"ClarusONE, our joint venture with Walmart Inc.\"}],\"metrics\":[{\"metric_text\":\"margin\",\"value_text\":\"our margin\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":\"other\",\"affected_object\":[\"margin\",\"supply_chain\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Generic drug manufacturers\",\"entity_type\":\"organization\",\"role\":\"competitor\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Generic drug manufacturers offer a generic version of branded pharmaceuticals\"},{\"mention_text\":\"branded pharmaceuticals\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"branded pharmaceuticals\"}],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Patent holders\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Patent holders have asserted infringement claims against us\"},{\"mention_text\":\"generic drug manufacturers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the generic drug manufacturers may not fully indemnify us against such claims\"}],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"operations\",\"financial_condition\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"financial_condition\",\"operations\"]},{\"id\":\"s7\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"increased costs\",\"value_text\":\"increased costs\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":\"other\",\"affected_object\":[\"costs\"]},{\"id\":\"s8\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"supply_chain\",\"costs\"]},{\"id\":\"s9\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"demand\"]},{\"id\":\"s10\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"demand\",\"financial_condition\"]},{\"id\":\"s11\",\"entity_mentions\":[{\"mention_text\":\"non-U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"non-U.S.\"}],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"financial_condition\",\"cash_flow\"]},{\"id\":\"s12\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"financial_condition\",\"operations\"]},{\"id\":\"s13\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"liquidity\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s14\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"liquidity\",\"costs\",\"financial_condition\"]},{\"id\":\"s15\",\"entity_mentions\":[{\"mention_text\":\"Credit rating agencies\",\"entity_type\":\"organization\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Credit rating agencies regularly review our credit and rate our outstanding debt\"}],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"liquidity\",\"costs\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817005,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 2036,
+      "prompt_tokens": 2468,
+      "total_tokens": 4504,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1216,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_196d27969f1b4a0799de28ba21a71380",
+  "latency_ms": 21325
+}

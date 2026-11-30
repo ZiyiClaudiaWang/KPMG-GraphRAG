@@ -1,0 +1,50 @@
+{
+  "request_hash": "c27c67032bffd112a0ffaf5aa6bedc7dc4a6543ddb8278935125bf607dc0c623",
+  "raw_response": {
+    "id": "chatcmpl-EoywouASKR9OlaBRcLM5ueI12nEnr",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Free cash flow\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Free cash flow, a non-GAAP financial measure, is calculated by subtracting additions to property, plant, and equipment from net cash provided by operating activities.\"},{\"mention_text\":\"property, plant, and equipment\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"additions to property, plant, and equipment\"},{\"mention_text\":\"net cash provided by operating activities\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"net cash provided by operating activities\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Management\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Management uses this non-GAAP financial measure\"},{\"mention_text\":\"U.S. GAAP\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. GAAP financial measures\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Free cash flow\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Free cash flow should be considered supplemental to, and not a substitute for, our reported financial results prepared in accordance with U.S. GAAP.\"},{\"mention_text\":\"U.S. GAAP\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. GAAP\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819390,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 981,
+      "prompt_tokens": 1826,
+      "total_tokens": 2807,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_d0349e54083e4f4dae296a1cba3a5c19",
+  "latency_ms": 12086
+}

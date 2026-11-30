@@ -1,0 +1,50 @@
+{
+  "request_hash": "97da60dc943f92991413698973ae61ab757dcc97022c924d707be9f5da611f98",
+  "raw_response": {
+    "id": "chatcmpl-Eox4cVYq5kgiHVrEfv9ph1KrU3pFn",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"deal-contingent forward contracts\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"deal-contingent forward contracts\"},{\"mention_text\":\"proposed Acquisition\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"proposed Acquisition\"}],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"a gain of $101 million\",\"value_text\":\"$101 million\",\"value\":101000000,\"unit\":\"USD\",\"period_text\":\"in 2021\",\"direction\":\"increase\"}],\"event_type\":\"divestiture\",\"affected_object\":[\"cash_flow\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"10b5-1 share repurchase program\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"10b5-1 share repurchase program\"}],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812186,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 914,
+      "prompt_tokens": 1792,
+      "total_tokens": 2706,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_8ee7ffa2d19c4b8ab5d32df41a5d4e5b",
+  "latency_ms": 9800
+}

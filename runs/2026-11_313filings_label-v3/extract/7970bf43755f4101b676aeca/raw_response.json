@@ -1,0 +1,50 @@
+{
+  "request_hash": "7970bf43755f4101b676aeca98c7580c029c8aee42c190db731132faf5ba98b5",
+  "raw_response": {
+    "id": "chatcmpl-Eoxx03JuPJ9MXkVYwafS6e3c1Z0dX",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"The directive\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"The directive has been enacted or will be enacted retroactively to be in effect as of January 1, 2024 in nearly all EU member states.\"\n        },\n        {\n          \"mention_text\": \"EU member states\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"nearly all EU member states\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"legal_or_regulatory\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Pillar Two\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Pillar Two\"\n        },\n        {\n          \"mention_text\": \"taxing authorities\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"taxing authorities in other countries where we do business\"\n        },\n        {\n          \"mention_text\": \"other countries\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"other countries where we do business\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"operations\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"laws, regulations, or industry standards\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"subject to a variety of complex and evolving laws, regulations, or industry standards\"\n        },\n        {\n          \"mention_text\": \"environmental, health, safety, and product considerations\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"including with respect to environmental, health, safety, and product considerations\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"operations\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"laws and regulations\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"are subject to a broad array of laws and regulations in numerous jurisdictions in which we operate\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"operations\",\n        \"legal_or_regulatory\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"laws and regulations\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"we are subject to a variety of other laws and regulations relative to the construction, maintenance, and operations of our facilities\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"operations\",\n        \"legal_or_regulatory\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815558,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1663,
+      "prompt_tokens": 1883,
+      "total_tokens": 3546,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5051135a6cc944afbc32744d7c8fd816",
+  "latency_ms": 21374
+}

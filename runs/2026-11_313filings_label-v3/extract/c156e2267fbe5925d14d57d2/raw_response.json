@@ -1,0 +1,50 @@
+{
+  "request_hash": "c156e2267fbe5925d14d57d2f86f367e5b29ce34fa9ef08e62cd5fde587db837",
+  "raw_response": {
+    "id": "chatcmpl-EoyDbgrJsK0Odwr67Vj38N0aE96cD",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Suppliers\"},{\"mention_text\":\"payments\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"payments due to us\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"COVID-19 pandemic\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"COVID-19 pandemic\"},{\"mention_text\":\"regional political and military conflicts\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"regional political and military conflicts\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Interest rate increases\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Interest rate increases\"},{\"mention_text\":\"capital market conditions\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"capital market conditions\"},{\"mention_text\":\"our customers’\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our customers’\"},{\"mention_text\":\"suppliers’\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"suppliers’\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"costs\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"financial_condition\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"products\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"products\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"operations\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"legal requirements for export or import of pharmaceuticals or components\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"legal requirements for export or import of pharmaceuticals or components\"},{\"mention_text\":\"suppliers’\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"suppliers’\"},{\"mention_text\":\"pharmaceuticals\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"pharmaceuticals\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816587,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1320,
+      "prompt_tokens": 1850,
+      "total_tokens": 3170,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 768,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_d01b285ff2884d54ba0142017e2157b1",
+  "latency_ms": 13367
+}

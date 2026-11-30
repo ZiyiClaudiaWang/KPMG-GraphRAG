@@ -1,0 +1,50 @@
+{
+  "request_hash": "e88ea28d8425dcd4e32a1e89a0e15f09d518bf978187ed3d9ea0d7fb5c58dc26",
+  "raw_response": {
+    "id": "chatcmpl-EotLCeKDlSRtdMG47a1bkMSAqq29m",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current accounting practice and testing frequency; mentions potential impairment but as a condition for testing, not a prediction or risk.\",\"is_boilerplate\":false,\"time_reference\":\"annually as of December 31, in the third quarter or more often if events or changes in circumstances indicate a potential impairment may exist\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"Lists factors that could indicate impairment, implying possible adverse outcomes without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"States that future declines could increase risk of impairment, hedging the risk without asserting it will happen.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes the impairment testing process and estimates used; includes future estimates but primarily a description of current practice.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible future adverse event (impairment charge) if impairment is determined; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":\"at a future time\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Describes possible risks related to future government spending and compliance; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Describes dependence on government spending and regulatory changes as risks; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"States possible contract termination or modification risks; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795797838,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 509,
+      "prompt_tokens": 1780,
+      "total_tokens": 2289,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ece56a9140c4433ca1f3f30913c39467",
+  "latency_ms": 6555
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "e0003091f3acec6932b140302a7f4dac5722ec9cf5cb22acdfd38c2ff3dc009b",
+  "raw_response": {
+    "id": "chatcmpl-Eou9JuQaIrYhU6SAxio5BVgvHlJrG",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the second quarter of fiscal 2022\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"For the same quarter a year-ago\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Refers to a table showing store growth roll forward.\",\"is_boilerplate\":false,\"time_reference\":\"through the second quarter of fiscal 2022\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Details part of the acquisitions included in the table referenced in s3.\",\"is_boilerplate\":false,\"time_reference\":\"on May 13, 2021\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Describes divestitures related to a consent order with the Federal Trade Commission.\",\"is_boilerplate\":false,\"time_reference\":\"shortly after closing\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Includes stores from a transaction closed in June.\",\"is_boilerplate\":false,\"time_reference\":\"in June\"},{\"id\":\"s7\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports observed increase in guest traffic and sales compared to prior year period.\",\"is_boilerplate\":false,\"time_reference\":\"Throughout the first six months of fiscal 2022\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports recent increase in COVID-19 cases among team members and related operational impacts.\",\"is_boilerplate\":false,\"time_reference\":\"recent\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Reports OSHA announcement affecting employers including the Company.\",\"is_boilerplate\":false,\"time_reference\":\"On November 4, 2021\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Reports legal and enforcement status of OSHA requirements.\",\"is_boilerplate\":false,\"time_reference\":\"The original implementation date for the requirements was January 4, 2022\"},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\",\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible material impacts if OSHA requirements are implemented.\",\"is_boilerplate\":false,\"time_reference\":\"Should these requirements eventually be put in place\"},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"macro\"],\"annotation_note\":\"Describes possible future disruptions and impacts related to COVID-19 pandemic uncertainties.\",\"is_boilerplate\":false,\"time_reference\":\"for the foreseeable future\"},{\"id\":\"s14\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses belief about future resilience and recovery from the pandemic.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Defines a common industry metric.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800945,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 795,
+      "prompt_tokens": 2219,
+      "total_tokens": 3014,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1272f373423a44d7bd2b8b76c5833555",
+  "latency_ms": 8568
+}

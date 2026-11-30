@@ -1,0 +1,50 @@
+{
+  "request_hash": "5b44145b5da90a5323b05d2438c338a785f1d3ef39f9711a97dabdbc1f20aa3c",
+  "raw_response": {
+    "id": "chatcmpl-EoyzNxIjnGqtxBDsE5VTFFYNlHycS",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Neuroscience’s\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Neuroscience’s net sales for the three months ended July 29, 2022 was $2.1 billion, a decrease of 4 percent, compared to the corresponding period in the prior fiscal year.\"}],\"metrics\":[{\"metric_text\":\"net sales\",\"value_text\":\"$2.1 billion\",\"value\":2100000000,\"unit\":\"USD\",\"period_text\":\"for the three months ended July 29, 2022\",\"direction\":\"none\"},{\"metric_text\":\"a decrease of 4 percent\",\"value_text\":\"4 percent\",\"value\":4,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Currency\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Currency had an unfavorable impact of $64 million on net sales for the three months ended July 29, 2022.\"}],\"metrics\":[{\"metric_text\":\"an unfavorable impact of $64 million on net sales\",\"value_text\":\"$64 million\",\"value\":64000000,\"unit\":\"USD\",\"period_text\":\"for the three months ended July 29, 2022\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"supply chain challenges in certain businesses\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"The net sales decrease for the three months ended July 29, 2022, was primarily due to supply chain challenges in certain businesses, prolonged purchasing timelines for large capital, and reduced Spinal sales in China in advance of potential national VBP tenders and COVID-19 lockdowns.\"},{\"mention_text\":\"prolonged purchasing timelines for large capital\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"The net sales decrease for the three months ended July 29, 2022, was primarily due to supply chain challenges in certain businesses, prolonged purchasing timelines for large capital, and reduced Spinal sales in China in advance of potential national VBP tenders and COVID-19 lockdowns.\"},{\"mention_text\":\"Spinal\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"reduced Spinal sales in China\"},{\"mention_text\":\"China\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"reduced Spinal sales in China\"},{\"mention_text\":\"national VBP tenders\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"potential national VBP tenders\"},{\"mention_text\":\"COVID-19 lockdowns\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"COVID-19 lockdowns\"}],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"supply_chain\",\"demand\",\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819549,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1690,
+      "prompt_tokens": 1772,
+      "total_tokens": 3462,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1024,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_44d1722c34fb475da77dbc175964a96c",
+  "latency_ms": 17622
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "2b5b3fecd9c84bdd80251e5952b6e17037a563084187eb32a556c47a32cca73e",
+  "raw_response": {
+    "id": "chatcmpl-EotLorP18FREMgSb4f5HoQ5gB5nWW",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is an introduction to a list, not a claim.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"The first six months of fiscal 2023\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Specifies segment Aerospace Systems Segment.\",\"is_boilerplate\":false,\"time_reference\":\"the first six months of fiscal 2023\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"the current-year quarter and first six months of fiscal 2024\"},{\"id\":\"s7\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":\"The fiscal 2024\"},{\"id\":\"s8\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Introduction to a list of percentage changes, not a claim.\",\"is_boilerplate\":false,\"time_reference\":\"current-year periods versus the comparable prior-year periods\"},{\"id\":\"s9\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Explanation of table reconciliation, not a claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Explanation of adjustments for comparability, not a claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Specifies Diversified Industrial North America.\",\"is_boilerplate\":false,\"time_reference\":\"the current-year quarter and first six months of fiscal 2024\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Specifies currency exchange rate effects.\",\"is_boilerplate\":false,\"time_reference\":\"the current-year quarter and first six months of fiscal 2024\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Specifies effects of divestiture activity.\",\"is_boilerplate\":false,\"time_reference\":\"the current-year quarter and first six months of fiscal 2024\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Specifies effects of Acquisition.\",\"is_boilerplate\":false,\"time_reference\":\"the first six months of fiscal 2024\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[\"s14\",\"s13\",\"s12\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Excludes effects of Acquisition, divestitures and currency exchange rates; references prior sentences for context.\",\"is_boilerplate\":false,\"time_reference\":\"the current-year quarter and first six months of fiscal 2024\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795797876,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_2430eaf3a3",
+    "usage": {
+      "completion_tokens": 775,
+      "prompt_tokens": 2280,
+      "total_tokens": 3055,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_6a42cc2a5b1240ed95a9a473c4a19cf3",
+  "latency_ms": 9173
+}

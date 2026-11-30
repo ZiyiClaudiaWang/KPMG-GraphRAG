@@ -1,0 +1,50 @@
+{
+  "request_hash": "2c7260ed24cb0bc1244a4072a085c6b7759b5adcf663c065f66d6fc0ee7c9218",
+  "raw_response": {
+    "id": "chatcmpl-EozDGiyV2DVj9kWIkDByZxz4en28s",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"third-party developers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"third-party developers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"costs\",\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"products with live services\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"products with live services\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"costs\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"costs\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"internal development studios\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"internal development studios\"},{\"mention_text\":\"cloud-based game streaming\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"cloud-based game streaming\"},{\"mention_text\":\"free-to-play\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"free-to-play\"},{\"mention_text\":\"subscription-based access to a portfolio of interactive content\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"subscription-based access to a portfolio of interactive content\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\",\"operations\",\"costs\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820410,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 990,
+      "prompt_tokens": 1818,
+      "total_tokens": 2808,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f90f2d73cb78495bbef5d18e554c0bdb",
+  "latency_ms": 10724
+}

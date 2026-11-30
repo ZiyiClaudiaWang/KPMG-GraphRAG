@@ -1,0 +1,50 @@
+{
+  "request_hash": "51877ccc0fe2244cf66ff2149a7cc9d1f4c839fa357edabeefad09db8f3bd337",
+  "raw_response": {
+    "id": "chatcmpl-Eou3rdXzU6bYySADf3d0YF6Ry2Ht5",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"customers\",\"industry\"],\"annotation_note\":\"States a possible adverse event (restriction on sales to critical information infrastructure operators in China) that may impact revenue; hedged risk because it does not assert it has fully occurred yet.\",\"is_boilerplate\":false,\"time_reference\":\"Following the May 2023 decision\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"government\",\"industry\"],\"annotation_note\":\"Possible future adverse events from further Chinese government actions; hedged risk due to conditional language and potential impacts.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"States current and past restrictions by U.S. government on sales to certain customers; factual assertion about ongoing conditions.\",\"is_boilerplate\":false,\"time_reference\":\"in the past and continues\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\",\"competitors\",\"customers\"],\"annotation_note\":\"Possible adverse outcome that competitors may not face same restrictions, leading to loss of sales and market share; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\",\"s4\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Possible continuing negative impact on future revenue and results due to penalties or restrictions; hedged risk with forward-looking elements.\",\"is_boilerplate\":false,\"time_reference\":\"Even as such restrictions are lifted\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Possible adverse effects on operations in Taiwan; hedged risk due to conditional language.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States current production output facts and potential impact if output is lost; primarily stated fact about current production.\",\"is_boilerplate\":false,\"time_reference\":\"in 2024\"},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\",\"customers\",\"industry\"],\"annotation_note\":\"Possible adverse effects on customers and supply chain due to political/economic actions; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\",\"company\",\"competitors\"],\"annotation_note\":\"Lists competitors; factual statement about market competition.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"competitors\",\"company\"],\"annotation_note\":\"Possible adverse event that competitors may use aggressive pricing leading to market share loss; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"competitors\",\"company\"],\"annotation_note\":\"States facts about competitors' size and resources; factual statement.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800607,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 754,
+      "prompt_tokens": 2042,
+      "total_tokens": 2796,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e58a9542257f425b81ebd7aa6eba53b8",
+  "latency_ms": 8017
+}

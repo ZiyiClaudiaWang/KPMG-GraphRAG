@@ -1,0 +1,50 @@
+{
+  "request_hash": "30c762dbe6e90a1c68c20255f60dd594d3bc68edd218a2dfdd6c80d7418d1934",
+  "raw_response": {
+    "id": "chatcmpl-Eoxtq9TqzcYgbD8MQ36IgiOkDtL4s",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Interest Income (Expense)\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Interest Income (Expense)\"\n        },\n        {\n          \"mention_text\": \"interest rates\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"interest rates\"\n        },\n        {\n          \"mention_text\": \"cash and investments\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"cash and investments\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Net interest expense for 2022\",\n          \"value_text\": \"$53 million\",\n          \"value\": 53000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"for 2022\",\n          \"direction\": \"decrease\"\n        },\n        {\n          \"metric_text\": \"interest income\",\n          \"value_text\": \"$59 million\",\n          \"value\": 59000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"as compared to 2021\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"cash_flow\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Net interest expense\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Net interest expense for 2021\"\n        },\n        {\n          \"mention_text\": \"interest income\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"interest income\"\n        },\n        {\n          \"mention_text\": \"interest rates\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"interest rates\"\n        },\n        {\n          \"mention_text\": \"cash and investments\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"cash and investments\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Net interest expense for 2021\",\n          \"value_text\": \"$66 million\",\n          \"value\": 66000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"for 2021\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"interest income\",\n          \"value_text\": \"$77 million\",\n          \"value\": 77000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"as compared to 2020\",\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"cash_flow\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815362,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1353,
+      "prompt_tokens": 1698,
+      "total_tokens": 3051,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_cb10d7b5244743299c337e3d25956928",
+  "latency_ms": 15947
+}

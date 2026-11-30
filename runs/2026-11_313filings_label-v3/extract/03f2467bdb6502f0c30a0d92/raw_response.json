@@ -1,0 +1,50 @@
+{
+  "request_hash": "03f2467bdb6502f0c30a0d92fe983a7c04896d10fbdfc2ae20343ed4786545ff",
+  "raw_response": {
+    "id": "chatcmpl-EoyfJtbR7pv31HYRL9HhwEeiVj2dJ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Sales\",\"value_text\":\"13%\",\"value\":13,\"unit\":\"percent\",\"period_text\":\"Q2 2025\",\"direction\":\"increase\"},{\"metric_text\":\"Sales\",\"value_text\":\"11%\",\"value\":11,\"unit\":\"percent\",\"period_text\":\"for the six months ended June 30, 2025\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"net sales\",\"value_text\":\"$1.5 billion\",\"value\":1500000000,\"unit\":\"USD\",\"period_text\":\"for Q2 2025\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818305,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 884,
+      "prompt_tokens": 1624,
+      "total_tokens": 2508,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1b3e360ee9764506ac5d9f81eddbadf5",
+  "latency_ms": 11031
+}

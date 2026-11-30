@@ -1,0 +1,50 @@
+{
+  "request_hash": "f03bf1cd163e6b554bcfd1166fff1f6473104d7deb4b2af01c0220f43aec2140",
+  "raw_response": {
+    "id": "chatcmpl-EoygriilvzTtElSPVjzAPR2XuDZel",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"1.875% Senior Notes due June 2025\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"1.875% Senior Notes due June 2025\"}],\"metrics\":[{\"metric_text\":\"aggregate amount of $757 million\",\"value_text\":\"$757 million\",\"value\":757000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"financing\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"commercial paper program\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"commercial paper program (the Program)\"},{\"mention_text\":\"unsecured commercial paper notes\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"unsecured commercial paper notes\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"the Program\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"under the Program\"}],\"metrics\":[{\"metric_text\":\"the aggregate face or principal amount of the notes outstanding under the Program at any time not to exceed $1.0 billion\",\"value_text\":\"$1.0 billion\",\"value\":1000000000,\"unit\":\"USD\",\"period_text\":\"at any time\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"may not exceed 397 days\",\"value_text\":\"397 days\",\"value\":397,\"unit\":\"other\",\"period_text\":\"from the date of issue.\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818401,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1035,
+      "prompt_tokens": 1761,
+      "total_tokens": 2796,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0db1446e5b014f309b52f72e13fa0d74",
+  "latency_ms": 12761
+}

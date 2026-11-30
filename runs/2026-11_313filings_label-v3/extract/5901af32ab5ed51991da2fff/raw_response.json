@@ -1,0 +1,50 @@
+{
+  "request_hash": "5901af32ab5ed51991da2fff27f46bd7afb019cbf688bc8f56cf77e32f7263bf",
+  "raw_response": {
+    "id": "chatcmpl-EoxOZDojwM4yNMTZu4QxrC8jsFKT1",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"the IRS\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the IRS\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"legal_or_regulatory\",\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"payments of $363 million for tax\",\"value_text\":\"$363 million\",\"value\":363000000,\"unit\":\"USD\",\"period_text\":\"During the six months ended December 29, 2023\",\"direction\":\"none\"},{\"metric_text\":\"$160 million for interest\",\"value_text\":\"$160 million\",\"value\":160000000,\"unit\":\"USD\",\"period_text\":\"During the six months ended December 29, 2023\",\"direction\":\"none\"},{\"metric_text\":\"a remaining liability of $187 million\",\"value_text\":\"$187 million\",\"value\":187000000,\"unit\":\"USD\",\"period_text\":\"as of December 29, 2023\",\"direction\":\"none\"}],\"event_type\":\"other\",\"affected_object\":[\"cash_flow\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"aggregating to $168 million\",\"value_text\":\"$168 million\",\"value\":168000000,\"unit\":\"USD\",\"period_text\":\"in future years\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"legal_or_regulatory\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"interest expense limitation rules\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"interest expense limitation rules\"}],\"metrics\":[{\"metric_text\":\"$34 million of interest savings\",\"value_text\":\"$34 million\",\"value\":34000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813423,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1012,
+      "prompt_tokens": 1835,
+      "total_tokens": 2847,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1557dade8ef449a7acfaf776971f995a",
+  "latency_ms": 12986
+}

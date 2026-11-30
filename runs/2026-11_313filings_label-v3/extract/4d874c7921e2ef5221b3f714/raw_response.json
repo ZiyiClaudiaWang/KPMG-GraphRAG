@@ -1,0 +1,50 @@
+{
+  "request_hash": "4d874c7921e2ef5221b3f7144479f8a8ce2bc76deb532b5b70d75627a4d1fb49",
+  "raw_response": {
+    "id": "chatcmpl-EoydlRKdbFxb6UeJWUQIRudAz9dCH",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Sales\",\"value_text\":\"13%\",\"value\":13,\"unit\":\"percent\",\"period_text\":\"Q1 2024\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"net sales\",\"value_text\":\"$164 million\",\"value\":164000000,\"unit\":\"USD\",\"period_text\":\"Q1 2024\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818209,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 330,
+      "prompt_tokens": 1553,
+      "total_tokens": 1883,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 192,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2d6245cede984d8e94251ae8904f0825",
+  "latency_ms": 4948
+}

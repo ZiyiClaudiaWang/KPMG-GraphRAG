@@ -1,0 +1,50 @@
+{
+  "request_hash": "8f646e40e403df23f77abde33c6f9b383aae1381b403095b298482ad4364a295",
+  "raw_response": {
+    "id": "chatcmpl-EoyGoiQ7C2UFgMaeYQAMyneAyqyfk",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"cash and cash equivalents\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"cash and cash equivalents\"},{\"mention_text\":\"short-term borrowings\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"short-term borrowings\"},{\"mention_text\":\"commercial paper issuances\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"commercial paper issuances\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"future debt maturities\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"future debt maturities\"},{\"mention_text\":\"total estimated litigation liability\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"total estimated litigation liability of $7.2 billion\"},{\"mention_text\":\"various settlement agreements\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"various settlement agreements\"},{\"mention_text\":\"opioid-related claims\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"opioid-related claims\"}],\"metrics\":[{\"metric_text\":\"total estimated litigation liability\",\"value_text\":\"$7.2 billion\",\"value\":7200000000,\"unit\":\"USD\",\"period_text\":\"as of March 31, 2023\",\"direction\":\"none\"}],\"event_type\":\"litigation\",\"affected_object\":[\"liquidity\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Long-term debt markets\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Long-term debt markets\"},{\"mention_text\":\"commercial paper markets\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"commercial paper markets\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816786,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1015,
+      "prompt_tokens": 1808,
+      "total_tokens": 2823,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_cb19be11b55d41f2b3e36bcc5dfd1e88",
+  "latency_ms": 11993
+}

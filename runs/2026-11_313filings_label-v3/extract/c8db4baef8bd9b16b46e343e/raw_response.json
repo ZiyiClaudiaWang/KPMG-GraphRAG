@@ -1,0 +1,50 @@
+{
+  "request_hash": "c8db4baef8bd9b16b46e343ed6836be99714491ec12a9d2b1ea59c4820719899",
+  "raw_response": {
+    "id": "chatcmpl-Eoxgr0VLFyi2UOgkasoQA6N6QMhnb",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"NIKE Brand Digital\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"NIKE Brand Digital sales were $2.5 billion for the third quarter of fiscal 2025\"},{\"mention_text\":\"NIKE Direct\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"NIKE Direct revenues were $4.7 billion in the third quarter of fiscal 2025, compared to $5.4 billion for the third quarter of fiscal 2024.\"}],\"metrics\":[{\"metric_text\":\"NIKE Brand Digital sales\",\"value_text\":\"$2.5 billion\",\"value\":2500000000,\"unit\":\"USD\",\"period_text\":\"for the third quarter of fiscal 2025\",\"direction\":\"none\"},{\"metric_text\":\"NIKE Brand Digital sales\",\"value_text\":\"$3.0 billion\",\"value\":3000000000,\"unit\":\"USD\",\"period_text\":\"for the third quarter of fiscal 2024\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"NIKE Direct\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"On a currency-neutral basis, NIKE Direct revenues decreased 10%\"},{\"mention_text\":\"NIKE Brand Digital\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"primarily due to NIKE Brand Digital sales declines of 15%\"}],\"metrics\":[{\"metric_text\":\"NIKE Direct revenues\",\"value_text\":\"10%\",\"value\":10,\"unit\":\"percent\",\"period_text\":\"compared to the third quarter of fiscal 2024\",\"direction\":\"decrease\"},{\"metric_text\":\"NIKE Brand Digital sales\",\"value_text\":\"15%\",\"value\":15,\"unit\":\"percent\",\"period_text\":\"compared to the third quarter of fiscal 2024\",\"direction\":\"decrease\"},{\"metric_text\":\"comparable store sales\",\"value_text\":\"3%\",\"value\":3,\"unit\":\"percent\",\"period_text\":\"compared to the third quarter of fiscal 2024\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795814557,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 993,
+      "prompt_tokens": 1777,
+      "total_tokens": 2770,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e41d7d04586b42c08d70cc05a9eaca3e",
+  "latency_ms": 11416
+}

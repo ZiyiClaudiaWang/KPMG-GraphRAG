@@ -1,0 +1,50 @@
+{
+  "request_hash": "b610db70e26d3b91b71328121e5a7b33a14578f51ec0788e6ddf7f2b44a106e0",
+  "raw_response": {
+    "id": "chatcmpl-EoxtCimGQ300cPdgLsb2dshHNoNnt",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"our suppliers and service providers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our suppliers and service providers\"},{\"mention_text\":\"tariffs, embargoes, or other trade restrictions\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"tariffs, embargoes, or other trade restrictions\"},{\"mention_text\":\"laws and regulations\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"laws and regulations enacted in response to concerns regarding climate change, conflict minerals, responsible sourcing practices, public health crises, contagious disease outbreaks, or other matters\"},{\"mention_text\":\"climate change\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"climate change\"},{\"mention_text\":\"conflict minerals\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"conflict minerals\"},{\"mention_text\":\"responsible sourcing practices\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"responsible sourcing practices\"},{\"mention_text\":\"public health crises\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"public health crises\"},{\"mention_text\":\"contagious disease outbreaks\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"contagious disease outbreaks\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Environmental regulations\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Environmental regulations\"},{\"mention_text\":\"certain chemicals or materials\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"certain chemicals or materials\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"disruptions in transportation lines\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"disruptions in transportation lines\"},{\"mention_text\":\"materials\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"materials\"}],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"supply_chain\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Lead times for the supply of materials\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Lead times for the supply of materials\"}],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"supply_chain\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815322,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1153,
+      "prompt_tokens": 1849,
+      "total_tokens": 3002,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e660a3b7332540be9bd0e7caf4864a84",
+  "latency_ms": 15674
+}

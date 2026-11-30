@@ -1,0 +1,50 @@
+{
+  "request_hash": "94113e92483e3a81f8276245fef3cb57ce57c542f3e23489a3163a5cad67e530",
+  "raw_response": {
+    "id": "chatcmpl-Eoy9T8DlNMKSnGCObr4G3yQ4eYZeA",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"impairment charges\",\n          \"value_text\": \"$9,818\",\n          \"value\": 9818,\n          \"unit\": \"USD\",\n          \"period_text\": \"fiscal 2026\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"impairment charges\",\n          \"value_text\": \"$4,080\",\n          \"value\": 4080,\n          \"unit\": \"USD\",\n          \"period_text\": \"fiscal 2025\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"impairment charges\",\n          \"value_text\": \"$4,057\",\n          \"value\": 4057,\n          \"unit\": \"USD\",\n          \"period_text\": \"fiscal 2024\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"impairment\",\n      \"affected_object\": [\n        \"costs\",\n        \"margin\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"other\",\n      \"affected_object\": [\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"other\",\n      \"affected_object\": [\n        \"workforce\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"other\",\n      \"affected_object\": [\n        \"costs\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816331,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 719,
+      "prompt_tokens": 1807,
+      "total_tokens": 2526,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 320,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_3a1c10f88c6b49fd9306e1316763395b",
+  "latency_ms": 8653
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "bfeeb141feba4bc8fc9baf8db3d97c8d06051e3365ee0543ff35ee563b446ac4",
+  "raw_response": {
+    "id": "chatcmpl-EoySBOGy3uTk1jCFiRZBHgBjwHR89",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"operations\",\"supply_chain\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"cost of revenue\",\"value_text\":\"\" ,\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"margin\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Xbox consoles\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Xbox consoles\"},{\"mention_text\":\"Surface devices\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Surface devices\"},{\"mention_text\":\"datacenter servers\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"datacenter servers\"},{\"mention_text\":\"Asia\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Asia\"},{\"mention_text\":\"other geographies\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other geographies\"}],\"metrics\":[{\"metric_text\":\"revenue\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"operating margins\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"margin\",\"supply_chain\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"competition rules\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"competition rules\"},{\"mention_text\":\"Government litigation\",\"entity_type\":\"government\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Government litigation\"},{\"mention_text\":\"regulatory activity\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"regulatory activity\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"legal_or_regulatory\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817491,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1275,
+      "prompt_tokens": 1783,
+      "total_tokens": 3058,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b54314cdb78b409d9adf6df19b89ae3e",
+  "latency_ms": 13921
+}

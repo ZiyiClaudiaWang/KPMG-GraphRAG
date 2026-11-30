@@ -1,0 +1,50 @@
+{
+  "request_hash": "e28ec1e3ddc32a48f50a4d88a9aa15368e1bc11938bbede879ec3d9edfa43a33",
+  "raw_response": {
+    "id": "chatcmpl-EozTzhpZkoEBJFbcGkMGochCtGuA8",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Acquisition\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"The effect of the Acquisition\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"sales\",\n          \"value_text\": \"$38 million\",\n          \"value\": 38000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"during the current-year quarter\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": \"acquisition\",\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Currency exchange rates\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"Currency exchange rates\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"sales\",\n          \"value_text\": \"$25 million\",\n          \"value\": 25000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"in the current-year quarter\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Diversified Industrial International\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Diversified Industrial International sales\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"sales\",\n          \"value_text\": \"2.2 percent\",\n          \"value\": 2.2,\n          \"unit\": \"percent\",\n          \"period_text\": \"in the current-year quarter from prior-year levels\",\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Asia Pacific region\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the Asia Pacific region\"\n        },\n        {\n          \"mention_text\": \"Europe\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Europe\"\n        },\n        {\n          \"mention_text\": \"Latin America\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Latin America\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Europe\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Within Europe\"\n        },\n        {\n          \"mention_text\": \"engines\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"engines\"\n        },\n        {\n          \"mention_text\": \"heavy-duty truck\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"heavy-duty truck\"\n        },\n        {\n          \"mention_text\": \"oil and gas\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"oil and gas\"\n        },\n        {\n          \"mention_text\": \"cars and light trucks\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"cars and light trucks\"\n        },\n        {\n          \"mention_text\": \"machine tools\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"machine tools\"\n        },\n        {\n          \"mention_text\": \"semiconductor markets\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"semiconductor markets\"\n        },\n        {\n          \"mention_text\": \"power generation\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"power generation\"\n        },\n        {\n          \"mention_text\": \"life sciences markets\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"life sciences markets\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821447,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1787,
+      "prompt_tokens": 1878,
+      "total_tokens": 3665,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_cb54927dc796454a986bb5c0cdf310ff",
+  "latency_ms": 14901
+}

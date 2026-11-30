@@ -1,0 +1,50 @@
+{
+  "request_hash": "2e604e650549381495dcd53f8d40f2efe43a6e44d2d477c471236fee15c99bd8",
+  "raw_response": {
+    "id": "chatcmpl-Eoy3OfOgJR9cZsl8nwkxdFr4UyAPA",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Average retail prices of fuel\",\"value_text\":\"decreased 8.3%\",\"value\":8.3,\"unit\":\"percent\",\"period_text\":\"during the year\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"The total number of gallons we sold\",\"value_text\":\"decreased by 4.9%\",\"value\":4.9,\"unit\":\"percent\",\"period_text\":\"during this period\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"demand\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"COVID-19 pandemic\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"COVID-19 pandemic\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"COVID-19 demand dynamics\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"COVID-19 demand dynamics\"},{\"mention_text\":\"certain oil producing nations\",\"entity_type\":\"geography\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"certain oil producing nations\"}],\"metrics\":[{\"metric_text\":\"Average revenue less cost of goods sold (excluding depreciation and amortization and credit card fees) per gallon\",\"value_text\":\"increased by 30.2%\",\"value\":30.2,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"demand\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"margin\",\"operations\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s7\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815954,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1261,
+      "prompt_tokens": 1895,
+      "total_tokens": 3156,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_8c9220af33814375a9b3c460188a45a3",
+  "latency_ms": 12426
+}

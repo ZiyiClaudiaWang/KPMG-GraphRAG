@@ -1,0 +1,50 @@
+{
+  "request_hash": "aca79f2ee19d4e6db525cb72fa55cdc0741cfe1b3a8b856723f976ed73d66010",
+  "raw_response": {
+    "id": "chatcmpl-EouRC1XY78ZGIaP2l8f7VkknysSZm",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states current basis for tax provision but primarily highlights possible adverse impacts from future changes in tax laws and uncertainties, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence discusses assumptions about future profitability and the possibility that future profits could differ from expectations, affecting deferred tax assets, indicating a risk.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence predicts a possible future adjustment to valuation allowance and tax provision timing.\",\"is_boilerplate\":false,\"time_reference\":\"in the period in which such determination is made\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence describes the basis for estimates and the need for significant judgment, stating current practice.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a belief about reserves but hedges with no assurance about final tax outcomes differing from historical provisions, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795802054,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 325,
+      "prompt_tokens": 1663,
+      "total_tokens": 1988,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_52d335faf9de47359caa702b410d5b66",
+  "latency_ms": 3801
+}

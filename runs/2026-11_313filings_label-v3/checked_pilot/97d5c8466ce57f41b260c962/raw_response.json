@@ -1,0 +1,50 @@
+{
+  "request_hash": "97d5c8466ce57f41b260c96246f112fe5b740bd7f3cdef6aee833dc555dfca04",
+  "raw_response": {
+    "id": "chatcmpl-EovFjY5R8fRefuMN8Izzdyc0gmt4u",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse event of tax assessments exceeding claimed amounts and additional tax payments.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible impact on effective tax rate from settlement of audits or statute expiration.\",\"is_boilerplate\":false,\"time_reference\":\"in future periods\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes specific legislation and its provisions.\",\"is_boilerplate\":false,\"time_reference\":\"On July 4, 2025\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes timing of legislation provisions.\",\"is_boilerplate\":false,\"time_reference\":\"in fiscal year ending March 31, 2026 and others implemented in future periods\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s4\",\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes impact of legislation on company's tax rate and cash tax liability.\",\"is_boilerplate\":false,\"time_reference\":\"estimated annualized effective tax rate\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes no impact on deferred tax assets/liabilities due to valuation allowance.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes provisions of ARPA legislation.\",\"is_boilerplate\":false,\"time_reference\":\"of 2021\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"government\",\"company\"],\"annotation_note\":\"Describes effective date and scope of ARPA provisions.\",\"is_boilerplate\":false,\"time_reference\":\"Effective for tax years starting after December 31, 2026 (April 1, 2027 for the Company)\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\",\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports no material impact from ARPA on recent financial statements.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended September 30, 2025\"},{\"id\":\"s11\",\"label\":\"forward_looking\",\"context_ids\":[\"s8\",\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses ongoing evaluation of ARPA's potential future impact.\",\"is_boilerplate\":false,\"time_reference\":\"in future periods\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes provisions of Inflation Reduction Act.\",\"is_boilerplate\":false,\"time_reference\":\"of 2022\"},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible additional tax liability due to CAMT based on income differences.\",\"is_boilerplate\":false,\"time_reference\":\"in a particular year\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports no estimated CAMT liability for current fiscal year.\",\"is_boilerplate\":false,\"time_reference\":\"for the current fiscal year\"},{\"id\":\"s15\",\"label\":\"forward_looking\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses ongoing evaluation of Inflation Reduction Act's potential future impact.\",\"is_boilerplate\":false,\"time_reference\":\"in future periods\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805187,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 833,
+      "prompt_tokens": 2570,
+      "total_tokens": 3403,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_69d3a62c73344ea7a3ca8e4e25a056c9",
+  "latency_ms": 9801
+}

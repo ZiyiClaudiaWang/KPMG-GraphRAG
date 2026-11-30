@@ -1,0 +1,50 @@
+{
+  "request_hash": "2194ec98af24dda16b49cfca566aad3de1fe4ec48a28550d22ea4ef6e069c240",
+  "raw_response": {
+    "id": "chatcmpl-EozGGKcx39mTjNH7zRap6oiMkA0Rv",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Obligor Group\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Obligor Group\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Obligor Group\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Obligor Group\"\n        },\n        {\n          \"mention_text\": \"non-guarantor subsidiaries\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"partner\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"non-guarantor subsidiaries\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s6\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s7\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"GMT taxes\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"GMT taxes\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"GMT taxes\",\n          \"value_text\": \"$21 million\",\n          \"value\": 21000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"As of October 3, 2025\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\"\n      ]\n    },\n    {\n      \"id\": \"s8\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"foreign exchange contracts\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"foreign exchange contracts\"\n        },\n        {\n          \"mention_text\": \"Operating expenses\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Operating expenses\"\n        },\n        {\n          \"mention_text\": \"product costs\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"product costs\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820596,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1516,
+      "prompt_tokens": 1952,
+      "total_tokens": 3468,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 768,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a12be358221b408db06786db47342e84",
+  "latency_ms": 13164
+}

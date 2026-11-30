@@ -1,0 +1,50 @@
+{
+  "request_hash": "63085c36fc19681d4583e4337e868b5c495383ee1fa810f2b7134b04dea9ebc2",
+  "raw_response": {
+    "id": "chatcmpl-EovlNu4XSiVFqMOGoquFmdTI2FdYr",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence warns about the risk of relying on forward-looking statements, which are inherently uncertain.\",\"is_boilerplate\":true,\"time_reference\":\"as of the date such statements were first made\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence states the company's current policy regarding updates to forward-looking statements, with implicit reference to future events but primarily a present policy statement.\",\"is_boilerplate\":true,\"time_reference\":\"after the date the statements are made\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795807149,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 161,
+      "prompt_tokens": 1459,
+      "total_tokens": 1620,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_d163e28b92c54feca1b91d629daaa34a",
+  "latency_ms": 2271
+}

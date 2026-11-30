@@ -1,0 +1,50 @@
+{
+  "request_hash": "41e055c10ea4723b67f183db6c29c1a6e8eeab913436dcca60c2133993eccaa0",
+  "raw_response": {
+    "id": "chatcmpl-EoybmlP8Ew2lPElro2hXeC5VhRSDP",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"retail vendors and sellers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"retail vendors and sellers\"},{\"mention_text\":\"our consumer customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our consumer customers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"cash, cash equivalents, and marketable securities balances\",\"value_text\":\"their highest level\",\"value\":null,\"unit\":null,\"period_text\":\"as of December 31 of each year\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"accounts payable\",\"value_text\":\"a corresponding increase in accounts payable\",\"value\":null,\"unit\":null,\"period_text\":\"as of December 31\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"accounts payable balance\",\"value_text\":\"generally declines\",\"value\":null,\"unit\":null,\"period_text\":\"during the first three months of the year\",\"direction\":\"decrease\"},{\"metric_text\":\"cash, cash equivalents, and marketable securities balances\",\"value_text\":\"a corresponding decline in our cash, cash equivalents, and marketable securities balances\",\"value\":null,\"unit\":null,\"period_text\":\"during the first three months of the year\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"Sellers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Sellers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\",\"legal_or_regulatory\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818086,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1143,
+      "prompt_tokens": 1845,
+      "total_tokens": 2988,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e8de2d62c36f43eda6defc59ffcf60ae",
+  "latency_ms": 14893
+}

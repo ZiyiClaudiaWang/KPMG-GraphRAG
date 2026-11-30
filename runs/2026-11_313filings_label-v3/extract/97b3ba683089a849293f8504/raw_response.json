@@ -1,0 +1,50 @@
+{
+  "request_hash": "97b3ba683089a849293f85046e3a60c8fbf848e0227bbc7df96aebc5d64f4432",
+  "raw_response": {
+    "id": "chatcmpl-EoyWhxgkVbkBdzN8mI1ssa05tCvJ5",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Product revenues as a percentage of net revenues\",\"value_text\":\"one percentage point\",\"value\":1,\"unit\":\"percentage_points\",\"period_text\":\"in the second quarter\",\"direction\":\"increase\"},{\"metric_text\":\"Product revenues as a percentage of net revenues\",\"value_text\":\"two percentage points\",\"value\":2,\"unit\":\"percentage_points\",\"period_text\":\"first six months of fiscal 2025\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"GAAP\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"GAAP product revenues\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"GAAP\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"revenue recognition policy under GAAP\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817771,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1371,
+      "prompt_tokens": 1918,
+      "total_tokens": 3289,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1088,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e17d4c7503f14dd6b60ca2cdb9a7332b",
+  "latency_ms": 18540
+}

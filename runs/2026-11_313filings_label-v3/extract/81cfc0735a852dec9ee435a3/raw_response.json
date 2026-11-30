@@ -1,0 +1,50 @@
+{
+  "request_hash": "81cfc0735a852dec9ee435a3702cbeca854f1fda8ade8f7cc8c0f61092c9e5a2",
+  "raw_response": {
+    "id": "chatcmpl-EoyTdsyZrXj2A7LVKygcFKJJjbvYs",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"cyber_incident\",\n      \"affected_object\": [\n        \"operations\",\n        \"reputation\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"cloud-based services\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"Customers using our cloud-based services rely on the security of our infrastructure\"\n        },\n        {\n          \"mention_text\": \"third parties\",\n          \"entity_type\": \"organization\",\n          \"role\": \"supplier\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"including hardware and other elements provided by third parties\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"operations\",\n        \"reputation\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"cyber_incident\",\n      \"affected_object\": [\n        \"operations\",\n        \"reputation\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Exchange Server on-premises products\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"several of our Exchange Server on-premises products\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"cyber_incident\",\n      \"affected_object\": [\n        \"operations\",\n        \"reputation\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"cyber_incident\",\n      \"affected_object\": [\n        \"operations\",\n        \"reputation\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817581,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1151,
+      "prompt_tokens": 1963,
+      "total_tokens": 3114,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_889e492ca0d64ec288cc038426924605",
+  "latency_ms": 12910
+}

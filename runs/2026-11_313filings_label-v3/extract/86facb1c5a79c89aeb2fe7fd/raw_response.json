@@ -1,0 +1,50 @@
+{
+  "request_hash": "86facb1c5a79c89aeb2fe7fdf8d5bb9a17b046eecad0c4a39ba511e3aa429c30",
+  "raw_response": {
+    "id": "chatcmpl-Eoy42wN9oPuZEBdwl5lcj7yjU7OVH",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Buchanan Energy\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"acquisition of Buchanan Energy for $571,725\"},{\"mention_text\":\"48 Circle K stores\",\"entity_type\":\"product\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"48 Circle K stores for $41,416\"},{\"mention_text\":\"Circle K\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"48 Circle K stores for $41,416\"}],\"metrics\":[{\"metric_text\":\"Cash used in investing\",\"value_text\":\"$600,884\",\"value\":600884,\"unit\":\"USD\",\"period_text\":\"the three months ended July 31, 2021\",\"direction\":\"increase\"},{\"metric_text\":\"acquisition of Buchanan Energy\",\"value_text\":\"$571,725\",\"value\":571725,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"48 Circle K stores\",\"value_text\":\"$41,416\",\"value\":41416,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"cash_flow\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815994,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 789,
+      "prompt_tokens": 1727,
+      "total_tokens": 2516,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_20b5f498f6cc4a529f938a0e1ee8504f",
+  "latency_ms": 9247
+}

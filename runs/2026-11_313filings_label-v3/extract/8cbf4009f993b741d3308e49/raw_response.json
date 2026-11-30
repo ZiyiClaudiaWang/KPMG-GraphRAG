@@ -1,0 +1,50 @@
+{
+  "request_hash": "8cbf4009f993b741d3308e49b28cb3758b449472c827438061c852a701c75b8d",
+  "raw_response": {
+    "id": "chatcmpl-EoxMbdqBqEq6HtYcZRUjq78Kq9uVr",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"employees\",\"entity_type\":\"person\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"employees\"},{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers\"},{\"mention_text\":\"partners\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"partners\"},{\"mention_text\":\"suppliers\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"suppliers\"},{\"mention_text\":\"stakeholders\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"stakeholders\"},{\"mention_text\":\"federal, state, or local authorities\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"federal, state, or local authorities\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"workforce\",\"supply_chain\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"the U.S.\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S.\"},{\"mention_text\":\"other countries\",\"entity_type\":\"geography\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other countries\"},{\"mention_text\":\"sanctions\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"sanctions\"},{\"mention_text\":\"Russia\",\"entity_type\":\"geography\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Russia\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"legal_or_regulatory\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"these sanctions\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"these sanctions\"},{\"mention_text\":\"distributors\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"distributors\"},{\"mention_text\":\"customers located in Russia\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers located in Russia\"},{\"mention_text\":\"Russia\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Russia\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"supply_chain\",\"revenue\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"revenue from distributors for customers in Russia\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"revenue from distributors for customers in Russia\"},{\"mention_text\":\"distributors\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"distributors\"},{\"mention_text\":\"customers in Russia\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers in Russia\"},{\"mention_text\":\"Russia\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Russia\"}],\"metrics\":[{\"metric_text\":\"revenue from distributors for customers in Russia\",\"value_text\":\"have not been significant\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"Russia\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Russia\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813301,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1767,
+      "prompt_tokens": 1812,
+      "total_tokens": 3579,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1024,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5fbdb139378145dcab276ca854050aba",
+  "latency_ms": 18086
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "d6f5a7d365783eb9cace9f4aaa4b13e042dc639338f4cf3aae9e580c784661ab",
+  "raw_response": {
+    "id": "chatcmpl-EovGkL1L5jpBVGQSkytKR1SCWzBDa",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence lists possible adverse macroeconomic and geopolitical factors that could negatively impact the company, indicating potential risks without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":\"Looking ahead\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence elaborates on specific possible adverse events and challenges that could impact the company, continuing the hedged risk theme from s1.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805250,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 136,
+      "prompt_tokens": 1396,
+      "total_tokens": 1532,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_6641fa9e1f664d168369f0aee174c68c",
+  "latency_ms": 2109
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "054237e9ed7e4d74cbdae43a47aaad75e782d4398a835c0382856eda9687172c",
+  "raw_response": {
+    "id": "chatcmpl-EovMxswyfrWybjy36tJRx0tKdo1xQ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"competitors\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s2\",\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse outcome that the company may not attain sufficient scale and profitability.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"The sentence states possible additional risks related to public sector customers without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"The sentence describes possible adverse outcomes from government audits and cost reviews.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\",\"partners\"],\"annotation_note\":\"The sentence states possible adverse outcomes related to evolving laws and regulations and sovereign operating requirements.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\",\"segment\",\"competitors\"],\"annotation_note\":\"The sentence states possible adverse outcomes regarding competition and success of offerings in investment areas.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible adverse outcomes related to investment in new and evolving products and services including AI.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\",\"s9\",\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible adverse outcomes and lack of assurance about success of strategies and offerings.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses an expectation about future revenue growth rate and operating margin.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence lists possible factors that could cause revenue growth rate decline, indicating possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":\"over time\"},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible adverse factors that may cause downward pressure on operating margin.\",\"is_boilerplate\":false,\"time_reference\":\"In addition\"},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible adverse effects on consolidated margins due to hardware product margins and pricing pressures.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805635,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_2430eaf3a3",
+    "usage": {
+      "completion_tokens": 804,
+      "prompt_tokens": 2268,
+      "total_tokens": 3072,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_00cd5ad81f144e63bd4718de98a4e735",
+  "latency_ms": 10113
+}

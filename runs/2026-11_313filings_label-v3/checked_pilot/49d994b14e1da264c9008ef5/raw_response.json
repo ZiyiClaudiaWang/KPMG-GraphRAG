@@ -1,0 +1,50 @@
+{
+  "request_hash": "49d994b14e1da264c9008ef564b82de7b2996e4f6883e1391d13f0268c4890f5",
+  "raw_response": {
+    "id": "chatcmpl-EotkzPcenCAQROwFB0UvOr9wXRkTN",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"macro\"],\"annotation_note\":\"Describes possible adverse economic conditions impacting businesses globally, not asserting certainty.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Introduces possible adverse effects if economic conditions deteriorate; hedged risk about future impact.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\",\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States past occurrences and possible future adverse outcomes; primary label hedged_risk due to future uncertainty.\",\"is_boilerplate\":false,\"time_reference\":\"in the past, in the future\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible future inability to access financing at reasonable rates; hedged risk about future event.\",\"is_boilerplate\":true,\"time_reference\":\"In the future\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799437,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 286,
+      "prompt_tokens": 1555,
+      "total_tokens": 1841,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_14bc5189496749bc93afe61594e00647",
+  "latency_ms": 7435
+}

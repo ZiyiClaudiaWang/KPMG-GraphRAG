@@ -1,0 +1,50 @@
+{
+  "request_hash": "dc5252927dc8279ed843087a2b01c1872a3d0f84c4f6680e43bdf0fb3ded1097",
+  "raw_response": {
+    "id": "chatcmpl-EovB20LM6a0GLb6RPaH7ozCVmk4qz",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions possible future regulatory developments and potential increased costs, indicating a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse outcomes if the company fails to comply with new regulations.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States current belief but also possibility of future regulatory changes and penalties, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions evolving laws that could be interpreted adversely, indicating possible risk.\",\"is_boilerplate\":false,\"time_reference\":\"current and future\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible future regulatory changes mentioned, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible future regulatory requirements and increased costs, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions possible negative future perceptions and impacts on reputation and revenue, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions possible future regulatory changes that may impair business, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions possible interpretations of laws that could affect virtual currency or goods, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":\"current and future\"},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions possible adverse effects if intellectual property rights are infringed or alleged to be infringed, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804896,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 588,
+      "prompt_tokens": 2100,
+      "total_tokens": 2688,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_763cdf7d66c443d6b1175195490ddc78",
+  "latency_ms": 7335
+}

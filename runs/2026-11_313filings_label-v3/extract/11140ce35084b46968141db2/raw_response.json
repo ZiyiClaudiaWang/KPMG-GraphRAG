@@ -1,0 +1,50 @@
+{
+  "request_hash": "11140ce35084b46968141db2d30bd739e88141a419240c32364fcdf1fa954845",
+  "raw_response": {
+    "id": "chatcmpl-EoxusSDtj0rL7sPD6aaQZ8ZyYgFb7",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"CNBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"CNBU revenue increased 1% primarily due to higher bit shipments driven by growth in server and enterprise markets partially offset by declines in DRAM average selling prices.\"},{\"mention_text\":\"server and enterprise markets\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"growth in server and enterprise markets\"},{\"mention_text\":\"DRAM\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"DRAM average selling prices\"}],\"metrics\":[{\"metric_text\":\"CNBU revenue\",\"value_text\":\"1%\",\"value\":1,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"MBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"MBU revenue decreased 13% primarily due to declines in average selling prices for both DRAM and NAND and decreases in bit shipments due to timing of shipments between quarters.\"},{\"mention_text\":\"DRAM\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"DRAM\"},{\"mention_text\":\"NAND\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"NAND\"}],\"metrics\":[{\"metric_text\":\"MBU revenue\",\"value_text\":\"13%\",\"value\":13,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"EBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"EBU revenue increased 5% primarily due to higher sales in automotive and consumer markets partially offset by declines in average selling prices.\"},{\"mention_text\":\"automotive and consumer markets\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"automotive and consumer markets\"}],\"metrics\":[{\"metric_text\":\"EBU revenue\",\"value_text\":\"5%\",\"value\":5,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"SBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"SBU revenue increased 24% primarily due to increases in bit shipments across market segments partially offset by declines in average selling prices.\"}],\"metrics\":[{\"metric_text\":\"SBU revenue\",\"value_text\":\"24%\",\"value\":24,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815426,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1072,
+      "prompt_tokens": 1764,
+      "total_tokens": 2836,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_9861a3f6f920452fb784cb8014556911",
+  "latency_ms": 13493
+}

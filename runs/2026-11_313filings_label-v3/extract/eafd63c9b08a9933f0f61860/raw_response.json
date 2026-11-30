@@ -1,0 +1,50 @@
+{
+  "request_hash": "eafd63c9b08a9933f0f61860ee7a0990de2262357fd96391272ece7f92f849d2",
+  "raw_response": {
+    "id": "chatcmpl-EoxBsUk4mrMreTs5FN6YMutapmdFL",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"CFC\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"CFC was acquired as part of the Meggitt acquisition.\"},{\"mention_text\":\"Meggitt\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Meggitt acquisition\"}],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[\"operations\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"proceeds\",\"value_text\":\"$560 million\",\"value\":560000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"divestiture\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"North America\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"North America businesses\"},{\"mention_text\":\"Diversified Industrial Segment\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Diversified Industrial Segment\"}],\"metrics\":[{\"metric_text\":\"proceeds\",\"value_text\":\"$66 million\",\"value\":66000000,\"unit\":\"USD\",\"period_text\":\"on November 1, 2024\",\"direction\":\"none\"}],\"event_type\":\"divestiture\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812636,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 848,
+      "prompt_tokens": 1789,
+      "total_tokens": 2637,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e5ff9a181ccd40ccae23a617ddb73875",
+  "latency_ms": 9753
+}

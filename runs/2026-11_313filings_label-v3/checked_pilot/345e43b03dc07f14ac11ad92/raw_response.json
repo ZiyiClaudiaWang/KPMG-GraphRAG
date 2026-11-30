@@ -1,0 +1,50 @@
+{
+  "request_hash": "345e43b03dc07f14ac11ad920cbc80b55bd47dd7c5055b0fc8710d3138d7268c",
+  "raw_response": {
+    "id": "chatcmpl-EouBw2IjNPddxsyd42xizZnaPIpKG",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c3\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"Combines past effects ('have resulted') with possible future effects ('may in the future result'); primary focus is on possible adverse future effects, so labeled hedged_risk.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse effect without asserting it will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"over the past three fiscal years\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explicitly states a possible adverse effect ('may have a materially adverse effect').\",\"is_boilerplate\":true,\"time_reference\":\"Any significant increases\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"industry\"],\"annotation_note\":\"States current fact about rebates but hedges continuation ('there can be no assurance'). Primary label is hedged_risk due to uncertainty about future rebate continuation.\",\"is_boilerplate\":false,\"time_reference\":\"Currently\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"forward_looking\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Predicts future increase in costs if rebates end or decrease; conditional future event.\",\"is_boilerplate\":false,\"time_reference\":\"In the event\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801108,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 399,
+      "prompt_tokens": 1835,
+      "total_tokens": 2234,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_d272153a1df74fa7b8cda94ffb47c25f",
+  "latency_ms": 5168
+}

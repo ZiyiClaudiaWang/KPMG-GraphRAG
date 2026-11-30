@@ -1,0 +1,50 @@
+{
+  "request_hash": "b86a152c49ee8a5e1ec8614ad75d5bef9083fc18a70ac757786afcaa4821fe3e",
+  "raw_response": {
+    "id": "chatcmpl-EoxNqMNe4AHfKZJWsP9lglPDx5Z5o",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Flash Ventures\",\n          \"entity_type\": \"organization\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"investments in Flash Ventures\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"impairment\",\n      \"affected_object\": [\n        \"revenue\",\n        \"margin\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Flash Ventures\",\n          \"entity_type\": \"organization\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Flash Ventures\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"50% of the fixed costs of Flash Ventures\",\n          \"value_text\": \"50%\",\n          \"value\": 50,\n          \"unit\": \"percent\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"orders placed with Flash Ventures on a three-month rolling basis are binding\",\n          \"value_text\": \"three-month\",\n          \"value\": null,\n          \"unit\": \"other\",\n          \"period_text\": \"three-month rolling basis\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"cash_flow\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Flash Ventures\",\n          \"entity_type\": \"organization\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"under-invest in Flash Ventures, or otherwise grow or transition Flash Ventures’ capacity\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"margin\",\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"margin\",\n        \"reputation\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"operations\",\n        \"reputation\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813378,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1130,
+      "prompt_tokens": 1924,
+      "total_tokens": 3054,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_277251d851df4c68b0f2558258789730",
+  "latency_ms": 12787
+}

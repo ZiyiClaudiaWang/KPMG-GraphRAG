@@ -1,0 +1,50 @@
+{
+  "request_hash": "a2e7d440ef1eff1b8741a3520aae9e68a674803a897cd51f1d132c1aa1720594",
+  "raw_response": {
+    "id": "chatcmpl-EoxR9z0Of3UbrpLModTHra65YeJrF",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"U.S. Internal Revenue Service (the “IRS”)\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. Internal Revenue Service (the “IRS”)\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"payments aggregating to $162 million\",\"value_text\":\"$162 million\",\"value\":162000000,\"unit\":\"USD\",\"period_text\":\"During the year ended June 27, 2025\",\"direction\":\"none\"}],\"event_type\":\"regulatory_action\",\"affected_object\":[\"financial_condition\",\"cash_flow\",\"legal_or_regulatory\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813583,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 498,
+      "prompt_tokens": 1748,
+      "total_tokens": 2246,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 320,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_18c22f5503f648d2afd5911e2e1a196d",
+  "latency_ms": 5093
+}

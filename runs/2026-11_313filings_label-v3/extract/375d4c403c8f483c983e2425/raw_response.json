@@ -1,0 +1,50 @@
+{
+  "request_hash": "375d4c403c8f483c983e2425fb2a7597d9c3a146badb4d27eb4c1dd4d55639c6",
+  "raw_response": {
+    "id": "chatcmpl-Eoy2COT9XOe9RYhoAwazOc1RbK9ax",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"workforce\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"labor unions\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"labor unions\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"workforce\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"manufacturing facilities\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"manufacturing facilities\"},{\"mention_text\":\"fabrication lines\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"fabrication lines\"}],\"metrics\":[],\"event_type\":\"labor\",\"affected_object\":[\"operations\",\"workforce\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"supply chain\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Our supply chain and operations are dependent on the availability of materials\"},{\"mention_text\":\"operations\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Our supply chain and operations are dependent on the availability of materials\"},{\"mention_text\":\"materials\",\"entity_type\":\"unknown\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the availability of materials that meet exacting standards\"},{\"mention_text\":\"third parties\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the use of third parties to provide us with components and services\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"operations\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"multiple sources of supply\",\"entity_type\":\"unknown\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"multiple sources of supply for our materials and services\"},{\"mention_text\":\"materials\",\"entity_type\":\"unknown\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"materials and services\"},{\"mention_text\":\"services\",\"entity_type\":\"product\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"materials and services\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815880,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1046,
+      "prompt_tokens": 1786,
+      "total_tokens": 2832,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4abe10037b7c4b48b82112b651ffc091",
+  "latency_ms": 12388
+}

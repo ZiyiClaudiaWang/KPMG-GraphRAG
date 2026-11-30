@@ -1,0 +1,50 @@
+{
+  "request_hash": "4ff67cd8b81c4fe8c13ecc3223b127184a39b3c995fd2452eed8e133dbd15bd3",
+  "raw_response": {
+    "id": "chatcmpl-Eoyb2r77GlF37yYym9ZEZQ3KmQFSv",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Sales\",\n          \"value_text\": \"7%\",\n          \"value\": 7,\n          \"unit\": \"percent\",\n          \"period_text\": \"Q1 2022\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"foreign currency exchange rates\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Changes in foreign currency exchange rates impacted net sales by $(1.8) billion for Q1 2022.\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"net sales\",\n          \"value_text\": \"$(1.8) billion\",\n          \"value\": -1800000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"Q1 2022\",\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818040,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 554,
+      "prompt_tokens": 1557,
+      "total_tokens": 2111,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 256,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_8c6de3e96fba4f73b6b2a564e26bbefb",
+  "latency_ms": 7687
+}

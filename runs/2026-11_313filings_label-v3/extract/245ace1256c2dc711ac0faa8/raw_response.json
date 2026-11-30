@@ -1,0 +1,50 @@
+{
+  "request_hash": "245ace1256c2dc711ac0faa8ba91674796784286faadb43169816e1494cae408",
+  "raw_response": {
+    "id": "chatcmpl-EoywcVXGfU9TvE4CQhhZjNOk4ZQP0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"U.S. GAAP\",\"entity_type\":\"regulation\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. GAAP\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"subsidiaries\",\"entity_type\":\"subsidiary\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"subsidiaries\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"legal entity structure\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"legal entity structure\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"operations\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"Credit Facility\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Credit Facility\"},{\"mention_text\":\"commercial paper programs\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"commercial paper programs\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"financial_condition\",\"cash_flow\"]},{\"id\":\"s8\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819378,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 956,
+      "prompt_tokens": 2141,
+      "total_tokens": 3097,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_76388c8cffca4117856bc5607c7d11f9",
+  "latency_ms": 11428
+}

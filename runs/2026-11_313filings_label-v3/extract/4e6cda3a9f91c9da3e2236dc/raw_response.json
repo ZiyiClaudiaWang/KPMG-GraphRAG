@@ -1,0 +1,50 @@
+{
+  "request_hash": "4e6cda3a9f91c9da3e2236dcc0598dbefc84ca22743c814e502f0362a344dfe6",
+  "raw_response": {
+    "id": "chatcmpl-Eoxz0gawG5SwrB3DNGXpGdh83MdAQ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"governments\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"governments;\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"operations\",\"supply_chain\",\"technology\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"foreign governments\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"foreign governments;\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"financial_condition\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"foreign jurisdictions\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"foreign jurisdictions\"},{\"mention_text\":\"trade restrictions\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"trade restrictions\"},{\"mention_text\":\"government actions\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"government actions;\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"revenue\",\"demand\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our customers\"},{\"mention_text\":\"suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"suppliers\"},{\"mention_text\":\"vendors\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"vendors\"}],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"revenue\",\"operations\",\"financial_condition\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"the CAC\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the CAC\"},{\"mention_text\":\"critical information infrastructure operators in China\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"critical information infrastructure operators in China\"},{\"mention_text\":\"mainland China\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"mainland China\"},{\"mention_text\":\"Hong Kong\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Hong Kong\"},{\"mention_text\":\"distributors\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"distributors\"}],\"metrics\":[{\"metric_text\":\"revenue\",\"value_text\":\"our revenue with companies headquartered in mainland China and Hong Kong\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":\"regulatory_action\",\"affected_object\":[\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815682,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1896,
+      "prompt_tokens": 1867,
+      "total_tokens": 3763,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1280,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_508a667d625748ad84c0147430bc483e",
+  "latency_ms": 21441
+}

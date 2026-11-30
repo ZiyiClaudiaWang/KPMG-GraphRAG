@@ -1,0 +1,50 @@
+{
+  "request_hash": "b8ef76b86d4982116ac24d691860884deb8643d7ecca2c343d9a857e22a48a3d",
+  "raw_response": {
+    "id": "chatcmpl-EoyKjRw1HrMdI2X8GnpcE4a9defee",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"fiscal 2024 excise taxes\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"fiscal 2024 excise taxes previously accrued\"}],\"metrics\":[{\"metric_text\":\"payment\",\"value_text\":\"$25 million\",\"value\":25000000,\"unit\":\"USD\",\"period_text\":\"fiscal 2024\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"excise taxes\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"excise taxes\"},{\"mention_text\":\"Other accrued liabilities\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"“Other accrued liabilities” in our Consolidated Balance Sheets\"}],\"metrics\":[{\"metric_text\":\"the amount accrued for excise taxes\",\"value_text\":\"$26 million\",\"value\":26000000,\"unit\":\"USD\",\"period_text\":\"As of March 31, 2025\",\"direction\":\"none\"},{\"metric_text\":\"the amount accrued for excise taxes\",\"value_text\":\"$25 million\",\"value\":25000000,\"unit\":\"USD\",\"period_text\":\"March 31, 2024\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817029,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 886,
+      "prompt_tokens": 1748,
+      "total_tokens": 2634,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c5b4634e0fa64d51a3365dfbde8cff97",
+  "latency_ms": 10019
+}

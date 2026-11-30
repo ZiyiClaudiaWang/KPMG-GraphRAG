@@ -1,0 +1,50 @@
+{
+  "request_hash": "1538111c13930ffb3d62d0434d066cfe5fa02b0c5ccb6e78cc4264429e821e61",
+  "raw_response": {
+    "id": "chatcmpl-EouSib0YOSCH6kKH2PHLlS7XYtYKO",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c2\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"macro\"],\"annotation_note\":\"Describes possible adverse macroeconomic conditions without asserting they will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes past fiscal 2023 demand environment conditions.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2023\"},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Primary is forward-looking about future demand; references macroeconomic uncertainties from s2.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2024\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes past supply chain constraints and cost impacts in fiscal 2023.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2023\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes past delays in fulfilling customer orders due to supply chain constraints.\",\"is_boilerplate\":false,\"time_reference\":\"first half of fiscal 2023\"},{\"id\":\"s7\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Introductory sentence to a table, no substantive claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports past net revenue increase and drivers in fiscal 2023 vs 2022.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2023 compared to fiscal 2022\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports past gross profit margin percentage decrease in fiscal 2023 vs 2022.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2023 compared to fiscal 2022\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports past income from operations percentage decrease in fiscal 2023 vs 2022 and reasons.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2023 compared to fiscal 2022\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports past income tax benefit and provision comparison fiscal 2023 vs 2022 with explanation.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2023, fiscal 2022\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\",\"s9\",\"s10\",\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explains increase in net income and diluted net income per share in fiscal 2023 vs 2022 referencing prior sentences.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2023 compared to fiscal 2022\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports impact of higher net income and share repurchases on diluted net income per share in fiscal 2023 vs 2022.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2023 compared to fiscal 2022\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports share repurchase details in fiscal 2023.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2023\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports declared and paid cash dividends in fiscal 2023.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2023\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795802148,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 881,
+      "prompt_tokens": 2249,
+      "total_tokens": 3130,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b8c63237eb84422fbdd800fa9fcea9aa",
+  "latency_ms": 9901
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "51818f0e56a07a56bdac4002bf2ce526b3df73ec10ac3075c1e87c5b875a271c",
+  "raw_response": {
+    "id": "chatcmpl-EoyQKWqTIhoFT9Mc57ihaMLlt6Amy",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Accounts receivable\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Accounts receivable increased $313 million\"},{\"mention_text\":\"the fourth quarter of fiscal 2022\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"the fourth quarter of fiscal 2022 compared to the fourth quarter of fiscal 2021\"},{\"mention_text\":\"the fourth quarter of fiscal 2021\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"the fourth quarter of fiscal 2022 compared to the fourth quarter of fiscal 2021\"}],\"metrics\":[{\"metric_text\":\"Accounts receivable\",\"value_text\":\"$313 million\",\"value\":313000000,\"unit\":\"USD\",\"period_text\":\"the fourth quarter of fiscal 2022 compared to the fourth quarter of fiscal 2021\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Deferred revenue and financed unearned services\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Deferred revenue and financed unearned services increased by $384 million\"},{\"mention_text\":\"software and hardware support contracts\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"software and hardware support contracts\"},{\"mention_text\":\"all-flash systems\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"all-flash systems\"},{\"mention_text\":\"our other products\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"our other products\"}],\"metrics\":[{\"metric_text\":\"Deferred revenue and financed unearned services\",\"value_text\":\"$384 million\",\"value\":384000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817376,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1137,
+      "prompt_tokens": 1723,
+      "total_tokens": 2860,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_822500877f644e64b228065b24f05425",
+  "latency_ms": 13541
+}

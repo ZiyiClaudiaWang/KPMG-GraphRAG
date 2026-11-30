@@ -1,0 +1,50 @@
+{
+  "request_hash": "e78a265ee125f43ca762e47452189a08b0818f98f057afb227800da528dc8a75",
+  "raw_response": {
+    "id": "chatcmpl-EovK2L2Gnitu9dwSUSNjFdml7FW28",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"certain fiscal years\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse outcomes including litigation, payment, increase in unrecognized tax benefits, and harm to business.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"States a possible adverse tax liability if the Separation fails to qualify as tax-free.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"Describes completion of spin-off event and resulting independence of Sandisk.\",\"is_boilerplate\":false,\"time_reference\":\"On February 21, 2025\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"States uncertainty about tax-free qualification of the Separation.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\",\"subsidiary\",\"customers\"],\"annotation_note\":\"Possible significant tax and other liabilities if Separation is taxable.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\",\"s3\",\"s5\",\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"General statement of possible material adverse effects on business and stock price from prior risks.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Possible decline in market price if dividends or repurchases are reduced or discontinued.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States Board authorization and lack of obligation to pay dividends or repurchase shares.\",\"is_boilerplate\":true,\"time_reference\":\"during the fourth quarter of 2025\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Board discretion over future dividends and repurchases.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists factors affecting ability to pay dividends or repurchase shares, implying uncertainty.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Possible market price decline if dividends or repurchases are reduced or discontinued.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\",\"s12\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Possible persistent lower market valuation if dividends or repurchases are not resumed.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805454,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 721,
+      "prompt_tokens": 2228,
+      "total_tokens": 2949,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_7edbde59dc3149d3953261ee943b7e21",
+  "latency_ms": 8156
+}

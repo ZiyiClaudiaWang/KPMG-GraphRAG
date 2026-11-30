@@ -1,0 +1,50 @@
+{
+  "request_hash": "8975ac5344ba7a3564f1e28d78902535d620ac9aed951c79f21514549ded4906",
+  "raw_response": {
+    "id": "chatcmpl-EotJ81lg37gL047aXWt2L7aHbTIRo",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions management's estimate and judgment, indicating subjective assessment.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes ongoing review and adjustments based on facts and circumstances.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Cross-reference to Note 1 in financial statements; no substantive claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes SEC rule issuance, a fact about regulatory environment.\",\"is_boilerplate\":true,\"time_reference\":\"In November 2020\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes rule effective date and purpose; factual regulatory info.\",\"is_boilerplate\":true,\"time_reference\":\"on February 10, 2021\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"government\"],\"annotation_note\":\"Details specific amendments in the SEC rule; factual description.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"government\"],\"annotation_note\":\"States applicability date and early adoption permission; factual.\",\"is_boilerplate\":true,\"time_reference\":\"for fiscal years ending on or after August 9, 2021\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes company's early adoption actions; factual past action.\",\"is_boilerplate\":false,\"time_reference\":\"after February 10, 2021\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795797710,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_2430eaf3a3",
+    "usage": {
+      "completion_tokens": 468,
+      "prompt_tokens": 1905,
+      "total_tokens": 2373,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_416f5208dbc84a54b6f6bf5bcfe9c7fe",
+  "latency_ms": 6089
+}

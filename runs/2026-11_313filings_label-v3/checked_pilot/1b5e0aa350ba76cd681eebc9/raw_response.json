@@ -1,0 +1,50 @@
+{
+  "request_hash": "1b5e0aa350ba76cd681eebc908f1e811f88417f2990e33bc98e512af8550f6df",
+  "raw_response": {
+    "id": "chatcmpl-EotVbrVITtHa7fOC8JlW6whP7EebO",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse events in supplier relationships that could impact operations and financial performance.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Lists various possible adverse events and conditions affecting suppliers and supply chain that could impact the company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"suppliers\",\"government\"],\"annotation_note\":\"Describes risks from trade policies and restrictions beyond company control that could affect suppliers and operations.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s3\"],\"subject_scope\":[\"company\",\"suppliers\",\"partners\"],\"annotation_note\":\"States that factors affecting suppliers and service providers could adversely affect company operations and financial performance.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Possible adverse outcomes if product quality or safety fails to meet expectations or standards.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798483,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 353,
+      "prompt_tokens": 1817,
+      "total_tokens": 2170,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2b6ac56e25754163978577b25709fa7b",
+  "latency_ms": 5307
+}

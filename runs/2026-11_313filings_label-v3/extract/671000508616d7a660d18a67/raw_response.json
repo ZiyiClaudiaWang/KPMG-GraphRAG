@@ -1,0 +1,50 @@
+{
+  "request_hash": "671000508616d7a660d18a67575cc5e8d6c2d69d539676607c88af8bb7804635",
+  "raw_response": {
+    "id": "chatcmpl-Eoz01wsRH6MZfaSsjgar59VK8lSz7",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"net cash provided\",\"value_text\":\"$1.1 billion decrease\",\"value\":1100000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"demand\",\"cash_flow\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"cash_flow\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"cash used\",\"value_text\":\"$1.2 billion increase\",\"value\":1200000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"cash paid for acquisitions\",\"value_text\":\"$1.8 billion\",\"value\":1800000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"net purchases of investments\",\"value_text\":\"$540 million\",\"value\":540000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"cash_flow\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819589,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 970,
+      "prompt_tokens": 1910,
+      "total_tokens": 2880,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_8f7f937674e84e7d991d9b4edcbd2ef7",
+  "latency_ms": 10849
+}

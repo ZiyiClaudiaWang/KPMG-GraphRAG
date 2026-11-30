@@ -1,0 +1,50 @@
+{
+  "request_hash": "d97dd7bbe9e9b2c578940aafc22852a9588af0021ab8b29d6f777b6eb00b8a26",
+  "raw_response": {
+    "id": "chatcmpl-EouLRPA7O0GLxL10W6y4KiToqt7RM",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible future interpretations and operational changes as risks, not certainties.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"macro\"],\"annotation_note\":\"Describes a law and its effects on healthcare coverage and financing generally, not specific to the company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"macro\"],\"annotation_note\":\"Describes the implementation of a law and its intended effects generally.\",\"is_boilerplate\":false,\"time_reference\":\"In the U.S.\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"macro\"],\"annotation_note\":\"Describes features of the IRA law and government actions authorized by it.\",\"is_boilerplate\":false,\"time_reference\":\"over time\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"macro\"],\"annotation_note\":\"Describes actions by provincial governments in Canada generally.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"government\",\"macro\"],\"annotation_note\":\"Gives examples of provincial government actions in Canada.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes the company's advocacy efforts and intended policy outcomes in the future.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"macro\"],\"annotation_note\":\"Describes FDA's regulatory role generally.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"macro\"],\"annotation_note\":\"Describes federal and state laws regulating the pharmaceutical supply chain generally.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"macro\"],\"annotation_note\":\"Describes the Drug Supply Chain Security Act requirements generally.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"government\",\"macro\"],\"annotation_note\":\"Describes FDA's establishment of a stabilization period with specific dates.\",\"is_boilerplate\":false,\"time_reference\":\"In August 2023 ... until ... November 27, 2024\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"macro\"],\"annotation_note\":\"Describes FDA's proposed rule generally.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States the effect of regulatory requirements on the company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States the company's exposure to cybersecurity and privacy laws.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801697,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 768,
+      "prompt_tokens": 2310,
+      "total_tokens": 3078,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c00b9c50a8fe4a81bccbf2c67eaf0ca9",
+  "latency_ms": 10338
+}

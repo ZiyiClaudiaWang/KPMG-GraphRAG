@@ -1,0 +1,50 @@
+{
+  "request_hash": "7695d9b7d7e0c2cbed372fe354927ee3ce82f62bde42db10ad82dbc26e8e29a7",
+  "raw_response": {
+    "id": "chatcmpl-Eox5V9SALqvGoFCmtItC0wUtnqzmt",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Term Loan Facility\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Term Loan Facility\"}],\"metrics\":[{\"metric_text\":\"principal payments totaling\",\"value_text\":\"$750 million\",\"value\":750000000,\"unit\":\"USD\",\"period_text\":\"During the nine months ended March 31, 2023\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Meggitt\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"Meggitt\"}],\"metrics\":[{\"metric_text\":\"800 pence per share\",\"value_text\":\"800 pence per share\",\"value\":800,\"unit\":\"other\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"aggregate cash purchase price\",\"value_text\":\"$7.2 billion\",\"value\":7200000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"financial_condition\",\"liquidity\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"cash\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"cash\"},{\"mention_text\":\"senior notes\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"senior notes\"},{\"mention_text\":\"commercial paper\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"commercial paper\"},{\"mention_text\":\"Term Loan Facility\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Term Loan Facility\"},{\"mention_text\":\"escrow account\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"escrow account designated for the Acquisition\"}],\"metrics\":[],\"event_type\":\"financing\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812241,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1017,
+      "prompt_tokens": 1777,
+      "total_tokens": 2794,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b1f5e1732c3545eabf9a98f46a829b05",
+  "latency_ms": 16266
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "36303a471cad10bec4fa9d0dbac854a8ac40a2d65ac2285b37eee88b2f6bea42",
+  "raw_response": {
+    "id": "chatcmpl-EoxBCzNiScOyf7MA1U6UyYGFfuhEn",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S.\"},{\"mention_text\":\"non-U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"non-U.S.\"}],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\",\"costs\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"legal_or_regulatory\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"environmental laws and regulations\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"environmental laws and regulations\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"financial_condition\",\"reputation\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"federal, state, local, and foreign government regulations\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"federal, state, local, and foreign government regulations\"},{\"mention_text\":\"countries\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"countries\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"legal_or_regulatory\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"these laws and regulations\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"these laws and regulations\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"workforce\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812594,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1353,
+      "prompt_tokens": 1934,
+      "total_tokens": 3287,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 960,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_06444bd9c4b14c90b9e9b1be6ea06d0b",
+  "latency_ms": 14303
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "0c917d21fb77ec675aa50abc122f9801dbd007dc7b8f41d4c225904363f9b30a",
+  "raw_response": {
+    "id": "chatcmpl-EoyrRL4hSN2L1bK8cl5V40nwFLbew",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"a sole-source supplier\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"a sole-source supplier\"},{\"mention_text\":\"supplier capacity constraint\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"supplier capacity constraint\"},{\"mention_text\":\"industry shortages\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"industry shortages\"},{\"mention_text\":\"legal or regulatory changes that restrict supply sources\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"legal or regulatory changes that restrict supply sources\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"supply_chain\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Xbox consoles\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Xbox consoles\"},{\"mention_text\":\"Surface devices\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Surface devices\"},{\"mention_text\":\"datacenter servers\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"datacenter servers\"},{\"mention_text\":\"Asia\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Asia\"},{\"mention_text\":\"other geographies\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other geographies\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"margin\",\"supply_chain\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"hardware and software products\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"hardware and software products\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819057,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1136,
+      "prompt_tokens": 1766,
+      "total_tokens": 2902,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0d772a4f11cc4ef6b6f070e66af7665b",
+  "latency_ms": 13590
+}

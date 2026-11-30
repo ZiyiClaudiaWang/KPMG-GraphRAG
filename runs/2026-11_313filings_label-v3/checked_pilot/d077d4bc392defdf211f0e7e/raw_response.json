@@ -1,0 +1,50 @@
+{
+  "request_hash": "d077d4bc392defdf211f0e7e9a51c5ddee1a8d53bf479b4a1c7a33fdf43686a8",
+  "raw_response": {
+    "id": "chatcmpl-EouFyJOHNPICCvfVbeAhxehRbTYys",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"In the first quarter of 2022\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This clarifies the company's role as excluding shipment management, which is a fact about their responsibilities.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"This links operational results to a specific segment of the company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Includes sourcing supplies and agreements with government and Pfizer, Inc.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Links operational results to Medical-Surgical Solutions segment.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions uncertainties affecting future financial impact, indicating possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":\"The future\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"subsidiary\",\"government\",\"company\"],\"annotation_note\":\"Describes roles of McKesson Canada and Europe subsidiaries supporting governments and public health entities.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports past distribution volumes and retail foot traffic changes at pandemic onset.\",\"is_boilerplate\":false,\"time_reference\":\"late in our fourth quarter of 2020\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports decreased distribution volumes due to economic environment and restrictions.\",\"is_boilerplate\":false,\"time_reference\":\"during the first quarter of 2021\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports decreased demand for medical-surgical supplies and partial offset by PPE and tests.\",\"is_boilerplate\":false,\"time_reference\":\"Subsequently, during the first quarter of 2021\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Reports impact of decreased traffic and shelter-in-place guidance on retail pharmacy foot traffic.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports favorable results comparing first quarter 2022 versus 2021.\",\"is_boilerplate\":false,\"time_reference\":\"when comparing the first quarter of 2022 versus 2021\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[\"s13\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports improvements in prescription volumes and patient visits; notes recovery is non-linear and linked to patient mobility.\",\"is_boilerplate\":false,\"time_reference\":\"During the first quarter of 2022\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports favorable impact of vaccine and ancillary kit distribution on results.\",\"is_boilerplate\":false,\"time_reference\":\"During the first quarter of 2022\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801358,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 889,
+      "prompt_tokens": 2336,
+      "total_tokens": 3225,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2bc9dd5a7036499b82670b0ae9d53a0e",
+  "latency_ms": 10046
+}

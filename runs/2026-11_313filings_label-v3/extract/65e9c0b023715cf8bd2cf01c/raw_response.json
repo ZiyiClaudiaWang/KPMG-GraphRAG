@@ -1,0 +1,50 @@
+{
+  "request_hash": "65e9c0b023715cf8bd2cf01c914f2d58523c88a3aadb3dc375bbae4ed0cca65c",
+  "raw_response": {
+    "id": "chatcmpl-EoyehR3n2M1SvGG0Kgwm9JekAysFb",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"restricted cash, cash equivalents, and marketable securities\",\n          \"value_text\": \"$503 million\",\n          \"value\": 503000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"As of December 31, 2023 and 2024\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"restricted cash, cash equivalents, and marketable securities\",\n          \"value_text\": \"$3.5 billion\",\n          \"value\": 3500000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"As of December 31, 2023 and 2024\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"liquidity\",\n        \"cash_flow\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"operations\",\n        \"supply_chain\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"supply_chain\",\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\",\n        \"operations\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818267,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1012,
+      "prompt_tokens": 1776,
+      "total_tokens": 2788,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ca7696593a2240338f78905a43b33336",
+  "latency_ms": 12878
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "7511ec7d21999028b3b669cb9410b778f9a057009271c11b7404f095a21aa767",
+  "raw_response": {
+    "id": "chatcmpl-Eov5Ttlusx3lhiltXk5Cs77Lh3GLK",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"macro\",\"industry\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":\"in the past\"},{\"id\":\"s2\",\"label\":\"forward_looking\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":\"If these conditions were to recur or worsen\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"customers\",\"suppliers\"],\"annotation_note\":\"Mentions possible adverse outcomes including delayed payments, insolvency, and cybersecurity incidents as risks, not asserted facts.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Mentions past and possible future strikes or work stoppages causing reduced demand as risks.\",\"is_boilerplate\":true,\"time_reference\":\"have in the past and may in the future\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\",\"s3\",\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Summarizes possible adverse effects on business and financials as risks, not asserted facts.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804551,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 293,
+      "prompt_tokens": 1579,
+      "total_tokens": 1872,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a0b8c1bc94a344c5bca34b3e9be35dc2",
+  "latency_ms": 3504
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "6ea0382a75a300a328cb2feec1df8959b6271fa2a34b0f301a21887ca2b49a3c",
+  "raw_response": {
+    "id": "chatcmpl-EotQpV3HcMH8AKDxHciJcvMooZShy",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"segment\",\"company\"],\"annotation_note\":\"Describes current ongoing business activities consistent with strategy; mentions multiple business areas.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"segment\",\"company\"],\"annotation_note\":\"Describes current offerings and growth of PhonePe business; factual description of services.\",\"is_boilerplate\":false,\"time_reference\":\"continues to grow\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"segment\",\"company\"],\"annotation_note\":\"Describes current offerings in Mexico and India; factual description of services launched.\",\"is_boilerplate\":false,\"time_reference\":\"launched\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\",\"s2\",\"s3\"],\"subject_scope\":[\"segment\",\"company\"],\"annotation_note\":\"Reports portion of revenues from offerings described in prior sentences.\",\"is_boilerplate\":false,\"time_reference\":\"annual\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\",\"company\"],\"annotation_note\":\"Describes current hours of operation varying by location and regulation.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"forward_looking\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"segment\",\"company\"],\"annotation_note\":\"Describes ongoing development efforts and future intent to improve services and operations.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798187,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 359,
+      "prompt_tokens": 1701,
+      "total_tokens": 2060,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_9053b09e3d7445e28513d61b6ad3bc65",
+  "latency_ms": 4804
+}

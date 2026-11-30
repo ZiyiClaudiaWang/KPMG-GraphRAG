@@ -1,0 +1,50 @@
+{
+  "request_hash": "28dac081c0aab25729b7993100448abf5a22a641ee64f52d705d8eea91601f55",
+  "raw_response": {
+    "id": "chatcmpl-Eoyj2oJRtT8ATHiBGj7SouwGlqJon",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"scope 1\",\"entity_type\":\"regulation\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"scope 1\"},{\"mention_text\":\"scope 2\",\"entity_type\":\"regulation\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"scope 2\"},{\"mention_text\":\"scope 3 (partial) greenhouse gas emissions\",\"entity_type\":\"regulation\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"scope 3 (partial) greenhouse gas emissions\"},{\"mention_text\":\"waste\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"waste\"},{\"mention_text\":\"water impacts\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"water impacts\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"supply_chain\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Bangalore, India\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Bangalore, India (95% of the total energy consumed is renewable)\"},{\"mention_text\":\"Cork, Ireland\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Cork, Ireland (100% of electricity consumed is from renewable energy)\"},{\"mention_text\":\"Wichita, Kansas\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Wichita, Kansas (100% of the electricity consumed is produced by renewable wind energy)\"}],\"metrics\":[{\"metric_text\":\"95% of the total energy consumed is renewable\",\"value_text\":\"95%\",\"value\":95,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"100% of electricity consumed is from renewable energy\",\"value_text\":\"100%\",\"value\":100,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"100% of the electricity consumed is produced by renewable wind energy\",\"value_text\":\"100%\",\"value\":100,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"operations\",\"other\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"climate change\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"climate change\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"legal_or_regulatory\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"operations\"]},{\"id\":\"s7\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818536,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1074,
+      "prompt_tokens": 1954,
+      "total_tokens": 3028,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_80f219de264b43ab99dbe97a2fd4663d",
+  "latency_ms": 13489
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "d8aee2e15054669ba9f76afc76702d7d5b018f13b032eec3bc7ca314760d5a68",
+  "raw_response": {
+    "id": "chatcmpl-Eoy2q96eTjSOJJm5QiT3XKhc244eQ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"financing\",\"affected_object\":[\"financial_condition\",\"liquidity\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Revolving Credit Facility\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"$2.00 billion Revolving Credit Facility\"}],\"metrics\":[{\"metric_text\":\"debt with a carrying value of $5.18 billion\",\"value_text\":\"$5.18 billion\",\"value\":5180000000,\"unit\":\"USD\",\"period_text\":\"As of September 3, 2026\",\"direction\":\"none\"},{\"metric_text\":\"$2.00 billion Revolving Credit Facility\",\"value_text\":\"$2.00 billion\",\"value\":2000000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"financing\",\"affected_object\":[\"liquidity\",\"financial_condition\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"operations\"]},{\"id\":\"s7\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"liquidity\"]},{\"id\":\"s8\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815920,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1002,
+      "prompt_tokens": 2018,
+      "total_tokens": 3020,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_821edc2965504b938906a9302b2624ad",
+  "latency_ms": 11496
+}

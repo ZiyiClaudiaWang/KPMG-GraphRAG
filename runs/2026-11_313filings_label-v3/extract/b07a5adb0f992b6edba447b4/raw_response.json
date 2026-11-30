@@ -1,0 +1,50 @@
+{
+  "request_hash": "b07a5adb0f992b6edba447b4133408b4b5bc9bdcf39110d42581d0a3c8509456",
+  "raw_response": {
+    "id": "chatcmpl-EozU5bxBykpQURPTh2LQec0bQqsTi",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Currency\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Currency had a favorable impact of $31 million and $27 million on net sales for the three and nine months ended January 29, 2021, respectively.\"}],\"metrics\":[{\"metric_text\":\"net sales\",\"value_text\":\"$31 million\",\"value\":31000000,\"unit\":\"USD\",\"period_text\":\"the three months ended January 29, 2021\",\"direction\":\"none\"},{\"metric_text\":\"net sales\",\"value_text\":\"$27 million\",\"value\":27000000,\"unit\":\"USD\",\"period_text\":\"the nine months ended January 29, 2021\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"The Restorative Therapies Group\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"The Restorative Therapies Group’s net sales increase for the three months ended January 29, 2021 reflected strength in Specialty Therapies and Neuromodulation, partially offset by the impact of the COVID-19 resurgence experienced in late December and January on deferrable procedures in the Cranial & Spinal Technologies business.\"},{\"mention_text\":\"Specialty Therapies\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"reflected strength in Specialty Therapies\"},{\"mention_text\":\"Neuromodulation\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"reflected strength in ... Neuromodulation\"},{\"mention_text\":\"COVID-19\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"the impact of the COVID-19 resurgence experienced in late December and January\"},{\"mention_text\":\"Cranial & Spinal Technologies\",\"entity_type\":\"segment\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"the impact of the COVID-19 resurgence experienced in late December and January on deferrable procedures in the Cranial & Spinal Technologies business.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"the pandemic\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"also reflected the pandemic's impact, including the reduction in capital equipment purchases and declines in deferrable procedures, particularly in the first quarter of fiscal year 2021.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821453,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1143,
+      "prompt_tokens": 1971,
+      "total_tokens": 3114,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e5d8f28744f74cb0a2cc8141b84bd41c",
+  "latency_ms": 10653
+}

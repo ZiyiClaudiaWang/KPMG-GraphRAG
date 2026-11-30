@@ -1,0 +1,50 @@
+{
+  "request_hash": "28884f6fa42f5b14d49793009852316536288c675f37a717e7a9c146ed3b0674",
+  "raw_response": {
+    "id": "chatcmpl-EozRRrXtyIB0NrtJJGq6VkLotR9ov",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"R&D expenses\",\n          \"value_text\": \"$1.7 billion\",\n          \"value\": 1700000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from the three months ended March 31, 2024 to the three months ended March 31, 2025\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"employee compensation expenses\",\n          \"value_text\": \"$697 million\",\n          \"value\": 697000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from the three months ended March 31, 2024 to the three months ended March 31, 2025\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"depreciation expense\",\n          \"value_text\": \"$491 million\",\n          \"value\": 491000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from the three months ended March 31, 2024 to the three months ended March 31, 2025\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821289,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 559,
+      "prompt_tokens": 1554,
+      "total_tokens": 2113,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 256,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2cdd0a6d962d4156b97102ce4cd89ec1",
+  "latency_ms": 5587
+}

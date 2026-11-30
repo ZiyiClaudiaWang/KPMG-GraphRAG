@@ -1,0 +1,50 @@
+{
+  "request_hash": "c6b8aed7b5a29f00200a6098cfd1ed6b9d639fe21705dd1f89558b51d8eee49a",
+  "raw_response": {
+    "id": "chatcmpl-EoxQ5RSxADAy74nSwxp6BFRBsiIZW",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"the 2017 Act\",\"entity_type\":\"regulation\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"the 2017 Act\"},{\"mention_text\":\"R&D expenses\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"R&D expenses\"}],\"metrics\":[{\"metric_text\":\"higher cash tax payments\",\"value_text\":\"\" ,\"value\":null,\"unit\":null,\"period_text\":\"in future profitable periods\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"foreign exchange contracts\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"foreign exchange contracts\"},{\"mention_text\":\"foreign currencies\",\"entity_type\":\"unknown\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"foreign currencies\"},{\"mention_text\":\"Operating expenses\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Operating expenses\"},{\"mention_text\":\"product costs\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"product costs\"}],\"metrics\":[{\"metric_text\":\"Operating expenses\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"product costs\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"financial_condition\",\"supply_chain\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813517,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 808,
+      "prompt_tokens": 1741,
+      "total_tokens": 2549,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1536,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_132eced0f0f24f0bb006e5eec4a74a72",
+  "latency_ms": 9188
+}

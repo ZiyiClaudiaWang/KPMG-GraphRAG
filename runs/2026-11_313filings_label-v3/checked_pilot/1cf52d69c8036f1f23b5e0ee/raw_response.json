@@ -1,0 +1,50 @@
+{
+  "request_hash": "1cf52d69c8036f1f23b5e0ee03e39e15b2b25bb6b9731d8c04cb2c2099e73e62",
+  "raw_response": {
+    "id": "chatcmpl-Eou6QJjqtaTXe8JWFp7N3uSV9PS3q",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"competitors\"],\"annotation_note\":\"States a possible adverse event (competitors hiring employees) that exacerbates a risk; relates to risk of losing talent.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"other\"],\"annotation_note\":\"Describes a possible adverse event (unauthorized access via cyberattacks) without asserting it will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"suppliers\",\"partners\"],\"annotation_note\":\"States past and possible future cyberattacks that could impact operations; hedged risk due to uncertainty of future attacks and impact.\",\"is_boilerplate\":false,\"time_reference\":\"in the past, and may in the future\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800766,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 213,
+      "prompt_tokens": 1464,
+      "total_tokens": 1677,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f8a3eaf340ac43e5888cee936465a1a4",
+  "latency_ms": 2939
+}

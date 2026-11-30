@@ -1,0 +1,50 @@
+{
+  "request_hash": "874d50f69eca908a54fd97e0fa6883e004861fbca83dec024ed6f769add796fc",
+  "raw_response": {
+    "id": "chatcmpl-EoyEksPEwDu1LgWsepXHnXau2DjHb",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S.\"},{\"mention_text\":\"Canada\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Canada\"},{\"mention_text\":\"Europe\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Europe\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"national and local governments\",\"entity_type\":\"government\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"national and local governments\"},{\"mention_text\":\"agencies\",\"entity_type\":\"government\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"agencies\"},{\"mention_text\":\"industry partners\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"industry partners\"},{\"mention_text\":\"personal protective equipment (“PPE”)\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"personal protective equipment (“PPE”)\"},{\"mention_text\":\"medicine\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"medicine\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"U.S. government\",\"entity_type\":\"government\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"U.S. government\"},{\"mention_text\":\"Centers for Disease Control and Prevention (“CDC”)\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"Centers for Disease Control and Prevention (“CDC”) \"},{\"mention_text\":\"COVID-19 vaccines\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"COVID-19 vaccines\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816658,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1009,
+      "prompt_tokens": 1779,
+      "total_tokens": 2788,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4300ca0f2123494fb1d3093b3067904e",
+  "latency_ms": 11028
+}

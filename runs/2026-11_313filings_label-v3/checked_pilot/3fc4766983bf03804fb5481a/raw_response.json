@@ -1,0 +1,50 @@
+{
+  "request_hash": "3fc4766983bf03804fb5481a922013e37f837da162fa3e93c0dd7d9d73e6e7fe",
+  "raw_response": {
+    "id": "chatcmpl-EouqWOoqb9XaRHYgP92XLk3VnhYdb",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"not_a_claim\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\",\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Contains stated facts about current tax law and agreements combined with hedged risks about future changes and uncertainties.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\",\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Discusses assumptions about future profitability and potential changes to valuation allowance based on future profits, indicating possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes a possible adjustment to valuation allowance impacting tax provision in a future period.\",\"is_boilerplate\":false,\"time_reference\":\"in the period in which such determination is made\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s4\",\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes basis for estimates of uncertain tax positions and the significant judgment involved.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that final tax outcomes or court rulings could differ from historical provisions, indicating possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":\"approximately every six years\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":\"Fiscal year 2021, ending on April 30, 2021\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":\"Fiscal year 2020, which ended on April 24, 2020, and fiscal year 2019, which ended on April 26, 2019\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Defines the meaning of references to years, quarters, months and periods in the filing.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795803624,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 774,
+      "prompt_tokens": 2270,
+      "total_tokens": 3044,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2dc3d188dc734ec29accd32fc7161f96",
+  "latency_ms": 9391
+}

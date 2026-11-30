@@ -1,0 +1,50 @@
+{
+  "request_hash": "c581488486d40a11bab7f4d0100f52e099c0a7caf928a97901173840abbb28b0",
+  "raw_response": {
+    "id": "chatcmpl-EoyhJa7KF3OhM33TvMvKHEeFjExDT",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"financial services\",\"entity_type\":\"unknown\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"financial services\"},{\"mention_text\":\"health care\",\"entity_type\":\"unknown\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"health care\"},{\"mention_text\":\"government\",\"entity_type\":\"government\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"government\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\",\"reputation\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818429,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 681,
+      "prompt_tokens": 1894,
+      "total_tokens": 2575,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_626ceb91f53c42d5bffdc876a67fc802",
+  "latency_ms": 8675
+}

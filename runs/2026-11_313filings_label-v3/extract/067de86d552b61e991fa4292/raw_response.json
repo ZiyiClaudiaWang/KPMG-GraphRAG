@@ -1,0 +1,50 @@
+{
+  "request_hash": "067de86d552b61e991fa4292a5d1fbd76b0c06f0d566e3250962cd04c4ecf19b",
+  "raw_response": {
+    "id": "chatcmpl-EoxOKrFw4YAEZy4lvjDILjoOAPOID",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"our revolving credit facility\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"we had $2.25 billion available for borrowing under our revolving credit facility until January 2027\"},{\"mention_text\":\"the loan agreement\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"subject to customary conditions under the loan agreement\"}],\"metrics\":[{\"metric_text\":\"available for borrowing\",\"value_text\":\"$2.25 billion\",\"value\":2250000000,\"unit\":\"USD\",\"period_text\":\"until January 2027\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"2028 Convertible Notes\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"we issued 2028 Convertible Notes as noted in “Key Developments-Financing Activities” above\"}],\"metrics\":[],\"event_type\":\"financing\",\"affected_object\":[\"liquidity\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"our credit facilities\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"The agreements governing our credit facilities each include limits on secured indebtedness and certain types of unsecured subsidiary indebtedness\"},{\"mention_text\":\"certain of our subsidiaries\",\"entity_type\":\"subsidiary\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"require us and certain of our subsidiaries to provide guarantees and collateral\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813408,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 874,
+      "prompt_tokens": 1720,
+      "total_tokens": 2594,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c78e465196984fe2997a3f444d3db7e8",
+  "latency_ms": 9525
+}

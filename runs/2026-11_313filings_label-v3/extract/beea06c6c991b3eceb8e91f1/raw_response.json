@@ -1,0 +1,50 @@
+{
+  "request_hash": "beea06c6c991b3eceb8e91f12d7bcfb0ef4f82d2edd989d058bdeb277e97f1b8",
+  "raw_response": {
+    "id": "chatcmpl-EoxMku0ddn88NUvFIboR7jT0cQFxA",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"customers\"},{\"mention_text\":\"vendors\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"vendors\"},{\"mention_text\":\"lessors\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"lessors\"},{\"mention_text\":\"business partners\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"business partners\"},{\"mention_text\":\"other parties\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"other parties\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"directors\",\"entity_type\":\"person\",\"role\":\"affected\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"our directors\"},{\"mention_text\":\"officers\",\"entity_type\":\"person\",\"role\":\"affected\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"certain of our officers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"director and officer insurance\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"director and officer insurance\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"legal_or_regulatory\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"financial_condition\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"Board of Directors\",\"entity_type\":\"person\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"Our Board of Directors\"}],\"metrics\":[{\"metric_text\":\"repurchase of up to $5.00 billion of our common stock\",\"value_text\":\"$5.00 billion\",\"value\":5000000000,\"unit\":\"USD\",\"period_text\":\"effective through July 25, 2023.\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\",\"cash_flow\"]},{\"id\":\"s8\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\"]},{\"id\":\"s9\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\"]},{\"id\":\"s10\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"The remaining amount available to be repurchased under our current stock repurchase program\",\"value_text\":\"$4.50 billion\",\"value\":4500000000,\"unit\":\"USD\",\"period_text\":\"as of July 1, 2022\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"liquidity\",\"stock_price\"]},{\"id\":\"s11\",\"entity_mentions\":[{\"mention_text\":\"Rule 10b5-1 plan\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"Rule 10b5-1 plan\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s12\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"dividend\",\"affected_object\":[\"cash_flow\"]},{\"id\":\"s13\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"dividend\",\"affected_object\":[\"cash_flow\",\"financial_condition\"]},{\"id\":\"s14\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"dividend\",\"affected_object\":[\"financial_condition\",\"cash_flow\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813310,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 2226,
+      "prompt_tokens": 2380,
+      "total_tokens": 4606,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1408,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_6f935034918846c0b7f90fb59817086b",
+  "latency_ms": 22496
+}

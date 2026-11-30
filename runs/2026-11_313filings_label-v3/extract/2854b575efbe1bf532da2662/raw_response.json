@@ -1,0 +1,50 @@
+{
+  "request_hash": "2854b575efbe1bf532da2662ee6a862bb9df0d5911e42bfff0bb1ea528ae2bcf",
+  "raw_response": {
+    "id": "chatcmpl-Eoy0xG3WtgDKV3rNpx80S1bwsDNAw",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"government actions\",\"entity_type\":\"government\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"government actions\"},{\"mention_text\":\"civil unrest\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"civil unrest\"}],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"supply_chain\",\"operations\",\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"governments in the regions where we operate\",\"entity_type\":\"government\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"governments in the regions where we operate\"}],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"reputation\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815803,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 559,
+      "prompt_tokens": 1685,
+      "total_tokens": 2244,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_95818ae1f1b840639571b0ceebbcae0e",
+  "latency_ms": 6315
+}

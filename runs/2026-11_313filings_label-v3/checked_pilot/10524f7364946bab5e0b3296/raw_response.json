@@ -1,0 +1,50 @@
+{
+  "request_hash": "10524f7364946bab5e0b3296ba091ac0f7dedced1515b62a87bad57412c389a0",
+  "raw_response": {
+    "id": "chatcmpl-Eotan9jg5o3cul4Ynz3v2gfvXnF30",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c3\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Mentions past and possible future inability of suppliers to meet requirements due to external events; hedged risk because it states possible adverse events without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":\"in the past, and may in the future\"},{\"id\":\"s2\",\"label\":\"forward_looking\",\"context_ids\":[\"c1\",\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses a conditional future outcome if certain supplier-related conditions are not met.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c3\"],\"subject_scope\":[\"company\",\"suppliers\",\"customers\"],\"annotation_note\":\"Describes possible adverse events (trade restrictions, demand, disruptions, shortages) that could negatively impact the company; hedged risk due to conditional language.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c3\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Possible adverse events (delays, shortages, cost increases, incompatibility, quality issues) that could harm the business; hedged risk due to conditional language.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c3\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"States lack of long-term contracts and capacity guarantees, implying risk that suppliers may not devote sufficient resources; hedged risk because it does not assert this will occur.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798805,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 382,
+      "prompt_tokens": 1679,
+      "total_tokens": 2061,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_60d1b623528f4736bcc3d3a00af6d46b",
+  "latency_ms": 4988
+}

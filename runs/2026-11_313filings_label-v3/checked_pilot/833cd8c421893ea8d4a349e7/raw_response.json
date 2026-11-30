@@ -1,0 +1,50 @@
+{
+  "request_hash": "833cd8c421893ea8d4a349e734efa8829c3e7e561543da20d86a1a151da1fa9c",
+  "raw_response": {
+    "id": "chatcmpl-EotZ0PIWYZ8fvyPy5Rd4q6J05Zdz7",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse events (hacking or encryption compromise) without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible security problems or defects that could interfere with product operation, without asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible harms and consequences if certain adverse events occur; does not assert these events have happened.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible negative outcomes if breaches occur or protections fail; does not assert these have happened.\",\"is_boilerplate\":false,\"time_reference\":\"with respect to the March 2023 cyber incident\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\",\"customers\",\"other\"],\"annotation_note\":\"Describes possible adverse consequences to customers and third parties if compromises occur; does not assert occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States past experience and possibility of future adverse consequences due to breaches; mixed past and future content but primary is hedged risk about future.\",\"is_boilerplate\":false,\"time_reference\":\"in the past ... may in the future\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible negative impacts on reputation and business; hedged risk about future consequences.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798694,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 442,
+      "prompt_tokens": 1793,
+      "total_tokens": 2235,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_24c1a8d72a9d4169b81a5b5bb5e0b9f6",
+  "latency_ms": 4964
+}

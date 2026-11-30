@@ -1,0 +1,50 @@
+{
+  "request_hash": "eb16ccc1d48d38da0c6e61081fd685ed2a39816b1aad52851ba826c1329a515b",
+  "raw_response": {
+    "id": "chatcmpl-EotvOcl87pbtxRVxaki1jiMMdO1he",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"forward_looking\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses an expectation about reaching an agreement for sale in calendar 2021, which is a future event.\",\"is_boilerplate\":false,\"time_reference\":\"within calendar 2021\"},{\"id\":\"s2\",\"label\":\"forward_looking\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence contains expectations about ceasing depreciation and decreasing depreciation expense in the third quarter of 2021, which are future-oriented.\",\"is_boilerplate\":false,\"time_reference\":\"in the third quarter of 2021\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states past and current period gross margin percentages and reasons for changes, which are facts presented by the company.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter of 2021, for the second quarter of 2020\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states past gross margin percentages and reasons for changes, which are facts presented by the company.\",\"is_boilerplate\":false,\"time_reference\":\"for the first six months of 2021, for the first six months of 2020\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"as of the beginning of the second quarter of 2021\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"as of the beginning of the second quarter of 2021\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\",\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence reports a one-time increase to cost of goods sold as a past fact resulting from changes described in s5 and s6.\",\"is_boilerplate\":false,\"time_reference\":\"in the second quarter of 2021\"},{\"id\":\"s8\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is a note about rounding and not a claim about the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is an introduction to a list of revenue changes, not a claim itself.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"The sentence states revenue changes and reasons for CNBU segment, presented as facts.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter of 2021 as compared to the first quarter of 2021\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"The sentence states revenue changes and reasons for MBU segment, presented as facts.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter of 2021 as compared to the first quarter of 2021\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"The sentence states revenue changes and reasons for SBU segment, presented as facts.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter of 2021 as compared to the first quarter of 2021\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"The sentence states revenue changes and reasons for EBU segment, presented as facts.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter of 2021 as compared to the first quarter of 2021\"},{\"id\":\"s14\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is an introduction to a list of revenue changes comparing periods, not a claim itself.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"The sentence states revenue changes and reasons for CNBU segment, presented as facts.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter and first six months of 2021 as compared to the corresponding periods of 2020\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800082,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 986,
+      "prompt_tokens": 2329,
+      "total_tokens": 3315,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b9c4259fe40b486982c7e24f33b444a6",
+  "latency_ms": 11055
+}

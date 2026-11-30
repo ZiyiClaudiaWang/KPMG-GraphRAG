@@ -1,0 +1,50 @@
+{
+  "request_hash": "d1e543319f099e934220f2127d7f2a50f8061bc82db0b25615b96d8856c27719",
+  "raw_response": {
+    "id": "chatcmpl-EozFIuEfceIUUBV1w7Sg47NyJ6a3i",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Russia-Ukraine war\",\"entity_type\":\"geography\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"the Russia-Ukraine war\"},{\"mention_text\":\"the Israel-Hamas war\",\"entity_type\":\"geography\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"the Israel-Hamas war\"}],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"supply_chain\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"source code\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"We securely store the source code for our interactive entertainment software products as it is created.\"},{\"mention_text\":\"interactive entertainment software products\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"interactive entertainment software products\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"such source code\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"such source code and other sensitive data are stored\"},{\"mention_text\":\"other sensitive data\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"such source code and other sensitive data are stored\"}],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"technology\",\"operations\",\"reputation\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"certain parties with whom we do business\",\"entity_type\":\"unknown\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"certain parties with whom we do business are given access to our sensitive and proprietary information\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"These third parties\",\"entity_type\":\"unknown\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"These third parties may misappropriate our information and engage in unauthorized use of it.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820536,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1110,
+      "prompt_tokens": 1882,
+      "total_tokens": 2992,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_3b84c0b1a599448d80949985cf4a9ab9",
+  "latency_ms": 12597
+}

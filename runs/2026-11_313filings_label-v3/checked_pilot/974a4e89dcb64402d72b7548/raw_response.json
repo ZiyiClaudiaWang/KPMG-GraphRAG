@@ -1,0 +1,50 @@
+{
+  "request_hash": "974a4e89dcb64402d72b7548ba9e42d98760accb93a52117f6fdefe92f6e8ef9",
+  "raw_response": {
+    "id": "chatcmpl-Eov17X4eL7gi3S6xxMhQGlNbPYsT5",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence refers to anticipated sale and associated costs, indicating a possible future event with costs, thus a hedged risk rather than a stated fact.\",\"is_boilerplate\":false,\"time_reference\":\"anticipated\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"null\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence introduces tables presenting reconciliations, which is a statement of fact about reporting.\",\"is_boilerplate\":false,\"time_reference\":\"for the nine months ended January 27, 2023 and January 28, 2022\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"null\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence is identical to context sentence c1, describing charges primarily including business combination costs and changes in fair value of contingent consideration as a fact.\",\"is_boilerplate\":false,\"time_reference\":\"null\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence is identical to context sentence c2, stating exclusion of gains and losses on minority investments as a fact about company accounting policy.\",\"is_boilerplate\":false,\"time_reference\":\"null\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence is identical to context sentence c3, describing charges representing incremental costs of complying with EU regulations as a fact.\",\"is_boilerplate\":false,\"time_reference\":\"null\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804281,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 420,
+      "prompt_tokens": 1803,
+      "total_tokens": 2223,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5687f0ffe800483283123d5babd99b15",
+  "latency_ms": 4856
+}

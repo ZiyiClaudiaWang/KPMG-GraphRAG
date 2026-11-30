@@ -1,0 +1,50 @@
+{
+  "request_hash": "d852e7ef9ed3a516449deac6bbd659c1f9920a32e2cfecab94cd2ea9d13e5ce4",
+  "raw_response": {
+    "id": "chatcmpl-EouH4e4K8Cex4rTlmEkWmUGs70jAq",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"forward_looking\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Combines current estimated litigation liability (stated_fact) with expectations about future funding sources (forward_looking). Primary label is forward_looking due to expectation about future funding.\",\"is_boilerplate\":false,\"time_reference\":\"as of December 31, 2021\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States current market conditions and company access; 'should we decide' is a conditional but factual statement about current market openness, not a prediction.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Cross-reference to financial note; no substantive claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Statement about the presence of forward-looking statements in the report; meta-statement about the filing content.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801426,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 1664,
+      "total_tokens": 1920,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_03a6cffc0e6145538a91142af4a00236",
+  "latency_ms": 2852
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "81219605203ea71bfdd61ebffaffb4e1e5cdf16f4c759dd92edba5b15170a2bb",
+  "raw_response": {
+    "id": "chatcmpl-EotJLffpcntaJZRWmVcUtpqRaaiKU",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"not_a_claim\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence explains how to identify forward-looking statements; it is definitional, not a claim about the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states the company's disclaimer about forward-looking statements, asserting a current condition about representations.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The company cautions readers, a present advisory statement.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"The sentence states possible future differences in performance depending on various factors, hedging risk rather than asserting facts or predictions.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible impacts on future performance from tax law changes are stated as potential, not certain.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Possible volatile effects on segment performance from economic changes are stated as potential.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"not_a_claim\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence introduces a list of factors affecting future performance; it is a lead-in, not a claim itself.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\",\"c4\"],\"subject_scope\":[\"macro\",\"government\"],\"annotation_note\":\"Possible impacts from COVID-19 and responses are stated as potential risks.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\",\"c4\"],\"subject_scope\":[\"customers\",\"suppliers\"],\"annotation_note\":\"Possible changes in business relationships and shipment delays or cancellations are potential risks.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible disputes and changes in contract terms and product mix are potential risks.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Uncertainties about acquisitions and integration are potential risks.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Potential risks about divestitures and realizing benefits are stated.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Potential risks about business realignment activities and cost savings are stated.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Potential risks about capital allocation initiatives are stated.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\",\"c4\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Potential risks about availability and cost increases of materials are stated.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795797723,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 861,
+      "prompt_tokens": 2311,
+      "total_tokens": 3172,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_fd31bcea4d1242368dbdbbb2ee44c3fe",
+  "latency_ms": 11010
+}

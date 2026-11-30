@@ -1,0 +1,50 @@
+{
+  "request_hash": "65aebcd1262297a31f13031edae441a3e97b8f531446740e93202923e5e48e82",
+  "raw_response": {
+    "id": "chatcmpl-EouE8zXNVs41DnzFqIMj1bUstD1Ps",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"suppliers\",\"industry\",\"government\",\"customers\"],\"annotation_note\":\"The sentence states current actions and dependencies but includes some hedged elements about supplier impact.\",\"is_boilerplate\":false,\"time_reference\":\"during the pandemic\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"suppliers\",\"industry\"],\"annotation_note\":\"Describes current collaborative actions with manufacturers and internal teams.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes existing program and enhancements made in response to COVID-19.\",\"is_boilerplate\":false,\"time_reference\":\"in response to the COVID-19 pandemic\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"macro\",\"company\"],\"annotation_note\":\"States past and ongoing disruption and uncertainty due to COVID-19.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses uncertainty about future effects of COVID-19 on business operations and financial condition.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists factors that will influence future impact, indicating uncertainty and possible outcomes.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Notes challenges in estimating future economic trends and timing of stability due to changing variables.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current periodic review process triggered by events or changes.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Indicates that key assumptions in impairment assessments can be affected by pandemic impacts, implying possible adverse effects.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that material changes have caused impairment charges and could cause future charges, indicating risk.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Provides details on the number and location of legal proceedings.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Describes ongoing discussions with the objective of resolution, current status.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"forward_looking\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Describes ongoing advanced discussions and anticipated payments over 18 years, which is a future plan and expectation.\",\"is_boilerplate\":false,\"time_reference\":\"over a period of 18 years\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801244,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 809,
+      "prompt_tokens": 2454,
+      "total_tokens": 3263,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_390e32f7c38b48c487f6ac37c78adb69",
+  "latency_ms": 9108
+}

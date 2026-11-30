@@ -1,0 +1,50 @@
+{
+  "request_hash": "08fb39fc04a0da61612d2e713a445d2cff72a0d854083f9e49b5882fe53eeb72",
+  "raw_response": {
+    "id": "chatcmpl-Eox5AFtdeBt5tVKuJ8cXaBYkZ3ChF",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"the Acquisition\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"the Acquisition\"}],\"metrics\":[{\"metric_text\":\"Payment for the Acquisition, net of cash acquired\",\"value_text\":\"$7.1 billion\",\"value\":7100000000,\"unit\":\"USD\",\"period_text\":\"fiscal 2023\",\"direction\":\"none\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"deal-contingent forward contracts\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"deal-contingent forward contracts\"}],\"metrics\":[{\"metric_text\":\"Payments to settle the deal-contingent forward contracts\",\"value_text\":\"$1.4 billion\",\"value\":1400000000,\"unit\":\"USD\",\"period_text\":\"fiscal 2023\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"the aircraft wheel and brake business\",\"entity_type\":\"product\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"the aircraft wheel and brake business\"}],\"metrics\":[{\"metric_text\":\"Net proceeds from the sale of the aircraft wheel and brake business\",\"value_text\":\"approximately $441 million\",\"value\":441000000,\"unit\":\"USD\",\"period_text\":\"fiscal 2023\",\"direction\":\"none\"}],\"event_type\":\"divestiture\",\"affected_object\":[\"cash_flow\",\"financial_condition\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Cash collateral\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Cash collateral received\"},{\"mention_text\":\"credit support annex\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"credit support annex\"},{\"mention_text\":\"deal-contingent forward contracts\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"deal-contingent forward contracts\"}],\"metrics\":[{\"metric_text\":\"Cash collateral received\",\"value_text\":\"$250 million\",\"value\":250000000,\"unit\":\"USD\",\"period_text\":\"fiscal 2023\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812220,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1216,
+      "prompt_tokens": 1779,
+      "total_tokens": 2995,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4fc434b4c2bd495299b1599edff09b8e",
+  "latency_ms": 13404
+}

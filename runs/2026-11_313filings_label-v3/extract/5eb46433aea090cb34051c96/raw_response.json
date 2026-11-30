@@ -1,0 +1,50 @@
+{
+  "request_hash": "5eb46433aea090cb34051c9659b2ce0629a88869763211985094b2bd7def90f2",
+  "raw_response": {
+    "id": "chatcmpl-EoyJlEFFNbY90WcvEYopQhqXEJJig",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"cash and cash equivalents balance\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Our cash and cash equivalents balance as of December 31, 2024 and March 31, 2024 included approximately $1.8 billion and $1.6 billion, respectively, of cash held by our subsidiaries outside of the U.S.\"},{\"mention_text\":\"December 31, 2024\",\"entity_type\":\"unknown\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"December 31, 2024\"},{\"mention_text\":\"March 31, 2024\",\"entity_type\":\"unknown\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"March 31, 2024\"},{\"mention_text\":\"cash held by our subsidiaries outside of the U.S.\",\"entity_type\":\"subsidiary\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"cash held by our subsidiaries outside of the U.S.\"}],\"metrics\":[{\"metric_text\":\"cash and cash equivalents balance\",\"value_text\":\"$1.8 billion\",\"value\":1800000000,\"unit\":\"USD\",\"period_text\":\"as of December 31, 2024\",\"direction\":\"none\"},{\"metric_text\":\"cash and cash equivalents balance\",\"value_text\":\"$1.6 billion\",\"value\":1600000000,\"unit\":\"USD\",\"period_text\":\"March 31, 2024\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"the U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"outside the U.S.\"},{\"mention_text\":\"foreign withholding taxes\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"foreign withholding taxes\"},{\"mention_text\":\"state income taxes\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"state income taxes\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"cash_flow\",\"legal_or_regulatory\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"foreign earnings\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"foreign earnings\"},{\"mention_text\":\"the U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"to the U.S.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"financial_condition\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"cash_flow\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816969,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1561,
+      "prompt_tokens": 1889,
+      "total_tokens": 3450,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 960,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_64243a9221904e789a1f6fae42bf3817",
+  "latency_ms": 17023
+}

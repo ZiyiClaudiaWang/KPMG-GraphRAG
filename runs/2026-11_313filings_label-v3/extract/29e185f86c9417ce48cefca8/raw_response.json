@@ -1,0 +1,50 @@
+{
+  "request_hash": "29e185f86c9417ce48cefca824ef44ac831b228fc8742f6141ba2f73cc008e20",
+  "raw_response": {
+    "id": "chatcmpl-EozPeL0zKCqdXueRsBWUzleSCZn6r",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Google Services\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Google Services operating income increased $13.2 billion from 2022 to 2023.\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"operating income increased $13.2 billion from 2022 to 2023\",\n          \"value_text\": \"$13.2 billion\",\n          \"value\": 13200000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from 2022 to 2023\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"margin\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Google Cloud\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Google Cloud operating income of $1.7 billion for 2023 compared to an operating loss of $1.9 billion for 2022 represents an increase of $3.6 billion.\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"operating income of $1.7 billion for 2023\",\n          \"value_text\": \"$1.7 billion\",\n          \"value\": 1700000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"for 2023\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"operating loss of $1.9 billion for 2022\",\n          \"value_text\": \"$1.9 billion\",\n          \"value\": -1900000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"for 2022\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"represents an increase of $3.6 billion\",\n          \"value_text\": \"$3.6 billion\",\n          \"value\": 3600000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"margin\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"costs\",\n        \"workforce\"\n      ]\n    },\n    {\n      \"id\": \"s6\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s7\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Other Bets\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Other Bets operating loss decreased $541 million from 2022 to 2023 primarily due to growth in revenues as well as a reduction in valuation-based compensation liabilities related to Other Bet companies.\"\n        },\n        {\n          \"mention_text\": \"Other Bet companies\",\n          \"entity_type\": \"organization\",\n          \"role\": \"other\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"reduction in valuation-based compensation liabilities related to Other Bet companies\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"operating loss decreased $541 million from 2022 to 2023\",\n          \"value_text\": \"$541 million\",\n          \"value\": 541000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from 2022 to 2023\",\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"costs\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821178,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1642,
+      "prompt_tokens": 1905,
+      "total_tokens": 3547,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_502dad5619fd402e924dc676ec3bba1f",
+  "latency_ms": 16132
+}

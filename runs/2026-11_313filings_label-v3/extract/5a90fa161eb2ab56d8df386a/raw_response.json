@@ -1,0 +1,50 @@
+{
+  "request_hash": "5a90fa161eb2ab56d8df386a826e998007a7420a40827147db456624a490c16e",
+  "raw_response": {
+    "id": "chatcmpl-EoykyJsDUfZBEFLX02q2KF7IDG9uy",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Accounts receivable\",\"value_text\":\"$317 million\",\"value\":317000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Inventories\",\"value_text\":\"$176 million\",\"value\":176000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"supply_chain\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"supply_chain\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"purchases of investments, net of maturities and sales\",\"value_text\":\"$494 million\",\"value\":494000000,\"unit\":\"USD\",\"period_text\":\"During the first three months of fiscal 2027\",\"direction\":\"increase\"},{\"metric_text\":\"capital expenditures\",\"value_text\":\"$102 million\",\"value\":102000000,\"unit\":\"USD\",\"period_text\":\"During the first three months of fiscal 2027\",\"direction\":\"increase\"},{\"metric_text\":\"purchases of investments, net of maturities and sales\",\"value_text\":\"$143 million\",\"value\":143000000,\"unit\":\"USD\",\"period_text\":\"the same period of fiscal 2026\",\"direction\":\"none\"},{\"metric_text\":\"capital expenditures\",\"value_text\":\"$53 million\",\"value\":53000000,\"unit\":\"USD\",\"period_text\":\"the same period of fiscal 2026\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"cash_flow\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"DataPelago, Inc.\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"for the acquisition of DataPelago, Inc.\"}],\"metrics\":[{\"metric_text\":\"paid\",\"value_text\":\"$78 million\",\"value\":78000000,\"unit\":\"USD\",\"period_text\":\"During the first three months of fiscal 2027\",\"direction\":\"none\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"cash_flow\",\"financial_condition\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"repurchase of 1.5 million shares of common stock\",\"value_text\":\"1.5 million\",\"value\":1500000,\"unit\":\"shares\",\"period_text\":\"During the first three months of fiscal 2027\",\"direction\":\"none\"},{\"metric_text\":\"used\",\"value_text\":\"$200 million\",\"value\":200000000,\"unit\":\"USD\",\"period_text\":\"During the first three months of fiscal 2027\",\"direction\":\"none\"},{\"metric_text\":\"payment of dividends\",\"value_text\":\"$102 million\",\"value\":102000000,\"unit\":\"USD\",\"period_text\":\"During the first three months of fiscal 2027\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"cash_flow\",\"stock_price\",\"liquidity\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"1.875% Senior Notes due in June 2025\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"our 1.875% Senior Notes due in June 2025\"}],\"metrics\":[{\"metric_text\":\"used\",\"value_text\":\"$750 million\",\"value\":750000000,\"unit\":\"USD\",\"period_text\":\"During the first three months of fiscal 2026\",\"direction\":\"none\"},{\"metric_text\":\"repurchase of 3.0 million shares of common stock\",\"value_text\":\"3.0 million\",\"value\":3000000,\"unit\":\"shares\",\"period_text\":\"During the first three months of fiscal 2026\",\"direction\":\"none\"},{\"metric_text\":\"used\",\"value_text\":\"$300 million\",\"value\":300000000,\"unit\":\"USD\",\"period_text\":\"During the first three months of fiscal 2026\",\"direction\":\"none\"},{\"metric_text\":\"payment of dividends\",\"value_text\":\"$104 million\",\"value\":104000000,\"unit\":\"USD\",\"period_text\":\"During the first three months of fiscal 2026\",\"direction\":\"none\"}],\"event_type\":\"financing\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"stock_price\"]},{\"id\":\"s8\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]},{\"id\":\"s9\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s10\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"financing\",\"affected_object\":[\"liquidity\",\"financial_condition\"]},{\"id\":\"s11\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818656,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 2564,
+      "prompt_tokens": 2556,
+      "total_tokens": 5120,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1536,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_edaaa3dbd15646779796483cc1589dae",
+  "latency_ms": 36177
+}

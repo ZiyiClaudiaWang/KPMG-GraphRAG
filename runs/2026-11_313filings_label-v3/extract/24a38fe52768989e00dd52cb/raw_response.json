@@ -1,0 +1,50 @@
+{
+  "request_hash": "24a38fe52768989e00dd52cbdccb419971c59e64b9eebd1b39050f79bf987469",
+  "raw_response": {
+    "id": "chatcmpl-EozT3m69xkIF1RUsssAvLEY97vYQT",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Wiz\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"our acquisition of Wiz\"},{\"mention_text\":\"$29.5 billion\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"for $29.5 billion\"}],\"metrics\":[{\"metric_text\":\"$29.5 billion\",\"value_text\":\"$29.5 billion\",\"value\":29500000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"financial_condition\",\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"the acquisition\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Following the close of the acquisition\"},{\"mention_text\":\"our consolidated financial statements\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"included in our consolidated financial statements\"},{\"mention_text\":\"Google Cloud segment\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"within the Google Cloud segment\"},{\"mention_text\":\"financial results\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the financial results are included\"}],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[\"financial_condition\",\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821389,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 564,
+      "prompt_tokens": 1638,
+      "total_tokens": 2202,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 256,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_95d79e13a62e464a9918f2c461cfe34f",
+  "latency_ms": 5893
+}

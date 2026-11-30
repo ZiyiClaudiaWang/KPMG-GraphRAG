@@ -1,0 +1,50 @@
+{
+  "request_hash": "960df398201d1503a8bec884cab32fa7b9868d88a96285060860d503522015af",
+  "raw_response": {
+    "id": "chatcmpl-EoxNSA6KOq06CxxzDIpIslQMWJ3r6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"common stock\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"common stock\"}],\"metrics\":[{\"metric_text\":\"stock repurchases\",\"value_text\":\"none\",\"value\":0,\"unit\":\"shares\",\"period_text\":\"the nine months ended March 31, 2023\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"common stock\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"our common stock\"},{\"mention_text\":\"repurchasing of our common stock\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"reevaluate the repurchasing of our common stock\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"stock repurchase program\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"stock repurchase program\"}],\"metrics\":[{\"metric_text\":\"The remaining amount available to be repurchased under our current stock repurchase program\",\"value_text\":\"$4.5 billion\",\"value\":4500000000,\"unit\":\"USD\",\"period_text\":\"as of March 31, 2023\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"open market\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"open market\"},{\"mention_text\":\"Rule 10b5-1 plan\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Rule 10b5-1 plan\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813354,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 918,
+      "prompt_tokens": 1772,
+      "total_tokens": 2690,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0159beac5f3d46a0b7729166cacd0944",
+  "latency_ms": 8676
+}

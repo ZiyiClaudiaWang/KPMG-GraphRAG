@@ -1,0 +1,50 @@
+{
+  "request_hash": "6190d00c2acb5551f98b6766f40f36f31128425d67dc9511efec304c41ea7d56",
+  "raw_response": {
+    "id": "chatcmpl-Eoz7bJNtJfbam4HYDxJkv1dV51DIA",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"repurchased a total of 10.4 million shares of our common stock under the program\",\"value_text\":\"10.4 million shares\",\"value\":10400000,\"unit\":\"shares\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"3.8 million shares of our common stock remained available for repurchase under the share repurchase program\",\"value_text\":\"3.8 million shares\",\"value\":3800000,\"unit\":\"shares\",\"period_text\":\"as of June 30, 2021\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820059,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 693,
+      "prompt_tokens": 1674,
+      "total_tokens": 2367,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_11c88dd4e8a24c9896c5d50ea935928a",
+  "latency_ms": 9601
+}

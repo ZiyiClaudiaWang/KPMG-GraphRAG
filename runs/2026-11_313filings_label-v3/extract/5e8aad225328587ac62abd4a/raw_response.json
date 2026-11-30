@@ -1,0 +1,50 @@
+{
+  "request_hash": "5e8aad225328587ac62abd4aee4dbcd6bddc7193b771c7884af45c378c13f136",
+  "raw_response": {
+    "id": "chatcmpl-EoyZIjqS3JGwWsMMYmyIGuwsPq3aU",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"open source products\",\"entity_type\":\"product\",\"role\":\"competitor\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Some open source products mimic the features and functionality of our products.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"costs\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"cloud-based and AI services\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Our focus on cloud-based and AI services presents execution and competitive risks.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"technology\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"cloud-based and AI services\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"We are incurring significant costs to build and maintain infrastructure to support cloud-based and AI services, reducing operating margins.\"}],\"metrics\":[{\"metric_text\":\"operating margins\",\"value_text\":\"reducing operating margins\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"costs\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817932,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 867,
+      "prompt_tokens": 1755,
+      "total_tokens": 2622,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_47eb45e3d5e54974a956c2ea1add4aa9",
+  "latency_ms": 11802
+}

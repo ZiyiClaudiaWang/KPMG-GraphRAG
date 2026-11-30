@@ -1,0 +1,50 @@
+{
+  "request_hash": "6fc23e3136ad3b36638bada014b2b4408a9d80e03e0af9ebc86c3182024f6140",
+  "raw_response": {
+    "id": "chatcmpl-EoyyozBgfU6WEvIjT69mNZyAM8lB1",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Neuroscience’s\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Neuroscience’s net sales for fiscal year 2022 were $8.8 billion, an increase of 7 percent as compared to fiscal year 2021.\"}],\"metrics\":[{\"metric_text\":\"net sales\",\"value_text\":\"$8.8 billion\",\"value\":8800000000,\"unit\":\"USD\",\"period_text\":\"fiscal year 2022\",\"direction\":\"none\"},{\"metric_text\":\"an increase of 7 percent\",\"value_text\":\"7 percent\",\"value\":7,\"unit\":\"percent\",\"period_text\":\"as compared to fiscal year 2021\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Currency\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Currency had a favorable impact on net sales for fiscal year 2022 of $3 million.\"}],\"metrics\":[{\"metric_text\":\"favorable impact on net sales\",\"value_text\":\"$3 million\",\"value\":3000000,\"unit\":\"USD\",\"period_text\":\"for fiscal year 2022\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"global supply chain disruptions\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"partially offset by global supply chain disruptions\"},{\"mention_text\":\"China\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"declines in China due to COVID-19 lockdowns\"},{\"mention_text\":\"COVID-19 lockdowns\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"declines in China due to COVID-19 lockdowns\"},{\"mention_text\":\"national volume-based pricing (VBP) tenders\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"reduced sales in advance of potential national volume-based pricing (VBP) tenders.\"}],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"revenue\",\"supply_chain\",\"demand\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819514,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1325,
+      "prompt_tokens": 1760,
+      "total_tokens": 3085,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c4ff3eee374a4e68880186077542c489",
+  "latency_ms": 14696
+}

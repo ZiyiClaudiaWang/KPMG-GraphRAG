@@ -1,0 +1,50 @@
+{
+  "request_hash": "4749c8ecde788411093db1cfb53f0c571352d1f5bb5fdb1592d023b8bef62fce",
+  "raw_response": {
+    "id": "chatcmpl-Eov8EezREbzYf37B0yg7T0g1pbFBe",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the nine months ended December 31, 2021\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the nine months ended December 31, 2020\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\",\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Compares current period to prior period effective tax rates.\",\"is_boilerplate\":false,\"time_reference\":\"current period\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes how share-based compensation accounting may increase or decrease effective tax rate, indicating possible future variability.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Anticipates future variability in effective tax rate depending on stock price.\",\"is_boilerplate\":false,\"time_reference\":\"quarter to quarter\"},{\"id\":\"s6\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explicit expectation about future impact on effective tax rate from tax benefits or shortfalls and geographic mix changes.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse event of tax assessments exceeding claimed amounts and additional tax payments.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses belief about compliance and provision for foreseeable tax assessments.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible future impact on effective tax rate from settlement of audits or statute expiration.\",\"is_boilerplate\":true,\"time_reference\":\"in future periods\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":\"On March 11, 2021\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes provisions of ARPA expanding IRC Section 162(m) disallowance.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"forward_looking\",\"context_ids\":[\"s11\",\"s12\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"States future effective date and expanded limitation under ARPA.\",\"is_boilerplate\":true,\"time_reference\":\"Effective for tax years starting after December 31, 2026 (April 1, 2027 for the Company)\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\",\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States no material impact of ARPA on current period financial statements.\",\"is_boilerplate\":false,\"time_reference\":\"for the nine months ended December 31, 2021\"},{\"id\":\"s15\",\"label\":\"forward_looking\",\"context_ids\":[\"s11\",\"s12\",\"s13\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Company is evaluating potential future impact of ARPA on operations and financial statements.\",\"is_boilerplate\":false,\"time_reference\":\"in future periods\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804722,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 833,
+      "prompt_tokens": 2658,
+      "total_tokens": 3491,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_cccb465b96e447f59aea622177dd0933",
+  "latency_ms": 9090
+}

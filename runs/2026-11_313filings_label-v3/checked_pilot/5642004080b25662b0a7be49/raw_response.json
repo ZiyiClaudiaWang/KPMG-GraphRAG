@@ -1,0 +1,50 @@
+{
+  "request_hash": "5642004080b25662b0a7be49803d981a254b8883da000886c8f644fdc9547f82",
+  "raw_response": {
+    "id": "chatcmpl-EotJctaKQkk8A58wdWquSdgCfBtGy",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"ongoing\"},{\"id\":\"s2\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is a note about prior period adjustment, not a claim about current facts or future.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2021\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Mentions specific segments as part of the fact.\",\"is_boilerplate\":false,\"time_reference\":\"current-year quarter and first nine months of fiscal 2022\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports effect of currency rate changes as a past fact.\",\"is_boilerplate\":false,\"time_reference\":\"current-year quarter and first nine months of fiscal 2022\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Specifies which segment contributed to the currency effect.\",\"is_boilerplate\":false,\"time_reference\":\"current-year quarter\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Details currency effects by segment for first nine months of fiscal 2022.\",\"is_boilerplate\":false,\"time_reference\":\"first nine months of fiscal 2022\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Reports offsetting increase in sales in a specific segment.\",\"is_boilerplate\":false,\"time_reference\":\"first nine months of fiscal 2022\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Reports gross profit margin increase and reasons.\",\"is_boilerplate\":false,\"time_reference\":\"current-year quarter and first nine months of fiscal 2022\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Explains reasons for margin increases including inflation and supply chain disruptions.\",\"is_boilerplate\":false,\"time_reference\":\"current-year quarter and first nine months of fiscal 2022\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports foreign currency transaction gains included in cost of sales.\",\"is_boilerplate\":false,\"time_reference\":\"current-year and prior-year quarter; first nine months of fiscal 2022 and 2021\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports business realignment and acquisition integration charges included in cost of sales.\",\"is_boilerplate\":false,\"time_reference\":\"current-year and prior-year quarter; first nine months of fiscal 2022 and 2021\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports SG&A expense increases and reasons including acquisition-related costs.\",\"is_boilerplate\":false,\"time_reference\":\"current-year quarter and first nine months of fiscal 2022\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports SG&A charges related to business realignment and acquisition integration.\",\"is_boilerplate\":false,\"time_reference\":\"current-year and prior-year quarter; first nine months of fiscal 2022 and 2021\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795797740,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 851,
+      "prompt_tokens": 2346,
+      "total_tokens": 3197,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_49de0972ef53406a84f25985d6a1e282",
+  "latency_ms": 9178
+}

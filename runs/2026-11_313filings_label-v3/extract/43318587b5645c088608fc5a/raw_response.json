@@ -1,0 +1,50 @@
+{
+  "request_hash": "43318587b5645c088608fc5a4fe3647fd4aa5f969562d92730bead1e1e8ca03c",
+  "raw_response": {
+    "id": "chatcmpl-EozIfzgRv9ZjjgG4N1Zfcx0GYCb3D",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Brazil\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Brazil has recently introduced new regulations\"\n        },\n        {\n          \"mention_text\": \"new regulations\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"introduced new regulations\"\n        },\n        {\n          \"mention_text\": \"Spain\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Spain\"\n        },\n        {\n          \"mention_text\": \"Portugal\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Portugal\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"demand\",\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"random digital item mechanics\",\n          \"entity_type\": \"product\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"random digital item mechanics\"\n        },\n        {\n          \"mention_text\": \"relevant regulators\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"relevant regulators\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"operating costs\",\n          \"value_text\": \"significantly increase our operating costs\",\n          \"value\": null,\n          \"unit\": \"other\",\n          \"period_text\": null,\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"costs\",\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"interactive gaming community\",\n          \"entity_type\": \"organization\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the interactive gaming community\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"revenue\",\n          \"value_text\": \"revenue could be negatively impacted\",\n          \"value\": null,\n          \"unit\": \"other\",\n          \"period_text\": null,\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": \"other\",\n      \"affected_object\": [\n        \"revenue\",\n        \"reputation\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"the U.S.\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the U.S.\"\n        },\n        {\n          \"mention_text\": \"the E.U.\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the E.U.\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"demand\",\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"third parties\",\n          \"entity_type\": \"organization\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"third parties\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"reputation\",\n        \"legal_or_regulatory\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s6\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"the software industry\",\n          \"entity_type\": \"organization\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the software industry\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s7\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"interactive entertainment software\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"interactive entertainment software\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"technology\"\n      ]\n    },\n    {\n      \"id\": \"s8\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"third parties\",\n          \"entity_type\": \"organization\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"third parties\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"reputation\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820745,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 2146,
+      "prompt_tokens": 2196,
+      "total_tokens": 4342,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 960,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_190bb193dc734757a66f681e71037aa4",
+  "latency_ms": 20333
+}

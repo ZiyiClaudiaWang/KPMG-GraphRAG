@@ -1,0 +1,50 @@
+{
+  "request_hash": "5376359fc4afa6c3ab51a63a7d2785da9e810e6ea04823c25320c44454bc5752",
+  "raw_response": {
+    "id": "chatcmpl-EoxvwvdMBlAkSLEshoY16erlm9jzt",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"DRAM\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"margins for both DRAM and NAND products\"\n        },\n        {\n          \"mention_text\": \"NAND products\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"margins for both DRAM and NAND products\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"gross margin percentage\",\n          \"value_text\": \"45%\",\n          \"value\": 45,\n          \"unit\": \"percent\",\n          \"period_text\": \"for 2022\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"gross margin percentage\",\n          \"value_text\": \"38%\",\n          \"value\": 38,\n          \"unit\": \"percent\",\n          \"period_text\": \"for 2021\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"margin\",\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"1α DRAM\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"ramping our 1α DRAM\"\n        },\n        {\n          \"mention_text\": \"176-layer NAND\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"176-layer NAND technology nodes\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"margin\",\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"MTU\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"underutilization costs at MTU\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"underutilization costs at MTU\",\n          \"value_text\": \"$335 million\",\n          \"value\": 335000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"For 2021\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"margin\",\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"first-in, first-out (“FIFO”)\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"first-in, first-out (“FIFO”)\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s6\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"one-time increase to cost of goods sold\",\n          \"value_text\": \"approximately $293 million\",\n          \"value\": 293000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"in 2021\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815492,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1583,
+      "prompt_tokens": 1841,
+      "total_tokens": 3424,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_594ba1eb7a10417ebb235f71dae76a88",
+  "latency_ms": 19461
+}

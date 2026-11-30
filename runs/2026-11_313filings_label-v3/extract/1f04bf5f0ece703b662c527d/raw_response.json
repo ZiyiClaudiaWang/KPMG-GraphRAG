@@ -1,0 +1,50 @@
+{
+  "request_hash": "1f04bf5f0ece703b662c527d13ac90d00042b3561706b2014559db6c513b7eaf",
+  "raw_response": {
+    "id": "chatcmpl-EoyIhtLAkZwvzlsWj0ZpCLqHqmfD0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"ASR program\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"ASR program\"},{\"mention_text\":\"third-party financial institution\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"a third-party financial institution\"}],\"metrics\":[{\"metric_text\":\"repurchase $1.5 billion shares of common stock\",\"value_text\":\"$1.5 billion\",\"value\":1500000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"this ASR program\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"this ASR program\"}],\"metrics\":[{\"metric_text\":\"The total number of shares repurchased under this ASR program\",\"value_text\":\"5.1 million shares\",\"value\":5100000,\"unit\":\"shares\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"average price per share\",\"value_text\":\"$295.16\",\"value\":295.16,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"received 4.8 million shares as the initial share settlement\",\"value_text\":\"4.8 million shares\",\"value\":4800000,\"unit\":\"shares\",\"period_text\":\"in the fourth quarter of fiscal 2022\",\"direction\":\"none\"},{\"metric_text\":\"an additional 0.3 million shares\",\"value_text\":\"0.3 million shares\",\"value\":300000,\"unit\":\"shares\",\"period_text\":\"in May 2022\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"“Other accrued liabilities”\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"“Other accrued liabilities” in our Consolidated Balance Sheet as of March 31, 2023\"}],\"metrics\":[{\"metric_text\":\"$27 million was accrued within “Other accrued liabilities”\",\"value_text\":\"$27 million\",\"value\":27000000,\"unit\":\"USD\",\"period_text\":\"as of March 31, 2023\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816903,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1477,
+      "prompt_tokens": 1840,
+      "total_tokens": 3317,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 960,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_3d340aaf1cb34096924a3dd7ea5168d9",
+  "latency_ms": 16002
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "63c419652e0d52e0240411be948e69a74e416c53cf1b7af335b31e88a66ce51d",
+  "raw_response": {
+    "id": "chatcmpl-EoyOBZZ8fWYFWCEgL9lfxW7kR2Zgp",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"CloudCheckr\",\n          \"entity_type\": \"organization\",\n          \"role\": \"acquired_or_divested\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the acquisition of CloudCheckr\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"acquisition\",\n      \"affected_object\": [\n        \"financial_condition\",\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Americas\",\n          \"entity_type\": \"geography\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Americas revenues consist of sales to Americas commercial\"\n        },\n        {\n          \"mention_text\": \"United States (U.S.)\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"United States (U.S.) public sector markets\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"demand\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817243,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 906,
+      "prompt_tokens": 1715,
+      "total_tokens": 2621,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0fd7099c44c6498fbe5bc11b103bb394",
+  "latency_ms": 9887
+}

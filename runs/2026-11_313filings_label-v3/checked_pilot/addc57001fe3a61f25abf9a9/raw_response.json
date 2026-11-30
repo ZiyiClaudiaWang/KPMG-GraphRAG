@@ -1,0 +1,50 @@
+{
+  "request_hash": "addc57001fe3a61f25abf9a925177a2ad317ba5d1d713068cc97276cc6269c4a",
+  "raw_response": {
+    "id": "chatcmpl-EotRr8lVYneAsGCiLGbzNC3DZNuIx",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2023\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2023\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2023\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence states possible fluctuations in effective income tax rate due to various factors, without asserting that they will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\",\"s3\",\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2023\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"Mentions results from Walmex operations, a subsidiary.\",\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2023\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\",\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2023\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"About Walmart U.S. segment specifically.\",\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2023\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Explains drivers of sales increase in Walmart U.S. segment.\",\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2023\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Qualifies the sales increase by noting a modest decrease in general merchandise sales.\",\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2023\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Details contribution of eCommerce sales to comparable sales in Walmart U.S. segment.\",\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2023\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Gross profit rate changes for Walmart U.S. segment.\",\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2023\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Explains reasons for gross profit rate increases in Walmart U.S. segment.\",\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2023\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Operating expenses changes for Walmart U.S. segment.\",\"is_boilerplate\":false,\"time_reference\":\"for three and six months ended July 31, 2023\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[\"s14\",\"c2\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Explains reasons for operating expenses increase in Walmart U.S. segment for three months ended July 31, 2023.\",\"is_boilerplate\":false,\"time_reference\":\"for the three months ended July 31, 2023\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798251,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 928,
+      "prompt_tokens": 2637,
+      "total_tokens": 3565,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b83268206b7e413c84721a06134dd3c3",
+  "latency_ms": 12257
+}

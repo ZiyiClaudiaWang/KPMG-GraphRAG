@@ -1,0 +1,50 @@
+{
+  "request_hash": "4faa0a3eb665e64a13861f17ec760c65bc25c7a4f341d25e2c03726be8771c3a",
+  "raw_response": {
+    "id": "chatcmpl-EoyVVrBIeoxIfYNeLeeRPxMyaBp6R",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Environmental regulations\",\"entity_type\":\"regulation\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Environmental regulations or changes in the supply, demand, or available sources of energy or other resources may affect the availability or cost of goods and services\"},{\"mention_text\":\"energy\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"available sources of energy\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"supply_chain\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Changes in climate\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Changes in climate where we operate may increase the costs of powering and cooling computer hardware we use to develop software and provide cloud-based services\"},{\"mention_text\":\"computer hardware\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"powering and cooling computer hardware\"},{\"mention_text\":\"cloud-based services\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"provide cloud-based services\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"operations\",\"technology\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817697,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 940,
+      "prompt_tokens": 1699,
+      "total_tokens": 2639,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0e258665405544fa8a38f63227b6d36f",
+  "latency_ms": 11609
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "c0b6d170044c9774b5a4cbc62081d8f0804b94d3fb683014091f637094df8828",
+  "raw_response": {
+    "id": "chatcmpl-EoxtcYv8aWX8EPJrWIIUC4e9gGvpz",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers\"},{\"mention_text\":\"suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"suppliers\"},{\"mention_text\":\"investors\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"investors\"},{\"mention_text\":\"governments\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"governments\"},{\"mention_text\":\"other stakeholders\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other stakeholders\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\",\"operations\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"products\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"products\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"supply_chain\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"third parties\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"third parties\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"reputation\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"litigation\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"litigation\"},{\"mention_text\":\"investigations\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"investigations\"},{\"mention_text\":\"regulatory enforcement action\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"regulatory enforcement action\"}],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\",\"reputation\",\"financial_condition\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"ESG ratings\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"ESG ratings\"},{\"mention_text\":\"investor sentiment\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"investor sentiment\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\",\"stock_price\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"ESG metrics\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"ESG metrics\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"operations\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"goals, commitments, and targets\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"goals, commitments, and targets\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"financial_condition\"]},{\"id\":\"s8\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s9\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"technology\",\"operations\"]},{\"id\":\"s10\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"financial_condition\"]},{\"id\":\"s11\",\"entity_mentions\":[{\"mention_text\":\"stock price\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"stock price\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"stock_price\",\"financial_condition\"]},{\"id\":\"s12\",\"entity_mentions\":[{\"mention_text\":\"stakeholder expectations\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"stakeholder expectations\"},{\"mention_text\":\"industry standards\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"industry standards\"},{\"mention_text\":\"ESG goals, commitments, and targets\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"ESG goals, commitments, and targets\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\",\"financial_condition\",\"operations\"]},{\"id\":\"s13\",\"entity_mentions\":[{\"mention_text\":\"intellectual property\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"intellectual property\"},{\"mention_text\":\"key employees\",\"entity_type\":\"person\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"key employees\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"workforce\",\"technology\"]},{\"id\":\"s14\",\"entity_mentions\":[{\"mention_text\":\"U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. and foreign patents\"},{\"mention_text\":\"foreign patents\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"foreign patents\"},{\"mention_text\":\"trademarks\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"trademarks\"},{\"mention_text\":\"copyrights\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"copyrights\"},{\"mention_text\":\"trade secrets\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"trade secrets\"},{\"mention_text\":\"licensing arrangements\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"licensing arrangements\"},{\"mention_text\":\"confidentiality procedures\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"confidentiality procedures\"},{\"mention_text\":\"non-disclosure agreements\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"non-disclosure agreements\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"technology\"]},{\"id\":\"s15\",\"entity_mentions\":[{\"mention_text\":\"competitors\",\"entity_type\":\"organization\",\"role\":\"competitor\",\"reference_kind\":\"generic\",\"evidence_quote\":\"competitors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"technology\",\"reputation\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815348,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1984,
+      "prompt_tokens": 2279,
+      "total_tokens": 4263,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4bd37d33c57e41349163627c2e0e94ba",
+  "latency_ms": 19160
+}

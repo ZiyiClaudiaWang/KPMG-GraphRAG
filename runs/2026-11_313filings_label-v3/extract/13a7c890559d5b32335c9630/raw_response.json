@@ -1,0 +1,50 @@
+{
+  "request_hash": "13a7c890559d5b32335c9630b682edb205f6fe786990fc641d3fd1f4b09ac9d6",
+  "raw_response": {
+    "id": "chatcmpl-EoyXFCd2x54FJYH1ARPeNdFBqV3RE",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Malicious actors\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Malicious actors\"},{\"mention_text\":\"the supply chain\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"the supply chain\"},{\"mention_text\":\"software updates\",\"entity_type\":\"product\",\"role\":\"supplier\",\"reference_kind\":\"named\",\"evidence_quote\":\"software updates\"},{\"mention_text\":\"supplier accounts\",\"entity_type\":\"unknown\",\"role\":\"supplier\",\"reference_kind\":\"named\",\"evidence_quote\":\"supplier accounts\"},{\"mention_text\":\"hardware\",\"entity_type\":\"product\",\"role\":\"supplier\",\"reference_kind\":\"named\",\"evidence_quote\":\"hardware\"}],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"supply_chain\",\"operations\",\"technology\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Cyberthreats\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Cyberthreats\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"technology\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"AI\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"AI\"},{\"mention_text\":\"machine learning\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"machine learning\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"technology\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"technology\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"cyber incident\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"cyber incident\"}],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"operations\",\"reputation\",\"technology\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817805,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 856,
+      "prompt_tokens": 1893,
+      "total_tokens": 2749,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_32b8e89e12fe484cb461bea71781f1c2",
+  "latency_ms": 11356
+}

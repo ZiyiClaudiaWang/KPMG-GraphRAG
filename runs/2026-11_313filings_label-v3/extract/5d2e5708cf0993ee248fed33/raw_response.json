@@ -1,0 +1,50 @@
+{
+  "request_hash": "5d2e5708cf0993ee248fed33bfd2bfe0a96db0c60cfc00753fb7a38dd44f4cbf",
+  "raw_response": {
+    "id": "chatcmpl-Eoy26rvMQImqDv1gMFFsywHcJTe43",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"NAND\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Total reported NAND revenue\"},{\"mention_text\":\"Total reported NAND revenue\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Total reported NAND revenue was $31.79 billion in 2026, $8.50 billion in 2025, and $7.23 billion in 2024.\"}],\"metrics\":[{\"metric_text\":\"Total reported NAND revenue\",\"value_text\":\"$31.79 billion in 2026\",\"value\":31790000000,\"unit\":\"USD\",\"period_text\":\"in 2026\",\"direction\":\"none\"},{\"metric_text\":\"Total reported NAND revenue\",\"value_text\":\"$8.50 billion in 2025\",\"value\":8500000000,\"unit\":\"USD\",\"period_text\":\"in 2025\",\"direction\":\"none\"},{\"metric_text\":\"Total reported NAND revenue\",\"value_text\":\"$7.23 billion in 2024\",\"value\":7230000000,\"unit\":\"USD\",\"period_text\":\"in 2024\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"NOR products\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"NOR products are non-volatile, re-writable semiconductor memory devices that provide fast read speeds.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"NOR\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"NOR is most commonly used for reliable code storage (e.g., boot, application, operating system, and execute-in-place code in an embedded system) and for frequently changing small data storage and is ideal for automotive, industrial, and consumer applications.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815874,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 814,
+      "prompt_tokens": 1761,
+      "total_tokens": 2575,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_8c45e3a9c4e647fd9dccd075e20c10e3",
+  "latency_ms": 8909
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "e01e059bbf6884ad84079f0c3c33c938b9784b5edb92cf4465cc014956b55a8e",
+  "raw_response": {
+    "id": "chatcmpl-EoyVP24YhbpvrcGauAOVSCHsBM8oQ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"government customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Our business with government customers may present additional uncertainties.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"government contracts\",\"entity_type\":\"government\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"We derive substantial revenue from government contracts.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"private commercial agreements\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Government contracts generally can present risks and challenges not present in private commercial agreements.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"government audits and investigations\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"we may be subject to government audits and investigations relating to these contracts\"},{\"mention_text\":\"governmental contractor\",\"entity_type\":\"government\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"we could be suspended or debarred as a governmental contractor\"},{\"mention_text\":\"civil and criminal fines and penalties\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"we could incur civil and criminal fines and penalties\"},{\"mention_text\":\"contracts\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"under certain circumstances contracts may be rescinded\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817691,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1135,
+      "prompt_tokens": 1859,
+      "total_tokens": 2994,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ab7406c37b33402889999e19640fc624",
+  "latency_ms": 19975
+}

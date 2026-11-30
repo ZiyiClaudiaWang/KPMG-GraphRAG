@@ -1,0 +1,50 @@
+{
+  "request_hash": "ba558e7226327e649486bb4bf59016efccff36faf8a90e9c19be9bae84dd83b7",
+  "raw_response": {
+    "id": "chatcmpl-EowqzsuJocuEuUooERpFkVEkLb0Ao",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Long-term debt\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Long-term debt decreased from 2020 primarily due to the repayment of term loans.\"},{\"mention_text\":\"term loans\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"repayment of term loans.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Shareholders' equity activity\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Shareholders' equity activity during 2021 included a decrease of $100 million related to share repurchases, an increase of $664 million related to pensions and postretirement benefits resulting from investment gains on plan assets and an increase of $328 million related to foreign currency translation adjustments.\"},{\"mention_text\":\"share repurchases\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"decrease of $100 million related to share repurchases\"},{\"mention_text\":\"pensions and postretirement benefits\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"an increase of $664 million related to pensions and postretirement benefits resulting from investment gains on plan assets\"},{\"mention_text\":\"plan assets\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"investment gains on plan assets\"},{\"mention_text\":\"foreign currency translation adjustments\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"an increase of $328 million related to foreign currency translation adjustments\"}],\"metrics\":[{\"metric_text\":\"decrease of $100 million\",\"value_text\":\"$100 million\",\"value\":100000000,\"unit\":\"USD\",\"period_text\":\"during 2021\",\"direction\":\"decrease\"},{\"metric_text\":\"an increase of $664 million\",\"value_text\":\"$664 million\",\"value\":664000000,\"unit\":\"USD\",\"period_text\":\"during 2021\",\"direction\":\"increase\"},{\"metric_text\":\"an increase of $328 million\",\"value_text\":\"$328 million\",\"value\":328000000,\"unit\":\"USD\",\"period_text\":\"during 2021\",\"direction\":\"increase\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Consolidated Statement of Cash Flows\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"The Consolidated Statement of Cash Flows reflects cash inflows and outflows from the Company's operating, investing and financing activities.\"},{\"mention_text\":\"operating, investing and financing activities\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"the Company's operating, investing and financing activities\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795811341,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1152,
+      "prompt_tokens": 1721,
+      "total_tokens": 2873,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_6ded7a2bd2ea49e1b3392bcf5df6b139",
+  "latency_ms": 12752
+}

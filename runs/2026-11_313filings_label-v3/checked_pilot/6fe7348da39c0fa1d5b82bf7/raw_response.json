@@ -1,0 +1,50 @@
+{
+  "request_hash": "6fe7348da39c0fa1d5b82bf77fa27ddc1952b21230ced3e1b48ac80c71715c78",
+  "raw_response": {
+    "id": "chatcmpl-EouhXsI7Nv8pBRAVfgp2lsX9C5dt8",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"in the comparable prior year period\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"in the reported period\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"October 30, 2025\"},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions substantial uncertainty about the forward-looking statements\",\"is_boilerplate\":true,\"time_reference\":\"as of October 30, 2025\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\",\"macro\"],\"annotation_note\":\"Lists many possible adverse factors that may materially affect results\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"fourth quarter 2025\"},{\"id\":\"s7\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\",\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Quantifies expected impact of foreign exchange rates on guidance\",\"is_boilerplate\":false,\"time_reference\":\"fourth quarter 2025\"},{\"id\":\"s8\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"fourth quarter 2025\"},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\",\"s6\",\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Assumes no additional acquisitions, restructurings, or legal settlements; implies risk if these occur\",\"is_boilerplate\":false,\"time_reference\":\"fourth quarter 2025\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795803067,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 464,
+      "prompt_tokens": 1949,
+      "total_tokens": 2413,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4c3caac632cc4020a9698cab56d63aea",
+  "latency_ms": 5861
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "6db64c6a31f4a82f1504f7956c2ff277d97440581b3262597d625104df278d9b",
+  "raw_response": {
+    "id": "chatcmpl-Eoz8gZE4TITybcIezWla2CkE9pMu9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"hardware licensors\",\"entity_type\":\"organization\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"hardware licensors\"},{\"mention_text\":\"competitors\",\"entity_type\":\"organization\",\"role\":\"competitor\",\"reference_kind\":\"generic\",\"evidence_quote\":\"competitors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"competitors\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"competitors\"},{\"mention_text\":\"Sony\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"named\",\"evidence_quote\":\"Sony\"},{\"mention_text\":\"Microsoft\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"named\",\"evidence_quote\":\"Microsoft\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"platform licenses\",\"entity_type\":\"unknown\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"platform licenses\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"revenue\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"these hardware platforms\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"these hardware platforms\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820126,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1275,
+      "prompt_tokens": 1774,
+      "total_tokens": 3049,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 960,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_78aae41facbb4d30a8e97b2de39f81e3",
+  "latency_ms": 11591
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "41f91c813a14f060a69dbace3de5ba74c7dd9a21937bec06aa8ad2f988b6acff",
+  "raw_response": {
+    "id": "chatcmpl-EotXvCkDX3xYvBw3Nu58Bkt7vtOit",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"certain fiscal years\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Combines current belief about tax positions with possible future adverse outcomes including litigation and payment; primary label is hedged_risk due to uncertainty and possible negative outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible negative effect of currency fluctuations on operating results.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse event if U.S. dollar weakens; hedged_risk because it does not assert it will occur.\",\"is_boilerplate\":false,\"time_reference\":\"If the U.S. dollar exhibits sustained weakness against most foreign currencies\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a current fact about revenue currency denomination as contrast to s6 hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse event if U.S. dollar weakens; hedged_risk because it is a possibility, not a certainty.\",\"is_boilerplate\":false,\"time_reference\":\"If the U.S. dollar weakens against other foreign currencies\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse event if Japanese yen appreciates; hedged_risk because it is a possibility, not a certainty.\",\"is_boilerplate\":false,\"time_reference\":\"If the Japanese yen appreciates against the U.S. dollar\"},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\",\"s9\",\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that such currency events have had negative impact in past and may have in future; primary label hedged_risk because of future possibility.\",\"is_boilerplate\":false,\"time_reference\":\"When such events occur\"},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible negative impact on demand and revenue growth due to currency fluctuations; hedged_risk because it is a possibility.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse effect on margins due to currency variations; hedged_risk because it is a possibility.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes a current action the company takes to manage currency risk.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798627,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 841,
+      "prompt_tokens": 2213,
+      "total_tokens": 3054,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_80f4a044aa6241b5a246b722a5aba250",
+  "latency_ms": 8981
+}

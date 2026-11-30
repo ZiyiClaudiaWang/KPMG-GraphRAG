@@ -1,0 +1,50 @@
+{
+  "request_hash": "f6e33bd97874a35243f8839cfb6d92c7d873ce2216cc8fb2c0e98c8961c895d3",
+  "raw_response": {
+    "id": "chatcmpl-Eox4f6dNglI1K87kxeOvNPYJwAfda",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"marketable securities\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"marketable securities\"}],\"metrics\":[{\"metric_text\":\"Net maturities of marketable securities\",\"value_text\":\"$4 million\",\"value\":4000000,\"unit\":\"USD\",\"period_text\":\"in 2022\",\"direction\":\"decrease\"},{\"metric_text\":\"Net maturities of marketable securities\",\"value_text\":\"$45 million\",\"value\":45000000,\"unit\":\"USD\",\"period_text\":\"in 2021\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Capital expenditures\",\"value_text\":\"$230 million\",\"value\":230000000,\"unit\":\"USD\",\"period_text\":\"in 2022\",\"direction\":\"increase\"},{\"metric_text\":\"Capital expenditures\",\"value_text\":\"$210 million\",\"value\":210000000,\"unit\":\"USD\",\"period_text\":\"in 2021\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Net proceeds from the sale of land\",\"value_text\":\"approximately $111 million\",\"value\":111000000,\"unit\":\"USD\",\"period_text\":\"in 2021\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"credit support annex (\\\"CSA\\\")\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"credit support annex (\\\"CSA\\\")\"},{\"mention_text\":\"deal-contingent forward contracts\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"deal-contingent forward contracts\"}],\"metrics\":[{\"metric_text\":\"Cash collateral paid\",\"value_text\":\"$250 million\",\"value\":250000000,\"unit\":\"USD\",\"period_text\":\"in 2022\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812189,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1110,
+      "prompt_tokens": 1750,
+      "total_tokens": 2860,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_6fc427e9ed544b079d592db61297ad73",
+  "latency_ms": 11134
+}

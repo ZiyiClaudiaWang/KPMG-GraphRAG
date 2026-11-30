@@ -1,0 +1,50 @@
+{
+  "request_hash": "08d240e7c632aa1f898786cb6718a9206c0e63956548ff69896a8b67c35a7a08",
+  "raw_response": {
+    "id": "chatcmpl-EoyJi59RrhxK7uVu0jpjpQsYfNYoC",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"this note issuance\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"this note issuance\"},{\"mention_text\":\"$500 million\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"$500 million outstanding principal amount\"},{\"mention_text\":\"5.25% Notes due February 15, 2026\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"5.25% Notes due February 15, 2026\"}],\"metrics\":[{\"metric_text\":\"outstanding principal amount\",\"value_text\":\"$500 million\",\"value\":500000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"redemption price equal to 100% of the principal amount\",\"value_text\":\"100%\",\"value\":100,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"financing\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"4.90% Notes due July 15, 2028\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"4.90% Notes due July 15, 2028\"},{\"mention_text\":\"July 15, 2028\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"July 15, 2028\"},{\"mention_text\":\"5.10% Notes due July 15, 2033\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"5.10% Notes due July 15, 2033\"},{\"mention_text\":\"July 15, 2033\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"July 15, 2033\"}],\"metrics\":[{\"metric_text\":\"principal amount\",\"value_text\":\"$400 million\",\"value\":400000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"principal amount\",\"value_text\":\"$600 million\",\"value\":600000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"proceeds received, net of discounts and offering expenses\",\"value_text\":\"$397 million\",\"value\":397000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"proceeds received, net of discounts and offering expenses\",\"value_text\":\"$592 million\",\"value\":592000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"financing\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816966,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 971,
+      "prompt_tokens": 1825,
+      "total_tokens": 2796,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5907db8c4eac4ca6bd7b55a7a468a1b4",
+  "latency_ms": 12241
+}

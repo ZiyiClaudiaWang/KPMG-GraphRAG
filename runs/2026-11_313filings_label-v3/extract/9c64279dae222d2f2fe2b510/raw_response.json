@@ -1,0 +1,50 @@
+{
+  "request_hash": "9c64279dae222d2f2fe2b510686454b9051db1b1d35b706126e738494e02e8f1",
+  "raw_response": {
+    "id": "chatcmpl-EozCn62pnZzfsFjUObArp97rfWHMh",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Gross profit as a percentage of net revenue\",\"value_text\":\"44.9%\",\"value\":44.9,\"unit\":\"percent\",\"period_text\":\"for the nine months ended December 31, 2023\",\"direction\":\"none\"},{\"metric_text\":\"Gross profit as a percentage of net revenue\",\"value_text\":\"52.8%\",\"value\":52.8,\"unit\":\"percent\",\"period_text\":\"for the prior year period\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"impairment charge\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"impairment charge\"},{\"mention_text\":\"Development Game Technology intangible assets\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Development Game Technology intangible assets\"},{\"mention_text\":\"Note 14 - Goodwill and Intangible Assets, Net\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Note 14 - Goodwill and Intangible Assets, Net\"}],\"metrics\":[],\"event_type\":\"impairment\",\"affected_object\":[\"margin\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"foreign currency exchange rates\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"foreign currency exchange rates\"}],\"metrics\":[{\"metric_text\":\"net revenue\",\"value_text\":\"$9.4\",\"value\":9.4,\"unit\":\"USD\",\"period_text\":\"for the nine months ended December 31, 2023 as compared to the prior year period\",\"direction\":\"increase\"},{\"metric_text\":\"gross profit\",\"value_text\":\"$2.3\",\"value\":2.3,\"unit\":\"USD\",\"period_text\":\"for the nine months ended December 31, 2023 as compared to the prior year period\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820381,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1013,
+      "prompt_tokens": 1836,
+      "total_tokens": 2849,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e49d2710adc44f69a07282ffe18ebef2",
+  "latency_ms": 10006
+}

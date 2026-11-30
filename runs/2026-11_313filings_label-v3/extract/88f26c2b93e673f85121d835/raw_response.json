@@ -1,0 +1,50 @@
+{
+  "request_hash": "88f26c2b93e673f85121d83533f62463008b08e4e6708d08672ed0b42da6e614",
+  "raw_response": {
+    "id": "chatcmpl-EoxBpuvdbrFBXmY5kSvaETZynfrVd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Capital expenditures\",\"value_text\":\"$95 million\",\"value\":95000000,\"unit\":\"USD\",\"period_text\":\"in fiscal 2025\",\"direction\":\"decrease\"},{\"metric_text\":\"Capital expenditures\",\"value_text\":\"$98 million\",\"value\":98000000,\"unit\":\"USD\",\"period_text\":\"in fiscal 2024\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"MicroStrain sensing systems business\",\"entity_type\":\"unknown\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"MicroStrain sensing systems business\"}],\"metrics\":[{\"metric_text\":\"Net proceeds from the sale of the MicroStrain sensing systems business\",\"value_text\":\"approximately $37 million\",\"value\":37000000,\"unit\":\"USD\",\"period_text\":\"in fiscal 2024\",\"direction\":\"none\"}],\"event_type\":\"divestiture\",\"affected_object\":[\"cash_flow\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812633,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 622,
+      "prompt_tokens": 1661,
+      "total_tokens": 2283,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_9f11da39ca5c43668d6f0d63efc71a6e",
+  "latency_ms": 10724
+}

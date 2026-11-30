@@ -1,0 +1,50 @@
+{
+  "request_hash": "94f07bf61a4e2feb27a9d0cd8403aeb9ad396d721b333e6ca2d5e11d6c655126",
+  "raw_response": {
+    "id": "chatcmpl-EotfLHe8fTk1aP6tGAzPGomviRgmI",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\",\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mixed content: states current assessment and refers to estimated probability of future loss.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"List introduction for contractual obligations details in following sentences.\",\"is_boilerplate\":false,\"time_reference\":\"as of May 31, 2021\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explanation of cash payments for long-term debt in list context.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Details on estimates of interest payments related to long-term debt.\",\"is_boilerplate\":true,\"time_reference\":\"as of May 31, 2021\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explanation of endorsement contract amounts in list context.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\",\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible higher payments due to bonuses or royalties in future periods.\",\"is_boilerplate\":false,\"time_reference\":\"in future periods\"},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\",\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible lower payments due to reduced payments if athletic performance declines in future periods.\",\"is_boilerplate\":false,\"time_reference\":\"in future periods\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Additional obligation to furnish product to endorsers.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\",\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Uncertainty about annual spending on product for endorsers due to lack of specific contract stipulations.\",\"is_boilerplate\":false,\"time_reference\":\"on an annual basis\"},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\",\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Product amount depends on variable factors including playing conditions and marketing decisions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\",\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Costs incurred over time and not separately tracked from similar product costs.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes ordering timing based on customer orders.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799087,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 786,
+      "prompt_tokens": 2313,
+      "total_tokens": 3099,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e1c7b7d0be654536adf1f38638670167",
+  "latency_ms": 10062
+}

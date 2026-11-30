@@ -1,0 +1,50 @@
+{
+  "request_hash": "58a523fb84f4c26ba83adb1952d566c5868a292510a9e082e0dd477ed88ae4e5",
+  "raw_response": {
+    "id": "chatcmpl-EoukAMaE9AAghw6OXhZp9x7MdYe2C",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"As of March 31, 2026\"},{\"id\":\"s2\",\"label\":\"forward_looking\",\"context_ids\":[\"c2\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses the company's planned actions in response to the IRS NOPAs, indicating future intent and possible judicial proceedings.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[\"c2\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence explicitly states an expectation about timing of resolution, which is a future prediction.\",\"is_boilerplate\":false,\"time_reference\":\"in the next 12 months\"},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[\"c2\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses an expectation about future changes to tax contingencies, which is a prediction about the future.\",\"is_boilerplate\":false,\"time_reference\":\"within the next 12 months\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795803230,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 299,
+      "prompt_tokens": 1533,
+      "total_tokens": 1832,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_370a8f03d0dd43788ed11f0b738ac2c2",
+  "latency_ms": 4024
+}

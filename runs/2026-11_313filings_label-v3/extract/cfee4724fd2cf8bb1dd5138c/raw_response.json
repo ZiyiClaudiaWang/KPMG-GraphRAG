@@ -1,0 +1,50 @@
+{
+  "request_hash": "cfee4724fd2cf8bb1dd5138c1b0126b797ff3b1b1ee1b2606e586e2d3c7685f9",
+  "raw_response": {
+    "id": "chatcmpl-Eoz1JRucS46SK6glDC3cbqgjdyqIv",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers\"}],\"metrics\":[{\"metric_text\":\"net cash provided\",\"value_text\":\"$1.3 billion\",\"value\":1300000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"vendors\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"vendors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"supply_chain\",\"demand\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"U.S. Tax Court Opinion\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. Tax Court Opinion\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"cash_flow\",\"legal_or_regulatory\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819669,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 993,
+      "prompt_tokens": 1759,
+      "total_tokens": 2752,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_71586c47a3b0457ba17c20fdef5f62bc",
+  "latency_ms": 10040
+}

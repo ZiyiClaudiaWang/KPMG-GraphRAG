@@ -1,0 +1,50 @@
+{
+  "request_hash": "4565a1afc3b86d4bfa82419e9882e0910e386b79d641f65e49a14fa38e7e4afb",
+  "raw_response": {
+    "id": "chatcmpl-EoyZKBdWhkl7z4YKnQzwg5vP14mIN",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"operations\",\"reputation\",\"technology\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"technology\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"threat actors\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"threat actors\"},{\"mention_text\":\"internal system\",\"entity_type\":\"unknown\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"internal system\"}],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"operations\",\"technology\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"our partners\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our partners\"},{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers\"}],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"operations\",\"technology\",\"reputation\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817934,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 820,
+      "prompt_tokens": 1780,
+      "total_tokens": 2600,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_82150c41d5c440688e550d47fbeb1fd1",
+  "latency_ms": 12893
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "6388b1b14f922fdb5dee0dea8df8c15a7dcfebb6010cccfc6eec55e9e52e0cce",
+  "raw_response": {
+    "id": "chatcmpl-Eov7z07rxJuMOiIetkWTrX2ewRs5j",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"during the six months ended September 30, 2021 and 2020\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"As of September 30, 2021 and March 31, 2021\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"at September 30, 2021 and March 31, 2021\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"as of September 30, 2021 and as of March 31, 2021\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a belief about credit risk but hedges it with monitoring and economic conditions; it combines current facts with risk assessment.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"macro\"],\"annotation_note\":\"The sentence describes monitoring of economic conditions and risk management related to uncollectible accounts receivable due to COVID-19, indicating possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":\"current\"},{\"id\":\"s7\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses a belief and expectation about future liquidity sufficiency.\",\"is_boilerplate\":false,\"time_reference\":\"on both a short-term and long-term basis\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a past and current condition regarding liquidity impact from COVID-19 and market volatility.\",\"is_boilerplate\":false,\"time_reference\":\"to date\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804707,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_2430eaf3a3",
+    "usage": {
+      "completion_tokens": 468,
+      "prompt_tokens": 1859,
+      "total_tokens": 2327,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_3912adf826f6466eb38798f766337740",
+  "latency_ms": 4672
+}

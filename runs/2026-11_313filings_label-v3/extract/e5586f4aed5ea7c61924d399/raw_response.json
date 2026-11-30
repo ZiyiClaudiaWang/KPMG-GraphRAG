@@ -1,0 +1,50 @@
+{
+  "request_hash": "e5586f4aed5ea7c61924d399a9e3a9acdb9789791cbcde095055241dd222bc72",
+  "raw_response": {
+    "id": "chatcmpl-EoxJZsmpCVSt42vlX1F8nt9EfEquZ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"fuel sales\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"lower fuel sales\"}],\"metrics\":[{\"metric_text\":\"Operating expenses as a percentage of net sales\",\"value_text\":\"25 basis points\",\"value\":25,\"unit\":\"percentage_points\",\"period_text\":\"for the three months ended April 30, 2025, when compared to the same period in the previous fiscal year\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"costs\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"operating income\",\"value_text\":\"$0.1 billion\",\"value\":100000000,\"unit\":\"USD\",\"period_text\":\"for the three months ended April 30, 2025, when compared to the same period in the previous fiscal year\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"operations\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813113,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 985,
+      "prompt_tokens": 1794,
+      "total_tokens": 2779,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_d75054eb9d1343ee982216c2ed4370b5",
+  "latency_ms": 12665
+}

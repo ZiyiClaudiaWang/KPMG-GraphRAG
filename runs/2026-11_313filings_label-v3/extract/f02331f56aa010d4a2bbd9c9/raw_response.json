@@ -1,0 +1,50 @@
+{
+  "request_hash": "f02331f56aa010d4a2bbd9c9a3d7e59acf4ebf890e3f7394c2240c6dcd8e4b06",
+  "raw_response": {
+    "id": "chatcmpl-EoxfiZMIHg3KagdXpzFbEFzP97wKw",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Operating overhead expense\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Operating overhead expense\"},{\"mention_text\":\"foreign currency exchange rates\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"foreign currency exchange rates\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"our entity in Chile\",\"entity_type\":\"subsidiary\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our entity in Chile\"},{\"mention_text\":\"our entities in Argentina and Uruguay\",\"entity_type\":\"subsidiary\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our entities in Argentina and Uruguay\"},{\"mention_text\":\"third-party distributors\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"third-party distributors\"},{\"mention_text\":\"first and second quarters of fiscal 2023\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"first and second quarters of fiscal 2023\"}],\"metrics\":[],\"event_type\":\"divestiture\",\"affected_object\":[\"revenue\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Corporate\",\"entity_type\":\"unknown\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Corporate\"},{\"mention_text\":\"APLA operating segment\",\"entity_type\":\"segment\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"APLA operating segment\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"NIKE Brand businesses\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"NIKE Brand businesses\"},{\"mention_text\":\"CASA marketplace\",\"entity_type\":\"unknown\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"CASA marketplace\"},{\"mention_text\":\"full distributor operating model\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"full distributor operating model\"}],\"metrics\":[],\"event_type\":\"restructuring\",\"affected_object\":[\"operations\",\"supply_chain\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795814486,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1510,
+      "prompt_tokens": 1802,
+      "total_tokens": 3312,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1024,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_703696a5949b43fca57ff86349148efb",
+  "latency_ms": 16429
+}

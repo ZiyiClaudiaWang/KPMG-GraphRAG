@@ -1,0 +1,50 @@
+{
+  "request_hash": "320eed90f025feeacb0f299e0ece9790225af6748968e995541f2b869882b39d",
+  "raw_response": {
+    "id": "chatcmpl-Eoy67SondmciGgw6VEn7N72yJuRCt",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"tobacco and nicotine products\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Sales of tobacco and nicotine products\"},{\"mention_text\":\"total revenue\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"total revenue\"}],\"metrics\":[{\"metric_text\":\"Sales of tobacco and nicotine products\",\"value_text\":\"approximately 10%\",\"value\":10,\"unit\":\"percent\",\"period_text\":\"over the past three fiscal years\",\"direction\":\"none\"},{\"metric_text\":\"our tobacco and nicotine revenue less cost of goods sold (excluding depreciation and amortization)\",\"value_text\":\"approximately 9%\",\"value\":9,\"unit\":\"percent\",\"period_text\":\"for the same period\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"margin\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"wholesale cigarette and related product costs\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"wholesale cigarette and related product costs\"},{\"mention_text\":\"tobacco or nicotine products\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"tobacco or nicotine products\"},{\"mention_text\":\"cigarettes (or related products)\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"unit demand for cigarettes (or related products)\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"major cigarette and tobacco and nicotine manufacturers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"major cigarette and tobacco and nicotine manufacturers\"},{\"mention_text\":\"retailers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"retailers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"cost of goods sold\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"We include these rebates as a component of cost of goods sold\"},{\"mention_text\":\"sales of cigarettes and related products\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"gross margin from sales of cigarettes and related products\"}],\"metrics\":[{\"metric_text\":\"gross margin from sales of cigarettes and related products\",\"value_text\":\"\" ,\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"revenue\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"these rebates\",\"entity_type\":\"unknown\",\"role\":\"supplier\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"these rebates are no longer offered or decreased\"},{\"mention_text\":\"wholesale cigarette and related product costs\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"our wholesale cigarette and related product costs will increase accordingly\"}],\"metrics\":[{\"metric_text\":\"our wholesale cigarette and related product costs\",\"value_text\":\"will increase accordingly\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816123,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1341,
+      "prompt_tokens": 1966,
+      "total_tokens": 3307,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4eed4fbfdf35411d88a5f80064ec6bfb",
+  "latency_ms": 13172
+}
