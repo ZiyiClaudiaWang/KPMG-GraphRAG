@@ -1,0 +1,50 @@
+{
+  "request_hash": "6f62beb21142c1bbeab29f643ae0d7b609da971bb5f4c59502049af4ba5bfa5d",
+  "raw_response": {
+    "id": "chatcmpl-EoyyAPXGcrjWuEt0BTHLBl0xWWefS",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"U.S. GAAP\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. GAAP\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Note 1 to the consolidated financial statements\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Note 1 to the consolidated financial statements\"},{\"mention_text\":\"Annual Report on Form 10-K\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Annual Report on Form 10-K\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819474,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 557,
+      "prompt_tokens": 1627,
+      "total_tokens": 2184,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e38611531c734aef842cd05cf561bbb1",
+  "latency_ms": 6338
+}

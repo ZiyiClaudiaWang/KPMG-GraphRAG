@@ -1,0 +1,50 @@
+{
+  "request_hash": "2b6ab9e75eb2fab18ace16f21fc0bf76d2d7eb866237583abed07a205155da0c",
+  "raw_response": {
+    "id": "chatcmpl-Eoteo3uC2jUfETG6xoiZHLwViXPIj",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"macro\"],\"annotation_note\":\"States a possible change in tax laws or their interpretation without asserting it will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"macro\"],\"annotation_note\":\"Possible impact of proposals to reform tax laws, stated as a potential outcome.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses uncertainty and potential adverse impact if proposals are enacted.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible expiration, extension, or termination of tax holidays without asserting certainty.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Potential impact of changes in conditions on effective income tax rate, stated as possible.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"in January 2019\"},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Possible adverse resolution and its impact on taxes, stated as a potential outcome.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current assessment process for tax examinations.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible material difference in final tax audit outcomes compared to provisions, stated as a risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s13\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Potential adverse effect on financial statements from audit results, stated as a risk.\",\"is_boilerplate\":false,\"time_reference\":\"for the period or periods for which the applicable final determinations are made\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799054,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_21a621df3c",
+    "usage": {
+      "completion_tokens": 735,
+      "prompt_tokens": 2163,
+      "total_tokens": 2898,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_68d5d7f0bd5d47e8b41a84f8f9eb9f21",
+  "latency_ms": 8083
+}

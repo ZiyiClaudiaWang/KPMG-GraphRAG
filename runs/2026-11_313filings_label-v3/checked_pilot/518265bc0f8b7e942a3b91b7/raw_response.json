@@ -1,0 +1,50 @@
+{
+  "request_hash": "518265bc0f8b7e942a3b91b77c23f5a1a04b5468095bd029851f1a0cf7cc126a",
+  "raw_response": {
+    "id": "chatcmpl-Eou4RFTp0J9vYWwX8j1F6buFaqFJW",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists possible causes of higher costs as potential adverse events without asserting they will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible causes of higher manufacturing costs as risks, not certainties.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that factors may cause reduction or delay, indicating possible adverse outcomes.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists factors that may cause production issues, indicating possible adverse events.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800643,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 258,
+      "prompt_tokens": 1549,
+      "total_tokens": 1807,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_05c29933179f4079a81b73176ddfd060",
+  "latency_ms": 3114
+}

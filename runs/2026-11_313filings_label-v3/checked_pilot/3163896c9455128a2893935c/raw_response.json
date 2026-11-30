@@ -1,0 +1,50 @@
+{
+  "request_hash": "3163896c9455128a2893935c80ae2fc0985fa9bedb757bc5248297e945df5ea8",
+  "raw_response": {
+    "id": "chatcmpl-EoutJWnYNA5ih805fkXFg4S4jHZyI",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Describes possible adverse events (delays or unavailability of components) and their potential negative impacts; includes multiple causes and consequences.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse financial impacts due to component shortages, inventory issues, or price reductions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\",\"industry\"],\"annotation_note\":\"Describes potential supply chain disruptions affecting hardware products and their financial impact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Extends the risk described in s3 to other products the company may offer in the future; includes forward-looking element but primarily a hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795803797,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 1513,
+      "total_tokens": 1769,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5d9162f83ee248b8ad9b620be1a0efb7",
+  "latency_ms": 2967
+}

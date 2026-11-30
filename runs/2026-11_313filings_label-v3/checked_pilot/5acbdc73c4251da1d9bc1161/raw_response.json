@@ -1,0 +1,50 @@
+{
+  "request_hash": "5acbdc73c4251da1d9bc116131a6b9a9108f8c2fbaa17352282fde9a96b31a93",
+  "raw_response": {
+    "id": "chatcmpl-EouRdAWGNVockmzbU8aUVprayl7hq",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"As of October 28, 2022 and April 29, 2022\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"To date\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse event and its consequences without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a current fact and a belief about likelihood, which is a hedged risk; primary label is stated_fact.\",\"is_boilerplate\":false,\"time_reference\":\"As of October 28, 2022\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"General statement about legal proceedings arising in normal course of business.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795802081,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 353,
+      "prompt_tokens": 1703,
+      "total_tokens": 2056,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0962590d511f481baff3d52f0e0723b3",
+  "latency_ms": 4952
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "f2a32ca019f195050051e4cde86c016b75fc61afecaface9f2e958fad6bd0922",
+  "raw_response": {
+    "id": "chatcmpl-EoxyB6WwJ9nuWwaHfnIOp7uVT23xa",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Japan\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Japan\"\n        },\n        {\n          \"mention_text\": \"the United States\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the United States\"\n        },\n        {\n          \"mention_text\": \"Malaysia\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Malaysia\"\n        },\n        {\n          \"mention_text\": \"Taiwan\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Taiwan\"\n        },\n        {\n          \"mention_text\": \"other jurisdictions\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"other jurisdictions\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\",\n        \"cash_flow\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\",\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"costs\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815631,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 882,
+      "prompt_tokens": 1806,
+      "total_tokens": 2688,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_24d9d93436e042e5a76fbb20a97b297a",
+  "latency_ms": 11236
+}

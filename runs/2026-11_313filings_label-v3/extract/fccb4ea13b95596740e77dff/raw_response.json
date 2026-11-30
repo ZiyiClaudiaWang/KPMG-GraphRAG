@@ -1,0 +1,50 @@
+{
+  "request_hash": "fccb4ea13b95596740e77dffd92355cc8e1f84432f382cc4eff63caff1a83506",
+  "raw_response": {
+    "id": "chatcmpl-Eox5LotFHQVZEeuH2JmI33rEkYHYg",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Meggitt\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"integration of Meggitt\"},{\"mention_text\":\"Lord\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"integration of Meggitt, Lord\"},{\"mention_text\":\"Exotic Metals Forming Company LLC (\\\"Exotic\\\")\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"Exotic Metals Forming Company LLC (\\\"Exotic\\\")\"}],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"divestiture\",\"affected_object\":[\"financial_condition\",\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"restructuring\",\"affected_object\":[\"costs\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"liquidity\",\"stock_price\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"costs\",\"supply_chain\",\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812231,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 797,
+      "prompt_tokens": 1828,
+      "total_tokens": 2625,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_7b396abfb52a4bc5b42fa55e3b922970",
+  "latency_ms": 9471
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "be18333c927f0c0e463e094a0b54d1aa6c337a6e6a6dd8c9142053cbeb5be9ec",
+  "raw_response": {
+    "id": "chatcmpl-EoyRqvsfowPQ8RhzBKY73NZwlK2yd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Xbox\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Xbox content and services revenue\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Xbox content and services revenue\",\n          \"value_text\": \"13%\",\n          \"value\": 13,\n          \"unit\": \"percent\",\n          \"period_text\": null,\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Search and news advertising\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Search and news advertising revenue excluding traffic acquisition costs\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Search and news advertising revenue excluding traffic acquisition costs\",\n          \"value_text\": \"10%\",\n          \"value\": 10,\n          \"unit\": \"percent\",\n          \"period_text\": null,\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817470,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 720,
+      "prompt_tokens": 1702,
+      "total_tokens": 2422,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 320,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e97c33fee5394e069c9089e6e8af62d0",
+  "latency_ms": 9099
+}

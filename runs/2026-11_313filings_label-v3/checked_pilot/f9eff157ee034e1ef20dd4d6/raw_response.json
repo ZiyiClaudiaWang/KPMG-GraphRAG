@@ -1,0 +1,50 @@
+{
+  "request_hash": "f9eff157ee034e1ef20dd4d647d832dba04f98301ead9479e9cdb2fe4e41a2a1",
+  "raw_response": {
+    "id": "chatcmpl-EotbkK80JgONQsP88ZE8o1M9clEsv",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes accounting presentation of financial information for the Obligor Group.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes presentation of amounts due and transactions with non-guarantor subsidiaries.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Introduces list of assets and liabilities of the Obligor Group.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Introduces list of operating results of the Obligor Group.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Introduces list of transactions with non-guarantor subsidiaries included in results.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"subsidiary\",\"company\"],\"annotation_note\":\"Describes Flash Ventures' sale-leaseback transactions and the company's guarantee of lease obligations.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"subsidiary\",\"company\"],\"annotation_note\":\"Describes lease covenants and cancellation events related to Flash Ventures and guarantors.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"States possible adverse event of cancellation event causing acceleration of lease obligations and call on guarantees.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports compliance status as of a specific date.\",\"is_boilerplate\":false,\"time_reference\":\"As of September 27, 2024\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes normal course of business purchase orders with suppliers.\",\"is_boilerplate\":true,\"time_reference\":\"In the normal course of business\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes terms and accounting treatment of purchase orders.\",\"is_boilerplate\":true,\"time_reference\":\"during the next quarter\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798864,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 606,
+      "prompt_tokens": 1906,
+      "total_tokens": 2512,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_58b62f2320db4044bae8bdd3a71b73ad",
+  "latency_ms": 7552
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "57624720ea84996a1eba3176160e7b80fe4a08c0ab94e1161c4ee361b3613d7e",
+  "raw_response": {
+    "id": "chatcmpl-EouAGpS01rAzF0Xfq5xTjjoFR8524",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Describes current challenges and their effects, indicating possible adverse outcomes (delivery delays).\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"States unavailability of products leading to stock issues, a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[\"s1\",\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explicit expectation about continuation of supply chain issues.\",\"is_boilerplate\":false,\"time_reference\":\"throughout the 2023 fiscal year\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"early 2020\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"over the past two or so years\"},{\"id\":\"s6\",\"label\":\"forward_looking\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Contains a belief about cause and an expectation about future trend.\",\"is_boilerplate\":false,\"time_reference\":\"into the foreseeable future\"},{\"id\":\"s7\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses belief about future challenges and company resilience.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Describes historical volatility in oil and fuel prices since pandemic start.\",\"is_boilerplate\":true,\"time_reference\":\"Since the beginning of the COVID-19 pandemic\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Describes past price movements as economy emerged from pandemic.\",\"is_boilerplate\":true,\"time_reference\":\"Initially, at the outset of the pandemic\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"industry\",\"company\"],\"annotation_note\":\"Describes recent price increase and its impact on retail fuel prices.\",\"is_boilerplate\":false,\"time_reference\":\"during the end of the Company’s 2022 fiscal year\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Continued increased prices into fiscal 2023 Q1.\",\"is_boilerplate\":true,\"time_reference\":\"first quarter of fiscal 2023\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Describes recent price decrease but still elevated levels.\",\"is_boilerplate\":true,\"time_reference\":\"Beginning in the middle of June and continuing through the end of the quarter\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports observed reduction in fuel gallons sold due to price increases.\",\"is_boilerplate\":false,\"time_reference\":\"during the quarter\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"Reports historically high revenue less cost per gallon since pandemic start.\",\"is_boilerplate\":false,\"time_reference\":\"Since the beginning of the COVID-19 pandemic\"},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"Notes that the metric can fluctuate significantly and unpredictably, indicating possible adverse outcomes.\",\"is_boilerplate\":true,\"time_reference\":\"on a longer-term basis\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801004,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 837,
+      "prompt_tokens": 2183,
+      "total_tokens": 3020,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_bc143afb3a4044d79bf6021350628a9a",
+  "latency_ms": 9146
+}

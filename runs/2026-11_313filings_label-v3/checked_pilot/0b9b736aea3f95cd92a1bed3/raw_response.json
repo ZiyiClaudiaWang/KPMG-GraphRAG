@@ -1,0 +1,50 @@
+{
+  "request_hash": "0b9b736aea3f95cd92a1bed3724eb734c6716fd9d1268cbb267be8bc51c86410",
+  "raw_response": {
+    "id": "chatcmpl-EovEp63WU3yZm1zGGbQJEa05wDjcR",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence describes possible adverse outcomes if the company fails to comply with laws, indicating risk rather than a current fact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"The sentence states a fact about the U.K. regulation affecting organizations providing online services.\",\"is_boilerplate\":false,\"time_reference\":\"September 2021\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Describes legislative actions in U.S. states similar to the U.K. code, affecting the industry.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"government\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"July 2024; however, as of March 2025\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses uncertainty about future compliance impacts and industry changes, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":\"going forward\"},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"government\",\"company\"],\"annotation_note\":\"Describes ongoing government reviews and legislative proposals that may affect the company in the future, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"government\",\"industry\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\",\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses uncertainty about whether proposals will become law, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that new or amended laws may increase compliance complexity and costs, indicating possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Indicates likely continuation of privacy litigation affecting the industry, a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":\"likely will continue\"},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"States that existing laws may be used by private litigants even if not aligned with recent laws, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s13\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Notes increased risks when laws include statutory damages, a possible adverse outcome.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\",\"s13\",\"s14\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that ongoing or future legal challenges may affect company operations, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":\"ongoing, or subsequent resolution\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805131,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_21a621df3c",
+    "usage": {
+      "completion_tokens": 918,
+      "prompt_tokens": 2338,
+      "total_tokens": 3256,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1dfd765fb92a4fd38f7bca6e19d44df7",
+  "latency_ms": 11110
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "9c4d7cc13545b0dbb5711d2083319ea59d02fa18b332fad6417806609ad40065",
+  "raw_response": {
+    "id": "chatcmpl-Eov3ndKEHy5hCOUQNiz9dqrOMCLfm",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"at our 2023 Annual General Meeting\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"on April 19, 2025\"},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"at our 2024 Annual General Meeting and in subsequent years\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Contains a possible adverse outcome about authorization approval and its effect on equity issuance and security holders.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\",\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse event (transfer could be subject to Irish stamp duty) with a condition (shareholder holds shares directly).\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804447,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 371,
+      "prompt_tokens": 1779,
+      "total_tokens": 2150,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_cf1a0bc69aaf431491add570901b293f",
+  "latency_ms": 3982
+}

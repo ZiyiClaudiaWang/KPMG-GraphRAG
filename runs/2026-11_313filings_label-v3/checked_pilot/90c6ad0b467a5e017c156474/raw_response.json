@@ -1,0 +1,50 @@
+{
+  "request_hash": "90c6ad0b467a5e017c156474fa697a6c324828011e749db0ab884052812860d3",
+  "raw_response": {
+    "id": "chatcmpl-Eou4rUVvEjXS5sQ3Gq3hxNCy6XoOa",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c5\"],\"subject_scope\":[\"company\",\"customers\",\"suppliers\",\"government\"],\"annotation_note\":\"States possible adverse events related to political and regulatory uncertainty affecting market share.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible difficulties in staffing and managing international operations as a risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"macro\"],\"annotation_note\":\"Mentions public health issues as a possible risk without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s2\",\"s3\"],\"subject_scope\":[\"company\",\"customers\",\"suppliers\",\"partners\"],\"annotation_note\":\"States a possible adverse effect on the company if risks materialize.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"named_organization\"],\"annotation_note\":\"Describes a past regulatory decision and its impact on revenue; includes specific entities and timing.\",\"is_boilerplate\":false,\"time_reference\":\"Following the May 2023 decision\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800669,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_21a621df3c",
+    "usage": {
+      "completion_tokens": 312,
+      "prompt_tokens": 1537,
+      "total_tokens": 1849,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b485271d577946cc93ceffa3dcf3d5ef",
+  "latency_ms": 4027
+}

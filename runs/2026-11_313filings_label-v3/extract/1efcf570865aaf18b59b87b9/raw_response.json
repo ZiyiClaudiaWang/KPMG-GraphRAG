@@ -1,0 +1,50 @@
+{
+  "request_hash": "1efcf570865aaf18b59b87b9b0dea088d628c1ab9c17cc4de01c13cb6d5b89f0",
+  "raw_response": {
+    "id": "chatcmpl-Eoxsbt9DZNDqJc4e5VMdU36aLetep",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"EBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"EBU operating income\"},{\"mention_text\":\"DRAM\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"DRAM\"},{\"mention_text\":\"NAND\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"NAND\"}],\"metrics\":[{\"metric_text\":\"operating income\",\"value_text\":\"\" ,\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"average selling prices\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815285,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 634,
+      "prompt_tokens": 1573,
+      "total_tokens": 2207,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f8f1539a4a104c838c823290e73dfec0",
+  "latency_ms": 8828
+}

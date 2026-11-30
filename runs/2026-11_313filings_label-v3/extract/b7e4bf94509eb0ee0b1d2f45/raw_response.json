@@ -1,0 +1,50 @@
+{
+  "request_hash": "b7e4bf94509eb0ee0b1d2f45e5103a290ba89c2bea7e07610aaa1ec7831982bf",
+  "raw_response": {
+    "id": "chatcmpl-Eoy9SZaVWkioxBT5W0Zvsw7pyQdYm",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"net income\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"net income\"\n        },\n        {\n          \"mention_text\": \"EBITDA\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"EBITDA\"\n        },\n        {\n          \"mention_text\": \"April 30, 2026\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"April 30, 2026\"\n        },\n        {\n          \"mention_text\": \"2025\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"2025\"\n        },\n        {\n          \"mention_text\": \"2024\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"2024\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"EBITDA\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"EBITDA\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"EBITDA\",\n          \"value_text\": \"23.6%\",\n          \"value\": 23.6,\n          \"unit\": \"percent\",\n          \"period_text\": \"For the year ended April 30, 2026\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\",\n        \"margin\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"margin\",\n        \"costs\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816330,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 899,
+      "prompt_tokens": 1719,
+      "total_tokens": 2618,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_cf65060baacf440db1e5ee0834b03b2f",
+  "latency_ms": 10154
+}

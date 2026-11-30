@@ -1,0 +1,50 @@
+{
+  "request_hash": "6e375caa6d1837df6f7246af819310c08e3cb5c0006eb4d63ea33b222b9945ca",
+  "raw_response": {
+    "id": "chatcmpl-Eou2D5Tg7fwbYNUBTYjVesNVCvEQw",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c3\"],\"subject_scope\":[\"company\",\"suppliers\",\"customers\"],\"annotation_note\":\"Mentions possible new laws and regulations that may affect the company and others; potential future impact is hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"customers\",\"suppliers\"],\"annotation_note\":\"States possible costs that could be incurred due to laws and regulations; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Potential adverse impact on results and financial condition is a possible negative outcome; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current laws and regulations imposing requirements; stated fact about existing conditions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\",\"customers\",\"suppliers\",\"partners\"],\"annotation_note\":\"Possible additional costs due to laws and market expectations; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Potential adverse impact on operations and financial condition is a possible negative outcome; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists possible adverse outcomes that could occur; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"subsidiary\",\"partners\"],\"annotation_note\":\"Possible material adverse effect from compliance failure; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible inability to generate cash flows or obtain financing; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes factors cash flows depend on; stated fact.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800505,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_21a621df3c",
+    "usage": {
+      "completion_tokens": 580,
+      "prompt_tokens": 1998,
+      "total_tokens": 2578,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_455f0f9058fe48b7b3814d2f02abab98",
+  "latency_ms": 6197
+}

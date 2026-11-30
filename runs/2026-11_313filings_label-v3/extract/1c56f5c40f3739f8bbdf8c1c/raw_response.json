@@ -1,0 +1,50 @@
+{
+  "request_hash": "1c56f5c40f3739f8bbdf8c1c0061ebf77fbc318dec1016dda5bfcdd288f559b6",
+  "raw_response": {
+    "id": "chatcmpl-EozNcJ6sdjxS7qrIKwmarHoAZXYBB",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"increasing regulations\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"increasing regulations\"\n        },\n        {\n          \"mention_text\": \"increasing competition\",\n          \"entity_type\": \"organization\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"increasing competition\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"operating margins\",\n          \"value_text\": \"\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": null,\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"margin\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"margin\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821052,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 936,
+      "prompt_tokens": 1847,
+      "total_tokens": 2783,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_83b6bc37d8284c96aa1e07d5551c021f",
+  "latency_ms": 8742
+}

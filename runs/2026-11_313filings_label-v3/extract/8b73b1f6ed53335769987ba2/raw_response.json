@@ -1,0 +1,50 @@
+{
+  "request_hash": "8b73b1f6ed53335769987ba20e45be8ea981a1546b667ec09e8f71fb4b3e7a08",
+  "raw_response": {
+    "id": "chatcmpl-Eoy2mzxUq1zSDTE9I5XEU1D9SqRQT",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"customer\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customer\"},{\"mention_text\":\"vendor\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"vendor\"},{\"mention_text\":\"other relationships\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other relationships\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\",\"operations\",\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"acquired company’s internal financial controls, disclosure controls and procedures, compliance programs, and/or environmental, health and safety, anti-corruption, human resources, or other policies or practices\",\"entity_type\":\"subsidiary\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"acquired company’s internal financial controls, disclosure controls and procedures, compliance programs, and/or environmental, health and safety, anti-corruption, human resources, or other policies or practices\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"operations\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"acquired intangible assets\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"acquired intangible assets\"},{\"mention_text\":\"goodwill\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"goodwill\"},{\"mention_text\":\"other assets\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other assets\"}],\"metrics\":[],\"event_type\":\"impairment\",\"affected_object\":[\"financial_condition\",\"other\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815916,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1009,
+      "prompt_tokens": 1747,
+      "total_tokens": 2756,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_3ecca131439d42239519763b5782bb98",
+  "latency_ms": 15228
+}

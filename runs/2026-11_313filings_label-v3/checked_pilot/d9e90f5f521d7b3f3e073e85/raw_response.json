@@ -1,0 +1,50 @@
+{
+  "request_hash": "d9e90f5f521d7b3f3e073e85171441e2d035c48d76c98179401005d281a728ec",
+  "raw_response": {
+    "id": "chatcmpl-EotyBSvOi4CjklsZzRrWbC6pEq3Uo",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Combines past fact (restrictions reduced sales) with possible adverse future outcomes (continuing or future restrictions could adversely affect results, reputational harm, or competition). Primary label is hedged_risk due to focus on possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":\"continuing or future\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses difficulty predicting future government actions and possible inability to react effectively, indicating possible adverse outcomes.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Mentions U.S. legislation expanding export restrictions that could impact current or future products, indicating possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":\"yet to be identified\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\",\"macro\"],\"annotation_note\":\"Describes possible adverse economic outcomes from trade disputes and protectionist measures affecting customers' purchasing behavior.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"macro\"],\"annotation_note\":\"States possible long-term adverse effects on business and growth prospects from sustained trade tensions.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800255,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 334,
+      "prompt_tokens": 1614,
+      "total_tokens": 1948,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f90a6d120bf4427f9b0b44d4e36c6302",
+  "latency_ms": 4386
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "298f8379030d4f396a8745ef038f540ad624c6b190a3b6fcec1fdf3ba232386d",
+  "raw_response": {
+    "id": "chatcmpl-EovgMboG2AlOgtYSPOoHkoVxp3eUn",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c3\",\"c4\"],\"subject_scope\":[\"industry\",\"company\"],\"annotation_note\":\"Mentions ongoing and future vulnerabilities as a risk, not a certainty.\",\"is_boilerplate\":false,\"time_reference\":\"will continue to see\"},{\"id\":\"s2\",\"label\":\"forward_looking\",\"context_ids\":[\"c1\",\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses expectation about future incidents.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that efforts to address issues may increase risk, a possible adverse outcome.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States risk of cyber attacks by nation-states, a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Specifies potential targets of attacks as a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\",\"s5\"],\"subject_scope\":[\"macro\"],\"annotation_note\":\"Links geopolitical tensions to increased risks, a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":\"ongoing conflict in the Middle East and Ukraine\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions possible causes of security issues without asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States no guarantee issues won't cause harm, a possible adverse outcome.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\",\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions possibility of aggregate materiality later, a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes inability to anticipate or detect attacks as a possible adverse outcome.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"partners\",\"company\"],\"annotation_note\":\"States risk if partners fail security practices, a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":\"Lists possible consequences of a security breach, all possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Summarizes possible harm from prior risks, a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795806838,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 712,
+      "prompt_tokens": 2089,
+      "total_tokens": 2801,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1bc4c75546bf495bbc08c423e0a3ff9e",
+  "latency_ms": 9688
+}

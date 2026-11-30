@@ -1,0 +1,50 @@
+{
+  "request_hash": "a16a5ac72baa6e85bd6f103ea640b4cddcdd9acf53343339f33e891b719fe90e",
+  "raw_response": {
+    "id": "chatcmpl-EoxDgPzBSFOSo4EyFyw3DIJvAOJy7",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"both segments\",\"entity_type\":\"segment\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"both segments\"}],\"metrics\":[{\"metric_text\":\"Gross profit margin\",\"value_text\": \"increased in 2026\",\"value\": null,\"unit\": null,\"period_text\":\"in 2026\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Selling, general and administrative expenses\",\"value_text\":\"increased in 2026 compared to 2025\",\"value\":null,\"unit\":null,\"period_text\":\"in 2026 compared to 2025\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"commercial paper borrowings\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"commercial paper borrowings\"}],\"metrics\":[{\"metric_text\":\"Interest expense\",\"value_text\":\"decreased compared to 2025\",\"value\":null,\"unit\":null,\"period_text\":\"in 2026 compared to 2025\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"cash_flow\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812748,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 866,
+      "prompt_tokens": 1692,
+      "total_tokens": 2558,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_65f2054bd8d943e8bc21bb19686c2499",
+  "latency_ms": 10007
+}

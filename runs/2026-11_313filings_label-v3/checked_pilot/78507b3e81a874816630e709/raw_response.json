@@ -1,0 +1,50 @@
+{
+  "request_hash": "78507b3e81a874816630e7097ef82ab4331a98e1fcc76483309103ea9df2996a",
+  "raw_response": {
+    "id": "chatcmpl-EovkmZoSNHSeAA3ZKRDh0j9Vc7aGy",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse event (suspension of repurchases) and its potential effect on stock price; hedged risk because it does not assert it will occur.\",\"is_boilerplate\":false,\"time_reference\":\"at the time of any future offerings\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States conditions under which future dividends may be declared; hedged risk because it does not assert dividends will be declared.\",\"is_boilerplate\":true,\"time_reference\":\"Any and all future\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that dividends are not guaranteed and may not be declared; hedged risk because it does not assert dividends will be declared.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States factors that may influence dividend decisions; hedged risk because it does not assert any specific outcome.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"regular\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse effects of share repurchases and dividends on stock price and cash reserves; hedged risk because it does not assert these effects will occur.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795807112,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 415,
+      "prompt_tokens": 1801,
+      "total_tokens": 2216,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_81ba539b732e456d9f3f7e6144aeb748",
+  "latency_ms": 5303
+}

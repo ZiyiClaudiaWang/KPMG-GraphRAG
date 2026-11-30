@@ -1,0 +1,50 @@
+{
+  "request_hash": "c3f5e5308e78c0d0d7ada7527684436db7ecfeec480be63d8d76b76dfb25ff64",
+  "raw_response": {
+    "id": "chatcmpl-EouhfOaAeA7DQQZ7d9A5MZ74XylgR",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists multiple possible adverse events that could negatively affect inventory receipt and shipping; does not assert these will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is a heading, not a statement.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible negative consequences if security incidents occur; does not assert these events have happened.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions past incidents without material effect but warns future incidents could have material adverse effects.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes protective measures that may fail or be circumvented, implying possible adverse outcomes.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is a heading, not a statement.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible negative effects of system interruptions and delays; does not assert these will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that steps taken may not be sufficient to avoid adverse system interruptions; a possible negative outcome.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists possible damaging or interrupting events; does not assert these events have occurred or will occur.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795803075,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 533,
+      "prompt_tokens": 2148,
+      "total_tokens": 2681,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ab6b315bf10e40d699487a3c93d4ac30",
+  "latency_ms": 6825
+}

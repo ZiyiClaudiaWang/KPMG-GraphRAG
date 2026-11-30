@@ -1,0 +1,50 @@
+{
+  "request_hash": "a5e7aca4be61b58742d3d4e75ba8c90809f8c6955601a78438abc9aeb8dfa965",
+  "raw_response": {
+    "id": "chatcmpl-Eov8iQtsW9BKJvxSYiLYKh70tTY0X",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible risks related to the free-to-play business model, not asserting they have occurred.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states exposure to risks, not asserting they have occurred.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence describes a possible adverse event (investment in unsuccessful products) and its consequences.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence lists possible negative impacts, each a hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible negative outcomes from acquisitions or investments, not asserting they have occurred.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses a plan or expectation about future acquisitions or investments.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible failure in future acquisition or investment activities.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence introduces risks involved in acquisitions and investments, implying possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804752,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 474,
+      "prompt_tokens": 1924,
+      "total_tokens": 2398,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_fbd36207a6aa4a63bcd6d80bb10f1269",
+  "latency_ms": 4860
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "663ae2ca820a32677b9758c0a7569a5061f855041653f1dc007024e0b96a1558",
+  "raw_response": {
+    "id": "chatcmpl-EouiNOTNrBRVPeLr0rn8krK70DDYh",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reference to a past event (guidance provided on July 30, 2026).\",\"is_boilerplate\":false,\"time_reference\":\"July 30, 2026\"},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions substantial uncertainty about the forward-looking statements.\",\"is_boilerplate\":true,\"time_reference\":\"as of July 30, 2026\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\",\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists many factors that may materially affect results, indicating possible adverse outcomes.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\",\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"third quarter 2026\"},{\"id\":\"s7\",\"label\":\"forward_looking\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Quantifies growth excluding Prime Day impact, still a forward-looking expectation.\",\"is_boilerplate\":false,\"time_reference\":\"third quarter 2026\"},{\"id\":\"s8\",\"label\":\"forward_looking\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Anticipates unfavorable impact from foreign exchange rates, a forecasted effect.\",\"is_boilerplate\":false,\"time_reference\":\"third quarter 2026\"},{\"id\":\"s9\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\",\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"third quarter 2026\"},{\"id\":\"s10\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\",\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Assumptions underlying the guidance, indicating conditions expected to hold true.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795803119,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 523,
+      "prompt_tokens": 2103,
+      "total_tokens": 2626,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a8b03ea2c80545da8a223d9c4b9c0fc2",
+  "latency_ms": 6627
+}

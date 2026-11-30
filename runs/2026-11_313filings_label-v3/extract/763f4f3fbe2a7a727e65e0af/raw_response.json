@@ -1,0 +1,50 @@
+{
+  "request_hash": "763f4f3fbe2a7a727e65e0af8b78469767d005b0e3fe5f18a59d3cb9becc06bf",
+  "raw_response": {
+    "id": "chatcmpl-EoybTUKUycCSh84U70tMWOksKzPnA",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"North America\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"North America\"},{\"mention_text\":\"International\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"International\"},{\"mention_text\":\"global supply chain constraints\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"global supply chain constraints\"}],\"metrics\":[{\"metric_text\":\"net sales growth rate\",\"value_text\":\"deceleration\",\"value\":null,\"unit\":null,\"period_text\":\"Q2 2022\",\"direction\":\"decrease\"},{\"metric_text\":\"operating costs\",\"value_text\":\"increases\",\"value\":null,\"unit\":null,\"period_text\":\"Q2 2022\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"costs\",\"supply_chain\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"third-party seller fees\",\"entity_type\":\"unknown\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"third-party seller fees\"},{\"mention_text\":\"AWS sales\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"AWS sales\"},{\"mention_text\":\"advertising services\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"advertising services\"},{\"mention_text\":\"Amazon Prime membership fees\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Amazon Prime membership fees\"},{\"mention_text\":\"digital content subscriptions\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"digital content subscriptions\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818067,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1080,
+      "prompt_tokens": 1850,
+      "total_tokens": 2930,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f12c59de99314cea9c2709598aaf4e49",
+  "latency_ms": 12665
+}

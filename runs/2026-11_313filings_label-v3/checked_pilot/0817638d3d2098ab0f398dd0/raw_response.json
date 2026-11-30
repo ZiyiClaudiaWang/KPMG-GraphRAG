@@ -1,0 +1,50 @@
+{
+  "request_hash": "0817638d3d2098ab0f398dd0de0f2a7637cf9a1b8c5a003e6fb098a3dbc790ec",
+  "raw_response": {
+    "id": "chatcmpl-EotPe9xRcS0lFbXTNxMUQJY4raxUS",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"On December 22, 2021\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"On December 22, 2020\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"government\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"on February 22, 2021\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Mentions pending Supreme Court decision as context for stay; the stay is a current fact.\",\"is_boilerplate\":false,\"time_reference\":\"Since that time\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes a legal action against the company by investors.\",\"is_boilerplate\":false,\"time_reference\":\"on January 20, 2021\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes court action consolidating cases and appointing counsel.\",\"is_boilerplate\":false,\"time_reference\":\"On May 11, 2021\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Describes procedural steps in litigation.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes derivative actions filed by shareholders and their status.\",\"is_boilerplate\":false,\"time_reference\":\"on February 9, 2021 and April 16, 2021\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes a third derivative action filed by shareholders.\",\"is_boilerplate\":false,\"time_reference\":\"on September 27, 2021\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes procedural steps in derivative suit.\",\"is_boilerplate\":false,\"time_reference\":\"on December 21, 2021 and February 22, 2022\"},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses uncertainty about future claims and losses related to opioid matters.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Cross-reference to other sections of the report.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Describes potential adverse effects on shareholders due to forum selection in bylaws.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798114,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 774,
+      "prompt_tokens": 2479,
+      "total_tokens": 3253,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_cc25a4df68ed4c23a110edc446497995",
+  "latency_ms": 9403
+}

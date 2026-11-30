@@ -1,0 +1,50 @@
+{
+  "request_hash": "66fd852eb66a4352773290306de2cc77513dcfa5855e6aa97741e008fd03b09c",
+  "raw_response": {
+    "id": "chatcmpl-EozMYckTicxZiPDaJDnmuKH2OyyHa",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"R&D expenses increased\",\"value_text\":\"$4.0 billion\",\"value\":4000000000,\"unit\":\"USD\",\"period_text\":\"from 2020 to 2021\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"compensation expenses\",\"value_text\":\"$3.5 billion\",\"value\":3500000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"headcount\",\"value_text\":\"11%\",\"value\":11,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"professional service fees\",\"value_text\":\"$516 million\",\"value\":516000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"workforce\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"depreciation expense\",\"value_text\":\"$450 million\",\"value\":450000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"costs\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820986,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 786,
+      "prompt_tokens": 1673,
+      "total_tokens": 2459,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c1a0983ecfa843b7ab2a548abfa3a876",
+  "latency_ms": 7984
+}

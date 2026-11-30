@@ -1,0 +1,50 @@
+{
+  "request_hash": "510ec3e13d184b5f3c99bea4ca7ed9c63767ced1d21bd422cccedb3d78386de9",
+  "raw_response": {
+    "id": "chatcmpl-EouFNMHdSwBfAT7gMfo7FbzgPLS9C",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"July 1, 2019\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"on or before December 31, 2018\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible limitation on the excise tax applicability, not a certainty.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"named_organization\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"September 14, 2020\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"named_organization\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"December 18, 2020\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"named_organization\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"February 12, 2021\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"named_organization\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"May 17, 2021\"},{\"id\":\"s8\",\"label\":\"forward_looking\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses a conditional future obligation and legal outcome dependent on appellate court decision.\",\"is_boilerplate\":false,\"time_reference\":\"calendar years 2017 and 2018\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence includes an assumption about the appellate court decision but primarily reports a past accounting action.\",\"is_boilerplate\":false,\"time_reference\":\"second quarter of 2021\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Describes revenue increases and contributing factors for specific fiscal years.\",\"is_boilerplate\":false,\"time_reference\":\"years ended March 31, 2021 and 2020\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Explains components of market growth affecting revenues.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Reports gross profit changes and drivers including COVID-19 related demand and inventory charges.\",\"is_boilerplate\":false,\"time_reference\":\"year ended March 31, 2021\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Details favorable impacts on gross profit from specialty pharmaceuticals and vaccine programs.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes adverse impacts from COVID-19 as possible negative factors affecting gross profit.\",\"is_boilerplate\":false,\"time_reference\":\"first quarter of 2021\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Reports gross profit increase and contributing factors for a past fiscal year.\",\"is_boilerplate\":false,\"time_reference\":\"year ended March 31, 2020\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801321,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 834,
+      "prompt_tokens": 2388,
+      "total_tokens": 3222,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_199377779aba46d8b91ec2434a4b87d3",
+  "latency_ms": 20525
+}

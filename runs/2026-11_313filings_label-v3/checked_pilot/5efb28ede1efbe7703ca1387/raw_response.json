@@ -1,0 +1,50 @@
+{
+  "request_hash": "5efb28ede1efbe7703ca13870e90cc88ab3b2ed40522822cbfd2e8ca4ecb1cbd",
+  "raw_response": {
+    "id": "chatcmpl-EovD1SoPFID991IoAMTZMcAjiTxIC",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse event (additional tax liability) without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":\"in a particular year\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the current fiscal year\"},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Includes evaluation of potential future impact, indicating expectation or plan.\",\"is_boilerplate\":false,\"time_reference\":\"in future periods\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse impact without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":\"in future periods\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current international tax law changes affecting multinational companies like the company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"government\",\"other\"],\"annotation_note\":\"States possible differences in enactment timing and rules without asserting outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"government\",\"other\"],\"annotation_note\":\"Reports a past event of E.U. adoption of legislation.\",\"is_boilerplate\":false,\"time_reference\":\"December 15, 2022\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"government\",\"other\"],\"annotation_note\":\"Reports a past event of U.K. legislation enactment.\",\"is_boilerplate\":false,\"time_reference\":\"July 11, 2023\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"government\",\"other\"],\"annotation_note\":\"States effective date of Pillar Two in E.U. and U.K.\",\"is_boilerplate\":false,\"time_reference\":\"for years beginning on or after January 1, 2024\"},{\"id\":\"s10\",\"label\":\"forward_looking\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"government\",\"other\"],\"annotation_note\":\"Expresses expectation about future enactment by other countries.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"government\",\"other\"],\"annotation_note\":\"States effective date for many aspects of Pillar Two.\",\"is_boilerplate\":false,\"time_reference\":\"for the fiscal year ended March 31, 2025\"},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\",\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible additional tax liability and adverse impact without asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":\"in future periods\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"other\"],\"annotation_note\":\"Describes current or ongoing modifications to tax incentives in certain jurisdictions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s13\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse impact from changes or failure to change tax incentives without asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses plan to monitor developments and assess impact.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805019,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 838,
+      "prompt_tokens": 2143,
+      "total_tokens": 2981,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_918179c35cdc49f690543a8537d57214",
+  "latency_ms": 11871
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "808fcd6963ab59d2825de3a69de7039d8cec422d7aa58207168e6805c8372e90",
+  "raw_response": {
+    "id": "chatcmpl-EotIgic0B9n4nawqXGWnzGALrkSCq",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Identifies risks that could materially adversely affect the company; hedged risk because it states possible adverse effects without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible additional risks not currently known or believed immaterial that may impair the company; hedged risk due to possibility and uncertainty.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that COVID-19 pandemic has disrupted operations (past and current fact) and could have material adverse effect (hedged risk). Primary label is stated_fact as it asserts disruption has occurred.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States expectation that COVID-19 impact will continue to negatively affect operations in future; includes hedged risk about material impact.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States past and possible continuing experience of facility closures; hedged risk element in 'may continue' but primary is stated_fact about experience.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"States past experience of customers suspending operations and less demand; factual statement about past and current conditions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\",\"industry\"],\"annotation_note\":\"States possible continuing challenges due to disruptions to customers in aerospace industry facing diminished demand; hedged risk due to possibility and uncertainty.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States COVID-19 outbreak has disrupted and could further disrupt supply chain; hedged risk due to possibility of further disruption.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible material adverse effects on operations due to facility closures or supply chain disruptions; hedged risk due to conditional language.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible increased vulnerability to cyber and IT risks due to remote work; hedged risk due to possibility.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States company has modified and may further modify business practices in response to COVID-19 risks; factual statement about actions taken and possible future actions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States no assurance that measures will be temporary or successful; hedged risk about effectiveness and duration of measures.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\",\"suppliers\"],\"annotation_note\":\"States uncertainty about ultimate duration, severity, disruption and financial impact of COVID-19; hedged risk due to inability to forecast.\",\"is_boilerplate\":false,\"time_reference\":\"at this time\"},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s13\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible more severe adverse effects if disruption continues; hedged risk conditional on future event.\",\"is_boilerplate\":false,\"time_reference\":\"for an extended period\"},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible impairment of assets due to weak economic conditions from COVID-19; hedged risk due to possibility.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795797682,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 950,
+      "prompt_tokens": 1901,
+      "total_tokens": 2851,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a089af3d307f42cea2d4c5cb9fca4f43",
+  "latency_ms": 10209
+}

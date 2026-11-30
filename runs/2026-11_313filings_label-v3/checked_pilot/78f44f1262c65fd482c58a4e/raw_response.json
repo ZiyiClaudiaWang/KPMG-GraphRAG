@@ -1,0 +1,50 @@
+{
+  "request_hash": "78f44f1262c65fd482c58a4e2d29e1cf2b9dd2d1cafbcf1ded4b36f3a3c4e930",
+  "raw_response": {
+    "id": "chatcmpl-EouEx8us2p8berkBw4k8sRGFTTkvO",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"subsidiary\",\"partners\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse outcomes if indemnification or tax-free treatment fails.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse impact from outsourcing or third-party relationships.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible failure to develop, implement, monitor outsourced providers or realize benefits.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible failure of third-party providers or operational difficulties.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\",\"government\",\"customers\"],\"annotation_note\":\"Possible legislative or contractual limits on outsourcing causing higher costs or sanctions.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\",\"s6\",\"s7\",\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Summarizes possible materially adverse impacts from outsourcing risks.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible failure or lack of profitability in retail pharmacy operations.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Introduces risks related to retail pharmacy operations.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Possible difficulties attracting and retaining customers due to brand unfamiliarity or inexperience.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Possible strain on relationships with retail pharmacy customers due to competition.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\",\"industry\",\"partners\"],\"annotation_note\":\"Possible impairment of retail pharmacy sales and profitability due to various market factors.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801295,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 778,
+      "prompt_tokens": 2145,
+      "total_tokens": 2923,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_283beb5497e745c2a7695f510c73dd60",
+  "latency_ms": 10160
+}

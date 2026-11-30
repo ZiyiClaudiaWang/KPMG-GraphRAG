@@ -1,0 +1,50 @@
+{
+  "request_hash": "486270ddb13c50ef233bb9b31c11252ae5d53f2410d0a8b127e01001792968e5",
+  "raw_response": {
+    "id": "chatcmpl-EotWXigWJIM6YgK282m1jQeM0eXRV",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"segment\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"during the six months ended July 31, 2026\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"effective May 1, 2026\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2026\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Mixed content: explains causes of changes in gross profit rate.\",\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2026\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2026\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Mixed content: explains causes of changes in operating expenses.\",\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2026\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\",\"s5\",\"s7\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Summarizes impact of previously stated factors on operating income.\",\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended July 31, 2026\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"General statement about company's liquidity history.\",\"is_boilerplate\":true,\"time_reference\":\"historically\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes sources and uses of cash flows and borrowings.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798541,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 543,
+      "prompt_tokens": 1954,
+      "total_tokens": 2497,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4e8bc2f6b0fd4eecb8dba6eb7cd3d36c",
+  "latency_ms": 7256
+}

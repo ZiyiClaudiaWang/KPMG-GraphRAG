@@ -1,0 +1,50 @@
+{
+  "request_hash": "fdf6a51a40b4e963eb8a276e1b9daef968cf097ad7ef74b60a0fa35c529e6900",
+  "raw_response": {
+    "id": "chatcmpl-EotTaNl5GzxgisWbZBaOTI4Cfh7mR",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Refers to risk factors that could materially and adversely affect the company; explicitly a possible adverse outcome.\",\"is_boilerplate\":true,\"time_reference\":\"for the fiscal year ended January 31, 2024\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Acknowledges existence of additional unknown or immaterial risks that could affect operations; possible adverse events.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"macro\"],\"annotation_note\":\"States that additional factors affecting all companies could impact operations; possible adverse events.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798358,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 230,
+      "prompt_tokens": 1375,
+      "total_tokens": 1605,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_496b1b4b0dce4453b4df412ef125a5ef",
+  "latency_ms": 2732
+}

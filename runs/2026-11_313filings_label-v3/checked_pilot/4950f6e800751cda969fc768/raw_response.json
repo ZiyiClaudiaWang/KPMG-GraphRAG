@@ -1,0 +1,50 @@
+{
+  "request_hash": "4950f6e800751cda969fc76819195f21c7ac72564d064d057192b126fc0e1e94",
+  "raw_response": {
+    "id": "chatcmpl-Eoth3ofz2SKDfo0DzVbNQp9nCQNhW",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists specific laws and regulations with dates; factual statement about regulatory environment.\",\"is_boilerplate\":false,\"time_reference\":\"May 25, 2018; 2020 and 2021; September 1, 2021 and November 1, 2021\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States potential costs and risks if compliance fails; hedged risk about legal and reputational consequences.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible negative outcomes from misuse or failure to secure personal information; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible future changes in tax rates and liabilities; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current tax exposure in foreign jurisdictions; factual statement.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that tax laws and their interpretation are subject to significant change; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799193,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 402,
+      "prompt_tokens": 1851,
+      "total_tokens": 2253,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_3215b529b46d4388a5dd042dac5a3a87",
+  "latency_ms": 5733
+}

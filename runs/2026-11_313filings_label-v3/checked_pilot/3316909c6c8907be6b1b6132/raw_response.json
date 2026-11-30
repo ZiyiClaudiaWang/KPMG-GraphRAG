@@ -1,0 +1,50 @@
+{
+  "request_hash": "3316909c6c8907be6b1b6132299ba16168c03ee62db5061a1104dab668b0dd7b",
+  "raw_response": {
+    "id": "chatcmpl-EouLgiLDoj33OpiucsvMe1dEK6413",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse impacts of inflationary conditions on costs and consumer spending, not asserting these have occurred.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"macro\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"customers\"],\"annotation_note\":\"Describes a possible adverse outcome of economic slowdown or recession on customer pricing and purchase volume.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"macro\"],\"annotation_note\":\"Lists factors that may contribute to recessionary pressure, a possible adverse event.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that changes in economic environments might adversely impact the company, a possible adverse event.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"customers\",\"suppliers\"],\"annotation_note\":\"Describes possible adverse impacts on credit access, borrowing costs, and financial soundness.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"customers\",\"suppliers\"],\"annotation_note\":\"Describes possible adverse effects of volatility and disruption in capital and credit markets on borrowing ability and costs.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801712,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 442,
+      "prompt_tokens": 1837,
+      "total_tokens": 2279,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_61b2f893d7514880bfe60ecf9246a21e",
+  "latency_ms": 5380
+}

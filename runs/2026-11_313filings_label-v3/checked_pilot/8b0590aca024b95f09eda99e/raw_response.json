@@ -1,0 +1,50 @@
+{
+  "request_hash": "8b0590aca024b95f09eda99eb326f1b61bca035289edf1bb1c371298be472258",
+  "raw_response": {
+    "id": "chatcmpl-Eotstsuj9KhfGcDP3Jlk15OoVcETn",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse outcomes from attacks, not asserting they have occurred.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"macro\",\"company\"],\"annotation_note\":\"Predicts future increase in attacks affecting the company.\",\"is_boilerplate\":false,\"time_reference\":\"expected to continue accelerating\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"States possible escalation of attacks during geopolitical tensions, not asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":\"during periods of geopolitical tensions or conflict\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States the company is at relatively greater risk, hedging the risk of being targeted.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current systems and processes implemented by the company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Acknowledges security measures may not be sufficient and are vulnerable to various threats.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"suppliers\",\"customers\"],\"annotation_note\":\"Describes a possible method of unauthorized access without asserting it has occurred.\",\"is_boilerplate\":false,\"time_reference\":\"For example\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Describes current protective technologies and their possible effects.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States insurance may be insufficient to cover all losses or claims, a possible adverse outcome.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse effects from new business strategies and acquisitions, not asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States past and possible future investments in new strategies or acquisitions.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799927,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 585,
+      "prompt_tokens": 2043,
+      "total_tokens": 2628,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_d4bfd7458f4a47859e0b12122d3a42de",
+  "latency_ms": 18673
+}

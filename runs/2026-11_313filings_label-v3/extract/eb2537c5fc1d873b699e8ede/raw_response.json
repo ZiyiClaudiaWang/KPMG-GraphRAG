@@ -1,0 +1,50 @@
+{
+  "request_hash": "eb2537c5fc1d873b699e8edef653269e7be5f58da32a310cf24f2bb38610baf8",
+  "raw_response": {
+    "id": "chatcmpl-EoyMPqUOU1JrT3KBU9ulHMtlBefKg",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Medical-Surgical Solutions\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Medical-Surgical Solutions revenues for the year ended March 31, 2026 increased $127 million or 1% compared to the prior year.\"}],\"metrics\":[{\"metric_text\":\"Medical-Surgical Solutions revenues\",\"value_text\":\"$127 million\",\"value\":127000000,\"unit\":\"USD\",\"period_text\":\"for the year ended March 31, 2026\",\"direction\":\"increase\"},{\"metric_text\":\"Medical-Surgical Solutions revenues\",\"value_text\":\"1%\",\"value\":1,\"unit\":\"percent\",\"period_text\":\"for the year ended March 31, 2026\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"ambulatory care customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"sales to ambulatory care customers increased $60 million driven by underlying business growth\"},{\"mention_text\":\"extended care customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"sales to extended care customers increased by $53 million\"},{\"mention_text\":\"other sales\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other sales increased by $14 million\"}],\"metrics\":[{\"metric_text\":\"sales to ambulatory care customers\",\"value_text\":\"$60 million\",\"value\":60000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"sales to extended care customers\",\"value_text\":\"$53 million\",\"value\":53000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"other sales\",\"value_text\":\"$14 million\",\"value\":14000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"(1)Other segment expense, net\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"(1)Other segment expense, net includes cost of sales, total operating expenses, and other income, net, for our reportable segments.\"},{\"mention_text\":\"our reportable segments\",\"entity_type\":\"segment\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"for our reportable segments.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817133,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1124,
+      "prompt_tokens": 1753,
+      "total_tokens": 2877,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_03e7127e8e1c4bde919991ed3a089fcb",
+  "latency_ms": 11945
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "5714b74b708d58f033692688f32ede2599829282c479529a42ec3477fa190f59",
+  "raw_response": {
+    "id": "chatcmpl-EoxzbfveSGQPmup08XcsSTGEYIg7C",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"China\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"restrict future sales of certain products to China\"\n        },\n        {\n          \"mention_text\": \"other markets\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"restrict future sales of certain products to China or other markets\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"revenue\",\n        \"supply_chain\",\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"U.S.\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"new and proposed tariffs in the U.S., China, or other markets\"\n        },\n        {\n          \"mention_text\": \"China\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"new and proposed tariffs in the U.S., China, or other markets\"\n        },\n        {\n          \"mention_text\": \"other markets\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"new and proposed tariffs in the U.S., China, or other markets\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"costs\",\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"other\",\n      \"affected_object\": [\n        \"reputation\",\n        \"supply_chain\",\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\",\n        \"operations\",\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"reputation\"\n      ]\n    },\n    {\n      \"id\": \"s6\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"reputation\",\n        \"operations\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815719,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1402,
+      "prompt_tokens": 2063,
+      "total_tokens": 3465,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 768,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_7395a458cdc14b27aa72d90f51ce9543",
+  "latency_ms": 19739
+}

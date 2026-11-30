@@ -1,0 +1,50 @@
+{
+  "request_hash": "2c6ab6b75029e4e6b73c55d196d7bb22a34fe0e8f3d162b55182adf9e4e514f3",
+  "raw_response": {
+    "id": "chatcmpl-EozQ5b2fy3o9SHuMRbfbuBwznhBFR",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Class A\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Class A\"\n        },\n        {\n          \"mention_text\": \"Class C shares\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Class C shares\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Repurchases of Class A and Class C shares\",\n          \"value_text\": \"$3.3 billion\",\n          \"value\": 3300000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"for the three months ended June 30, 2024.\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"Repurchases of Class A and Class C shares\",\n          \"value_text\": \"$12.3 billion\",\n          \"value\": 12300000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"for the three months ended June 30, 2024.\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"Repurchases of Class A and Class C shares\",\n          \"value_text\": \"$15.6 billion\",\n          \"value\": 15600000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"for the three months ended June 30, 2024.\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"share_repurchase\",\n      \"affected_object\": [\n        \"stock_price\",\n        \"cash_flow\",\n        \"liquidity\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821205,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 720,
+      "prompt_tokens": 1649,
+      "total_tokens": 2369,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 320,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4b8686b7aa1745d483dc7ddba230d9a0",
+  "latency_ms": 7061
+}

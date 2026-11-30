@@ -1,0 +1,50 @@
+{
+  "request_hash": "d3b86272474d20381613f1a0a3d8894a1caea5d0d905e5214c51d60033a063e8",
+  "raw_response": {
+    "id": "chatcmpl-Eov8z2rARWxqOJaWpYIW4TFqsUNbr",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse effect of inflation, not a certainty.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes potential adverse effects of inflation if price increases are not achieved; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"macro\"],\"annotation_note\":\"Describes potential economy-wide effects of inflation, not asserting they have occurred.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"macro\"],\"annotation_note\":\"States a possible impact of world events on inflationary trends, not asserting it will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports past and possible continuing increases in costs due to inflation.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse effects if mitigation measures fail; mixed content with some forward-looking elements.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible timing differences between cost impacts and mitigation benefits; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"States that the acquisition may not be completed, a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"Describes conditions that must be met for acquisition completion; possible adverse event if not met.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"States possible delays or failure to complete acquisition due to unmet conditions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"Describes possible termination of merger agreement under certain circumstances.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"States the required payment of termination fees if merger agreement is terminated under specified conditions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"States the payment obligation of Zynga if it terminates the agreement for a superior proposal.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"States possible risks to business and operations related to the acquisition before and after closing.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"needs_review\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"Sentence introduces a list of risks but does not specify them; requires review for full context.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804769,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 854,
+      "prompt_tokens": 2269,
+      "total_tokens": 3123,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5651b8788ad4463a94eb7c283c34891a",
+  "latency_ms": 10153
+}

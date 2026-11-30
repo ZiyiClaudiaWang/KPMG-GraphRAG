@@ -1,0 +1,50 @@
+{
+  "request_hash": "be5b27c2db11a08f3af042161feea1fac28de8a2199f2ea47a3e4e871c0bf410",
+  "raw_response": {
+    "id": "chatcmpl-EouSgLIB1sBCuiiD33ZTdGVcZjEc3",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"In June 2021\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"macro\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"macro\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"macro\"],\"annotation_note\":\"The statement expresses an expectation about future regulatory uncertainty.\",\"is_boilerplate\":true,\"time_reference\":\"for the foreseeable future\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"partners\",\"suppliers\",\"customers\"],\"annotation_note\":\"The sentence states a possible impact of changes in law interpretation and enforcement, without asserting it will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence describes possible future standards that may apply and change, implying risk but not asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"partners\",\"suppliers\",\"customers\"],\"annotation_note\":\"The sentence states uncertainty and inability to determine impact of future laws and changes, implying risk.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795802146,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_2430eaf3a3",
+    "usage": {
+      "completion_tokens": 357,
+      "prompt_tokens": 1831,
+      "total_tokens": 2188,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a60c9b196bd547388c48ecde2da4a76a",
+  "latency_ms": 4577
+}

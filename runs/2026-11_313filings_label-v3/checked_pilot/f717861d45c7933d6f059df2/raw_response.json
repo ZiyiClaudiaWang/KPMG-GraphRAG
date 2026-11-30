@@ -1,0 +1,50 @@
+{
+  "request_hash": "f717861d45c7933d6f059df2f8d063b7e3387236cf1e32755ca3cacd4d5129d5",
+  "raw_response": {
+    "id": "chatcmpl-EouzVi6RVj0hrmmg5RPb3Pn39MuBj",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse event (risk) related to debt obligations.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible future actions and plans regarding additional indebtedness.\",\"is_boilerplate\":true,\"time_reference\":\"in the future\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes a possible adverse event related to inability to obtain financing with similar terms or at all.\",\"is_boilerplate\":true,\"time_reference\":\"At the time we incur such additional indebtedness, or refinance or restructure existing indebtedness\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current factors affecting debt value; no assertion of adverse event.\",\"is_boilerplate\":true,\"time_reference\":\"At any time\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse effects from failure to integrate acquired businesses or related liabilities.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States past acquisitions and possible future acquisitions as part of strategy.\",\"is_boilerplate\":true,\"time_reference\":\"in recent years, and may make additional acquisitions in the future\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current integration efforts required for acquired businesses.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes consequences of integration efforts in terms of expenses and management time.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804181,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 479,
+      "prompt_tokens": 1813,
+      "total_tokens": 2292,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b054512f80e7405fa98a5cfee2962b4b",
+  "latency_ms": 7175
+}

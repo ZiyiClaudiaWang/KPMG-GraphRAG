@@ -1,0 +1,50 @@
+{
+  "request_hash": "a75194c3976f86d48e6d75f3c280cd093dfd1d41dbe4500a06ab6d7f158de23b",
+  "raw_response": {
+    "id": "chatcmpl-Eoy5wI3dm7pMA7H2qw3qCsPdvecHe",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"viruses\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"viruses\"},{\"mention_text\":\"denial-of-service attacks\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"denial-of-service attacks\"},{\"mention_text\":\"phishing attacks\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"phishing attacks\"},{\"mention_text\":\"ransomware attacks\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"ransomware attacks\"}],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"operations\",\"reputation\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"vendors\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"vendors\"},{\"mention_text\":\"third-party service providers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"third-party service providers\"},{\"mention_text\":\"other market participants\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"other market participants\"}],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"supply_chain\",\"demand\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"payment card brands\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"payment card brands\"},{\"mention_text\":\"guests\",\"entity_type\":\"person\",\"role\":\"customer\",\"reference_kind\":\"named\",\"evidence_quote\":\"guests\"},{\"mention_text\":\"Team Members\",\"entity_type\":\"person\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Team Member\"},{\"mention_text\":\"shareholders\",\"entity_type\":\"person\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"shareholders\"},{\"mention_text\":\"financial institutions\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"financial institutions\"},{\"mention_text\":\"governmental agencies\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"governmental agencies\"},{\"mention_text\":\"cybercriminals\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"cybercriminals\"}],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\",\"reputation\",\"financial_condition\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"reputation\",\"operations\",\"financial_condition\",\"liquidity\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"costs\",\"cash_flow\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"Food-safety issues\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Food-safety issues\"},{\"mention_text\":\"foodborne illnesses\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"foodborne illnesses\"},{\"mention_text\":\"applicable regulations\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"applicable regulations\"}],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"reputation\",\"operations\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"food processing\",\"entity_type\":\"organization\",\"role\":\"competitor\",\"reference_kind\":\"named\",\"evidence_quote\":\"food processing\"},{\"mention_text\":\"grocery\",\"entity_type\":\"organization\",\"role\":\"competitor\",\"reference_kind\":\"named\",\"evidence_quote\":\"grocery\"},{\"mention_text\":\"quick service\",\"entity_type\":\"organization\",\"role\":\"competitor\",\"reference_kind\":\"named\",\"evidence_quote\":\"quick service\"},{\"mention_text\":\"“fast casual” restaurant sectors\",\"entity_type\":\"organization\",\"role\":\"competitor\",\"reference_kind\":\"named\",\"evidence_quote\":\"“fast casual” restaurant sectors\"}],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"reputation\",\"demand\"]},{\"id\":\"s8\",\"entity_mentions\":[{\"mention_text\":\"government agency\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"government agency investigations\"}],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"reputation\",\"legal_or_regulatory\",\"other\"]},{\"id\":\"s9\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"demand\",\"reputation\",\"other\"]},{\"id\":\"s10\",\"entity_mentions\":[{\"mention_text\":\"suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"suppliers\"}],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"supply_chain\",\"other\"]},{\"id\":\"s11\",\"entity_mentions\":[{\"mention_text\":\"one of our suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"one of our suppliers\"}],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"supply_chain\",\"reputation\",\"other\"]},{\"id\":\"s12\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"costs\",\"financial_condition\"]},{\"id\":\"s13\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"costs\"]},{\"id\":\"s14\",\"entity_mentions\":[{\"mention_text\":\"cheese\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"cheese\"},{\"mention_text\":\"proteins\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"proteins\"},{\"mention_text\":\"other commodities\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"other commodities\"}],\"metrics\":[],\"event_type\":\"other\",\"affected_object\":[\"margin\"]},{\"id\":\"s15\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"cost of goods sold\",\"value_text\":\"increased our cost of goods sold\",\"value\":null,\"unit\":null,\"period_text\":\"recently\",\"direction\":\"increase\"}],\"event_type\":\"other\",\"affected_object\":[\"costs\",\"margin\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816112,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 2565,
+      "prompt_tokens": 2675,
+      "total_tokens": 5240,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1280,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_bdf2f34f9a8343a48a145e9de537700a",
+  "latency_ms": 25824
+}

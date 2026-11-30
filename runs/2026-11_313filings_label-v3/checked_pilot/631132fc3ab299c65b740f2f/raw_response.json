@@ -1,0 +1,50 @@
+{
+  "request_hash": "631132fc3ab299c65b740f2ff10d8abf20630665356be84a91ba8f2feb96bcb9",
+  "raw_response": {
+    "id": "chatcmpl-EotUhhEcWiGgYruCQFqeGkIQwjqcF",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence is an introductory statement about the discussion and references other documents; it does not assert a factual or forward-looking claim.\",\"is_boilerplate\":true,\"time_reference\":\"fiscal year ending January 31, 2026 (\\\"fiscal 2026\\\") and the fiscal year ended January 31, 2025 (\\\"fiscal 2025\\\")\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"macro\"],\"annotation_note\":\"The sentence lists possible adverse impacts on the company's results due to various macroeconomic factors, explicitly stating uncertainty and potential impacts.\",\"is_boilerplate\":false,\"time_reference\":\"continued uncertainty\"},{\"id\":\"s3\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence is a cross-reference to other sections discussing risks; it does not itself assert a claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence is a cross-reference to another section for detailed discussion; it does not assert a claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states that the company sometimes adjusts business strategies; it is a current or ongoing fact, not a prediction.\",\"is_boilerplate\":false,\"time_reference\":\"At times\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence defines the company's financial priorities; it states current objectives rather than future predictions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses the company's future objective and focus, indicating plans and priorities.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"forward_looking\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence elaborates on future initiatives and growth plans, building on the previous sentence's objective.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence defines a metric used by the company; it states a fact about measurement methodology.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\"],\"annotation_note\":\"This sentence states a fact about the retail industry's reporting practices.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"This sentence states the company's practice to align with industry standards in reporting.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence clarifies the company's specific method for calculating comparable sales, noting differences from industry standard.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798427,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 749,
+      "prompt_tokens": 2051,
+      "total_tokens": 2800,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_8f8870a5a1e74f2aba8ade0a8e60854a",
+  "latency_ms": 10296
+}

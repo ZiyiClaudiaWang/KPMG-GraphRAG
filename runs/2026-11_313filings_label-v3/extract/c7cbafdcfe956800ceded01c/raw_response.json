@@ -1,0 +1,50 @@
+{
+  "request_hash": "c7cbafdcfe956800ceded01c4f573fa09767eeef2df655718f968e9480e423dc",
+  "raw_response": {
+    "id": "chatcmpl-EoxoOJ6B19Ox9uWk9CgZSJO9RsC8Q",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Board of Directors\",\"entity_type\":\"person\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the Board of Directors had authorized an additional program to repurchase up to $100 billion of the Company’s common stock.\"},{\"mention_text\":\"the Company’s common stock\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"repurchase up to $100 billion of the Company’s common stock.\"}],\"metrics\":[{\"metric_text\":\"repurchase up to $100 billion of the Company’s common stock\",\"value_text\":\"$100 billion\",\"value\":100000000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"stock_price\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Board of Directors\",\"entity_type\":\"person\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the Board of Directors raised the Company’s quarterly cash dividend from $0.26 to $0.27 per share, beginning with the dividend to be paid during the third quarter of 2026.\"}],\"metrics\":[{\"metric_text\":\"the Company’s quarterly cash dividend\",\"value_text\":\"from $0.26 to $0.27 per share\",\"value\":null,\"unit\":\"other\",\"period_text\":\"beginning with the dividend to be paid during the third quarter of 2026\",\"direction\":\"increase\"}],\"event_type\":\"dividend\",\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Board of Directors\",\"entity_type\":\"person\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"subject to declaration by the Board of Directors.\"}],\"metrics\":[],\"event_type\":\"dividend\",\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"repurchased $11.0 billion of its common stock\",\"value_text\":\"$11.0 billion\",\"value\":11000000000,\"unit\":\"USD\",\"period_text\":\"During the second quarter of 2026\",\"direction\":\"none\"},{\"metric_text\":\"paid dividends and dividend equivalents of $3.8 billion\",\"value_text\":\"$3.8 billion\",\"value\":3800000000,\"unit\":\"USD\",\"period_text\":\"During the second quarter of 2026\",\"direction\":\"none\"}],\"event_type\":\"dividend\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"stock_price\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"Financial Accounting Standards Board\",\"entity_type\":\"organization\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the Financial Accounting Standards Board (“FASB”) issued Accounting Standards Update (“ASU”) No. 2025-06, Intangibles—Goodwill and Other—Internal-Use Software (Subtopic 350-40): Targeted Improvements to the Accounting for Internal-Use Software (“ASU 2025-06”), which modernizes the accounting for internal-use software.\"},{\"mention_text\":\"Accounting Standards Update (“ASU”) No. 2025-06\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"issued Accounting Standards Update (“ASU”) No. 2025-06, Intangibles—Goodwill and Other—Internal-Use Software (Subtopic 350-40): Targeted Improvements to the Accounting for Internal-Use Software (“ASU 2025-06”), which modernizes the accounting for internal-use software.\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"financial_condition\",\"operations\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"ASU 2025-06\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"ASU 2025-06 removes all references to software development stages and requires capitalization of software costs when management has committed to the software project and it is probable the software will be completed and perform its intended use.\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"financial_condition\",\"operations\",\"technology\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815024,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 2510,
+      "prompt_tokens": 2000,
+      "total_tokens": 4510,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1600,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_44700e6e88ee49d09cfb1348958d2f15",
+  "latency_ms": 30387
+}

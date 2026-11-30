@@ -1,0 +1,50 @@
+{
+  "request_hash": "6154eea325de4903949d90f7be6adc826ff5a12971c1e89127aedab1c3608fd7",
+  "raw_response": {
+    "id": "chatcmpl-EoxmWWRpz56IJQVVXlpn9PbWT9iyh",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"patent claims\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"patent claims\"\n        },\n        {\n          \"mention_text\": \"cellular-enabled products\",\n          \"entity_type\": \"product\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"cellular-enabled products\"\n        },\n        {\n          \"mention_text\": \"new legal or regulatory frameworks\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"new legal or regulatory frameworks\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"operations\",\n        \"reputation\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"technology and other patent-holding companies\",\n          \"entity_type\": \"organization\",\n          \"role\": \"competitor\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"technology and other patent-holding companies\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"courts in several U.S. jurisdictions\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"courts in several U.S. jurisdictions\"\n        },\n        {\n          \"mention_text\": \"various countries\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"various countries\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"legal_or_regulatory\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"litigation\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"litigation\"\n        },\n        {\n          \"mention_text\": \"government investigations\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"government investigations\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"costs\",\n        \"operations\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795814908,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1404,
+      "prompt_tokens": 1831,
+      "total_tokens": 3235,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0eee353bd3f1434987aacc14866cc12b",
+  "latency_ms": 16530
+}

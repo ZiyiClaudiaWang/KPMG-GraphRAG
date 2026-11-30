@@ -1,0 +1,50 @@
+{
+  "request_hash": "ddc804667018011d38f0c96e52bb394666e2ed14456ff42ca7cf4dfc83c3412b",
+  "raw_response": {
+    "id": "chatcmpl-EozOPS2pdgKXZ0lFoFc7X1wli1SeS",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"EC\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the EC announced decisions\"},{\"mention_text\":\"European competition law\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"European competition law\"},{\"mention_text\":\"Google\",\"entity_type\":\"organization\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"taken by Google\"}],\"metrics\":[{\"metric_text\":\"fines\",\"value_text\":\"€2.4 billion ($2.7 billion as of June 27, 2017)\",\"value\":2400000000,\"unit\":\"other\",\"period_text\":\"as of June 27, 2017\",\"direction\":\"none\"},{\"metric_text\":\"fines\",\"value_text\":\"€4.3 billion ($5.1 billion as of June 30, 2018)\",\"value\":4300000000,\"unit\":\"other\",\"period_text\":\"as of June 30, 2018\",\"direction\":\"none\"},{\"metric_text\":\"fines\",\"value_text\":\"€1.5 billion ($1.7 billion as of March 20, 2019)\",\"value\":1500000000,\"unit\":\"other\",\"period_text\":\"as of March 20, 2019\",\"direction\":\"none\"}],\"event_type\":\"regulatory_action\",\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\",\"reputation\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"General Court\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the General Court reduced the 2018 fine\"}],\"metrics\":[{\"metric_text\":\"the 2018 fine\",\"value_text\":\"€4.1 billion\",\"value\":4100000000,\"unit\":\"other\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":\"regulatory_action\",\"affected_object\":[\"financial_condition\",\"legal_or_regulatory\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"European Court of Justice\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"appeal to the European Court of Justice\"}],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"EC decision\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"each EC decision is under appeal\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"liquidity\",\"legal_or_regulatory\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821101,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1596,
+      "prompt_tokens": 1906,
+      "total_tokens": 3502,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1024,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_679a74c0341b434181c75ad6e1a6f0d1",
+  "latency_ms": 16185
+}

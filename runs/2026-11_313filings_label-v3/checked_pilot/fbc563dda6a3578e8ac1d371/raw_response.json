@@ -1,0 +1,50 @@
+{
+  "request_hash": "fbc563dda6a3578e8ac1d3713e64c0fc3756fbd2c734c5690ab19b5079215bb7",
+  "raw_response": {
+    "id": "chatcmpl-Eov9dRLKvJY1aUc8smWe6zIcGywSe",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"forward_looking\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"long-term\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\",\"named_organization\",\"partners\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"currently\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"historically\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the six months ended September 30, 2022\"},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible impact on financial performance due to timing of product releases.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"macro\"],\"annotation_note\":\"Mentions multiple macroeconomic and geopolitical factors that may affect business.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Uncertainty about continued effects of COVID-19 pandemic on business operations.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes past positive impact of COVID-19 related closures on consumer engagement.\",\"is_boilerplate\":false,\"time_reference\":\"During fiscal year 2021, as in the final quarter of fiscal year 2020\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes moderation in engagement after fiscal year 2021 but still higher than pre-pandemic.\",\"is_boilerplate\":false,\"time_reference\":\"during fiscal year 2022 and the first two quarters of fiscal year 2023\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes past and planned office reopening related to COVID-19 safety.\",\"is_boilerplate\":false,\"time_reference\":\"throughout fiscal years 2021 and 2022; however, the majority of our offices either have reopened or are scheduled to reopen in the coming months\"},{\"id\":\"s15\",\"label\":\"forward_looking\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Plans to continue adhering to safety standards amid evolving pandemic dynamics.\",\"is_boilerplate\":true,\"time_reference\":\"Given the evolving dynamics of the COVID-19 pandemic\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804809,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 783,
+      "prompt_tokens": 2285,
+      "total_tokens": 3068,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2164b0a5106a4dc59656b25e41f609dc",
+  "latency_ms": 8154
+}

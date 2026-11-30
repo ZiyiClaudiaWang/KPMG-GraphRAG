@@ -1,0 +1,50 @@
+{
+  "request_hash": "c4f49bf833618224ffce16c2c317f48914681c289a9e2ee392da32019080a7be",
+  "raw_response": {
+    "id": "chatcmpl-Eoy09NOJ2PVNirWsb8f9OBprXDtYy",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"revenue targets\",\"value_text\":\"\" ,\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"margins\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"cash flows\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"costs of development efforts\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"cash_flow\",\"costs\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers’ specifications\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\",\"revenue\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\",\"operations\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"new memory and storage technologies and products\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"new memory and storage technologies and products\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"financial_condition\",\"other\"]},{\"id\":\"s7\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"expected returns\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"cash_flow\"]},{\"id\":\"s8\",\"entity_mentions\":[{\"mention_text\":\"United States\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"United States\"}],\"metrics\":[],\"event_type\":\"investment\",\"affected_object\":[\"operations\",\"supply_chain\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815753,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1356,
+      "prompt_tokens": 1891,
+      "total_tokens": 3247,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_514eb2ae8ebd4513b190893b50b55288",
+  "latency_ms": 14529
+}

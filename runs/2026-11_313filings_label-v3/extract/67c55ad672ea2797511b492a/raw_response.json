@@ -1,0 +1,50 @@
+{
+  "request_hash": "67c55ad672ea2797511b492a0d65b0573b2ae918247b470af2648ff5d67a1b8f",
+  "raw_response": {
+    "id": "chatcmpl-EoyHl5UfT8A9K1LIWyvl20mEKti2y",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"ASR program\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"ASR program\"},{\"mention_text\":\"third-party financial institution\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"third-party financial institution\"}],\"metrics\":[{\"metric_text\":\"repurchase $1.5 billion shares of common stock\",\"value_text\":\"$1.5 billion\",\"value\":1500000000,\"unit\":\"other\",\"period_text\":\"In February 2022\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\",\"cash_flow\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816845,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 803,
+      "prompt_tokens": 1640,
+      "total_tokens": 2443,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b3c4bf303f604f0c9beb3136c7287f52",
+  "latency_ms": 7970
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "26c7a60b39ea70db46c3d131b58ea6e88dcff110a0b835a5e7f6e53dcfbc2516",
+  "raw_response": {
+    "id": "chatcmpl-EoyMkC0nhHMZTzmqcY3rCrv7k43kW",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"our subsidiaries outside of the U.S.\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"location\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"our subsidiaries outside of the U.S.\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"approximately $1.8 billion\",\n          \"value_text\": \"$1.8 billion\",\n          \"value\": 1800000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"as of March 31, 2026\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"approximately $2.9 billion\",\n          \"value_text\": \"$2.9 billion\",\n          \"value\": 2900000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"as of March 31, 2025\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"the U.S.\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"outside the U.S.\"\n        },\n        {\n          \"mention_text\": \"foreign withholding taxes\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"foreign withholding taxes\"\n        },\n        {\n          \"mention_text\": \"state income taxes\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"state income taxes\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"financial_condition\",\n        \"legal_or_regulatory\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"the U.S.\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the U.S.\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817154,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1298,
+      "prompt_tokens": 1885,
+      "total_tokens": 3183,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e29f4cb35af44b37b28a77f80eaf140a",
+  "latency_ms": 13696
+}

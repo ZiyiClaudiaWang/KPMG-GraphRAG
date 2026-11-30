@@ -1,0 +1,50 @@
+{
+  "request_hash": "85d9c98eabe94c93e7360f535aaeda030dc17938f2c6ac3839baaf902e895780",
+  "raw_response": {
+    "id": "chatcmpl-EozR90bJKg4ASZs9vQWfaEH33osNM",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"International revenues\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"International revenues\"},{\"mention_text\":\"multiple currencies\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"multiple currencies\"},{\"mention_text\":\"foreign currency exchange rates\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"foreign currency exchange rates\"}],\"metrics\":[{\"metric_text\":\"revenues\",\"value_text\":\"\" ,\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"currency exchange rates\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"currency exchange rates\"},{\"mention_text\":\"our business\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our business\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821271,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 563,
+      "prompt_tokens": 1607,
+      "total_tokens": 2170,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 320,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c25b15437ac64c18875840cce2251801",
+  "latency_ms": 5914
+}

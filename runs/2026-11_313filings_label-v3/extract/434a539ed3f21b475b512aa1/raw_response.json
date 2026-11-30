@@ -1,0 +1,50 @@
+{
+  "request_hash": "434a539ed3f21b475b512aa119381074a3d9222b10dedb805c36769cb83eb7a2",
+  "raw_response": {
+    "id": "chatcmpl-EoxN5N1F1aAWcDkXT2ElDXFSTNfBW",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"the U.S.\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S.\"},{\"mention_text\":\"other countries\",\"entity_type\":\"geography\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other countries\"},{\"mention_text\":\"sanctions\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"sanctions\"},{\"mention_text\":\"Russia\",\"entity_type\":\"geography\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Russia\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"legal_or_regulatory\",\"supply_chain\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"distributors\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"distributors\"},{\"mention_text\":\"customers located in Russia\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers located in Russia\"},{\"mention_text\":\"Russia\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Russia\"}],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"supply_chain\",\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"revenue from distributors for customers in Russia\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"revenue from distributors for customers in Russia\"},{\"mention_text\":\"distributors\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"distributors\"},{\"mention_text\":\"customers in Russia\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers in Russia\"},{\"mention_text\":\"Russia\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"Russia\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813331,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1324,
+      "prompt_tokens": 1693,
+      "total_tokens": 3017,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 896,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_3f02031f69344d55ad0a1075a55ca8e3",
+  "latency_ms": 13633
+}

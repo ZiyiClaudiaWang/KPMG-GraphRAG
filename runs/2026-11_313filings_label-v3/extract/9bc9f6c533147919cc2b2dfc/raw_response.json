@@ -1,0 +1,50 @@
+{
+  "request_hash": "9bc9f6c533147919cc2b2dfc7b3938a5750fbae35b8b2f520db85b18dd27c688",
+  "raw_response": {
+    "id": "chatcmpl-EoxRbTKCQ6rhGBozbYxcOej8PieSy",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Other (income) expense, net\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Other (income) expense, net changed from $41 million of other income, net to $54 million of other expense, net in the current year\"},{\"mention_text\":\"APLA\",\"entity_type\":\"segment\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"within APLA.\"}],\"metrics\":[{\"metric_text\":\"Other (income) expense, net\",\"value_text\":\"$54 million\",\"value\":54000000,\"unit\":\"USD\",\"period_text\":\"For the second quarter of fiscal 2021\",\"direction\":\"increase\"},{\"metric_text\":\"Other (income) expense, net\",\"value_text\":\"$41 million\",\"value\":41000000,\"unit\":\"USD\",\"period_text\":\"For the second quarter of fiscal 2021\",\"direction\":\"none\"}],\"event_type\":\"other\",\"affected_object\":[\"costs\",\"supply_chain\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Other (income) expense, net\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Other (income) expense, net changed from $74 million of other income, net to $40 million of other expense, net in the current year\"},{\"mention_text\":\"APLA\",\"entity_type\":\"segment\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"within APLA,\"}],\"metrics\":[{\"metric_text\":\"Other (income) expense, net\",\"value_text\":\"$40 million\",\"value\":40000000,\"unit\":\"USD\",\"period_text\":\"For the first six months of fiscal 2021\",\"direction\":\"increase\"},{\"metric_text\":\"Other (income) expense, net\",\"value_text\":\"$74 million\",\"value\":74000000,\"unit\":\"USD\",\"period_text\":\"For the first six months of fiscal 2021\",\"direction\":\"none\"}],\"event_type\":\"other\",\"affected_object\":[\"costs\",\"supply_chain\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813611,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1168,
+      "prompt_tokens": 1830,
+      "total_tokens": 2998,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a86b7d8137424694afe3b52ae4517d3c",
+  "latency_ms": 13320
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "1ce741b75c6c418b93a89dc6b5d23273345f6e6530dbd389ab8df10f9d2961c5",
+  "raw_response": {
+    "id": "chatcmpl-EoyUAhnzrR44sX0VSh7hDzolsp4wv",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers\"},{\"mention_text\":\"resellers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"resellers\"},{\"mention_text\":\"distributors\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"distributors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\",\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"reseller agreements\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"reseller agreements\"},{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers, resellers and distributors\"},{\"mention_text\":\"resellers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers, resellers and distributors\"},{\"mention_text\":\"distributors\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers, resellers and distributors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\",\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers, resellers and distributors\"},{\"mention_text\":\"resellers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers, resellers and distributors\"},{\"mention_text\":\"distributors\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers, resellers and distributors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"key customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"key customers, resellers or distributors\"},{\"mention_text\":\"resellers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"key customers, resellers or distributors\"},{\"mention_text\":\"distributors\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"key customers, resellers or distributors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"financial_condition\",\"cash_flow\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"major customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"major customers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"cash_flow\",\"operations\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"strategic partners\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"strategic partners\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"strategic partnerships\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"strategic partnerships with major third-party software and hardware vendors\"},{\"mention_text\":\"major third-party software and hardware vendors\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"major third-party software and hardware vendors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s8\",\"entity_mentions\":[{\"mention_text\":\"strategic partners\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"strategic partners\"},{\"mention_text\":\"industry leaders\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"industry leaders\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s9\",\"entity_mentions\":[{\"mention_text\":\"strategic partnerships\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"strategic partnerships with public cloud providers and other cloud service vendors\"},{\"mention_text\":\"public cloud providers\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"public cloud providers\"},{\"mention_text\":\"cloud service vendors\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"cloud service vendors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817614,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1646,
+      "prompt_tokens": 2060,
+      "total_tokens": 3706,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_efe6fdf27edd451f940574b5498ea004",
+  "latency_ms": 21268
+}

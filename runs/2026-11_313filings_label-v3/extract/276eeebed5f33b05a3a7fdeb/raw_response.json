@@ -1,0 +1,50 @@
+{
+  "request_hash": "276eeebed5f33b05a3a7fdeb60dc1c4f0b1da100e27dba167b9e5f3ad6c0252d",
+  "raw_response": {
+    "id": "chatcmpl-EoyPIrMCLgT3HheLU2gukppYmDeCJ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Microsoft Cloud\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Microsoft Cloud\"},{\"mention_text\":\"gross margin percentage\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"gross margin percentage\"}],\"metrics\":[{\"metric_text\":\"gross margin percentage\",\"value_text\":\"2 points\",\"value\":2,\"unit\":\"percentage_points\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"gross margin percentage\",\"value_text\":\"72%\",\"value\":72,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Microsoft Cloud\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Microsoft Cloud\"},{\"mention_text\":\"Azure\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Azure\"},{\"mention_text\":\"higher energy costs\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"higher energy costs\"}],\"metrics\":[{\"metric_text\":\"Microsoft Cloud gross margin percentage\",\"value_text\":\"1 point\",\"value\":1,\"unit\":\"percentage_points\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"costs\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Operating expenses\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Operating expenses\"},{\"mention_text\":\"cloud engineering\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"cloud engineering\"},{\"mention_text\":\"Nuance\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Nuance\"},{\"mention_text\":\"Xandr\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Xandr\"},{\"mention_text\":\"employee severance expenses\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"employee severance expenses\"},{\"mention_text\":\"LinkedIn\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"LinkedIn\"},{\"mention_text\":\"commercial sales\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"commercial sales\"}],\"metrics\":[{\"metric_text\":\"Operating expenses\",\"value_text\":\"$5.1 billion\",\"value\":5100000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"Operating expenses\",\"value_text\":\"14%\",\"value\":14,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"growth\",\"value_text\":\"3 points\",\"value\":3,\"unit\":\"percentage_points\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817312,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1388,
+      "prompt_tokens": 1782,
+      "total_tokens": 3170,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 768,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_54429a37ef1d438fb5705c230200f689",
+  "latency_ms": 14195
+}

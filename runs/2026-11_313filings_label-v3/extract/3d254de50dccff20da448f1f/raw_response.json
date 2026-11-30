@@ -1,0 +1,50 @@
+{
+  "request_hash": "3d254de50dccff20da448f1f37a5877067c6d1360550d065aa9c0a4b10a95923",
+  "raw_response": {
+    "id": "chatcmpl-EoyWXIcmtwxHL6Mo1pEioqKdbKGFv",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"government contracts\",\"entity_type\":\"government\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"government contracts\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Government contracts\",\"entity_type\":\"government\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Government contracts\"},{\"mention_text\":\"private commercial agreements\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"private commercial agreements\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"government audits and investigations\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"government audits and investigations\"},{\"mention_text\":\"governmental contractor\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"governmental contractor\"},{\"mention_text\":\"civil and criminal fines and penalties\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"civil and criminal fines and penalties\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817761,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1042,
+      "prompt_tokens": 1695,
+      "total_tokens": 2737,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 768,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2af3f1986f514786bf79dd3c0fe55ea3",
+  "latency_ms": 13202
+}

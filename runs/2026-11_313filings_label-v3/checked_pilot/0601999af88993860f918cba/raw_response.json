@@ -1,0 +1,50 @@
+{
+  "request_hash": "0601999af88993860f918cba7d116740074ab8165a08c16be3ea47572904c899",
+  "raw_response": {
+    "id": "chatcmpl-EouF84tIO0XE1BF6WoiGyXznIlvCb",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"beginning in late 2019\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible adverse outcomes (absenteeism impairing operations) without asserting they have occurred.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"macro\",\"company\",\"industry\"],\"annotation_note\":\"The sentence states possible adverse economic and industry impacts without asserting they will occur.\",\"is_boilerplate\":true,\"time_reference\":\"ongoing\"},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible unpredictable impacts depending on uncertain future developments.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\",\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible materially adverse impacts without asserting they will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse effect without asserting it will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"macro\"],\"annotation_note\":\"The sentence states difficulty in predicting long-term effects and their possible widespread nature, implying uncertainty and risk.\",\"is_boilerplate\":true,\"time_reference\":\"long-term\"},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"macro\"],\"annotation_note\":\"The sentence lists possible impacts and risks without asserting they will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible impairments and impacts without asserting they will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states losses the company bears as a result of events that may be attributable to climate change; it asserts current or past losses, not just possibilities.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible materially adverse effects without asserting they will occur.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801306,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 782,
+      "prompt_tokens": 2112,
+      "total_tokens": 2894,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5d01ea6ab6664d75b72947c811c59286",
+  "latency_ms": 8246
+}

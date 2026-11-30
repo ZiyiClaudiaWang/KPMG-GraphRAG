@@ -1,0 +1,50 @@
+{
+  "request_hash": "1f832df4d5a901d9832c3ba632c516e6028dc26ee3a64f146ac846872a160805",
+  "raw_response": {
+    "id": "chatcmpl-Eoty65gtNUvyuxByoMO5AC0diwIiQ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse event (difficulty attracting and retaining employees) without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses a possible adverse outcome (compromised ability to attract, retain, and motivate employees) without asserting it will happen.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"The sentence states current experience and market conditions affecting the company and industry.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence describes possible negative outcomes (loss of skills, reduced morale, business disruptions) if certain conditions occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"The sentence describes possible limitations on hiring and talent transfer due to policy changes and health crises.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse effect on business operations if the company fails to attract, retain, or manage key employees.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"The sentence states that government incentives are conditional and may be reduced or clawed back, implying possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"The sentence states current and potential receipt of government incentives.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"The sentence describes the forms and conditions of government incentives received.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse outcome if future incentives are not obtained.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800250,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_21a621df3c",
+    "usage": {
+      "completion_tokens": 611,
+      "prompt_tokens": 1975,
+      "total_tokens": 2586,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a38eee739303480aa4255035fa9dd686",
+  "latency_ms": 7111
+}

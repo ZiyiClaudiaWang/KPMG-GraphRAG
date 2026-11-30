@@ -1,0 +1,50 @@
+{
+  "request_hash": "d003a09aac3dffc5d7bddc3c4e2e88f8176e0c4b6dabf8c9e981db277f921dd3",
+  "raw_response": {
+    "id": "chatcmpl-EouSUtnEWRT2hVWIL5ike07sNF2Ck",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"industry\",\"macro\"],\"annotation_note\":\"Mentions possible harm and restrictions on visibility, indicating risk without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"macro\"],\"annotation_note\":\"Lists many possible adverse global economic and market conditions impacting the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\",\"industry\",\"suppliers\",\"customers\",\"partners\"],\"annotation_note\":\"Describes possible impacts of factors on forecasting, volatility, supply availability, and capital access.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"macro\"],\"annotation_note\":\"States uncertainty about timing and nature of resolution of global economic and geopolitical matters.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\",\"customers\",\"suppliers\",\"partners\",\"macro\"],\"annotation_note\":\"Describes possible material adverse impacts from macroeconomic conditions on demand and operating results.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\",\"macro\"],\"annotation_note\":\"Reports past and ongoing impact of global economic uncertainty on product demand.\",\"is_boilerplate\":false,\"time_reference\":\"in fiscal 2023\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\",\"suppliers\",\"customers\"],\"annotation_note\":\"Combines past supply chain constraints with possibility of continuing impact.\",\"is_boilerplate\":false,\"time_reference\":\"in fiscal 2023\"},{\"id\":\"s8\",\"label\":\"forward_looking\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses expectation that challenges will continue for the foreseeable future.\",\"is_boilerplate\":false,\"time_reference\":\"for the foreseeable future\"},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible material adverse effects on future sales and operating results.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse effects of transition to consumption-based models on revenues and profitability.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possibility company may not compete effectively or maintain profitability in evolving business models.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\",\"competitors\"],\"annotation_note\":\"States possible unfavorable impact on pricing and demand from cloud and SaaS delivery models.\",\"is_boilerplate\":true,\"time_reference\":\"at least in the near term\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795802134,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_2430eaf3a3",
+    "usage": {
+      "completion_tokens": 734,
+      "prompt_tokens": 2192,
+      "total_tokens": 2926,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a26dd0bf64254daca81994267a5530fe",
+  "latency_ms": 7959
+}

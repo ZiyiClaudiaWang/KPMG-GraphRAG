@@ -1,0 +1,50 @@
+{
+  "request_hash": "ba33f62f1e74f29c2fc2bb606c757bb00f09be5bd5940ce7f2e3e4887f0cb102",
+  "raw_response": {
+    "id": "chatcmpl-EoyvFrPkaYEWQEyU6797Wj8UrFf57",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Medtronic\",\n          \"entity_type\": \"organization\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Medtronic\"\n        },\n        {\n          \"mention_text\": \"Medtronic Luxco\",\n          \"entity_type\": \"organization\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Medtronic Luxco\"\n        },\n        {\n          \"mention_text\": \"CIFSA\",\n          \"entity_type\": \"organization\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"CIFSA\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"parent company guarantor\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"parent company guarantor\"\n        },\n        {\n          \"mention_text\": \"subsidiary issuer\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"subsidiary issuer\"\n        },\n        {\n          \"mention_text\": \"subsidiary guarantors\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"subsidiary guarantors\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"the guarantors and issuers\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"among the guarantors and issuers\"\n        },\n        {\n          \"mention_text\": \"subsidiary\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"any subsidiary\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819293,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1125,
+      "prompt_tokens": 1733,
+      "total_tokens": 2858,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_6b5c7b3936d148f6a29f5eeb303e7ae4",
+  "latency_ms": 12981
+}

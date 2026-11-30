@@ -1,0 +1,50 @@
+{
+  "request_hash": "a278d53e223573a6d639876d869ebba00934aa72d09f81480ee1d98928a125fd",
+  "raw_response": {
+    "id": "chatcmpl-EotVq4rayHhwcUzhOf3fGzHYHxUoh",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence is an introductory statement about the discussion and references financial statements; it does not assert a fact about the company itself.\",\"is_boilerplate\":true,\"time_reference\":\"fiscal years ended January 31, 2026 (\\\"fiscal 2026\\\"), January 31, 2025 (\\\"fiscal 2025\\\") and January 31, 2024 (\\\"fiscal 2024\\\")\"},{\"id\":\"s2\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence states the intent of the discussion, not a factual or predictive claim about the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence describes what management discusses, not a factual or predictive claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"This sentence describes the scope of the discussion, not a factual or predictive claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence describes metrics discussed, not a factual or predictive claim.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798498,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 324,
+      "prompt_tokens": 1453,
+      "total_tokens": 1777,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e8bfd404b31049d6ae352fd4464f641c",
+  "latency_ms": 3724
+}

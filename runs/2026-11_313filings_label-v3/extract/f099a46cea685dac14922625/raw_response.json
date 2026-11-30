@@ -1,0 +1,50 @@
+{
+  "request_hash": "f099a46cea685dac14922625fc9e6e12ad68f5e8ca0ced82a1a2c5072f3e061d",
+  "raw_response": {
+    "id": "chatcmpl-EoyQ9018IsXj86Xrf1wQa2guh3Ov1",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Net revenues\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Net revenues\"},{\"mention_text\":\"services revenues\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"services revenues\"},{\"mention_text\":\"public cloud revenues\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"public cloud revenues\"}],\"metrics\":[{\"metric_text\":\"Net revenues\",\"value_text\":\"approximately 1%\",\"value\":1,\"unit\":\"percent\",\"period_text\":\"in fiscal 2023 compared to fiscal 2022\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Gross profit margin percentage\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Gross profit margin percentage\"},{\"mention_text\":\"gross profit margin as a percentage of net revenues\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"gross profit margin as a percentage of net revenues\"},{\"mention_text\":\"product revenues\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"product revenues\"}],\"metrics\":[{\"metric_text\":\"Gross profit margin as a percentage of net revenues\",\"value_text\":\"less than one percentage point\",\"value\":null,\"unit\":\"percentage_points\",\"period_text\":\"in fiscal 2023 compared to fiscal 2022\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Income from operations as a percentage of net revenues\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Income from operations as a percentage of net revenues\"},{\"mention_text\":\"restructuring charges\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"restructuring charges\"}],\"metrics\":[{\"metric_text\":\"Income from operations as a percentage of net revenues\",\"value_text\":\"two percentage points\",\"value\":2,\"unit\":\"percentage_points\",\"period_text\":\"in fiscal 2023 compared to fiscal 2022\",\"direction\":\"decrease\"}],\"event_type\":\"restructuring\",\"affected_object\":[\"margin\",\"costs\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"income taxes\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"income taxes\"},{\"mention_text\":\"discrete tax benefit of $524 million\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"discrete tax benefit of $524 million\"},{\"mention_text\":\"intra-entity asset transfer\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"intra-entity asset transfer of certain intellectual property\"},{\"mention_text\":\"intellectual property\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"intellectual property\"}],\"metrics\":[{\"metric_text\":\"discrete tax benefit of $524 million\",\"value_text\":\"$524 million\",\"value\":524000000,\"unit\":\"USD\",\"period_text\":\"in fiscal 2023 compared to fiscal 2022\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"share repurchases\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"share repurchases\"},{\"mention_text\":\"diluted net income per share\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"diluted net income per share\"}],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\"]},{\"id\":\"s7\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"approximately 13 million shares\",\"value_text\":\"approximately 13 million shares\",\"value\":13000000,\"unit\":\"shares\",\"period_text\":\"During fiscal 2023\",\"direction\":\"none\"},{\"metric_text\":\"average price of $66.42 per share\",\"value_text\":\"$66.42 per share\",\"value\":66.42,\"unit\":\"USD\",\"period_text\":\"During fiscal 2023\",\"direction\":\"none\"},{\"metric_text\":\"aggregate purchase price of $850 million\",\"value_text\":\"$850 million\",\"value\":850000000,\"unit\":\"USD\",\"period_text\":\"During fiscal 2023\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"cash_flow\",\"liquidity\"]},{\"id\":\"s8\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"aggregate cash dividends of $2.00 per share\",\"value_text\":\"$2.00 per share\",\"value\":2.0,\"unit\":\"USD\",\"period_text\":\"in fiscal 2023\",\"direction\":\"none\"},{\"metric_text\":\"paid a total of $432 million\",\"value_text\":\"$432 million\",\"value\":432000000,\"unit\":\"USD\",\"period_text\":\"in fiscal 2023\",\"direction\":\"none\"}],\"event_type\":\"dividend\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"stock_price\"]},{\"id\":\"s9\",\"entity_mentions\":[{\"mention_text\":\"Instaclustr US Holding, Inc. (Instaclustr)\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"Instaclustr US Holding, Inc. (Instaclustr)\"}],\"metrics\":[{\"metric_text\":\"for approximately $498 million\",\"value_text\":\"$498 million\",\"value\":498000000,\"unit\":\"USD\",\"period_text\":\"On May 20, 2022\",\"direction\":\"none\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"technology\",\"operations\"]},{\"id\":\"s10\",\"entity_mentions\":[{\"mention_text\":\"restructuring plans\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"restructuring plans\"},{\"mention_text\":\"employee severance-related costs\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"employee severance-related costs\"}],\"metrics\":[{\"metric_text\":\"recognized expenses totaling $120 million\",\"value_text\":\"$120 million\",\"value\":120000000,\"unit\":\"USD\",\"period_text\":\"During fiscal 2023\",\"direction\":\"none\"}],\"event_type\":\"restructuring\",\"affected_object\":[\"costs\",\"workforce\",\"cash_flow\"]},{\"id\":\"s11\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s12\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s13\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s14\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s15\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817365,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 2746,
+      "prompt_tokens": 2475,
+      "total_tokens": 5221,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1280,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0609f3a17d0f48568e62010d75f082d9",
+  "latency_ms": 31924
+}

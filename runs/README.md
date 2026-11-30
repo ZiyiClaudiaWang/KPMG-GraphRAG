@@ -13,13 +13,23 @@ new run gets a new folder.
 | Folder | Filings | Model | Prompt | Notes |
 |---|---|---|---|---|
 | [`2026-11_20filings_label-v2`](2026-11_20filings_label-v2/) | 20 (10 companies, one 10-K and one 10-Q each) | gpt-4.1-mini | `label_v2` | First full run over the project scope |
+| [`2026-11_313filings_label-v3`](2026-11_313filings_label-v3/) | 313 (14 companies, 79 10-K and 234 10-Q) | gpt-4.1-mini (7), gpt-5-mini (8b), gpt-5.4-mini (5b) | `label_v3` | Graph v2 (`kelly-extraction-pilot-v2`). Inputs and LLM replies only: rebuild before use |
 
 Folder names are `<YYYY-MM>_<scope>_<prompt version>`. The prompt version is
 `label.prompt_version` in `extraction_pipeline/config/settings.yaml` at the time of the run.
 
 ## What is in a run folder
 
-A run folder has the same layout as `data/`, so the pipeline can read it directly.
+A run folder has the same layout as `data/`, so the pipeline can read it directly. What a run
+keeps is listed in its own `README.md`:
+
+- `2026-11_20filings_label-v2` keeps everything, results included (table below; step numbers
+  are those of that run).
+- From `2026-11_313filings_label-v3` on, a run keeps only what cannot be rebuilt for free: the
+  inputs (`sections/`, the manifest), every LLM reply (`<step>/<hash>/raw_response.json`) and the
+  usage ledgers (`output/usage*.jsonl`). Results are rebuilt by the pipeline at $0.
+
+Layout of `2026-11_20filings_label-v2`:
 
 | Path | What it is | Pipeline step |
 |---|---|---|
@@ -50,6 +60,9 @@ They are plain JSON Lines. In Python: `pandas.read_json(path, lines=True)`.
 
 ## Use 2: load a run into Neo4j
 
+Only for a run that keeps its results (`2026-11_20filings_label-v2`). For a run that keeps only
+inputs and replies, rebuild it first (Use 3), then load from `data/` as usual.
+
 No API key needed. Set up `extraction_pipeline/` first (README there, "Setup"), with your Neo4j
 details in `extraction_pipeline/.env`. Then, from `extraction_pipeline/`:
 
@@ -68,7 +81,9 @@ PIPELINE_DATA_DIR=../runs/2026-11_20filings_label-v2 python run_pipeline.py --st
 
 ## Use 3: run the pipeline again, reusing the saved LLM replies
 
-Work in `data/`, never in a run folder. From the repository root:
+Work in `data/`, never in a run folder. For `2026-11_313filings_label-v3`, follow "Rebuild this
+run" in its `README.md` (which folders to copy, and the dry run to check before each paid step).
+For `2026-11_20filings_label-v2`, from the repository root:
 
 ```bash
 mkdir -p data
@@ -90,9 +105,10 @@ Then run the pipeline as usual (`extraction_pipeline/README.md`, "Run").
 
 1. Run the pipeline in `data/` and check the results (`extraction_pipeline/README.md`,
    "What to review").
-2. Copy `data/` to `runs/<YYYY-MM>_<scope>_<prompt version>/`, without
-   `output/load_preview.cypher` and `.DS_Store` files.
-3. Write the run's `README.md` (copy an existing one) and add a row to the table above.
+2. Copy to `runs/<YYYY-MM>_<scope>_<prompt version>/` only the inputs, the LLM replies
+   (`raw_response.json`, not `request.json`) and the usage ledgers, without `.DS_Store` files.
+3. Write the run's `README.md` (copy `2026-11_313filings_label-v3/README.md`: code commit,
+   costs, expected results, rebuild commands) and add a row to the table above.
 4. Commit on a branch and open a pull request. Do not edit earlier run folders.
 
 Check the size first: GitHub refuses any file over 100 MB.

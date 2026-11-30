@@ -1,0 +1,50 @@
+{
+  "request_hash": "128ca55bb9bca94fe4f43e655bddd34b7b4270055d6125a54e4ad10703c2e44a",
+  "raw_response": {
+    "id": "chatcmpl-Eoy4BpytjrMAxf30fPoqZcqCnK6JF",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Bank Line\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Bank Line of $25,000\"\n        },\n        {\n          \"mention_text\": \"Revolving Facility\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Revolving Facility of $450,000\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Bank Line\",\n          \"value_text\": \"$25,000\",\n          \"value\": 25000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"Revolving Facility\",\n          \"value_text\": \"$450,000\",\n          \"value\": 450000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"liquidity\",\n        \"cash_flow\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Net cash provided by operations\",\n          \"value_text\": \"$96,580\",\n          \"value\": 96580,\n          \"unit\": \"USD\",\n          \"period_text\": \"in the six months ended October 31, 2021\",\n          \"direction\": \"decrease\"\n        },\n        {\n          \"metric_text\": \"Net cash provided by operations\",\n          \"value_text\": \"17.5%\",\n          \"value\": 17.5,\n          \"unit\": \"percent\",\n          \"period_text\": \"in the six months ended October 31, 2021\",\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Buchanan Energy\",\n          \"entity_type\": \"organization\",\n          \"role\": \"acquired_or_divested\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"acquisition of Buchanan Energy for $571,725\"\n        },\n        {\n          \"mention_text\": \"48 Circle K stores\",\n          \"entity_type\": \"organization\",\n          \"role\": \"acquired_or_divested\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"48 Circle K stores for $41,416\"\n        },\n        {\n          \"mention_text\": \"Circle K\",\n          \"entity_type\": \"organization\",\n          \"role\": \"acquired_or_divested\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"48 Circle K stores\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Cash used in investing\",\n          \"value_text\": \"$571,606\",\n          \"value\": 571606,\n          \"unit\": \"USD\",\n          \"period_text\": \"in the six months ended October 31, 2021\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"acquisition of Buchanan Energy\",\n          \"value_text\": \"$571,725\",\n          \"value\": 571725,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"48 Circle K stores\",\n          \"value_text\": \"$41,416\",\n          \"value\": 41416,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"acquisition\",\n      \"affected_object\": [\n        \"cash_flow\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816003,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1838,
+      "prompt_tokens": 1884,
+      "total_tokens": 3722,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 960,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a7d1449757994341a3ca5dd63c9d5ca7",
+  "latency_ms": 22566
+}

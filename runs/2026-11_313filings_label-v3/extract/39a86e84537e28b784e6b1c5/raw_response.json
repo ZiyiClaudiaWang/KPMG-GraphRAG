@@ -1,0 +1,50 @@
+{
+  "request_hash": "39a86e84537e28b784e6b1c5ff9e1dcaa4029c38db2e0e99f46284f99ff1fd8e",
+  "raw_response": {
+    "id": "chatcmpl-EoxFRtm1k2MNkuUEezaQQyo8EAFGl",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"return on capital\",\n          \"value_text\": \"\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": null,\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"return on investment\",\n          \"value_text\": \"\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": null,\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"free cash flow\",\n          \"value_text\": \"\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": null,\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"share repurchases\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"share repurchases\"\n        },\n        {\n          \"mention_text\": \"dividends\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"dividends\"\n        },\n        {\n          \"mention_text\": \"Liquidity and Capital Resources\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Liquidity and Capital Resources section\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"stock_price\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812857,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 825,
+      "prompt_tokens": 1594,
+      "total_tokens": 2419,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_d57e783b906a444d865fb7be10dfec1f",
+  "latency_ms": 11288
+}

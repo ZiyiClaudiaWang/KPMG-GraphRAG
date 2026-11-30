@@ -1,0 +1,50 @@
+{
+  "request_hash": "47093b6b41ba37853639a6a8c970464747a9db7f3fb853a90b20de2aa5db08ea",
+  "raw_response": {
+    "id": "chatcmpl-Eou6cVHxYQAp8XLTvBoJLq15014dS",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"customers\",\"competitors\",\"industry\"],\"annotation_note\":\"The sentence lists many possible causes for stock price fluctuations, indicating possible adverse events without asserting they will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that fluctuations may not relate to company performance, implying uncertainty about causes of stock price changes.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[\"s1\",\"s2\"],\"subject_scope\":[\"company\",\"customers\",\"competitors\"],\"annotation_note\":\"Explicitly advises investors not to rely on past trends to predict future prices, a forward-looking caution.\",\"is_boilerplate\":true,\"time_reference\":\"future\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s2\",\"s3\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Warns investors they may lose some or all investment, a possible adverse outcome.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s2\",\"s3\",\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that stock price volatility could lead to class action litigation, a possible adverse event.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s2\",\"s3\",\"s4\",\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States uncertainty about share repurchase amounts and their effect on shareholder value, indicating possible adverse outcomes.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800778,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 406,
+      "prompt_tokens": 1731,
+      "total_tokens": 2137,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1d1efd47912d4388b74b2942730db1c0",
+  "latency_ms": 4323
+}

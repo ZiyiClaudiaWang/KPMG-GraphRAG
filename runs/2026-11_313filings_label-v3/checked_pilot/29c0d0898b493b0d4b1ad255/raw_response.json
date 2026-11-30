@@ -1,0 +1,50 @@
+{
+  "request_hash": "29c0d0898b493b0d4b1ad2553c2c62916e8d79a9b38d13ea20037aa9cb9c35f8",
+  "raw_response": {
+    "id": "chatcmpl-EotVgA8CcDIdz0QkBe8QYialFKZlS",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c2\"],\"subject_scope\":[\"company\",\"other\"],\"annotation_note\":\"Describes various threat actors and their motives; 'other' used for threat actors beyond company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":\"States ongoing experience of incidents and threats to data and information systems.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":\"Describes types of incidents that have occurred and are likely to continue, indicating possible future risks.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that remote work infrastructure has increased attack surfaces.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":\"Indicates incomplete logging capabilities affecting investigation ability, implying risk but not asserting an event.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes how AI advancements have intensified cybersecurity risks, implying possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes novel AI-enabled cyber threats with minimal human involvement, indicating possible risks.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":\"Combines past cybersecurity incidents with uncertainty about future impact; primary label is hedged_risk due to future uncertainty.\",\"is_boilerplate\":false,\"time_reference\":\"during fiscal 2026\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that digital platforms and systems are regularly subject to cyberattacks.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Describes possible unauthorized access and misuse of customer information as a risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Describes possible adverse outcomes if attacks are successful, including data misuse and operational disruption.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\",\"customers\",\"government\"],\"annotation_note\":\"Describes possible regulatory fines, reputational damage, and other adverse impacts if security is not maintained.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798488,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_2430eaf3a3",
+    "usage": {
+      "completion_tokens": 688,
+      "prompt_tokens": 2229,
+      "total_tokens": 2917,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b83dc793858c413da469ac27696cfde3",
+  "latency_ms": 8461
+}

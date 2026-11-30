@@ -1,0 +1,50 @@
+{
+  "request_hash": "dbc61cbbed0405f6a185238c930e6d39d2912fe56b2bb6fa8dc4153150ce01e5",
+  "raw_response": {
+    "id": "chatcmpl-EovlXl9T9vzzlBDdcwYOjRnswkmKz",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse outcomes related to inventory and sales; hedged risk because it states inability to sell or meet demand as a possibility.\",\"is_boilerplate\":false,\"time_reference\":\"at times\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Refers to possible adverse effects on operating results from previously described inventory risk factors; hedged risk due to 'may adversely affect'.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795807159,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_21a621df3c",
+    "usage": {
+      "completion_tokens": 158,
+      "prompt_tokens": 1384,
+      "total_tokens": 1542,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_09bb8b54ceb942b5b9422352e040e1e4",
+  "latency_ms": 2128
+}

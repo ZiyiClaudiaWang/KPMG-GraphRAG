@@ -1,0 +1,50 @@
+{
+  "request_hash": "4a1d94423fc883e0e9f60f1f02efcf28b9be872f4d12b36bf30a115260461b17",
+  "raw_response": {
+    "id": "chatcmpl-EotejZoN6HA3xHH1S9Kc0q4knE8ZL",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":\"The sentence states a possible adverse event (failure to comply leading to fines, sanctions, penalties) without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"The sentence describes possible conflicting laws and resulting legal or reputational risks without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence hedges risk about uncertain outcomes of legal proceedings that could have material adverse effects.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible future legal and compliance risks that could adversely affect the company.\",\"is_boilerplate\":true,\"time_reference\":\"from time to time\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible adverse effects from new laws or changes in interpretation without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible diversion of management attention and legal fees from current or future proceedings without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible material adverse effects from changes or failure to comply with trade policies and regulations.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible impacts from changes in social, political, regulatory and economic conditions without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"macro\"],\"annotation_note\":\"The sentence lists possible adverse events that could interrupt or negatively affect business operations without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible adverse effects from negative sentiment toward the U.S. without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible adverse effects from changes in laws and policies governing foreign trade and investment without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"government\",\"company\"],\"annotation_note\":\"The sentence states current or proposed changes in trade policies by U.S. administrations as facts.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s13\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible time-consuming and expensive adaptation to changes without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s13\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"The sentence states possible restrictions and economic disincentives from changes in trade policies without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799049,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 882,
+      "prompt_tokens": 2310,
+      "total_tokens": 3192,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_43329e0f54b347699c4d09bafaabd0a1",
+  "latency_ms": 10777
+}

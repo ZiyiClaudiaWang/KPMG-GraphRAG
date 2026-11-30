@@ -1,0 +1,50 @@
+{
+  "request_hash": "04ee8b873d8763ae0fd5e50e9603b7ee9ba505f7b50825e38d38c77de25d153f",
+  "raw_response": {
+    "id": "chatcmpl-EotztkyNXu1NnYNemJClOedsTsO10",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"industry\",\"company\",\"competitors\"],\"annotation_note\":\"Describes possible future market conditions and their effects, not asserted as certain.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"industry\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"competitors\"],\"annotation_note\":\"Possible future increases in supply due to competitors' capital expenditures, not asserted as certain.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"competitors\"],\"annotation_note\":\"Describes current plans and ongoing actions by company and competitors.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\",\"s3\",\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse outcome if supply increases are not matched by demand; not asserted as certain.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800361,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 317,
+      "prompt_tokens": 1655,
+      "total_tokens": 1972,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0b7b9c2a0c444bbc83ff4f7b5238fcae",
+  "latency_ms": 8296
+}

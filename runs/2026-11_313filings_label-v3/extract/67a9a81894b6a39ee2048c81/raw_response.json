@@ -1,0 +1,50 @@
+{
+  "request_hash": "67a9a81894b6a39ee2048c818727a0d12906611cbb47c8a0d074d50d92effcce",
+  "raw_response": {
+    "id": "chatcmpl-Eoxsvw4bNTEOU1UzLjb2FM7Pk6nHq",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"United States\",\"entity_type\":\"geography\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"United States\"},{\"mention_text\":\"China\",\"entity_type\":\"geography\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"China\"},{\"mention_text\":\"U.S. tariffs\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. tariffs on Chinese goods\"},{\"mention_text\":\"retaliatory Chinese tariffs\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"retaliatory Chinese tariffs on U.S. goods\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"supply_chain\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"these tariffs\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"these tariffs\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"demand\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"the United States\",\"entity_type\":\"geography\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"the United States\"},{\"mention_text\":\"other countries\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other countries\"},{\"mention_text\":\"tariffs\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"tariffs on goods imported from other countries\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"operations\",\"demand\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"the United States\",\"entity_type\":\"geography\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the United States were to impose current or additional tariffs\"},{\"mention_text\":\"current or additional tariffs\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"current or additional tariffs\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"costs\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"costs\",\"supply_chain\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"tariffs\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"tariffs on our customers’ products\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"demand\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"the United States\",\"entity_type\":\"geography\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"the United States\"},{\"mention_text\":\"other countries\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other countries\"},{\"mention_text\":\"tariffs\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"tariffs\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"supply_chain\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815305,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1488,
+      "prompt_tokens": 1886,
+      "total_tokens": 3374,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_250c6e259da7438ebddf81cec535c2f1",
+  "latency_ms": 15240
+}

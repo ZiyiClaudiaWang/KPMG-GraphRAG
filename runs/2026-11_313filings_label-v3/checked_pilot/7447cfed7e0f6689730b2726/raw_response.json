@@ -1,0 +1,50 @@
+{
+  "request_hash": "7447cfed7e0f6689730b2726722c27a5b67717f6f9b07eb9271a8356d7bcadee",
+  "raw_response": {
+    "id": "chatcmpl-Eou6J6MZ86TU6WXfkqZ33tDX05X4u",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"forward_looking\",\"context_ids\":[\"c1\",\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence discusses potential future impacts and conditions related to government incentives, indicating expectations and plans about the future.\",\"is_boilerplate\":false,\"time_reference\":\"Our future business plans\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse event (failure to achieve milestones) without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence describes possible negative consequences if milestones are not achieved, indicating risk without certainty.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states current conditions about terms and conditions of incentives.\",\"is_boilerplate\":false,\"time_reference\":\"In some cases\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence describes possible adverse outcomes (termination, clawbacks) if compliance fails, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse event (inability to obtain sufficient future incentives) and its potential negative impacts.\",\"is_boilerplate\":false,\"time_reference\":\"future\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800759,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 361,
+      "prompt_tokens": 1779,
+      "total_tokens": 2140,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_add7d6d3748741309ec8eb56005f3589",
+  "latency_ms": 4373
+}

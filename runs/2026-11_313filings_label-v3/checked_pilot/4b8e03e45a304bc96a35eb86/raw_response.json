@@ -1,0 +1,50 @@
+{
+  "request_hash": "4b8e03e45a304bc96a35eb868e58c529d528789cdd1a4663d3ffad9c9fa3089c",
+  "raw_response": {
+    "id": "chatcmpl-EouFUuqvluBHtiUKDXxxGpKbAtL8S",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions subsequent reduction of income or loss share due to immaterial settlements after IPO; factual statement about ownership dilution effects.\",\"is_boilerplate\":false,\"time_reference\":\"subsequently\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"In the second quarter of 2020\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the year ended March 31, 2020\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"On March 10, 2020\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\",\"subsidiary\",\"named_organization\"],\"annotation_note\":\"Describes the transaction steps of the separation; factual description of corporate actions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"on March 9, 2020\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\",\"subsidiary\",\"named_organization\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"on March 10, 2020\"},{\"id\":\"s8\",\"label\":\"forward_looking\",\"context_ids\":[\"s5\",\"s7\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"States intended tax treatment, which is an expectation about future tax consequences.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"Following the Split-off\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes recognized net gain and its driver; factual financial reporting statement.\",\"is_boilerplate\":false,\"time_reference\":\"during the fourth quarter of 2020\"},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\",\"named_organization\",\"subsidiary\"],\"annotation_note\":\"Mentions possible changes in future periods to the amount reversed under agreement; hedged risk about future adjustments.\",\"is_boilerplate\":false,\"time_reference\":\"in future periods\"},{\"id\":\"s12\",\"label\":\"forward_looking\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses expectation that any such change is not expected to be material; forward-looking statement about impact.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\",\"named_organization\",\"subsidiary\"],\"annotation_note\":\"Describes contractual obligation of Change Healthcare JV to pay McKesson under TRA; factual statement about agreement terms.\",\"is_boilerplate\":false,\"time_reference\":\"After the separation\"},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"s13\"],\"subject_scope\":[\"company\",\"named_organization\"],\"annotation_note\":\"States uncertainty over amount, timing and probability of gain recognized due to dependency on future tax filings; hedged risk about future payments.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Accounting treatment of TRA as gain contingency with no receivable recognized as of specified dates; factual accounting statement.\",\"is_boilerplate\":false,\"time_reference\":\"as of March 31, 2021 nor 2020\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801328,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 898,
+      "prompt_tokens": 2570,
+      "total_tokens": 3468,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0a23540bab4e4b499006616f0179bb30",
+  "latency_ms": 10823
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "c622ef808d107c87e61bb12c461df44ccf7b8c648fab0fff5d11abdef21eb061",
+  "raw_response": {
+    "id": "chatcmpl-EovgQp2uKmPoFta6qCtiV1fJGmGPt",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Combines past resolution with possible future adverse outcomes; primary focus is on possible adverse outcomes (risk).\",\"is_boilerplate\":false,\"time_reference\":\"may in the future\"},{\"id\":\"s2\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Cross-reference to another section, not a statement by the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"macro\"],\"annotation_note\":\"Describes the regulatory environment as complex and evolving, a current fact about the industry environment.\",\"is_boilerplate\":true,\"time_reference\":\"are complex and rapidly evolving\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse event (failure to comply) that could harm the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes current and proposed legislation and regulation globally.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States past adverse legal rulings and possible future adverse effects on the company.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795806842,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 328,
+      "prompt_tokens": 1725,
+      "total_tokens": 2053,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_bb81963e170d45ffb09838e2d9150e7a",
+  "latency_ms": 4556
+}

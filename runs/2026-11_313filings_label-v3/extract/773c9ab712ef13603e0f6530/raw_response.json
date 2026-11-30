@@ -1,0 +1,50 @@
+{
+  "request_hash": "773c9ab712ef13603e0f65308894633d57fa36567c8521500b9b17a47855dca3",
+  "raw_response": {
+    "id": "chatcmpl-Eoyt0FuVVjDcMHm4iRbmcVpGxuvO0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"user account information\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"user account information\"},{\"mention_text\":\"users’ accounts\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"users’ accounts\"},{\"mention_text\":\"passwords\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"passwords\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"reputation\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"unauthorized access\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"unauthorized access\"},{\"mention_text\":\"ransomware\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"ransomware\"},{\"mention_text\":\"malicious software\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"malicious software\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"reputation\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"open source software\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"open source software\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"technology\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"open source software\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"open source software\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"technology\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"third-party hardware and software\",\"entity_type\":\"product\",\"role\":\"supplier\",\"reference_kind\":\"named\",\"evidence_quote\":\"third-party hardware and software from multiple vendors\"},{\"mention_text\":\"multiple vendors\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"multiple vendors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819154,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 954,
+      "prompt_tokens": 1934,
+      "total_tokens": 2888,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_d5a5f73b14af462b92bf1ee9f2d3f6e0",
+  "latency_ms": 11974
+}

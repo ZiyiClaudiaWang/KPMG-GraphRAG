@@ -1,0 +1,50 @@
+{
+  "request_hash": "6c0b076a6781b11d7d9166f35597fedda76d940446131b96904169295a7af896",
+  "raw_response": {
+    "id": "chatcmpl-EoxKOv7A9EIJy8Zx1BubcbbYD0Mcb",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"named\",\"evidence_quote\":\"information we hold about our customers\"},{\"mention_text\":\"members\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"named\",\"evidence_quote\":\"information we hold about our... members\"},{\"mention_text\":\"associates\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"information we hold about our... associates\"},{\"mention_text\":\"business partners\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"named\",\"evidence_quote\":\"information we hold about our... business partners\"},{\"mention_text\":\"vendors\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"named\",\"evidence_quote\":\"information we hold about our... vendors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\",\"legal_or_regulatory\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"eCommerce\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"our eCommerce operations depend upon the secure transmission\"},{\"mention_text\":\"cashless payments\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"including information permitting cashless payments\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"technology\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813164,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 770,
+      "prompt_tokens": 1710,
+      "total_tokens": 2480,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b75666496dd14f71a66814ead4891484",
+  "latency_ms": 8222
+}

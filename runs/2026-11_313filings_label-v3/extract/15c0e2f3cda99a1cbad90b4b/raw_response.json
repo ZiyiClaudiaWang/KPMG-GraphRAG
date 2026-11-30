@@ -1,0 +1,50 @@
+{
+  "request_hash": "15c0e2f3cda99a1cbad90b4bad346ec5cfa944c2bb779b9078cd7d2c39646d2f",
+  "raw_response": {
+    "id": "chatcmpl-EoxLuYJQphJARP80orcl0lRvTwohm",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Flash Ventures\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Flash Ventures sells to and leases back from a consortium of financial institutions a portion of its tools\"\n        },\n        {\n          \"mention_text\": \"a consortium of financial institutions\",\n          \"entity_type\": \"organization\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"a consortium of financial institutions\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"financing\",\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"the leases\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"The leases are subject to customary covenants and cancellation events\"\n        },\n        {\n          \"mention_text\": \"Flash Ventures\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"relate to Flash Ventures and each of the guarantors\"\n        },\n        {\n          \"mention_text\": \"each of the guarantors\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"each of the guarantors\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"other\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"other\",\n      \"affected_object\": [\n        \"liquidity\",\n        \"cash_flow\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Japanese lease facilities\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"these Japanese lease facilities\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"other\",\n      \"affected_object\": [\n        \"legal_or_regulatory\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"suppliers\",\n          \"entity_type\": \"organization\",\n          \"role\": \"supplier\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"purchase orders with suppliers\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"supply_chain\",\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s6\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"purchase orders\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"These purchase orders generally cover forecasted component supplies needed for production during the next quarter\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"supply_chain\",\n        \"liquidity\",\n        \"operations\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813258,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1672,
+      "prompt_tokens": 1825,
+      "total_tokens": 3497,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 896,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1885c7d929454a049049909de3d3bf26",
+  "latency_ms": 17186
+}

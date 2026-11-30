@@ -1,0 +1,50 @@
+{
+  "request_hash": "8c919cb30bd1cfed2f50306ab1949cd99270f3eb7366b2a8c0345700202c4c8c",
+  "raw_response": {
+    "id": "chatcmpl-Eoy0uXcGXmKTLwNZfsTveZId5IsVk",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"acquisitions and/or strategic transactions\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"acquisitions and/or strategic transactions\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"acquisition\",\n      \"affected_object\": [\n        \"financial_condition\",\n        \"other\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"restructure plans\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"restructure plans\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"restructuring\",\n      \"affected_object\": [\n        \"costs\",\n        \"margin\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"intellectual property\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"intellectual property\"\n        },\n        {\n          \"mention_text\": \"key employees\",\n          \"entity_type\": \"person\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"key employees\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"labor\",\n      \"affected_object\": [\n        \"workforce\",\n        \"technology\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"legal, regulatory and administrative investigations, inquiries, proceedings, and claims\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"legal, regulatory and administrative investigations, inquiries, proceedings, and claims\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"reputation\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815800,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1205,
+      "prompt_tokens": 1687,
+      "total_tokens": 2892,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_32c77959d5af4140b3b729f515aed75c",
+  "latency_ms": 13491
+}

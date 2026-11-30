@@ -1,0 +1,50 @@
+{
+  "request_hash": "d4fbb6c7a9918bf20dbf3fab1b939ff1f20216ce5c54563e6bf169b308ebf22b",
+  "raw_response": {
+    "id": "chatcmpl-Eoz0IhoFIZAi7dqN59aREwrBv8hlv",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Neuroscience\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Neuroscience’s net sales for the three and nine months ended January 27, 2023\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"net sales\",\n          \"value_text\": \"$2.2 billion\",\n          \"value\": 2200000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"the three ... ended January 27, 2023\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"net sales\",\n          \"value_text\": \"$6.5 billion\",\n          \"value\": 6500000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"the nine months ended January 27, 2023\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"an increase\",\n          \"value_text\": \"5 percent\",\n          \"value\": 5,\n          \"unit\": \"percent\",\n          \"period_text\": \"the three ... ended January 27, 2023\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"an increase\",\n          \"value_text\": \"1 percent\",\n          \"value\": 1,\n          \"unit\": \"percent\",\n          \"period_text\": \"the nine months ended January 27, 2023\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Currency\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Currency had an unfavorable impact of $78 million and $227 million on net sales for the three and nine months ended January 27, 2023, respectively.\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"an unfavorable impact ... on net sales\",\n          \"value_text\": \"$78 million\",\n          \"value\": 78000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"the three ... ended January 27, 2023\",\n          \"direction\": \"decrease\"\n        },\n        {\n          \"metric_text\": \"an unfavorable impact ... on net sales\",\n          \"value_text\": \"$227 million\",\n          \"value\": 227000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"the nine months ended January 27, 2023\",\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"U.S. Core Spine\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"growth in U.S. Core Spine\"\n        },\n        {\n          \"mention_text\": \"Neurovascular\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"growth in U.S. Core Spine, Neurovascular, ENT\"\n        },\n        {\n          \"mention_text\": \"ENT\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"growth in U.S. Core Spine, Neurovascular, ENT\"\n        },\n        {\n          \"mention_text\": \"currency\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"partially offset by unfavorable currency impact\"\n        },\n        {\n          \"mention_text\": \"supply chain\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"supply chain challenges in certain businesses\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"supply_chain\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819606,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1416,
+      "prompt_tokens": 1793,
+      "total_tokens": 3209,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e58b13adbb5d44f999cc20dd532ed1d0",
+  "latency_ms": 15055
+}

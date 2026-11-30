@@ -1,0 +1,50 @@
+{
+  "request_hash": "5b9afbd088e2a98824fd25d1c3bf2cdf33df1f252f9cffc6da980c60aaa16564",
+  "raw_response": {
+    "id": "chatcmpl-EoyVAnocU52MkEB8eZOzXnmcJekGF",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"open source products\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"open source products\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"open source products\",\"entity_type\":\"product\",\"role\":\"competitor\",\"reference_kind\":\"generic\",\"evidence_quote\":\"open source products\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"decreased sales volumes\",\"value_text\":\"decreased sales volumes\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"},{\"metric_text\":\"price reductions\",\"value_text\":\"price reductions\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"},{\"metric_text\":\"increased operating costs\",\"value_text\":\"increased operating costs\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"margin\",\"costs\",\"financial_condition\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"cloud-based and AI services\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"cloud-based and AI services\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"cloud computing and AI services\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"cloud computing and AI services\"}],\"metrics\":[{\"metric_text\":\"significant costs\",\"value_text\":\"significant costs\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"cash_flow\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"operating margins\",\"value_text\":\"operating margins\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817676,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1160,
+      "prompt_tokens": 1829,
+      "total_tokens": 2989,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_9e6c93100cff40e08815ecc4bea0a2e4",
+  "latency_ms": 13564
+}

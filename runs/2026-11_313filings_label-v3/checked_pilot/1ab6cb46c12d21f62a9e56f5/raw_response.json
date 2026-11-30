@@ -1,0 +1,50 @@
+{
+  "request_hash": "1ab6cb46c12d21f62a9e56f5c8f5b446ce14a2975061e6a6ce5179596056d77d",
+  "raw_response": {
+    "id": "chatcmpl-EotJM0VV8RnJ43QkZx8gTzicMwRZl",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"needs_review\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\",\"c5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Fragment or incomplete sentence; unclear subject and predicate; likely part of a list of factors affecting future performance but not a complete claim on its own.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Statement about the company's filing date and update obligations; procedural fact, not a forward-looking statement despite context.\",\"is_boilerplate\":true,\"time_reference\":\"as of the date of the filing of its Quarterly Report on Form 10-Q for the quarter ended September 30, 2021\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795797724,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 167,
+      "prompt_tokens": 1359,
+      "total_tokens": 1526,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_268623fbd6a44f038ccfafa7d9f5e8a7",
+  "latency_ms": 2837
+}

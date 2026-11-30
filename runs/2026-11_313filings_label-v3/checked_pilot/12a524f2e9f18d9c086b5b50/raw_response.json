@@ -1,0 +1,50 @@
+{
+  "request_hash": "12a524f2e9f18d9c086b5b500798724f3bb205befa9c5d8c29b373bdaeec2a99",
+  "raw_response": {
+    "id": "chatcmpl-EovHs5t9avh4caIvwjAfzKR9FDwt2",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"The sentence states a possible future adoption or interpretation of laws that could restrict the industry and company; it is a possible adverse event, not a current fact.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"The sentence describes a possible future regulatory development that may impose additional burdens; it is a possible adverse event.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses an expectation about the impact of regulatory changes on the company, including resource allocation and impairment of business and financial results.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"The sentence states a possible interpretation of laws that may cover virtual currency or goods, implying potential regulatory impact.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"The sentence describes a possible future regulatory requirement and its potential consequences, including increased operating costs.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"The sentence describes possible changes in laws or regulations that may negatively affect the industry and company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"industry\",\"government\"],\"annotation_note\":\"The sentence describes possible new international regulatory developments that may increase compliance obligations and costs.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"The sentence describes possible consequences of non-compliance with new regulations, including litigation and fines.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states the company's belief about compliance but hedges risk that game mechanics could become subject to gambling laws and penalties.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805320,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_21a621df3c",
+    "usage": {
+      "completion_tokens": 665,
+      "prompt_tokens": 2092,
+      "total_tokens": 2757,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e9f4cde8f48343c38de5a787b5b02cdc",
+  "latency_ms": 7541
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "c4ac6fd1d0084acaccde596d3ee56d1b1801089b8fb1d1cc883edcc4d4f7b393",
+  "raw_response": {
+    "id": "chatcmpl-EovfghtV1RNN1HBK2rHjuZ3nmK4Vm",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states that growth was adversely affected by currency exchange rate changes, indicating a possible adverse impact rather than a confirmed fact.\",\"is_boilerplate\":false,\"time_reference\":\"for the nine months ended September 30, 2023, particularly during the first six months of the year\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"from the three and nine months ended September 30, 2022 to the three and nine months ended September 30, 2023\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Describes drivers of growth, factual statement about what drove growth.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Details specific drivers within Google Cloud Platform, factual statement.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is an introduction to a table, not a claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Cross-reference to notes, not a claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that international revenues are affected by currency fluctuations, a current condition.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States the importance of currency exchange rates effect on business comparisons, a factual statement.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795806796,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_2430eaf3a3",
+    "usage": {
+      "completion_tokens": 462,
+      "prompt_tokens": 1815,
+      "total_tokens": 2277,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4df065d4ba3f474a9a7ab021158db508",
+  "latency_ms": 5727
+}

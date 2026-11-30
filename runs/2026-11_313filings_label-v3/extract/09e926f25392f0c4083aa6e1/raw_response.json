@@ -1,0 +1,50 @@
+{
+  "request_hash": "09e926f25392f0c4083aa6e1ff4a3efd3b751f3701322eab7cfc0255f89bd8ae",
+  "raw_response": {
+    "id": "chatcmpl-EozIfqYVL8UZZUuiHLDEomBYfcQuM",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Senior Notes\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"outstanding senior notes (\\\"Senior Notes\\\")\"\n        },\n        {\n          \"mention_text\": \"revolving credit facility\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"a $1,000.0 revolving credit facility\"\n        },\n        {\n          \"mention_text\": \"Credit Agreement\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"that certain Credit Agreement\"\n        },\n        {\n          \"mention_text\": \"2022 Credit Agreement\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"\\\"2022 Credit Agreement\\\"\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"aggregate principal amount of outstanding senior notes\",\n          \"value_text\": \"$2,500.0\",\n          \"value\": 2500,\n          \"unit\": \"USD\",\n          \"period_text\": \"As of March 31, 2026\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"revolving credit facility\",\n          \"value_text\": \"$1,000.0\",\n          \"value\": 1000,\n          \"unit\": \"USD\",\n          \"period_text\": \"As of March 31, 2026\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"liquidity\",\n        \"financial_condition\",\n        \"cash_flow\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820745,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1105,
+      "prompt_tokens": 1710,
+      "total_tokens": 2815,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5c83dd54ed9540e2909ac27fe482d6f4",
+  "latency_ms": 11301
+}

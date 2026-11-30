@@ -1,0 +1,50 @@
+{
+  "request_hash": "c37de06536827e289afc3c615ab47e5b27c33296682565b9fe575ebf9e2c97e4",
+  "raw_response": {
+    "id": "chatcmpl-EozTCBoc1sxmXhPtfjhOiNUlFg28y",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"SpaceX\",\n          \"entity_type\": \"organization\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"SpaceX\"\n        },\n        {\n          \"mention_text\": \"a private company\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"a private company\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"OI&E, net\",\n          \"value_text\": \"$95.3 billion\",\n          \"value\": 95300000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from the three and six months ended June 30, 2025 to the three and six months ended June 30, 2026, respectively\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"OI&E, net\",\n          \"value_text\": \"$121.9 billion\",\n          \"value\": 121900000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from the three and six months ended June 30, 2025 to the three and six months ended June 30, 2026, respectively\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\",\n        \"margin\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821398,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 790,
+      "prompt_tokens": 1659,
+      "total_tokens": 2449,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_63fe97af50ac4cd49733d839d0a5afc5",
+  "latency_ms": 8637
+}

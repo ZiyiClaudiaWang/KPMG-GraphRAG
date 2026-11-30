@@ -1,0 +1,50 @@
+{
+  "request_hash": "19b84b00eadcd2fc524728ccb226adb495e9245e4aed0dd4b2395b13e42a25c8",
+  "raw_response": {
+    "id": "chatcmpl-EoxPpsoxKR7DmTvKEUpfc3lnkIZVD",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers\"},{\"mention_text\":\"vendors\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"vendors\"},{\"mention_text\":\"lessors\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"lessors\"},{\"mention_text\":\"business partners\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"business partners\"},{\"mention_text\":\"other parties\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other parties\"},{\"mention_text\":\"third parties\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"third parties\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"indemnification agreements\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"indemnification agreements\"},{\"mention_text\":\"our directors\",\"entity_type\":\"person\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our directors\"},{\"mention_text\":\"certain of our officers\",\"entity_type\":\"person\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"certain of our officers\"},{\"mention_text\":\"directors or officers\",\"entity_type\":\"person\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"directors or officers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"director and officer insurance\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"director and officer insurance\"},{\"mention_text\":\"our directors and officers\",\"entity_type\":\"person\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our directors and officers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"legal_or_regulatory\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813501,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 833,
+      "prompt_tokens": 1755,
+      "total_tokens": 2588,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4e834e246921459a848f7b69ec38dfd3",
+  "latency_ms": 8040
+}

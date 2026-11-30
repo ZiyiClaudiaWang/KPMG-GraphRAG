@@ -1,0 +1,50 @@
+{
+  "request_hash": "7e80be8186edc3de4227ca9c2319385739e79175c2200f4dbb0ae71bbf5d81f8",
+  "raw_response": {
+    "id": "chatcmpl-EotgjvcmvzAbTQ9J53EEcCLBKjVlI",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"industry\",\"macro\"],\"annotation_note\":\"Combines past negative effects with possible future negative effects and potential adverse impacts on business and financial condition; primary focus on possible adverse outcomes (risk).\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"partners\",\"industry\"],\"annotation_note\":\"Describes current actions and positions regarding proposed trade restrictions; no explicit future prediction or risk stated.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States belief about ability to develop alternative supply sources over time; no explicit prediction or risk, more a current capability assertion.\",\"is_boilerplate\":false,\"time_reference\":\"over a period of time\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explicitly states possible adverse event (disruption and adverse financial impact) if events prevent acquiring products from suppliers.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States belief about ability to abate disruption but acknowledges possible ongoing adverse impact on profitability; mixed content with primary focus on possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799173,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_2430eaf3a3",
+    "usage": {
+      "completion_tokens": 375,
+      "prompt_tokens": 1691,
+      "total_tokens": 2066,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_8b7d69548a234d39af7c4a2c7d79cc91",
+  "latency_ms": 4860
+}

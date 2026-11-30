@@ -1,0 +1,50 @@
+{
+  "request_hash": "ae398b630771513fc80a57ce25b447aec519763d61f5b57464e831823b461078",
+  "raw_response": {
+    "id": "chatcmpl-EoyccbxWeDrIkYBARHmoQvjGqzZj2",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"our sellers\",\n          \"entity_type\": \"organization\",\n          \"role\": \"supplier\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"our sellers\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"revenue ... growth\",\n          \"value_text\": \"\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": null,\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"operating profit growth\",\n          \"value_text\": \"\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": null,\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"demand\",\n        \"revenue\",\n        \"operations\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"customer preferences\",\n          \"entity_type\": \"organization\",\n          \"role\": \"customer\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"customer preferences\"\n        },\n        {\n          \"mention_text\": \"U.S.\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the U.S. or global economies\"\n        },\n        {\n          \"mention_text\": \"global economies\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"the U.S. or global economies\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"revenue\",\n          \"value_text\": \"decreased revenue\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": null,\n          \"direction\": \"decrease\"\n        },\n        {\n          \"metric_text\": \"growth\",\n          \"value_text\": \"decreased ... growth\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": null,\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"demand\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818138,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 974,
+      "prompt_tokens": 1616,
+      "total_tokens": 2590,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_bf334aee5fa741f4bc5e3d0f94ccac17",
+  "latency_ms": 11160
+}

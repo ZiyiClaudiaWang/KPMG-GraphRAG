@@ -1,0 +1,50 @@
+{
+  "request_hash": "b2f1b004721cb59b173fbd33ec03b9d58dee9e16296c032af4060834b127ec60",
+  "raw_response": {
+    "id": "chatcmpl-EovG4RbGEaYPUONAyZgNLowjI8SIO",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is a cross-reference to a note in the financial statements, not a claim.\",\"is_boilerplate\":true,\"time_reference\":\"current period\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports past financial results and drivers of change.\",\"is_boilerplate\":false,\"time_reference\":\"For the three and six months ended October 24, 2025\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports past financial results.\",\"is_boilerplate\":false,\"time_reference\":\"For the three and six months ended October 24, 2025\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explains cause of decrease in interest income reported in s5.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports past financial results.\",\"is_boilerplate\":false,\"time_reference\":\"For the three and six months ended October 24, 2025\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explains cause of decrease in interest expense reported earlier.\",\"is_boilerplate\":false,\"time_reference\":\"For the three and six months ended October 24, 2025\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"company\"],\"annotation_note\":\"Describes a law enacted by the U.S. Government affecting corporate income tax.\",\"is_boilerplate\":false,\"time_reference\":\"On July 4, 2025\"},{\"id\":\"s11\",\"label\":\"forward_looking\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States when certain provisions will become effective, implying future impact.\",\"is_boilerplate\":false,\"time_reference\":\"beginning fiscal year 2026\"},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that impacts to fiscal year 2026 and beyond are not expected to be significant, hedging the future outcome.\",\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended October 24, 2025; fiscal year 2026 and beyond\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"named_organization\",\"company\"],\"annotation_note\":\"Describes OECD's publication of tax rules affecting multinational corporations including the company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[\"s13\"],\"subject_scope\":[\"named_organization\"],\"annotation_note\":\"Describes OECD's issuance of administrative guidance on Pillar Two tax implementation.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"company\"],\"annotation_note\":\"Reports enactment of legislation by countries including Ireland effective for the company in fiscal year 2025.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal year 2025\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805208,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 828,
+      "prompt_tokens": 2319,
+      "total_tokens": 3147,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4a0c6d0c506a475d92e27ec64b58f6fc",
+  "latency_ms": 10343
+}

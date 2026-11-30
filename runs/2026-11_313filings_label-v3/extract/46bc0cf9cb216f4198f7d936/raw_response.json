@@ -1,0 +1,50 @@
+{
+  "request_hash": "46bc0cf9cb216f4198f7d936461cfcab81c4f221aaa354e694019f01a03d2bd5",
+  "raw_response": {
+    "id": "chatcmpl-Eoyd0pJTSdNIYWIwPM6CJiWzcRyNz",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"workforce\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Changes in foreign exchange rates\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Changes in foreign exchange rates increased technology and infrastructure costs by $87 million for Q3 2023, and reduced technology and infrastructure costs by $312 million for the nine months ended September 30, 2023.\"}],\"metrics\":[{\"metric_text\":\"technology and infrastructure costs\",\"value_text\":\"$87 million\",\"value\":87000000,\"unit\":\"USD\",\"period_text\":\"Q3 2023\",\"direction\":\"increase\"},{\"metric_text\":\"technology and infrastructure costs\",\"value_text\":\"$312 million\",\"value\":312000000,\"unit\":\"USD\",\"period_text\":\"the nine months ended September 30, 2023\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Sales and marketing costs\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Sales and marketing costs include advertising and payroll and related expenses for personnel engaged in marketing and selling activities, including sales commissions related to AWS.\"},{\"mention_text\":\"AWS\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"sales commissions related to AWS.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818162,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1215,
+      "prompt_tokens": 1869,
+      "total_tokens": 3084,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f03ce39201964237a3b15a80748712a1",
+  "latency_ms": 15841
+}

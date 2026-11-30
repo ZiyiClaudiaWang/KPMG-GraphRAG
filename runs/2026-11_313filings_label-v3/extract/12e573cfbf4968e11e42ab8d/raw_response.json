@@ -1,0 +1,50 @@
+{
+  "request_hash": "12e573cfbf4968e11e42ab8d07aa7afadc20d91b57a1a9e80acc4e9c78f99f7d",
+  "raw_response": {
+    "id": "chatcmpl-EoxjMrNFYJLR00szu1sHYBaty0dQE",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"our customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our customers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\",\"supply_chain\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"availability of import quotas\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"availability of import quotas\"},{\"mention_text\":\"transportation disruptions\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"transportation disruptions\"},{\"mention_text\":\"currency exchange rate fluctuations\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"currency exchange rate fluctuations\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"supply_chain\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795814712,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 958,
+      "prompt_tokens": 1828,
+      "total_tokens": 2786,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_6197695f3b8342a89b72f50cb64eafc9",
+  "latency_ms": 11128
+}

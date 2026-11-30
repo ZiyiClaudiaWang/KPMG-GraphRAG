@@ -1,0 +1,50 @@
+{
+  "request_hash": "ca5d2028ef2faa94989326232bd48ca16bba677f76edc99b3ee9203fe38d6a47",
+  "raw_response": {
+    "id": "chatcmpl-EouQjXbg2ejOx7r8AZ9gI7EVnIJll",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible adverse effects of actions taken in response to market conditions, indicating risk rather than a fact or plan.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes a recent reorganization event and its intended purpose.\",\"is_boilerplate\":false,\"time_reference\":\"recently\"},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses expectation about continuing development during fiscal 2023.\",\"is_boilerplate\":false,\"time_reference\":\"throughout fiscal 2023\"},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible negative outcomes of the reorganization and go-to-market model evolution.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Indicates possible future initiatives including workforce and product changes.\",\"is_boilerplate\":true,\"time_reference\":\"in the future\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse effects of rapid workforce changes.\",\"is_boilerplate\":true,\"time_reference\":\"Rapid changes\"},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible financial charges resulting from decisions to reorganize or discontinue products.\",\"is_boilerplate\":true,\"time_reference\":\"Any decision to take these actions\"},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that charges could harm operating results, a possible adverse outcome.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795802025,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 469,
+      "prompt_tokens": 1937,
+      "total_tokens": 2406,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_903aa424e1424e8384ecf4c4c447fd04",
+  "latency_ms": 5111
+}

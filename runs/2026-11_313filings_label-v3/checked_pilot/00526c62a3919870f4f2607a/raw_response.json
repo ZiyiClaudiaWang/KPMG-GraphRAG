@@ -1,0 +1,50 @@
+{
+  "request_hash": "00526c62a3919870f4f2607aa8bdc43cdb83877e7bd3d569945a1affe23fc0e4",
+  "raw_response": {
+    "id": "chatcmpl-Eotxf4l5IvGGs1IXfYNOctF7paYw0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses a possible adverse event (unable to obtain future incentives) and its potential impact on cost structure.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible failure to achieve performance obligations and uncertainty about funding, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse event (audits resulting in modifications or termination).\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible reduction, termination, or clawback of incentives and potential adverse effects.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states possible future acquisitions and alliances involving risks.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence introduces risks related to acquisitions and alliances.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800223,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_21a621df3c",
+    "usage": {
+      "completion_tokens": 387,
+      "prompt_tokens": 1736,
+      "total_tokens": 2123,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_879d8c86f2c14cc68c273b187e2072ab",
+  "latency_ms": 5159
+}

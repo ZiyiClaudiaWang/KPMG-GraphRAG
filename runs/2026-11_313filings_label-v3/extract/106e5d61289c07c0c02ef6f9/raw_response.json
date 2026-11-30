@@ -1,0 +1,50 @@
+{
+  "request_hash": "106e5d61289c07c0c02ef6f9c7ccea7caf80dc183141775d716c86617c2b3361",
+  "raw_response": {
+    "id": "chatcmpl-Eoy4Czw4jJJ2Ak6qgYxLbrMMSwW6H",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Term Loan Facility\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"a $300,000 draw on the Term Loan Facility\"}],\"metrics\":[{\"metric_text\":\"Cash provided by financing\",\"value_text\":\"$316,929\",\"value\":316929,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"(456.7%)\",\"value_text\":\"(456.7%)\",\"value\":456.7,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"costs\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"the Company expended\",\"value_text\":\"$749,644\",\"value\":749644,\"unit\":\"USD\",\"period_text\":\"During the first six months of fiscal 2022\",\"direction\":\"increase\"},{\"metric_text\":\"compared to $158,815 for the comparable period in the prior year\",\"value_text\":\"$158,815\",\"value\":158815,\"unit\":\"USD\",\"period_text\":\"for the comparable period in the prior year\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"operations\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"Buchanan Energy\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"Buchanan Energy\"},{\"mention_text\":\"Circle K\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"Circle K acquisitions\"}],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[\"financial_condition\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816004,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1384,
+      "prompt_tokens": 1988,
+      "total_tokens": 3372,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 960,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c8e320ca1a6d402b8cdfe34b77d83b79",
+  "latency_ms": 14830
+}

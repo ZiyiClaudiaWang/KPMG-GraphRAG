@@ -1,0 +1,50 @@
+{
+  "request_hash": "1a019a9e03d76e9bdf378955405c1eecf73f1ea601ebcfcc6a32b24f2b83fee5",
+  "raw_response": {
+    "id": "chatcmpl-EoxlgEPM7dkZESXg1In9KGRjyWayA",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"governments\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"actions by governments in response could be significantly more severe and restrictive\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"critical business operations of the Company’s suppliers and contract manufacturers\"},{\"mention_text\":\"contract manufacturers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"critical business operations of the Company’s suppliers and contract manufacturers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"COVID-19 pandemic\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"including pandemics such as the COVID-19 pandemic\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"workforce\",\"supply_chain\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"Global climate change\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Global climate change is resulting in certain types of natural disasters occurring more frequently or with more intense effects.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"supply_chain\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795814856,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 987,
+      "prompt_tokens": 1874,
+      "total_tokens": 2861,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5a5c9c4ca6f84b638535e2b1847d7fcf",
+  "latency_ms": 9388
+}

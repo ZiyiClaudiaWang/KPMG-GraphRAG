@@ -1,0 +1,50 @@
+{
+  "request_hash": "b650c91ae637722f6a8a879888ce102a24aa85c7312be6feb7f0054f8decdfae",
+  "raw_response": {
+    "id": "chatcmpl-EoxB5T4XeG8S5ERMULncxDyShoHhD",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"supply chain financing programs\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"supply chain financing programs\"\n        },\n        {\n          \"mention_text\": \"financial intermediaries\",\n          \"entity_type\": \"organization\",\n          \"role\": \"partner\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"financial intermediaries\"\n        },\n        {\n          \"mention_text\": \"suppliers\",\n          \"entity_type\": \"organization\",\n          \"role\": \"supplier\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"suppliers\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\",\n        \"supply_chain\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"supply chain financing\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"supply chain financing\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"liquidity\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812587,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 706,
+      "prompt_tokens": 1591,
+      "total_tokens": 2297,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_92fa20b667be4a9da9d45d27b9c57bae",
+  "latency_ms": 7494
+}

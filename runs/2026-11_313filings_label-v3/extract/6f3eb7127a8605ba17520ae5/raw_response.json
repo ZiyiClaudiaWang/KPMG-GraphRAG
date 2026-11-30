@@ -1,0 +1,50 @@
+{
+  "request_hash": "6f3eb7127a8605ba17520ae524efacf90d04ee82f7eb07aebfdd7586b4c3a8b6",
+  "raw_response": {
+    "id": "chatcmpl-EozOI89toanywnS5PzdH0HP0iI66V",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"annual employee stock-based compensation awards\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"annual employee stock-based compensation awards\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"relatively less expense recognized in the first quarter compared to the remaining quarters of the year\",\n          \"value_text\": \"\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": \"the first quarter\",\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Class A and Class C shares\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Class A and Class C shares\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Repurchases of Class A and Class C shares\",\n          \"value_text\": \"$15.1 billion\",\n          \"value\": 15100000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"for the three months ended March 31, 2023\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"share_repurchase\",\n      \"affected_object\": [\n        \"stock_price\",\n        \"liquidity\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Operating cash flow\",\n          \"value_text\": \"$23.5 billion\",\n          \"value\": 23500000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"for the three months ended March 31, 2023\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Capital expenditures\",\n          \"value_text\": \"$6.3 billion\",\n          \"value\": 6300000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"for the three months ended March 31, 2023\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"investment\",\n      \"affected_object\": [\n        \"operations\",\n        \"technology\",\n        \"cash_flow\"\n      ]\n    },\n    {\n      \"id\": \"s6\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"190,711 employees\",\n          \"value_text\": \"190,711\",\n          \"value\": 190711,\n          \"unit\": \"employees\",\n          \"period_text\": \"As of March 31, 2023\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"workforce\"\n      ]\n    },\n    {\n      \"id\": \"s7\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"workforce\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821094,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1124,
+      "prompt_tokens": 1955,
+      "total_tokens": 3079,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 320,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e88f544989554a3b8d3667aee9151b39",
+  "latency_ms": 11449
+}

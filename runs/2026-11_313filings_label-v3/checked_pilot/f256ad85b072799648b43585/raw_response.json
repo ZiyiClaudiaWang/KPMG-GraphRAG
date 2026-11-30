@@ -1,0 +1,50 @@
+{
+  "request_hash": "f256ad85b072799648b435858f7827077e548617fcb6709de8cf467aed5e352f",
+  "raw_response": {
+    "id": "chatcmpl-Eov4a0iIEH84EObuLaAWv58xqvTtj",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists possible adverse factors that could negatively impact the business, indicating potential risks.\",\"is_boilerplate\":true,\"time_reference\":\"Looking ahead\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Details specific possible adverse factors from s1 that could impact the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Specific example of possible adverse pricing risk in China from s1.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States ongoing and potential future impacts from sanctions related to Russia-Ukraine conflict.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports past financial impact and business size in affected countries.\",\"is_boilerplate\":false,\"time_reference\":\"in the second quarter of fiscal year 2025, for the three and six months ended October 25, 2024\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses uncertainty about future implications of conflict and possible increased volatility risk.\",\"is_boilerplate\":true,\"time_reference\":\"at this time\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Notes difficulty predicting long-term implications and states recent financial impact was not material.\",\"is_boilerplate\":false,\"time_reference\":\"in the second quarter of fiscal year 2025\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"As of October 25, 2024\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"For the three and six months ended October 25, 2024\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes product portfolio of Cardiovascular segment.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Defines components included in Cardiovascular segment.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Reports net sales figures and growth percentages for Cardiovascular segment.\",\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended October 25, 2024\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Explains drivers of net sales increase in Cardiovascular segment.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Reference to graphs illustrating sales percentages; no standalone claim.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Reports net sales increase for Cardiac Rhythm & Heart Failure division.\",\"is_boilerplate\":false,\"time_reference\":\"for the three and six months ended October 25, 2024\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804496,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 812,
+      "prompt_tokens": 2380,
+      "total_tokens": 3192,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_59ad14493d71487da40aef20ace50acc",
+  "latency_ms": 9665
+}

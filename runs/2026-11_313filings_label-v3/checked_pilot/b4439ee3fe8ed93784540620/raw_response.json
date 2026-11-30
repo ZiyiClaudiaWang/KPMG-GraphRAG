@@ -1,0 +1,50 @@
+{
+  "request_hash": "b4439ee3fe8ed937845406203910e2d77cc85302be35af53bc60e9580b7acc75",
+  "raw_response": {
+    "id": "chatcmpl-EouSQbmg6L7qKouIcv8n965uAliPZ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence lists multiple possible adverse events related to new product introductions, explicitly stating risks without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible delays or customer decisions that could negatively impact renewal and forecasting, explicitly hedging risk.\",\"is_boilerplate\":false,\"time_reference\":\"fourth quarter of fiscal 2022\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States the need to avoid excessive inventory and meet demand, implying risk if not done but primarily hedged risk about potential adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"competitors\",\"partners\",\"customers\"],\"annotation_note\":\"Lists uncertainties and possible adverse competitive and customer behaviors, all hedged risks.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s2\",\"s3\",\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Summarizes that failure to manage the above risks could materially harm the company, explicitly hedging risk.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795802130,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 368,
+      "prompt_tokens": 1832,
+      "total_tokens": 2200,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_16eda7223edd42cfbb77489e73a84258",
+  "latency_ms": 4781
+}

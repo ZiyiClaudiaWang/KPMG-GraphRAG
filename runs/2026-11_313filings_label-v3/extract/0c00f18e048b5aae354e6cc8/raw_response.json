@@ -1,0 +1,50 @@
+{
+  "request_hash": "0c00f18e048b5aae354e6cc83ae794a439d2ed4088b6e6aafc060b82f176b256",
+  "raw_response": {
+    "id": "chatcmpl-Eoxsws0dOJ1lyVoBlxhlSEio0bawB",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"R&D\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"R&D\"},{\"mention_text\":\"tax laws and regulations\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"tax laws and regulations\"}],\"metrics\":[{\"metric_text\":\"provision for income taxes\",\"value_text\": \"\",\"value\": null,\"unit\": null,\"period_text\":\"in the future\",\"direction\":\"increase\"},{\"metric_text\":\"cash tax liabilities\",\"value_text\": \"\",\"value\": null,\"unit\": null,\"period_text\":\"in the future\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"U.S. federal government\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. federal government\"},{\"mention_text\":\"various U.S. states\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"various U.S. states\"},{\"mention_text\":\"various other jurisdictions throughout the world\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"various other jurisdictions throughout the world\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"provision for income taxes\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"cash tax liability\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"financial_condition\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"tax laws\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"tax laws\"},{\"mention_text\":\"key jurisdictions\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"key jurisdictions\"}],\"metrics\":[{\"metric_text\":\"tax expense\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"financial_condition\",\"cash_flow\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815306,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1362,
+      "prompt_tokens": 1858,
+      "total_tokens": 3220,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2b223802c89a4b7086c8af8d341954f1",
+  "latency_ms": 17299
+}

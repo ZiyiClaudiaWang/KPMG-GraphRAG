@@ -1,0 +1,50 @@
+{
+  "request_hash": "80d3e93ab80820331bf72deb8e15729be5bb49de1cfd2e151e122d35f1231a6d",
+  "raw_response": {
+    "id": "chatcmpl-EougArMl3jGheoDboLwMJOsSFZoDs",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for Q2 2023 and Q2 2024, and $4.4 billion and $6.2 billion for the six months ended June 30, 2023 and 2024\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"As of December 31, 2023 and June 30, 2024\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence describes current purchase obligations and open purchase orders supporting normal operations, not a future plan or risk.\",\"is_boilerplate\":false,\"time_reference\":\"primarily due in the next twelve months\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence qualifies the nature of the purchase obligations and orders described in s3.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence expresses an expectation about future cash flow sufficiency, a prediction about the next twelve months.\",\"is_boilerplate\":false,\"time_reference\":\"for at least the next twelve months\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795802982,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 318,
+      "prompt_tokens": 1609,
+      "total_tokens": 1927,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_929b710c698443c5823c8b415c7c4a82",
+  "latency_ms": 3934
+}

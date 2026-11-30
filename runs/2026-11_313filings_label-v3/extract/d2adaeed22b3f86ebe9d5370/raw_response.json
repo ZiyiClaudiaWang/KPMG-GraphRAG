@@ -1,0 +1,50 @@
+{
+  "request_hash": "d2adaeed22b3f86ebe9d5370d9c6a6dac46ba835525ef653dc09a7f577567d66",
+  "raw_response": {
+    "id": "chatcmpl-EozItc9bsrzHn3ZSKu5GmH0h7YYn0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Net Bookings\",\n          \"value_text\": \"$1,073.0\",\n          \"value\": 1073,\n          \"unit\": \"USD\",\n          \"period_text\": \"For the fiscal year ended March 31, 2026\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"our NBA 2K franchise\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"our NBA 2K franchise\"\n        },\n        {\n          \"mention_text\": \"our Borderlands franchise\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"our Borderlands franchise\"\n        },\n        {\n          \"mention_text\": \"Borderlands 4\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Borderlands 4\"\n        },\n        {\n          \"mention_text\": \"Color Block Jam\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Color Block Jam\"\n        },\n        {\n          \"mention_text\": \"our Grand Theft Auto franchise\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"our Grand Theft Auto franchise\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"product_launch\",\n      \"affected_object\": [\n        \"revenue\",\n        \"demand\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820759,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 825,
+      "prompt_tokens": 1637,
+      "total_tokens": 2462,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_58eb4278fe6845f49b92e2fa1195dead",
+  "latency_ms": 8782
+}

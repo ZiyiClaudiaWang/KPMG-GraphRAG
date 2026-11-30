@@ -1,0 +1,50 @@
+{
+  "request_hash": "e111a2ae7387c35370b8391f4f4ff67f327e7a13dfb58e26f1589567d0495081",
+  "raw_response": {
+    "id": "chatcmpl-EoxLgVRRE4FGlAM5IvDJcCvGFxrom",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"unrecognized tax benefits (excluding accrued interest and penalties)\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"liability for unrecognized tax benefits (excluding accrued interest and penalties)\"}],\"metrics\":[{\"metric_text\":\"liability for unrecognized tax benefits (excluding accrued interest and penalties)\",\"value_text\":\"$772 million\",\"value\":772000000,\"unit\":\"USD\",\"period_text\":\"As of December 31, 2021\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Accrued interest and penalties related to unrecognized tax benefits\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Accrued interest and penalties related to unrecognized tax benefits as of December 31, 2021\"}],\"metrics\":[{\"metric_text\":\"Accrued interest and penalties related to unrecognized tax benefits\",\"value_text\":\"$135 million\",\"value\":135000000,\"unit\":\"USD\",\"period_text\":\"as of December 31, 2021\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"potential cash payments\",\"value_text\":\"approximately $772 million\",\"value\":772000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"foreign exchange contracts\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"We purchase foreign exchange contracts to hedge the impact of foreign currency fluctuations\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813244,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1147,
+      "prompt_tokens": 1785,
+      "total_tokens": 2932,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_36aca0ae75c34773a4cdec624a5baa4f",
+  "latency_ms": 11512
+}

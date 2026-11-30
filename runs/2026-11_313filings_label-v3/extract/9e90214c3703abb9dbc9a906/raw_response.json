@@ -1,0 +1,50 @@
+{
+  "request_hash": "9e90214c3703abb9dbc9a9060a62f1c3e858309b9f1dc68bfc61920538ddfbb2",
+  "raw_response": {
+    "id": "chatcmpl-EoxQlFodC59VGzxKDtovKvgX43TOU",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"three customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"three customers\"}],\"metrics\":[{\"metric_text\":\"our net revenue\",\"value_text\":\"17%\",\"value\":17,\"unit\":\"percent\",\"period_text\":\"For 2025\",\"direction\":\"none\"},{\"metric_text\":\"our net revenue\",\"value_text\":\"12%\",\"value\":12,\"unit\":\"percent\",\"period_text\":\"For 2025\",\"direction\":\"none\"},{\"metric_text\":\"our net revenue\",\"value_text\":\"10%\",\"value\":10,\"unit\":\"percent\",\"period_text\":\"For 2025\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"no single customer\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"no single customer\"}],\"metrics\":[{\"metric_text\":\"our net revenue\",\"value_text\":\"10% or more\",\"value\":null,\"unit\":\"percent\",\"period_text\":\"For 2024 and 2023\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"large Cloud customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"large Cloud customers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\",\"revenue\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\",\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813559,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 797,
+      "prompt_tokens": 1731,
+      "total_tokens": 2528,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c7083ba73f3f44b0a310008b91b7f254",
+  "latency_ms": 8440
+}

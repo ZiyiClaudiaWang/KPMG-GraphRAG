@@ -1,0 +1,50 @@
+{
+  "request_hash": "b388ff3bc7dffa2d6030c07dfe7755a34debf0c6571e6485b381c7f830e07178",
+  "raw_response": {
+    "id": "chatcmpl-EovEmQwzctAc7vjoTpitj2gDqjizK",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists many specific regulatory areas affecting the company; factual description of current regulatory environment.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes uncertainty and potential burden of compliance, implying possible adverse outcomes but not asserting they will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse outcomes from inconsistent laws, including litigation and fines, without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Potential negative impact on games and sales from compliance-driven changes; possible adverse outcome, not asserted fact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Acknowledges compliance efforts but hedges risk of violation; possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"States existence of federal legislative proposals affecting the industry; no prediction or assertion of enactment.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Describes content of legislative proposals; factual description of proposals, no prediction.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"forward_looking\",\"context_ids\":[\"s6\",\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explicit expectation of adverse effects if proposals become law; forward-looking statement about future impact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"other\"],\"annotation_note\":\"States that other countries have stricter laws; factual statement about regulatory environment outside U.S.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805128,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 516,
+      "prompt_tokens": 2058,
+      "total_tokens": 2574,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_fc0ccde8ee5a4035af995b432cc98f76",
+  "latency_ms": 7750
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "65dacb08e13b75d1759e1d5b9c675e7d30e51e31d20c1ce460d8b553c2b469ad",
+  "raw_response": {
+    "id": "chatcmpl-Eox4AfWuUl4tAZqkFx9QcvecxMXQi",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"the Company's foreign subsidiaries\",\"entity_type\":\"subsidiary\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the Company's foreign subsidiaries\"}],\"metrics\":[{\"metric_text\":\"includes $435 million and $467 million held by the Company's foreign subsidiaries at March 31, 2022 and June 30, 2021, respectively\",\"value_text\":\"$435 million\",\"value\":435000000,\"unit\":\"USD\",\"period_text\":\"at March 31, 2022\",\"direction\":\"none\"},{\"metric_text\":\"includes $435 million and $467 million held by the Company's foreign subsidiaries at March 31, 2022 and June 30, 2021, respectively\",\"value_text\":\"$467 million\",\"value\":467000000,\"unit\":\"USD\",\"period_text\":\"at June 30, 2021\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"non-federal U.S. or foreign taxes\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"non-federal U.S. or foreign taxes\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"short-term commercial paper notes\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"short-term commercial paper notes\"}],\"metrics\":[{\"metric_text\":\"authorized to sell up to $3,000 million of short-term commercial paper notes\",\"value_text\":\"$3,000 million\",\"value\":3000000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812158,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1203,
+      "prompt_tokens": 1745,
+      "total_tokens": 2948,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 768,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_60d4e422852e4e2cb5d110518bd1fa38",
+  "latency_ms": 13584
+}

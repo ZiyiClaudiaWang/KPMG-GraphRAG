@@ -1,0 +1,50 @@
+{
+  "request_hash": "65c9422696d3dc2e85bb6aaf6e72fce789e8f778fcc138fa41dd21f20634be34",
+  "raw_response": {
+    "id": "chatcmpl-EotIoLKlOtLnbdqm82wZulqK7pGMd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence describes a possible adverse financial impact if audits result in different assessments, explicitly hedging risk.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Combines past fact of incurred debt with future expectation of additional debt if acquisition completes; primary label is forward_looking due to future plans and expectations.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse impacts on ability to meet payments and covenants due to changes in capital availability, interest rates, or credit ratings.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse consequences of changes in financing costs and debt capacity, hedged risk.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes potential future non-cash charges if goodwill impairment occurs, hedged risk.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current accounting practice and testing frequency; mentions potential impairment indication but states testing process as fact.\",\"is_boilerplate\":true,\"time_reference\":\"annually in the second quarter or more often if events or changes in circumstances indicate a potential impairment may exist\"},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"Lists factors that could indicate impairment, hedged risk about possible impairment conditions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"Describes possible future conditions increasing risk of impairment, hedged risk.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes the impairment testing process and estimates used as current facts.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible future impairment charge if further impairment is determined, hedged risk.\",\"is_boilerplate\":false,\"time_reference\":\"at a future time\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"States current risks related to government spending and compliance as facts.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"States current risks of doing business with government including dependence and compliance.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Describes possible contract termination or modification risks, hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795797690,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 831,
+      "prompt_tokens": 2178,
+      "total_tokens": 3009,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_52ddcdd11e974fa485652542b72192d0",
+  "latency_ms": 8783
+}

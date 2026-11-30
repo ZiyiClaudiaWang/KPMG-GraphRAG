@@ -1,0 +1,50 @@
+{
+  "request_hash": "ef92e0021bf66f234ab6e234583802f9f152e98a6fab2b13e05d4a52888008c4",
+  "raw_response": {
+    "id": "chatcmpl-EoyfoEyYieAIRytIUz944x4tFablI",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"our current suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"our current suppliers\"},{\"mention_text\":\"other suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"other suppliers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"a limited group of suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"a limited group of suppliers\"},{\"mention_text\":\"semiconductor products\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"semiconductor products\"},{\"mention_text\":\"artificial intelligence infrastructure\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"artificial intelligence infrastructure\"},{\"mention_text\":\"graphics processing units\",\"entity_type\":\"product\",\"role\":\"supplier\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"graphics processing units\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"technology\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"these products\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"these products\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"technology\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"our suppliers or other vendors\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"our suppliers or other vendors\"},{\"mention_text\":\"applicable laws, regulations\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"applicable laws, regulations\"},{\"mention_text\":\"our Supply Chain Standards\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"our Supply Chain Standards\"},{\"mention_text\":\"intellectual property rights of others\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"intellectual property rights of others\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\",\"legal_or_regulatory\",\"operations\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"Our Commercial Agreements, Strategic Alliances, and Other Business Relationships\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"Our Commercial Agreements, Strategic Alliances, and Other Business Relationships\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818336,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1256,
+      "prompt_tokens": 1882,
+      "total_tokens": 3138,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_03e64e0a821540b59b50b3c817587013",
+  "latency_ms": 15328
+}

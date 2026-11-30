@@ -1,0 +1,50 @@
+{
+  "request_hash": "e6469f63be94f036a6b0d049499d4f4ff7141ea1f88311dc806d25a02b7187c3",
+  "raw_response": {
+    "id": "chatcmpl-Eoyg2WAH0OJVdBMCdCnbIIwiK05rF",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"sales and marketing costs\",\n          \"value_text\": \"in 2025, compared to the prior year\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": \"in 2025, compared to the prior year\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"foreign exchange rates\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Changes in foreign exchange rates\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"sales and marketing costs\",\n          \"value_text\": \"$283 million\",\n          \"value\": 283000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"in 2025\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Amazon Prime membership benefits\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Amazon Prime membership benefits\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"demand\",\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"General and administrative costs\",\n          \"value_text\": \"did not significantly change\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": \"in 2025 compared to the prior year\",\n          \"direction\": \"unchanged\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Other operating expense (income), net\",\n          \"value_text\": \"$763 million\",\n          \"value\": 763000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"during 2024\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"Other operating expense (income), net\",\n          \"value_text\": \"$4.6 billion\",\n          \"value\": 4600000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"during 2025\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s6\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Federal Trade Commission (the “FTC”)\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"settlement of a lawsuit with the Federal Trade Commission (the “FTC”)\"\n        },\n        {\n          \"mention_text\": \"Italy\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"tax disputes associated with our stores business in Italy\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"financial_condition\",\n        \"costs\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818350,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1670,
+      "prompt_tokens": 1892,
+      "total_tokens": 3562,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b031b1e4a1484633bbc75b16d227b296",
+  "latency_ms": 19104
+}

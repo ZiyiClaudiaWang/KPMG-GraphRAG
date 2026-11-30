@@ -1,0 +1,50 @@
+{
+  "request_hash": "7b20d3ce2eda055bb7fb3fc1dc7dc661a2285c886bc6d885460723f6ed8667ef",
+  "raw_response": {
+    "id": "chatcmpl-EounEARigrbCAbtYdOxHqyAxHzdw8",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions increasing costs and potential liability and restrictions as possible adverse outcomes due to evolving AI legislation and regulation.\",\"is_boilerplate\":false,\"time_reference\":\"evolving rapidly and accelerating\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Specifies possible increased costs or impacts on AI models and services due to EU AI Act and U.S. state obligations as potential adverse effects.\",\"is_boilerplate\":false,\"time_reference\":\"in the European market\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Describes possible government restrictions or laws applied in unanticipated ways as potential adverse events.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists AI regulatory areas as current or developing regulatory focus areas.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes existing anti-corruption laws and their requirements applicable to the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that the company receives inquiries from authorities about compliance with anti-corruption laws.\",\"is_boilerplate\":false,\"time_reference\":\"From time to time\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes company actions investigating reports and cooperating with law enforcement authorities.\",\"is_boilerplate\":false,\"time_reference\":\"Periodically\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that increasing trade laws and policies affect company operations.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795803420,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 454,
+      "prompt_tokens": 1865,
+      "total_tokens": 2319,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_48739965ef7d426f8b1f8df6498f0156",
+  "latency_ms": 5666
+}

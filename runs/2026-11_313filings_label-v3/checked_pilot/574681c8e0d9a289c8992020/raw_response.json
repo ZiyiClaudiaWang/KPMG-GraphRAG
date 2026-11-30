@@ -1,0 +1,50 @@
+{
+  "request_hash": "574681c8e0d9a289c8992020310fc19cdc118660f09fb15e981e2f147bf414ae",
+  "raw_response": {
+    "id": "chatcmpl-EotpKESHmDRePS5yvFQrttJEWPKyN",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse event (delays and added costs) if the company expands or finds new manufacturing capacity, so it is a hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a risk that changes in supply management may cause inability to meet demand or ramp up production timely or without additional cost, which is a possible adverse outcome.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence describes possible adverse effects (delays, interruptions, increased costs) on the company's ability to meet demand and financial results, so it is a hedged risk.\",\"is_boilerplate\":false,\"time_reference\":\"both in the short- and long-term\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states past and current impacts and possible future impacts, but the primary assertion is a stated fact about past and current adverse impacts.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible future requirement to use more expensive transportation methods, which could adversely affect profit margins, so it is a hedged risk.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states that increases in oil prices can adversely affect profit margins, a possible adverse outcome, so it is a hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states that changes in trade policies have had and could continue to have significant impacts and could adversely affect reputation or results, a possible adverse outcome, so it is a hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states current and expected regulatory obligations, which is a stated fact about the company's situation.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states that regulations have resulted and may continue to result in increased costs and affect sourcing, a possible adverse outcome, so it is a hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states that changes or failure to comply with trade policies may have material adverse effects, a possible adverse outcome, so it is a hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states that changes in import/export policies could require business changes and adversely affect results, a possible adverse outcome, so it is a hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states that changes or announcements of changes in laws and policies could adversely affect business and increase costs, a possible adverse outcome, so it is a hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"company\"],\"annotation_note\":\"The sentence states actions taken or proposed by U.S. presidential administrations affecting trade policies, which is a stated fact about government actions and their relevance to the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states that adapting to or complying with changes may be time-consuming and expensive, a possible adverse outcome, so it is a hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799706,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 1033,
+      "prompt_tokens": 2553,
+      "total_tokens": 3586,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e195e2ff89404f7280bf06183e7c7803",
+  "latency_ms": 12041
+}

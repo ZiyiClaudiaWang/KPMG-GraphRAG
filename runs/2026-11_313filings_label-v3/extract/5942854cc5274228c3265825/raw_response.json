@@ -1,0 +1,50 @@
+{
+  "request_hash": "5942854cc5274228c326582522cca9369d8af04dad22bca50f0d4a49edc9e2fc",
+  "raw_response": {
+    "id": "chatcmpl-EoyUD2FWvitqNil1nZQYi69Hd2Xlv",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"our customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our customers\"},{\"mention_text\":\"resellers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"resellers\"},{\"mention_text\":\"distributors\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"distributors\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers\"}],\"metrics\":[{\"metric_text\":\"typical payment terms\",\"value_text\":\"30 days\",\"value\":30,\"unit\":\"other\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"cash_flow\",\"liquidity\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"our customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our customers\"},{\"mention_text\":\"third-party leasing companies\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"third-party leasing companies\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817617,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 984,
+      "prompt_tokens": 1766,
+      "total_tokens": 2750,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f5d7aba470db49d5b2039d90dc27bc0c",
+  "latency_ms": 13079
+}

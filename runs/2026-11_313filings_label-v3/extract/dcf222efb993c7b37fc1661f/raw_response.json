@@ -1,0 +1,50 @@
+{
+  "request_hash": "dcf222efb993c7b37fc1661f016503561897784100d5e050913ed25dc44bbc56",
+  "raw_response": {
+    "id": "chatcmpl-EoxPZnNRMHp3j6QuICWTVHsC8oDp3",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"financial_condition\",\n        \"reputation\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"revenue\",\n        \"operations\",\n        \"supply_chain\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"costs\",\n        \"financial_condition\",\n        \"cash_flow\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"costs\",\n        \"financial_condition\",\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"our suppliers\",\n          \"entity_type\": \"organization\",\n          \"role\": \"supplier\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"our suppliers\"\n        },\n        {\n          \"mention_text\": \"customers\",\n          \"entity_type\": \"organization\",\n          \"role\": \"customer\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"customers\"\n        },\n        {\n          \"mention_text\": \"partners\",\n          \"entity_type\": \"organization\",\n          \"role\": \"partner\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"partners\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"revenue\",\n        \"supply_chain\",\n        \"operations\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813485,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1011,
+      "prompt_tokens": 1787,
+      "total_tokens": 2798,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2b4cc7c479c0479a81b8004210be9927",
+  "latency_ms": 9827
+}

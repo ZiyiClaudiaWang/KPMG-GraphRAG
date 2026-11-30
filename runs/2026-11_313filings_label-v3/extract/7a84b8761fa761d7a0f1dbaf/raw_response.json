@@ -1,0 +1,50 @@
+{
+  "request_hash": "7a84b8761fa761d7a0f1dbaf752c35e558e48541a0e70b8681d5b7f4a99bcd6a",
+  "raw_response": {
+    "id": "chatcmpl-EoxLiWzg9gYQznE6rWQN0Bhy2k7fV",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"these notes offerings\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"these notes offerings\"\n        },\n        {\n          \"mention_text\": \"Term Loan A-1\",\n          \"entity_type\": \"product\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Term Loan A-1\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"repay $1.21 billion of our Term Loan A-1\",\n          \"value_text\": \"$1.21 billion\",\n          \"value\": 1210000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"decrease\"\n        },\n        {\n          \"metric_text\": \"reduce its principal amount to $3.0 billion as of December 31, 2021\",\n          \"value_text\": \"$3.0 billion\",\n          \"value\": 3000000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"as of December 31, 2021\",\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": \"financing\",\n      \"affected_object\": [\n        \"liquidity\",\n        \"cash_flow\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Term Loan A-2\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Term Loan A-2\"\n        },\n        {\n          \"mention_text\": \"Term Loan A-1\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Term Loan A-1\"\n        },\n        {\n          \"mention_text\": \"$2.25 billion revolving credit facility\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"$2.25 billion revolving credit facility\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"the issuance of a new $3.0 billion Term Loan A-2 maturing in January 2027 to replace our previously existing Term Loan A-1\",\n          \"value_text\": \"$3.0 billion\",\n          \"value\": 3000000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"maturing in January 2027\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"the availability of a new $2.25 billion revolving credit facility maturing in January 2027 to replace our previously existing $2.25 billion revolving credit facility\",\n          \"value_text\": \"$2.25 billion\",\n          \"value\": 2250000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"maturing in January 2027\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"financing\",\n      \"affected_object\": [\n        \"liquidity\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"over 85% of the principal amount of our debt\",\n          \"value_text\": \"over 85%\",\n          \"value\": 85,\n          \"unit\": \"percent\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"financing\",\n      \"affected_object\": [\n        \"liquidity\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813246,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1743,
+      "prompt_tokens": 1832,
+      "total_tokens": 3575,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 896,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e10c3c4bb63042bb8cb704b4c258bf10",
+  "latency_ms": 17174
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "5a823ab42864adf11d947296fa4ccf56fbc878110ae662b5f0d2cfacfe434305",
+  "raw_response": {
+    "id": "chatcmpl-EozNO1msiZk9Y1l2wZdAylq3LMgxj",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"the U.S. Tax Cuts and Jobs Act (\\\"Tax Act\\\")\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S. Tax Cuts and Jobs Act (\\\"Tax Act\\\")\"}],\"metrics\":[{\"metric_text\":\"short-term and long-term income taxes payable\",\"value_text\":\"$1.6 billion\",\"value\":1600000000,\"unit\":\"USD\",\"period_text\":\"As of September 30, 2022\",\"direction\":\"none\"},{\"metric_text\":\"short-term and long-term income taxes payable\",\"value_text\":\"$4.2 billion\",\"value\":4200000000,\"unit\":\"USD\",\"period_text\":\"As of September 30, 2022\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"the Tax Act\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"As permitted by the Tax Act\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"taxes payable\",\"value_text\":\"$4.4 billion\",\"value\":4400000000,\"unit\":\"USD\",\"period_text\":\"as of September 30, 2022\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"cash_flow\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821038,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 848,
+      "prompt_tokens": 1717,
+      "total_tokens": 2565,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c45c5713836c45e399112322e2d6be85",
+  "latency_ms": 8572
+}

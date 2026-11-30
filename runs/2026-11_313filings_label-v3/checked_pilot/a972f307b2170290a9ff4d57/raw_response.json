@@ -1,0 +1,50 @@
+{
+  "request_hash": "a972f307b2170290a9ff4d57f8635c77bddbc0683d9dd412e6ce3d84bcf9bcb4",
+  "raw_response": {
+    "id": "chatcmpl-EouMfDvIAnxkU3Qag03xEodDPQoj6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"forward_looking\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions proposed transactions, strategy, plans, assumptions, expectations, or intentions as forward-looking statements.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes risks and uncertainties that could cause actual results to differ from projections or expectations.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\",\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists examples of risks and uncertainties that could affect outcomes; hedged risk because it does not assert these will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Warns readers about reliance on forward-looking statements which are uncertain and only as of the date made.\",\"is_boilerplate\":true,\"time_reference\":\"as of the date such statements were first made\"},{\"id\":\"s5\",\"label\":\"forward_looking\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States the company's intention regarding obligation to update forward-looking statements; forward-looking about future actions.\",\"is_boilerplate\":true,\"time_reference\":\"after the date the statements are made\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801773,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 321,
+      "prompt_tokens": 1693,
+      "total_tokens": 2014,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4723bf1767db4674b2d8e92c448ef627",
+  "latency_ms": 3437
+}

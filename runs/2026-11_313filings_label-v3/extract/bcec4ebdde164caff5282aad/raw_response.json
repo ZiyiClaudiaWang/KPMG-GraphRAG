@@ -1,0 +1,50 @@
+{
+  "request_hash": "bcec4ebdde164caff5282aad5a041a7d188a1d85ea70c2015cd72edb525005ba",
+  "raw_response": {
+    "id": "chatcmpl-EoyJyUW8yCGVlXRlUtZnUkodSpbyY",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Europe\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"our businesses in Europe.\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"divestiture\",\n      \"affected_object\": [\n        \"operations\",\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"our European businesses\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"acquired_or_divested\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"We divested the majority of our European businesses\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"divestiture\",\n      \"affected_object\": [\n        \"operations\",\n        \"workforce\",\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Europe\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Our remaining operations in Europe\"\n        },\n        {\n          \"mention_text\": \"Norway\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"customers in Norway\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"operations\",\n        \"supply_chain\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"our retail and distribution businesses in Norway\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"exit alternatives for our retail and distribution businesses in Norway\"\n        },\n        {\n          \"mention_text\": \"Norway\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"in Norway.\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"divestiture\",\n      \"affected_object\": [\n        \"operations\",\n        \"revenue\",\n        \"supply_chain\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816982,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1129,
+      "prompt_tokens": 1714,
+      "total_tokens": 2843,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_3e9ebcf67afb4adf96a672b0a45f5027",
+  "latency_ms": 12872
+}

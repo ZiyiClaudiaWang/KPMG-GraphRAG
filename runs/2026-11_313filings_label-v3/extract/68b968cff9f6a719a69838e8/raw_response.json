@@ -1,0 +1,50 @@
+{
+  "request_hash": "68b968cff9f6a719a69838e8d373a2ff09795b44c9eff8737ca3bacf7b97908f",
+  "raw_response": {
+    "id": "chatcmpl-EozAc3KawMsxsBkXKfzFs82xJGXRC",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"the U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"outside of the U.S.\"},{\"mention_text\":\"our foreign subsidiaries\",\"entity_type\":\"subsidiary\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our foreign subsidiaries\"}],\"metrics\":[{\"metric_text\":\"cash and cash equivalents held outside of the U.S. by our foreign subsidiaries\",\"value_text\":\"$738.9.\",\"value\":738.9,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"various locations around the world\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"various locations around the world\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"our foreign affiliates\",\"entity_type\":\"subsidiary\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our foreign affiliates\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Our Board of Directors\",\"entity_type\":\"person\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Our Board of Directors\"}],\"metrics\":[{\"metric_text\":\"repurchase of up to 21.7 shares of our common stock\",\"value_text\":\"21.7 shares\",\"value\":21.7,\"unit\":\"shares\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"applicable securities laws\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"applicable securities laws\"}],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820246,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1074,
+      "prompt_tokens": 1865,
+      "total_tokens": 2939,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_022cb7bd9b5b4a8bb9f2df8c9492856b",
+  "latency_ms": 11058
+}

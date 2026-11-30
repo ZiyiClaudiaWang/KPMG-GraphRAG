@@ -1,0 +1,50 @@
+{
+  "request_hash": "95eead90304b88815ee83f6a1c9b7d14d94f1270cd0f9fa5eb2eae413d6397a0",
+  "raw_response": {
+    "id": "chatcmpl-EoyN51R6nlN6lwigi8h0T972ynaQm",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"a litigation settlement charge\",\"value_text\":\"$5 million\",\"value\":5000000,\"unit\":\"USD\",\"period_text\":\"During the second quarter of fiscal 2021\",\"direction\":\"none\"}],\"event_type\":\"litigation\",\"affected_object\":[\"costs\",\"legal_or_regulatory\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"restructuring costs\",\"value_text\":\"$7 million\",\"value\":7000000,\"unit\":\"USD\",\"period_text\":\"In the second quarter of fiscal 2022\",\"direction\":\"none\"},{\"metric_text\":\"restructuring costs\",\"value_text\":\"$29 million\",\"value\":29000000,\"unit\":\"USD\",\"period_text\":\"first six months of fiscal 2022\",\"direction\":\"none\"}],\"event_type\":\"restructuring\",\"affected_object\":[\"costs\",\"workforce\",\"operations\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"acquisition-related costs\",\"value_text\":\"$2 million\",\"value\":2000000,\"unit\":\"USD\",\"period_text\":\"In the first six months of fiscal 2022\",\"direction\":\"none\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"costs\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817175,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1028,
+      "prompt_tokens": 1850,
+      "total_tokens": 2878,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a1ff3443617447c4a912973f8038d81c",
+  "latency_ms": 10315
+}

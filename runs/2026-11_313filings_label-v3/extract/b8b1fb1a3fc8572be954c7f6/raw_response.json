@@ -1,0 +1,50 @@
+{
+  "request_hash": "b8b1fb1a3fc8572be954c7f67457fa6b1492ca9a2039235d6cbdda87f225b754",
+  "raw_response": {
+    "id": "chatcmpl-EoxrWzUMOLV2QjmRtiJcqVvpMopQZ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"CNBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"CNBU revenue decreased 10% primarily due to declines in average selling prices for DRAM and decreases in bit shipments due to lower sales to client markets.\"},{\"mention_text\":\"DRAM\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"declines in average selling prices for DRAM\"}],\"metrics\":[{\"metric_text\":\"revenue\",\"value_text\":\"decreased 10%\",\"value\":10,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"MBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"MBU revenue increased 1% primarily due to a slight increase in mobile DRAM sales.\"},{\"mention_text\":\"mobile DRAM\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"a slight increase in mobile DRAM sales\"}],\"metrics\":[{\"metric_text\":\"revenue\",\"value_text\":\"increased 1%\",\"value\":1,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"SBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"SBU revenue decreased 4% primarily due to decreases in bit shipments of component products.\"}],\"metrics\":[{\"metric_text\":\"revenue\",\"value_text\":\"decreased 4%\",\"value\":4,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"EBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"EBU revenue decreased 10% primarily due to decreases in bit shipments as a result of customer shortages of non-memory components and other supply constraints.\"}],\"metrics\":[{\"metric_text\":\"revenue\",\"value_text\":\"decreased 10%\",\"value\":10,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"supply_chain\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815218,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 907,
+      "prompt_tokens": 1712,
+      "total_tokens": 2619,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_8563d564ce694274ac5f91d15bf2f22f",
+  "latency_ms": 9564
+}

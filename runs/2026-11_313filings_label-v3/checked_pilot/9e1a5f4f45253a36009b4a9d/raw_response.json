@@ -1,0 +1,50 @@
+{
+  "request_hash": "9e1a5f4f45253a36009b4a9d61c9a1ab94052a80a95f405d7262679c918022c4",
+  "raw_response": {
+    "id": "chatcmpl-Eotw58ZVftJJuUB9frZZcNGwKqxSL",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Possible future tax increases proposed by current administration; risk of adverse effect implied but not asserted as certain.\",\"is_boilerplate\":false,\"time_reference\":\"current\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\",\"named_organization\"],\"annotation_note\":\"Potential future changes in foreign tax laws due to OECD project; stated as possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Conditional risk if changes are implemented; possible material adverse effect on company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"industry\"],\"annotation_note\":\"Possible material adverse effect from laws and regulations including climate change; risk hedged, not asserted as fact.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800125,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 282,
+      "prompt_tokens": 1638,
+      "total_tokens": 1920,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_06516e4ed12b4859bca20b8e6f12a1bb",
+  "latency_ms": 3719
+}

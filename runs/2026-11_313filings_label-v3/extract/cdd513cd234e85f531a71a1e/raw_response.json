@@ -1,0 +1,50 @@
+{
+  "request_hash": "cdd513cd234e85f531a71a1ece876d8ad3443e5a9e9f3b35ecf778ac35193df3",
+  "raw_response": {
+    "id": "chatcmpl-Eoxb4047EBs8YrthMCCuEjRgsl8x6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"ROIC\",\n          \"value_text\": \"46.5%\",\n          \"value\": 46.5,\n          \"unit\": \"percent\",\n          \"period_text\": \"as of May 31, 2022\",\n          \"direction\": \"decrease\"\n        },\n        {\n          \"metric_text\": \"ROIC\",\n          \"value_text\": \"48.8%\",\n          \"value\": 48.8,\n          \"unit\": \"percent\",\n          \"period_text\": \"as of May 31, 2021\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795814198,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 689,
+      "prompt_tokens": 1624,
+      "total_tokens": 2313,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5cb6030d99e048dab8338dd1958d7005",
+  "latency_ms": 6885
+}

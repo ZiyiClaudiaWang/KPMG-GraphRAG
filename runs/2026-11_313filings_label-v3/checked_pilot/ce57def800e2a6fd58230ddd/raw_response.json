@@ -1,0 +1,50 @@
+{
+  "request_hash": "ce57def800e2a6fd58230dddf2d017fc35cf9bdc0affc0357bebabbf24e221f6",
+  "raw_response": {
+    "id": "chatcmpl-EotUQh1V1xBSFRJV5P0qDeUTGqpgH",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence introduces data for fiscal 2025 and 2024, which are time references.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2025 and 2024\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"in fiscal 2025 and 2024\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"in fiscal 2025 and 2024\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes drivers of growth in fiscal 2025, a past period.\",\"is_boilerplate\":false,\"time_reference\":\"For fiscal 2025\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes drivers of growth in fiscal 2024, a past period.\",\"is_boilerplate\":false,\"time_reference\":\"For fiscal 2024\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"subsidiary\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"in fiscal 2025 and 2024\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"subsidiary\"],\"annotation_note\":\"Describes drivers of growth in fiscal 2025, a past period.\",\"is_boilerplate\":false,\"time_reference\":\"For fiscal 2025\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"subsidiary\"],\"annotation_note\":\"Describes drivers of growth in fiscal 2024, a past period.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2024\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\",\"s8\",\"s9\"],\"subject_scope\":[\"subsidiary\"],\"annotation_note\":\"Describes a factor partially offsetting growth in fiscal 2025 and 2024, past periods.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal 2025 and 2024\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"subsidiary\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"fiscal 2025 and 2024\"},{\"id\":\"s12\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses an objective and focus on future margin growth.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes ongoing and future investments and operational discipline.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Defines a metric used to measure operating discipline, a current fact.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Focus on expanding ecosystem in higher margin areas is a future-oriented plan.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798410,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 810,
+      "prompt_tokens": 2151,
+      "total_tokens": 2961,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_011588d264d0413298eb8e0622baf03e",
+  "latency_ms": 10297
+}

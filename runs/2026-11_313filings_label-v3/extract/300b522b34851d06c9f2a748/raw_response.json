@@ -1,0 +1,50 @@
+{
+  "request_hash": "300b522b34851d06c9f2a7484742600392f88ce2cef13e45cf8b6ad58c68ae3e",
+  "raw_response": {
+    "id": "chatcmpl-EoyNjIn2nvMzRTXGgPu1mS4Y1KYkF",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"European customers\",\n          \"entity_type\": \"geography\",\n          \"role\": \"customer\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"European customers\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"the U.S. federal government’s fiscal year in September\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the U.S. federal government’s fiscal year in September\"\n        },\n        {\n          \"mention_text\": \"European markets\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"European markets\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817215,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1023,
+      "prompt_tokens": 1706,
+      "total_tokens": 2729,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5822c55b2640446eb0aefe07d6e04533",
+  "latency_ms": 11138
+}

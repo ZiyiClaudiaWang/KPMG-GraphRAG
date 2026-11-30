@@ -1,0 +1,50 @@
+{
+  "request_hash": "f2e7c78c380ad747e225c08c7e8ae8d3d52370df05fd61cb55e116d06e8c9388",
+  "raw_response": {
+    "id": "chatcmpl-EozDY8MERpsXlhPFIIlkIthq5Nqhp",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Senior Notes\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"\\\"Senior Notes\\\"\"\n        },\n        {\n          \"mention_text\": \"2022 Credit Agreement\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"2022 Credit Agreement\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"aggregate principal amount of outstanding senior notes\",\n          \"value_text\": \"$3,050.0\",\n          \"value\": 3050.0,\n          \"unit\": \"USD\",\n          \"period_text\": \"As of March 31, 2024\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"revolving credit facility\",\n          \"value_text\": \"$500.0\",\n          \"value\": 500.0,\n          \"unit\": \"USD\",\n          \"period_text\": \"As of March 31, 2024\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"liquidity\",\n        \"financial_condition\",\n        \"cash_flow\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820428,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 760,
+      "prompt_tokens": 1653,
+      "total_tokens": 2413,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_99eae169fa56409b83b71cf1f52fe333",
+  "latency_ms": 7756
+}

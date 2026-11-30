@@ -1,0 +1,50 @@
+{
+  "request_hash": "456c3a4e2f5719fdde36fa2024688211a3c08b85de99eb230dc5e2c728d7711b",
+  "raw_response": {
+    "id": "chatcmpl-EozIoTp5dTYpzbY8c1tKCe8j4cYJc",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"existing or future accounting standards\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"existing or future accounting standards\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"revenue\",\"margin\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"accounting policies\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"accounting policies\"},{\"mention_text\":\"the SEC\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the SEC\"},{\"mention_text\":\"national accounting standards bodies\",\"entity_type\":\"organization\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"national accounting standards bodies\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820754,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 580,
+      "prompt_tokens": 1702,
+      "total_tokens": 2282,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_d04222e2a0e4467e866f186252104192",
+  "latency_ms": 6029
+}

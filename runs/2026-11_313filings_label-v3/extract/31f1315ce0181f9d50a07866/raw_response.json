@@ -1,0 +1,50 @@
+{
+  "request_hash": "31f1315ce0181f9d50a07866b601bdf4773ea8c847bbd6696f511e53e5e7c1eb",
+  "raw_response": {
+    "id": "chatcmpl-EoycTBBKqZCSyTLVCCeQREXRTuqw4",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Operating income\",\"value_text\":\"$3.7 billion\",\"value\":3700000000,\"unit\":\"USD\",\"period_text\":\"Q1 2022\",\"direction\":\"none\"},{\"metric_text\":\"Operating income\",\"value_text\":\"$4.8 billion\",\"value\":4800000000,\"unit\":\"USD\",\"period_text\":\"Q1 2023\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"North America\",\"entity_type\":\"geography\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"The North America operating income in Q1 2023\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"costs\",\"margin\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"operating income\",\"value_text\":\"$41 million\",\"value\":41000000,\"unit\":\"USD\",\"period_text\":\"Q1 2023\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"financial_condition\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"International\",\"entity_type\":\"geography\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"The decrease in International operating loss in absolute dollars in Q1 2023\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"costs\",\"margin\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"operating loss\",\"value_text\":\"$174 million\",\"value\":174000000,\"unit\":\"USD\",\"period_text\":\"Q1 2023\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"financial_condition\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"AWS\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"The decrease in AWS operating income in absolute dollars in Q1 2023\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"margin\"]},{\"id\":\"s8\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"operating income\",\"value_text\":\"$272 million\",\"value\":272000000,\"unit\":\"USD\",\"period_text\":\"Q1 2023\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818129,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1497,
+      "prompt_tokens": 2006,
+      "total_tokens": 3503,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 960,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a968055a17f84944861edf743d476377",
+  "latency_ms": 18266
+}

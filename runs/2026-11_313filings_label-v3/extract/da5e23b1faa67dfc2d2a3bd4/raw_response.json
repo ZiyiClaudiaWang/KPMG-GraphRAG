@@ -1,0 +1,50 @@
+{
+  "request_hash": "da5e23b1faa67dfc2d2a3bd4b66f28ee8827e7ef3019fb145a35147431225fdb",
+  "raw_response": {
+    "id": "chatcmpl-EoyJiuk1jizEbwJyvAjBeDLe2fPU0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"The Board\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"The Board has authorized the repurchase of common stock.\"\n        },\n        {\n          \"mention_text\": \"common stock\",\n          \"entity_type\": \"product\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"The Board has authorized the repurchase of common stock.\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"share_repurchase\",\n      \"affected_object\": [\n        \"stock_price\",\n        \"liquidity\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"common stock\",\n          \"entity_type\": \"product\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"We may repurchase common stock from time-to-time through open market transactions, privately negotiated transactions, accelerated share repurchase programs, or by combinations of such methods\"\n        },\n        {\n          \"mention_text\": \"Rule 10b5-1(c) of the Securities Exchange Act of 1934 (\\\"Exchange Act\\\")\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"pre-arranged trading plans that are designed to meet the requirements of Rule 10b5-1(c) of the Securities Exchange Act of 1934 (\\\"Exchange Act\\\").\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"share_repurchase\",\n      \"affected_object\": [\n        \"stock_price\",\n        \"liquidity\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816966,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1039,
+      "prompt_tokens": 1890,
+      "total_tokens": 2929,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1954049dd11d4f9c847e69eb1b40faa3",
+  "latency_ms": 11512
+}

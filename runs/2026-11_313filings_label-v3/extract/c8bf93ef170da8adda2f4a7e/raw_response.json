@@ -1,0 +1,50 @@
+{
+  "request_hash": "c8bf93ef170da8adda2f4a7e2ff24b388a637f6493d86724c36d442e610823e4",
+  "raw_response": {
+    "id": "chatcmpl-EozR0xKwBo7kTBNeFDfRR1HjGGkD9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Class A stock\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Class A stock\"},{\"mention_text\":\"Class C stock\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Class C stock\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"stock_price\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Class A stock\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Class A stock\"},{\"mention_text\":\"Class C stock\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Class C stock\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"stock_price\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821262,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 617,
+      "prompt_tokens": 1806,
+      "total_tokens": 2423,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_d66011f3104b4bea8eb2373769d7be34",
+  "latency_ms": 6523
+}

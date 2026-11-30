@@ -1,0 +1,50 @@
+{
+  "request_hash": "7c02bcb84da9cc1e3dcf46ee4f7e7a95d8a4d4fe7741000447ff1bc073db667f",
+  "raw_response": {
+    "id": "chatcmpl-EozIWPmJWR3ixutJ3mRLbKRW9cA2R",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"the U.S. Supreme Court\",\"entity_type\":\"government\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S. Supreme Court ruled\"},{\"mention_text\":\"the International Economic Emergency Powers Act\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the International Economic Emergency Powers Act\"},{\"mention_text\":\"certain tariffs\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"certain tariffs imposed under the International Economic Emergency Powers Act\"}],\"metrics\":[],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"the U.S.\",\"entity_type\":\"government\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S., via an Executive Order signed by the President, implemented\"},{\"mention_text\":\"Executive Order\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"via an Executive Order signed by the President\"},{\"mention_text\":\"the President\",\"entity_type\":\"person\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"signed by the President\"},{\"mention_text\":\"all countries\",\"entity_type\":\"geography\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"on all countries for a period of 150 days\"}],\"metrics\":[{\"metric_text\":\"a global 10% tariff\",\"value_text\":\"10%\",\"value\":10,\"unit\":\"percent\",\"period_text\":\"for a period of 150 days\",\"direction\":\"none\"}],\"event_type\":\"regulatory_action\",\"affected_object\":[\"legal_or_regulatory\",\"supply_chain\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"a panel of federal judges on the Court of International Trade\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"a panel of federal judges on the Court of International Trade voted\"},{\"mention_text\":\"such 10% tariffs on most U.S. imports\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"such 10% tariffs on most U.S. imports are illegal\"}],\"metrics\":[{\"metric_text\":\"10% tariffs\",\"value_text\":\"10%\",\"value\":10,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"litigation\",\"affected_object\":[\"legal_or_regulatory\",\"supply_chain\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"the U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"between the impacted nations and the U.S.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"demand\",\"supply_chain\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s7\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s8\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820736,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1764,
+      "prompt_tokens": 2121,
+      "total_tokens": 3885,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1088,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5e6ccd37ac78473ab132919df5686b74",
+  "latency_ms": 16460
+}

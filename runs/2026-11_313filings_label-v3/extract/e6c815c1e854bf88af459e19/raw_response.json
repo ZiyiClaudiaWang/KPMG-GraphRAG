@@ -1,0 +1,50 @@
+{
+  "request_hash": "e6c815c1e854bf88af459e19ccfb54e2de86f576961021bfd83cd2f4b8338221",
+  "raw_response": {
+    "id": "chatcmpl-EoyJOb8rnaq0OySHz5uzF0EK92kjf",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"our subsidiaries outside of the U.S.\",\"entity_type\":\"subsidiary\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our subsidiaries outside of the U.S.\"},{\"mention_text\":\"the U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S.\"}],\"metrics\":[{\"metric_text\":\"cash and cash equivalents balance\",\"value_text\":\"$1.7 billion\",\"value\":1700000000,\"unit\":\"USD\",\"period_text\":\"as of September 30, 2024\",\"direction\":\"none\"},{\"metric_text\":\"cash and cash equivalents balance\",\"value_text\":\"$1.6 billion\",\"value\":1600000000,\"unit\":\"USD\",\"period_text\":\"March 31, 2024\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"liquidity\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"the U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S.\"},{\"mention_text\":\"foreign withholding taxes\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"foreign withholding taxes\"},{\"mention_text\":\"state income taxes\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"state income taxes\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"financial_condition\",\"legal_or_regulatory\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"the U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"legal_or_regulatory\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"cash_flow\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816946,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1349,
+      "prompt_tokens": 1889,
+      "total_tokens": 3238,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 896,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_00a0c3aa16f64dfb81dac51b69daa404",
+  "latency_ms": 14597
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "674feac29db4ff06d379c72e32ca9365b9656c321c0838182bea171e2b538d78",
+  "raw_response": {
+    "id": "chatcmpl-EoxqtXctPbPu8sLGbyW22CclKZsfp",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"our customers\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"our customers\"}],\"metrics\":[{\"metric_text\":\"product demand forecasts\",\"value_text\":\"\" ,\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"demand\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"our customers\",\"entity_type\":\"organization\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"our customers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"technology\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"our customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"our customers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"our customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"our customers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"COVID-19 pandemic\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"COVID-19 pandemic\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"technology\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"up to a year\",\"value_text\":\"up to a year\",\"value\":1,\"unit\":\"other\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"costs\"]},{\"id\":\"s7\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"revenue\",\"costs\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815179,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1570,
+      "prompt_tokens": 1969,
+      "total_tokens": 3539,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1152,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_cb309f3d6faa4a8dbdaabf542d8f8a08",
+  "latency_ms": 15953
+}

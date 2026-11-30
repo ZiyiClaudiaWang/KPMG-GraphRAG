@@ -1,0 +1,50 @@
+{
+  "request_hash": "afb7ada0c72f50803254261044324c9950acfd4ce7266bab738a36b5cbcadf62",
+  "raw_response": {
+    "id": "chatcmpl-EovN7beaspWYb5TWpLpeZjT2ZieNW",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Mentions specific past vulnerability (Log4j) and ongoing industry-wide issue; asserts current and past facts.\",\"is_boilerplate\":false,\"time_reference\":\"reported in December 2021\"},{\"id\":\"s2\",\"label\":\"forward_looking\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Expresses expectation about future incidents.\",\"is_boilerplate\":true,\"time_reference\":\"in the future\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse event (retaliatory attack) as a risk without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States risk of cyber attacks by nation-states and state-sponsored actors as a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Specifies potential targets of attacks as a risk, not asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"macro\"],\"annotation_note\":\"States geopolitical tensions as a factor that may increase risks, hedged risk about future.\",\"is_boilerplate\":false,\"time_reference\":\"ongoing conflict in Ukraine\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible security issues from various causes stated as risk, not asserted fact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse outcomes (legal, financial, reputational harm) as risks, hedged language.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possibility that aggregate issues may be material later, hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States inability to anticipate or detect attacks as a risk, hedged by 'may continue'.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"partners\",\"company\"],\"annotation_note\":\"Risk that partners' security failures could lead to data breaches; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse consequences of breaches stated as risks, hedged language.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible harm to business and financial condition stated as risk, hedged language.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible inadequacy of incident response as a risk, hedged language.\",\"is_boilerplate\":false,\"time_reference\":\"during times of a natural disaster or pandemic\"},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible significant legal, reputational, or financial exposure stated as risk, hedged language.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805645,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_2430eaf3a3",
+    "usage": {
+      "completion_tokens": 856,
+      "prompt_tokens": 2248,
+      "total_tokens": 3104,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a0ef1dc77d2842cb9d0cc673d19d6e8d",
+  "latency_ms": 9944
+}

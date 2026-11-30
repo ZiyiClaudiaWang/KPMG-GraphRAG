@@ -1,0 +1,50 @@
+{
+  "request_hash": "8e7bb1a474eb41d0781698bf35fa10270e6fded6f5a5857f78d844a217314c0c",
+  "raw_response": {
+    "id": "chatcmpl-Eou6oEp4vCQdi6WoagvASy6BLmy5I",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions past and possible future inability to scale supply; primary focus is on possible adverse event (supply constraints).\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"customers\",\"industry\",\"government\"],\"annotation_note\":\"Describes possible adverse outcomes from supply constraints including legal and regulatory risks.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explicitly states a possible future adverse outcome if conditions persist.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"States that product demand may be impacted by customer actions, implying possible adverse impact without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"at the time our customers are designing and evaluating samples for their products\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Possible adverse outcome if product design schedules are not met.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Describes current product development process requirements; no explicit future prediction or risk.\",\"is_boilerplate\":false,\"time_reference\":\"well in advance of a planned ramp of production\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800790,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 409,
+      "prompt_tokens": 1734,
+      "total_tokens": 2143,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_41fa5a616ae34f9ba5f91122d2d621eb",
+  "latency_ms": 4546
+}

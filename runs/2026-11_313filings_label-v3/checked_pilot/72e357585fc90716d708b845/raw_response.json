@@ -1,0 +1,50 @@
+{
+  "request_hash": "72e357585fc90716d708b84508a49e8fd1df19bd2c80802a15a73c1c0ae88f85",
+  "raw_response": {
+    "id": "chatcmpl-Eoujo48aF85efOz5RtaxpcLTgfzwB",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists multiple possible factors that could affect cash flows, indicating potential risks without asserting they will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses expectations about liquidity and cash requirements for the next 12 months and foreseeable future.\",\"is_boilerplate\":false,\"time_reference\":\"for at least the next 12 months and thereafter for the foreseeable future\"},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States potential future actions the company may take regarding raising debt capital.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes conditions affecting the company's ability to obtain financing, indicating uncertainty and risk.\",\"is_boilerplate\":true,\"time_reference\":\"at the time we seek financing\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795803208,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 238,
+      "prompt_tokens": 1789,
+      "total_tokens": 2027,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_df002830a5684157bff34e7c2bfe092a",
+  "latency_ms": 3351
+}

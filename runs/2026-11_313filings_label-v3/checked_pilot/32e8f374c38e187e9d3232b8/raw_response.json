@@ -1,0 +1,50 @@
+{
+  "request_hash": "32e8f374c38e187e9d3232b89c006de25d92004b308060316a272d8d4f80f8e9",
+  "raw_response": {
+    "id": "chatcmpl-EotscmF7RrULs53ofbIbHLDPllFUv",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"In January 2024\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible challenge to the compliance plan, not a certainty.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Indicates a possible future requirement by other jurisdictions, not a certainty.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"customers\",\"macro\"],\"annotation_note\":\"States that many risks will remain despite intended risk reduction.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes ongoing investigations that could have materially adverse impacts.\",\"is_boilerplate\":false,\"time_reference\":\"currently\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"currently\"},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\",\"s6\",\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse outcomes if investigations or litigation are resolved against the company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\",\"partners\",\"industry\"],\"annotation_note\":\"Describes possible adverse effects from investigations or litigation against business partners.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"currently\"},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\",\"s9\",\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses uncertainty about future adverse effects from investigations, litigation, or regulatory changes.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Describes possible negative impacts on reputation and business from changes to comply with laws or legal proceedings.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799910,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 642,
+      "prompt_tokens": 2082,
+      "total_tokens": 2724,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c03139b18930492593c2656d6bd6dfcc",
+  "latency_ms": 7300
+}

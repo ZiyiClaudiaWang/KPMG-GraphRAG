@@ -1,0 +1,50 @@
+{
+  "request_hash": "56801f6e2a0c2944d81da806bae4c615d3ce5eee6691aa6db90d4a33a556e66d",
+  "raw_response": {
+    "id": "chatcmpl-EozJwJ4mk5vNK5snRqQxH3ED2karZ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"the change in other operating expense (income), net was largely driven by the net impact of currency remeasurement and our hedging programs resulting in a net loss of $238 million in fiscal year 2026\",\n          \"value_text\": \"$238 million\",\n          \"value\": 238000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"fiscal year 2026\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"a net loss of $3 million in fiscal year 2025\",\n          \"value_text\": \"$3 million\",\n          \"value\": 3000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"fiscal year 2025\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\",\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"a $157 million charge related to a future minimum royalty payment obligation\",\n          \"value_text\": \"$157 million\",\n          \"value\": 157000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"during fiscal year 2026\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"cash_flow\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820824,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 842,
+      "prompt_tokens": 1819,
+      "total_tokens": 2661,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b1f50dd6eee9493b942d43079971a70d",
+  "latency_ms": 8943
+}

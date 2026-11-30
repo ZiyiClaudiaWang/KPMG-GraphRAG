@@ -1,0 +1,50 @@
+{
+  "request_hash": "fa73ff9b296678247d9f940016ae4bfd1a5c3278e39703e6ae48f565f3555d39",
+  "raw_response": {
+    "id": "chatcmpl-Eouhfv91KuoekEX7iZ6MUR0tpq0r1",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"customers\",\"suppliers\"],\"annotation_note\":\"Lists multiple possible adverse factors that could negatively impact China-based sellers and suppliers, which in turn could adversely affect the company's operating results.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is a heading, not a statement by the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes reasons for demand fluctuations, including examples of unforeseeable events and economic conditions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses an expectation about timing of retail sales.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"States a possible adverse outcome if the company fails to stock or restock popular products sufficiently.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse financial consequences of overstocking products.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes a current operational experience regarding net shipping costs during the holiday season.\",\"is_boilerplate\":false,\"time_reference\":\"for the holiday season\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795803075,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 402,
+      "prompt_tokens": 1815,
+      "total_tokens": 2217,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_6a5d7b5dc8d5429fa93d15e86bcb3465",
+  "latency_ms": 5280
+}

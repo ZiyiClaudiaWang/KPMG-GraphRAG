@@ -1,0 +1,50 @@
+{
+  "request_hash": "f5b4739ea628d78f4bd72fd5c6b92f2236b11c64317ef6d6047fe6f50e4caa44",
+  "raw_response": {
+    "id": "chatcmpl-EoyLdw5c2UNoyRg8JEtvEarJEk0dz",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Proceeds received from this note issuance, net of discounts and offering expenses\",\"value_text\":\"$496 million\",\"value\":496000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"financing\",\"affected_object\":[\"liquidity\",\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"our $500 million outstanding principal amount of 5.25% Notes due February 15, 2026\",\"entity_type\":\"unknown\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"our $500 million outstanding principal amount of 5.25% Notes due February 15, 2026\"}],\"metrics\":[{\"metric_text\":\"$500 million outstanding principal amount\",\"value_text\":\"$500 million\",\"value\":500000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"redemption price equal to 100% of the principal amount\",\"value_text\":\"100%\",\"value\":100,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"financing\",\"affected_object\":[\"liquidity\",\"cash_flow\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817085,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 785,
+      "prompt_tokens": 1727,
+      "total_tokens": 2512,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1515f1ac8384461bba1033b7e89f20ce",
+  "latency_ms": 8478
+}

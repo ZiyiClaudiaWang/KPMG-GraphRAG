@@ -1,0 +1,50 @@
+{
+  "request_hash": "81c87e48d1fd603a2489c8009ee961f284d4f650846a3e8e8eacbac08b0fe9f2",
+  "raw_response": {
+    "id": "chatcmpl-EozRR53Ma3SsDgEEpmDmtqsoYJkJZ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Sales and marketing expenses\",\n          \"value_text\": \"$254 million\",\n          \"value\": 254000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from the three months ended March 31, 2024 to the three months ended March 31, 2025\",\n          \"direction\": \"decrease\"\n        },\n        {\n          \"metric_text\": \"employee compensation expenses\",\n          \"value_text\": \"$307 million\",\n          \"value\": 307000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"General and administrative expenses\",\n          \"value_text\": \"$513 million\",\n          \"value\": 513000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from the three months ended March 31, 2024 to the three months ended March 31, 2025\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"charges related to legal and other matters\",\n          \"value_text\": \"$292 million\",\n          \"value\": 292000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Google Services\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Google Services\"\n        },\n        {\n          \"mention_text\": \"Google Cloud\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Google Cloud\"\n        },\n        {\n          \"mention_text\": \"Other Bets\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Other Bets\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"our segments\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"our segments\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821289,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1239,
+      "prompt_tokens": 1754,
+      "total_tokens": 2993,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_8c0efee892f745ad91aa91de90dc6d66",
+  "latency_ms": 15607
+}

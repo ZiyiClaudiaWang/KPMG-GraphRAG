@@ -1,0 +1,50 @@
+{
+  "request_hash": "0d2a22738b46f25a22e0e2eca27065e9199bfd67b23f77c8033c4b57e9737a05",
+  "raw_response": {
+    "id": "chatcmpl-Eotb5yY2Eavj7TI2gqu9DCsryENpC",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse event (legislation impairing business) without asserting it will occur; context provides background on regulatory environment.\",\"is_boilerplate\":false,\"time_reference\":\"may in the future\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence discusses possible future regulatory responses and their potential adverse effects, qualifying it as hedged risk.\",\"is_boilerplate\":false,\"time_reference\":\"in the near future\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798823,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 156,
+      "prompt_tokens": 1517,
+      "total_tokens": 1673,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1fc37eff5ea94fa6ac35cf93b3ecabbb",
+  "latency_ms": 2664
+}

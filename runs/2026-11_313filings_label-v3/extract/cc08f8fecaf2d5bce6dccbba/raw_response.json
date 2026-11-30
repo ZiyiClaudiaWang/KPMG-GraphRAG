@@ -1,0 +1,50 @@
+{
+  "request_hash": "cc08f8fecaf2d5bce6dccbba97a79fe803a6b86263d99274b9e97d5714b7edcd",
+  "raw_response": {
+    "id": "chatcmpl-Eoy6OOJVqLF8IWvQgtY29wlYbPgPU",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Cash used in investing activities\",\"value_text\":\"$1,700\",\"value\":1700,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"the Company expended $82,200 for purchases of property and equipment and payments for acquisitions\",\"value_text\":\"$82,200\",\"value\":82200,\"unit\":\"USD\",\"period_text\":\"During the first three months of fiscal 2024\",\"direction\":\"none\"},{\"metric_text\":\"compared with $83,135 for the comparable period in the prior year related to these activities\",\"value_text\":\"$83,135\",\"value\":83135,\"unit\":\"USD\",\"period_text\":\"the comparable period in the prior year\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"costs\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"repurchase and retirement of common stock under our share repurchase program for a total of approximately $29,893\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"repurchase and retirement of common stock under our share repurchase program for a total of approximately $29,893\"},{\"mention_text\":\"common stock\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"repurchase and retirement of common stock under our share repurchase program for a total of approximately $29,893\"},{\"mention_text\":\"share repurchase program\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"repurchase and retirement of common stock under our share repurchase program for a total of approximately $29,893\"}],\"metrics\":[{\"metric_text\":\"Cash used in financing\",\"value_text\":\"$47,868\",\"value\":47868,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"repurchase and retirement of common stock under our share repurchase program for a total of approximately $29,893\",\"value_text\":\"$29,893\",\"value\":29893,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"stock_price\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816140,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1640,
+      "prompt_tokens": 2036,
+      "total_tokens": 3676,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1088,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_539b8c4b9ec047ba8cd4f8e5001350dc",
+  "latency_ms": 19101
+}

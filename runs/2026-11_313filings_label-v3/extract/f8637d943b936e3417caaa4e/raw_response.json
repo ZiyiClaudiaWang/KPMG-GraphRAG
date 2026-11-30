@@ -1,0 +1,50 @@
+{
+  "request_hash": "f8637d943b936e3417caaa4e8bc0a95ee24bb548990192b69f485fe42a697e26",
+  "raw_response": {
+    "id": "chatcmpl-EowrQXbTi2L0nmbmKIIWbUKid0AYg",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"quarterly dividend of $1.03 per share\",\"value_text\":\"$1.03 per share\",\"value\":1.03,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"dividend\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"stock_price\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"286 consecutive quarters\",\"value_text\":\"286\",\"value\":286,\"unit\":\"other\",\"period_text\":\"consecutive quarters\",\"direction\":\"none\"},{\"metric_text\":\"yearly increase in dividends\",\"value_text\":\"65 years\",\"value\":65,\"unit\":\"other\",\"period_text\":\"the last 65 years\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"reputation\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"quarterly dividend of $1.03\",\"value_text\":\"$1.03\",\"value\":1.03,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"dividend\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"stock_price\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"the Board of Directors of the Company\",\"entity_type\":\"person\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the Board of Directors of the Company\"}],\"metrics\":[{\"metric_text\":\"aggregate number of shares authorized for repurchase was 35 million\",\"value_text\":\"35 million\",\"value\":35000000,\"unit\":\"shares\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"liquidity\",\"stock_price\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795811368,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1069,
+      "prompt_tokens": 1849,
+      "total_tokens": 2918,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_aa6e10b665df4eb2a7b0885941592541",
+  "latency_ms": 11417
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "d4b63e6295edb28df2bc04d3850c0f6adc42e2ea5ee674e1e9eee0a1e934fb2a",
+  "raw_response": {
+    "id": "chatcmpl-EoxubxL1gNVweMKLGx7iLoOf4Zp21",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"R&D expenses\",\"value_text\":\"7% lower\",\"value\":7,\"unit\":\"percent\",\"period_text\":\"the second quarter of 2023\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"margin\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"margin\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"R&D expenses\",\"value_text\":\"9% higher\",\"value\":9,\"unit\":\"percent\",\"period_text\":\"the first six months of 2023\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"margin\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"SG&A expenses\",\"value_text\":\"8% lower\",\"value\":8,\"unit\":\"percent\",\"period_text\":\"the second quarter of 2023\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"margin\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"SG&A expenses\",\"value_text\":\"12%\",\"value\":12,\"unit\":\"percent\",\"period_text\":\"the second quarter of 2023\",\"direction\":\"decrease\"},{\"metric_text\":\"SG&A expenses\",\"value_text\":\"8%\",\"value\":8,\"unit\":\"percent\",\"period_text\":\"the first six months of 2023\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815409,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 854,
+      "prompt_tokens": 1875,
+      "total_tokens": 2729,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_cac558755a7a4c48b8fc748bb93f905c",
+  "latency_ms": 10927
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "210fddd644d784af8b12ee8f07ec7a892b692d02d1601f3c3ebe57e8b41b97af",
+  "raw_response": {
+    "id": "chatcmpl-EoydXrW6Mdh5Qljmu2IM7oPUkbJJB",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Operating income\",\"value_text\":\"$12.2 billion\",\"value\":12200000000,\"unit\":\"USD\",\"period_text\":\"2022\",\"direction\":\"none\"},{\"metric_text\":\"Operating income\",\"value_text\":\"$36.9 billion\",\"value\":36900000000,\"unit\":\"USD\",\"period_text\":\"2023\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"North America\",\"entity_type\":\"geography\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"The North America operating income in 2023, as compared to the operating loss in the prior year, is primarily due to increased unit sales and increased advertising sales, partially offset by increased shipping and fulfillment costs and increased technology and infrastructure costs.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"costs\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"International\",\"entity_type\":\"geography\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"The decrease in International operating loss in absolute dollars in 2023, compared to the prior year, is primarily due to increased unit sales and increased advertising sales, partially offset by increased fulfillment and shipping costs and increased technology and infrastructure costs.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"costs\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"operating loss\",\"value_text\":\"$246 million\",\"value\":246000000,\"unit\":\"USD\",\"period_text\":\"in 2023\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"financial_condition\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"AWS\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"The increase in AWS operating income in absolute dollars in 2023, compared to the prior year, is primarily due to increased sales, partially offset by increased payroll and related expenses and spending on technology infrastructure, both of which were primarily driven by additional investments to support AWS business growth.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"costs\"]},{\"id\":\"s7\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"operating income\",\"value_text\":\"$220 million\",\"value\":220000000,\"unit\":\"USD\",\"period_text\":\"in 2023\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818195,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1275,
+      "prompt_tokens": 1912,
+      "total_tokens": 3187,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ec243f5e37574e91a579a9943dac82ab",
+  "latency_ms": 14822
+}

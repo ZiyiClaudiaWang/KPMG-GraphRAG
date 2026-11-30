@@ -1,0 +1,50 @@
+{
+  "request_hash": "94e8186f24140e5f226c4fe3f45e4bdf83abc2bf69cae79930df492010ee6358",
+  "raw_response": {
+    "id": "chatcmpl-EouSUPKh9MmKaD2n6oJuLqoPRbqNO",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions a possible impact of ongoing trade tensions as a risk, not asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":\"ongoing\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible delays or impacts due to trade tensions as risks, not certainties.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\",\"named_organization\"],\"annotation_note\":\"States past and current actions taken by countries and the company regarding Russia and Ukraine.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\",\"named_organization\"],\"annotation_note\":\"Mentions possible future retaliatory actions by Russia as risks, not certainties.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists possible impacts and exposures as risks, not asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current legal and regulatory requirements the company is subject to.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States potential loss of proprietary information as a risk, not a certainty.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\",\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible adverse impacts as risks, not certainties.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States current exposure to foreign currency exchange rate movements.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions possible future adverse impacts due to currency exposure as risks, not certainties.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795802134,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 579,
+      "prompt_tokens": 1894,
+      "total_tokens": 2473,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1fc183baf6dd4e469de7d7c9b06ca6f0",
+  "latency_ms": 7028
+}

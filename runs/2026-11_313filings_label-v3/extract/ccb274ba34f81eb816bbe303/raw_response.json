@@ -1,0 +1,50 @@
+{
+  "request_hash": "ccb274ba34f81eb816bbe3032af5fbbad30badee06efa7beb2a1ecae4309d90a",
+  "raw_response": {
+    "id": "chatcmpl-EozU3WBzxXzJTuA8J7N6PXjAFMCiG",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Gaming hardware\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Gaming hardware\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Gaming\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"Gaming\"},{\"mention_text\":\"Windows marketing\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Windows marketing\"}],\"metrics\":[{\"metric_text\":\"Operating expenses\",\"value_text\":\"$371 million\",\"value\":371000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"Operating expenses\",\"value_text\":\"15%\",\"value\":15,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821451,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 914,
+      "prompt_tokens": 1675,
+      "total_tokens": 2589,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_78c22713d4f442b4a7b51a0d633b80c0",
+  "latency_ms": 8614
+}

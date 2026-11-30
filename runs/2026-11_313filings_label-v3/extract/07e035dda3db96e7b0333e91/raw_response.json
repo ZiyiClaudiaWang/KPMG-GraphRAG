@@ -1,0 +1,50 @@
+{
+  "request_hash": "07e035dda3db96e7b0333e918556cc6d5f4ca75a0a72b2e72abf6e375484d3cf",
+  "raw_response": {
+    "id": "chatcmpl-Eoz8IlxcjaHGH1f37kAbXkGmppPkv",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"repurchase shares of our common stock\",\"value_text\":\"did not repurchase shares\",\"value\":null,\"unit\":\"shares\",\"period_text\":\"During the three months ended December 31, 2021\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"cash_flow\",\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"share repurchase program\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"share repurchase program\"}],\"metrics\":[{\"metric_text\":\"repurchased a total of 11.7 million shares of our common stock under the program\",\"value_text\":\"11.7 million shares\",\"value\":11700000,\"unit\":\"shares\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"10.0 million shares of our common stock remained available for repurchase under the share repurchase program\",\"value_text\":\"10.0 million shares\",\"value\":10000000,\"unit\":\"shares\",\"period_text\":\"as of December 31, 2021\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"cash_flow\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820102,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 853,
+      "prompt_tokens": 1695,
+      "total_tokens": 2548,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_cf16b3efbff7457296f90c43d457b0cb",
+  "latency_ms": 8574
+}

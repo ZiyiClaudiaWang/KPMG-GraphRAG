@@ -1,0 +1,50 @@
+{
+  "request_hash": "5f4b4669b11a6b17660eeddf4c0ba1410388b2b671972f1ff6a3bb62694b31ee",
+  "raw_response": {
+    "id": "chatcmpl-EotjkJIUH7Qh2ODgUdkAJEkmMDYm7",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is an introductory phrase, not a complete statement.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explains the nature of a financial measure; factual statement about the measure.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Cross-reference to another section, not a claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Defines what revenues include; factual statement about revenue composition.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes composition of corporate revenues; factual statement.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes the primary financial measure used by the company; factual statement.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Notes that certain costs are excluded from EBIT; factual statement.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Introductory phrase to EBIT breakdown, not a claim.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that EBIT measures are non-GAAP; factual statement.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Cross-reference to another section, not a claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Reports revenue changes by product categories; factual statement.\",\"is_boilerplate\":false,\"time_reference\":\"First quarter of fiscal 2024 compared to first quarter of fiscal 2023\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Reports decrease in wholesale revenues and reasons; factual statement.\",\"is_boilerplate\":false,\"time_reference\":\"First quarter of fiscal 2024 compared to first quarter of fiscal 2023\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Reports increase in NIKE Direct revenues and drivers; factual statement.\",\"is_boilerplate\":false,\"time_reference\":\"First quarter of fiscal 2024 compared to first quarter of fiscal 2023\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Reports footwear revenue changes by category; factual statement.\",\"is_boilerplate\":false,\"time_reference\":\"First quarter of fiscal 2024 compared to first quarter of fiscal 2023\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Reports unit sales and ASP impact on revenue; factual statement.\",\"is_boilerplate\":false,\"time_reference\":\"First quarter of fiscal 2024 compared to first quarter of fiscal 2023\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799360,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 805,
+      "prompt_tokens": 2168,
+      "total_tokens": 2973,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_97bd1f6f635c426b8eb988f57fcf0868",
+  "latency_ms": 10832
+}

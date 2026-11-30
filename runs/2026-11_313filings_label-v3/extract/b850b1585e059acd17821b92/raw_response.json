@@ -1,0 +1,50 @@
+{
+  "request_hash": "b850b1585e059acd17821b920af9c015993ef3a8becfcacf975f81e6a152e696",
+  "raw_response": {
+    "id": "chatcmpl-EoyetWuGLc0myOubldSPBVQd9xWBr",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"U.S. (federal and state) and foreign income taxes (net of refunds)\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Cash paid for U.S. (federal and state) and foreign income taxes (net of refunds)\"}],\"metrics\":[{\"metric_text\":\"Cash paid for U.S. (federal and state) and foreign income taxes (net of refunds)\",\"value_text\":\"$458 million\",\"value\":458000000,\"unit\":\"USD\",\"period_text\":\"Q1 2024\",\"direction\":\"none\"},{\"metric_text\":\"Cash paid for U.S. (federal and state) and foreign income taxes (net of refunds)\",\"value_text\":\"$877 million\",\"value\":877000000,\"unit\":\"USD\",\"period_text\":\"Q1 2025\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"restricted cash, cash equivalents, and marketable securities\",\"value_text\":\"$3.5 billion\",\"value\":3500000000,\"unit\":\"USD\",\"period_text\":\"As of December 31, 2024\",\"direction\":\"none\"},{\"metric_text\":\"restricted cash, cash equivalents, and marketable securities\",\"value_text\":\"$3.7 billion\",\"value\":3700000000,\"unit\":\"USD\",\"period_text\":\"March 31, 2025\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"purchase obligations and open purchase orders\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"purchase obligations and open purchase orders, including for inventory and capital expenditures\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"supply_chain\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"purchase obligations and open purchase orders\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"These purchase obligations and open purchase orders are generally cancellable in full or in part through the contractual provisions.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"costs\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818279,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1366,
+      "prompt_tokens": 1833,
+      "total_tokens": 3199,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_abfe6875e54042098372c01ea1c7b6c6",
+  "latency_ms": 16875
+}

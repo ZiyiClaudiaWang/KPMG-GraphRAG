@@ -1,0 +1,50 @@
+{
+  "request_hash": "30a887f8aedb13f2e5e6c0c36b1000318ca8a70fbe11fcd3bc5dcca38b3a53c6",
+  "raw_response": {
+    "id": "chatcmpl-EoxsH9gdNrdvSCqOCnY7fdWG1nG0L",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Chinese courts\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Chinese courts\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"litigation\",\n      \"affected_object\": [\n        \"legal_or_regulatory\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"tariffs\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"tariffs\"\n        },\n        {\n          \"mention_text\": \"trade restrictions\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"trade restrictions\"\n        },\n        {\n          \"mention_text\": \"trade regulations\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"trade regulations\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"operations\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815265,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 733,
+      "prompt_tokens": 1629,
+      "total_tokens": 2362,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_367f37eaed164e7bae9d0b29257300a3",
+  "latency_ms": 8359
+}

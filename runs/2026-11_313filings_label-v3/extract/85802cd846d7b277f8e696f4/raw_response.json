@@ -1,0 +1,50 @@
+{
+  "request_hash": "85802cd846d7b277f8e696f42b22e1db5f7aabba658ab054852ed2089b051bf7",
+  "raw_response": {
+    "id": "chatcmpl-EoysXovJS3wBBazJvnxsu7Pq1UC1q",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Scope 1\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Scope 1\"},{\"mention_text\":\"Scope 2\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Scope 2\"},{\"mention_text\":\"Scope 3 emissions\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Scope 3 emissions\"},{\"mention_text\":\"global datacenter expansions\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"significant global datacenter expansions\"},{\"mention_text\":\"Xbox\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"growth in Xbox sales and usage\"},{\"mention_text\":\"COVID-19 pandemic\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"as a result of the COVID-19 pandemic\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"demand\",\"supply_chain\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our customers\"},{\"mention_text\":\"partners\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"partners\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[] }]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819125,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1064,
+      "prompt_tokens": 1768,
+      "total_tokens": 2832,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_31a4a9918bb04f57bbeade0b7cf321c1",
+  "latency_ms": 13283
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "4feffe1a74e2639fb6bb9f96afb64aa59c61e4d2e65f7644841291206dc3ece2",
+  "raw_response": {
+    "id": "chatcmpl-EoxgIL4o4n1w4K699l6YG8Pnyjsnt",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"NIKE Brand Digital\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"NIKE Brand Digital sales were $2.8 billion for the second quarter of fiscal 2025\"},{\"mention_text\":\"second quarter of fiscal 2025\",\"entity_type\":\"unknown\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"second quarter of fiscal 2025\"},{\"mention_text\":\"second quarter of fiscal 2024\",\"entity_type\":\"unknown\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"second quarter of fiscal 2024\"}],\"metrics\":[{\"metric_text\":\"NIKE Brand Digital sales\",\"value_text\":\"$2.8 billion\",\"value\":2800000000,\"unit\":\"USD\",\"period_text\":\"the second quarter of fiscal 2025\",\"direction\":\"none\"},{\"metric_text\":\"$3.5 billion\",\"value_text\":\"$3.5 billion\",\"value\":3500000000,\"unit\":\"USD\",\"period_text\":\"the second quarter of fiscal 2024\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"NIKE Direct\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"NIKE Direct revenues decreased 14%\"},{\"mention_text\":\"NIKE Brand Digital\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"NIKE Brand Digital sales declines of 21%\"}],\"metrics\":[{\"metric_text\":\"NIKE Direct revenues decreased 14%\",\"value_text\":\"14%\",\"value\":14,\"unit\":\"percent\",\"period_text\":\"compared to the second quarter of fiscal 2024\",\"direction\":\"decrease\"},{\"metric_text\":\"NIKE Brand Digital sales declines of 21%\",\"value_text\":\"21%\",\"value\":21,\"unit\":\"percent\",\"period_text\":\"compared to the second quarter of fiscal 2024\",\"direction\":\"decrease\"},{\"metric_text\":\"comparable store sales declines of 2%\",\"value_text\":\"2%\",\"value\":2,\"unit\":\"percent\",\"period_text\":\"compared to the second quarter of fiscal 2024\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795814522,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1201,
+      "prompt_tokens": 1771,
+      "total_tokens": 2972,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4762b5618bbb4bd4989ec24b19bcc104",
+  "latency_ms": 10936
+}

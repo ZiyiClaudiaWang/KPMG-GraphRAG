@@ -1,0 +1,50 @@
+{
+  "request_hash": "154a303f981f52b5e620b2ebfa7503435c8344252007bc0158965e515514e461",
+  "raw_response": {
+    "id": "chatcmpl-Eoye3Ei8hULpgbSCKJhp0awW6eO8y",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"inventory valuation allowance\",\n          \"value_text\": \"1%\",\n          \"value\": 1,\n          \"unit\": \"percent\",\n          \"period_text\": \"as of June 30, 2024\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"additional cost of sales\",\n          \"value_text\": \"$360 million\",\n          \"value\": 360000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"supply_chain\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"supply_chain\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818227,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 642,
+      "prompt_tokens": 1720,
+      "total_tokens": 2362,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 320,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1488c37eb3384fea855ad5572fdec05d",
+  "latency_ms": 7294
+}

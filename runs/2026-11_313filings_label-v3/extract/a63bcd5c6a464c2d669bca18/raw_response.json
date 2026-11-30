@@ -1,0 +1,50 @@
+{
+  "request_hash": "a63bcd5c6a464c2d669bca18101da33f75ed630e5b3877abfd62348f95273097",
+  "raw_response": {
+    "id": "chatcmpl-EoyhdZ7xcSFtqdKTwo64HwmLNKw2j",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Senior Notes\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Senior Notes\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"United States (U.S.) statutory rate\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"United States (U.S.) statutory rate\"},{\"mention_text\":\"foreign jurisdictions\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"foreign jurisdictions\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"legal_or_regulatory\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"gross unrecognized tax benefits\",\"value_text\":\"$70 million\",\"value\":70000000,\"unit\":\"USD\",\"period_text\":\"As of October 24, 2025\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"net unrecognized tax benefits\",\"value_text\":\"$49 million\",\"value\":49000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"legal_or_regulatory\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818449,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 995,
+      "prompt_tokens": 2022,
+      "total_tokens": 3017,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_95aba49a65254cbcb3b9a825e03b2b2c",
+  "latency_ms": 12364
+}

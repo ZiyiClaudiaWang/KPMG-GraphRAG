@@ -1,0 +1,50 @@
+{
+  "request_hash": "6eed237bd3cc1ee75c01d6c1021561bd9c5f8b07c2a4155dfedf7d16b20cf05e",
+  "raw_response": {
+    "id": "chatcmpl-EovgEpH8kOVrHjLE1kIFiWbWhZyvW",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"expect to continue to invest\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Mentions ongoing efforts and multiple stakeholders; primarily a statement of current investments and strategy.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possible negative outcomes (investments may not be viable, may incur liabilities) without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible changes to user behavior and revenue trends are risks, not asserted facts.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists significant risks and uncertainties related to new endeavors.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Describes current investment focus and market characteristics for Google Services devices.\",\"is_boilerplate\":false,\"time_reference\":\"continue to invest heavily\"},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Expresses uncertainty about ability to compete effectively in devices market.\",\"is_boilerplate\":false,\"time_reference\":\"There can be no assurance\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Describes current resource allocation and development efforts in Google Cloud.\",\"is_boilerplate\":false,\"time_reference\":\"continue to invest\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Describes current costs and hiring activities to support cloud services.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"competitors\"],\"annotation_note\":\"States competitors' current activities in cloud services.\",\"is_boilerplate\":false,\"time_reference\":\"are rapidly developing and deploying\"},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\",\"s10\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Possible failure to attain scale and profitability is a risk, not a fact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"segment\"],\"annotation_note\":\"Additional risks related to public sector customers are stated as possible risks.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795806830,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 649,
+      "prompt_tokens": 2020,
+      "total_tokens": 2669,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0c72e95b66b54835be8807a588a5cdb3",
+  "latency_ms": 8275
+}

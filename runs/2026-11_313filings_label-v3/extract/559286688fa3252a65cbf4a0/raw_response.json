@@ -1,0 +1,50 @@
+{
+  "request_hash": "559286688fa3252a65cbf4a026b1616e80e9358bdeb79c48c092e660f1642449",
+  "raw_response": {
+    "id": "chatcmpl-EoxvlmjxZ98Zw2QEqoxqPgHIEWYRd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customers\"},{\"mention_text\":\"suppliers\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"suppliers\"},{\"mention_text\":\"investors\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"investors\"},{\"mention_text\":\"governments\",\"entity_type\":\"government\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"governments\"},{\"mention_text\":\"other stakeholders\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other stakeholders\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\",\"other\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"third parties\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"third parties\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"other\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"regulatory enforcement action\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"regulatory enforcement action\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"legal_or_regulatory\",\"reputation\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"environmental, social, and governance ratings\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"environmental, social, and governance ratings\"},{\"mention_text\":\"investor sentiment\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"investor sentiment\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"reputation\",\"financial_condition\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"operations\"]},{\"id\":\"s7\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"other\"]},{\"id\":\"s8\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s9\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"technology\"]},{\"id\":\"s10\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"costs\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815481,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1122,
+      "prompt_tokens": 1989,
+      "total_tokens": 3111,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_3be84020d52b41e7b6ea51b34e05a948",
+  "latency_ms": 12058
+}

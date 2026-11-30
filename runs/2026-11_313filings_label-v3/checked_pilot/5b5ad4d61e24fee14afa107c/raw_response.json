@@ -1,0 +1,50 @@
+{
+  "request_hash": "5b5ad4d61e24fee14afa107c12e6c7f3e55d832106ca69fe3ad7d9642ed0d07e",
+  "raw_response": {
+    "id": "chatcmpl-EouWDE5uIR2N9q5dP51iB3qNjLVIl",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"States a possible adverse event (increase in cyber attacks and supply-chain attacks) without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":\"continue to increase\"},{\"id\":\"s2\",\"label\":\"forward_looking\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Explicit expectation about future increase in cyberattacks due to geopolitical conflicts and hacktivism.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible failure to prevent unauthorized access stated without assurance it will not happen.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible delays in responding to cybersecurity incidents stated as a risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"States possible cybersecurity incidents affecting third-party service providers without asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"macro\",\"company\"],\"annotation_note\":\"States current legal environment regarding data security incident notification requirements.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795802365,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 330,
+      "prompt_tokens": 1672,
+      "total_tokens": 2002,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2f9ac0dd542249f2be876b0c8038700a",
+  "latency_ms": 4438
+}

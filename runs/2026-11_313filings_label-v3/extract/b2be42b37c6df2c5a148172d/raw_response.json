@@ -1,0 +1,50 @@
+{
+  "request_hash": "b2be42b37c6df2c5a148172d1d0f2060ac5cac4e8056c0b7093ba95552d0acef",
+  "raw_response": {
+    "id": "chatcmpl-Eoxv2nAQKRbH15j3zO4GEGLCNkgkg",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"government actions\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"government actions\"},{\"mention_text\":\"tariffs\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"tariffs\"},{\"mention_text\":\"trade restrictions\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"trade restrictions\"},{\"mention_text\":\"trade regulations\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"trade regulations\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"operations\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"tax expense\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"tax expense\"},{\"mention_text\":\"tax laws\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"tax laws\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"laws\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"laws\"},{\"mention_text\":\"regulations\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"regulations\"},{\"mention_text\":\"industry standards\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"industry standards\"},{\"mention_text\":\"ESG considerations\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"ESG considerations\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"reputation\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815436,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1183,
+      "prompt_tokens": 1683,
+      "total_tokens": 2866,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 768,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0c3aea58d8bf42888fc9ca2b90f4e80e",
+  "latency_ms": 13263
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "9e72a40e09020770f61521a44ebb5a1f04dffa4e8132d535305b31841a6ee2a0",
+  "raw_response": {
+    "id": "chatcmpl-Eoy0TGH1Xtc1Jp45Ali3yLaumrjyS",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Board of Directors\",\"entity_type\":\"organization\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"our Board of Directors\"}],\"metrics\":[{\"metric_text\":\"share repurchases of up to $10 billion of our outstanding common stock\",\"value_text\":\"$10 billion\",\"value\":10000000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"cash_flow\",\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"CHIPS Act direct funding agreements\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"CHIPS Act direct funding agreements\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"expenditures for share repurchases in any one year\",\"value_text\":\"$2.66 billion\",\"value\":2660000000,\"unit\":\"USD\",\"period_text\":\"in any one year\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"cash_flow\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"operations\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"changes in tax laws\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"changes in tax laws\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"financial_condition\"]},{\"id\":\"s7\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\"]},{\"id\":\"s8\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"other\"]},{\"id\":\"s9\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"stock_price\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815773,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1355,
+      "prompt_tokens": 2096,
+      "total_tokens": 3451,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 896,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_cbe52a6b315d493594dc59a6509f2f0b",
+  "latency_ms": 13147
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "5090744a422076e3c300117c9b1d1a4225c57c98259c18d406730897e6900c1e",
+  "raw_response": {
+    "id": "chatcmpl-EoyqhSngaBs6FsLyCZegvBGapEhqh",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"these and other acquisitions\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"these and other acquisitions\"}],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[\"operations\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"liabilities\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"liabilities or risks associated with the acquisition\"},{\"mention_text\":\"cybersecurity and data privacy protection controls\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"cybersecurity and data privacy protection controls\"}],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[\"costs\",\"operations\",\"legal_or_regulatory\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"other businesses and technologies\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other businesses and technologies\"}],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[\"revenue\",\"technology\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"five privately held companies\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"generic\",\"evidence_quote\":\"five privately held companies\"}],\"metrics\":[{\"metric_text\":\"five privately held companies\",\"value_text\":\"five\",\"value\":5,\"unit\":\"other\",\"period_text\":\"from fiscal 2020 through the first quarter of fiscal 2022.\",\"direction\":\"none\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"operations\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819011,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 927,
+      "prompt_tokens": 2548,
+      "total_tokens": 3475,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_63e0aea2d09b4233aa47085a9e2806b4",
+  "latency_ms": 11275
+}

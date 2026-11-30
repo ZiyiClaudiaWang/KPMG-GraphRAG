@@ -1,0 +1,50 @@
+{
+  "request_hash": "627119c3bacd4bdac5311058e33ff7b655f2cfa77c59b342f13220f4df0ceadb",
+  "raw_response": {
+    "id": "chatcmpl-EouNgdnbvlKWFAZ6ovNuFrY2UrXAd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a current belief about reserves and expenses, referencing historical methodologies and current trend assessments, mixing past and present facts with some implicit forward-looking context but primarily a stated_fact.\",\"is_boilerplate\":false,\"time_reference\":\"in fiscal 2025\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"At March 31, 2025\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"in fiscal 2025 and ... fiscal 2024 and fiscal 2023\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"At March 31, 2025 and 2024\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"References a specific event (Rite Aid bankruptcy) and related charge; also references other sections for details.\",\"is_boilerplate\":false,\"time_reference\":\"for fiscal 2024\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"prior to its bankruptcy petition filing in October 2023\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\",\"segment\"],\"annotation_note\":\"Describes reassessment and reversal of prior estimates during fiscal 2025.\",\"is_boilerplate\":false,\"time_reference\":\"During the year ended March 31, 2025\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes release of allowance and write-off related to Rite Aid provision.\",\"is_boilerplate\":false,\"time_reference\":\"During the year ended March 31, 2025\"},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This sentence states a hypothetical change impact, indicating a possible adverse financial outcome without asserting it will occur.\",\"is_boilerplate\":false,\"time_reference\":\"in the fiscal 2025 allowance as a percentage of trade and notes receivables\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Clarifies that the hypothetical change is not best or worst-case scenario; factual clarification.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Cross-reference to additional information in Schedule II; not a claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Defines inventories; factual statement.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes inventory valuation methods; factual statement.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795801836,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 744,
+      "prompt_tokens": 2122,
+      "total_tokens": 2866,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_687d405662c64a0b8b341f43298e2342",
+  "latency_ms": 8202
+}

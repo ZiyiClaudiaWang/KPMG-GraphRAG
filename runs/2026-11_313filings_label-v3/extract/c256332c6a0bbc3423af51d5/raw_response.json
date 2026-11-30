@@ -1,0 +1,50 @@
+{
+  "request_hash": "c256332c6a0bbc3423af51d5a6c148a7eaad6641219993355fb9cbb3e6b023b1",
+  "raw_response": {
+    "id": "chatcmpl-EoxJrSeA8rvJrdC8pStnjeF8PjsZD",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"the Tax Act\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the Tax Act\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"income tax expense\",\n          \"value_text\": \"\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": null,\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"effective tax rate\",\n          \"value_text\": \"\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": null,\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"cash taxes paid\",\n          \"value_text\": \"\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": \"in the current fiscal year\",\n          \"direction\": \"decrease\"\n        },\n        {\n          \"metric_text\": \"timing of cash tax payments\",\n          \"value_text\": \"\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": \"in future periods\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813131,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 883,
+      "prompt_tokens": 1696,
+      "total_tokens": 2579,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a884c27da7b543edb52c592065a1c5d9",
+  "latency_ms": 8155
+}

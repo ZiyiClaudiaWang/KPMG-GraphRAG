@@ -1,0 +1,50 @@
+{
+  "request_hash": "6f35f383d515fea8e9defb1f97bf36c5c4faf8d0ac3dfbc6d279647a1bf252c5",
+  "raw_response": {
+    "id": "chatcmpl-EotrVcxGRyTtiHwPUm9v7Ab1Sta0i",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists multiple possible adverse macroeconomic conditions that could negatively impact the company; does not assert these will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse effects on consumer confidence and spending due to various economic factors; does not assert these will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\",\"suppliers\",\"partners\"],\"annotation_note\":\"States possible significant impacts on suppliers and partners due to economic uncertainty or decline; does not assert occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"suppliers\",\"partners\"],\"annotation_note\":\"Lists potential adverse effects on suppliers and partners; does not assert these effects have occurred.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse financial effects on the company due to economic downturn; does not assert these have occurred.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that economic factors can materially adversely affect the company; hedged by 'can' and 'materially adversely affect'.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States past adverse effects and possibility of future adverse effects from COVID-19 pandemic.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"macro\"],\"annotation_note\":\"Describes actual impact of COVID-19 globally and responses by governments and businesses.\",\"is_boilerplate\":false,\"time_reference\":\"around the world\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"government\",\"macro\"],\"annotation_note\":\"Lists measures taken by governments and businesses in response to COVID-19.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"macro\"],\"annotation_note\":\"States actual effects of the COVID-19 pandemic on global economic activity and financial markets.\",\"is_boilerplate\":false,\"time_reference\":\"at times\"},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[\"s8\",\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States past adverse effects and possibility of future adverse effects from COVID-19 and related measures.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"suppliers\"],\"annotation_note\":\"Describes actual past disruptions to suppliers and service providers during the pandemic and possibility of future disruptions.\",\"is_boilerplate\":false,\"time_reference\":\"During the course of the pandemic\"},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that public safety measures can adversely impact consumer demand; hedged by 'can'.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States ongoing monitoring and actions by the company in response to COVID-19.\",\"is_boilerplate\":false,\"time_reference\":\"continues\"},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States uncertainty about future impact of COVID-19 on company performance and lists many external factors affecting it.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799841,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 913,
+      "prompt_tokens": 2273,
+      "total_tokens": 3186,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e95270ab504f403891661c224453f9d0",
+  "latency_ms": 12468
+}

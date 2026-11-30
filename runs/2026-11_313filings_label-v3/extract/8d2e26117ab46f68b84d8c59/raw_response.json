@@ -1,0 +1,50 @@
+{
+  "request_hash": "8d2e26117ab46f68b84d8c5960eb37e0e4b7c5b6bbd8a688c848de26bb32e9be",
+  "raw_response": {
+    "id": "chatcmpl-Eoz8Vq3MgKxr74VCOiLNnB0ctQ11q",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"our five largest customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our five largest customers\"},{\"mention_text\":\"Sony\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"named\",\"evidence_quote\":\"Sony\"},{\"mention_text\":\"Microsoft\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"named\",\"evidence_quote\":\"Microsoft\"}],\"metrics\":[{\"metric_text\":\"79.0% of our net revenue\",\"value_text\":\"79.0%\",\"value\":79,\"unit\":\"percent\",\"period_text\":\"during the fiscal year ended March 31, 2022\",\"direction\":\"none\"},{\"metric_text\":\"more than 10.0% of our net revenue\",\"value_text\":\"more than 10.0%\",\"value\":10,\"unit\":\"percent\",\"period_text\":\"during the fiscal year ended March 31, 2022\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"consoles\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"consoles\"},{\"mention_text\":\"PCs\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"PCs\"},{\"mention_text\":\"smartphones and tablets\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"smartphones and tablets\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"digital distribution\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"digital distribution\"},{\"mention_text\":\"packaged goods\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"packaged goods\"},{\"mention_text\":\"traditional retailers\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"generic\",\"evidence_quote\":\"traditional retailers\"},{\"mention_text\":\"console products\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"console products\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\",\"revenue\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820115,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1008,
+      "prompt_tokens": 1789,
+      "total_tokens": 2797,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4a86f0637d7c492ca2e0d19ecf1b5c6b",
+  "latency_ms": 10200
+}

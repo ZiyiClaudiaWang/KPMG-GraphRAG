@@ -1,0 +1,50 @@
+{
+  "request_hash": "b3f3d0471162e0f329c40d5132a7eef9eb8968ddb45eb1861a3b032f72f324e4",
+  "raw_response": {
+    "id": "chatcmpl-Eov4yk8CAIJuf6YnJDgF82k4AeD1Z",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"macro\",\"industry\"],\"annotation_note\":\"Describes OECD's publication and its rules, not the company's own action.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"macro\",\"industry\"],\"annotation_note\":\"Describes OECD's administrative guidance, not the company's own action.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s1\",\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States enacted legislation effective for the company in fiscal year 2025.\",\"is_boilerplate\":false,\"time_reference\":\"fiscal year 2025\"},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses the company's plan to monitor future impacts of legislation and regulations.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804520,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 226,
+      "prompt_tokens": 1532,
+      "total_tokens": 1758,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_40f235adf9e44dea9396b2940ecd8fd9",
+  "latency_ms": 2805
+}

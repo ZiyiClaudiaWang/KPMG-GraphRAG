@@ -1,0 +1,50 @@
+{
+  "request_hash": "36b52f13ac539d8474e182881043bf66faeeb203ef88602d40e8881ace4bbd76",
+  "raw_response": {
+    "id": "chatcmpl-EozMmMSjejpvk4hKLsc3bCGQW3R5W",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"EMEA\",\"entity_type\":\"geography\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"EMEA revenue growth\"},{\"mention_text\":\"foreign currency exchange rates\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"changes in foreign currency exchange rates\"},{\"mention_text\":\"U.S. dollar\",\"entity_type\":\"geography\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S. dollar strengthening relative to the Euro\"},{\"mention_text\":\"Euro\",\"entity_type\":\"geography\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S. dollar strengthening relative to the Euro\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"APAC\",\"entity_type\":\"geography\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"APAC revenue growth\"},{\"mention_text\":\"foreign currency exchange rates\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"changes in foreign currency exchange rates\"},{\"mention_text\":\"U.S. dollar\",\"entity_type\":\"geography\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S. dollar strengthening relative to the Japanese yen\"},{\"mention_text\":\"Japanese yen\",\"entity_type\":\"geography\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S. dollar strengthening relative to the Japanese yen\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Other Americas\",\"entity_type\":\"geography\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Other Americas revenue growth\"},{\"mention_text\":\"foreign currency exchange rates\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"changes in foreign currency exchange rates\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821000,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 752,
+      "prompt_tokens": 1745,
+      "total_tokens": 2497,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 320,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c6710dcaf9464bd4a7ac4eaac2ccf7db",
+  "latency_ms": 8856
+}

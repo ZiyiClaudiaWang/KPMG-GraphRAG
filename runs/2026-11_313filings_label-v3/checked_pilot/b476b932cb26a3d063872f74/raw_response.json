@@ -1,0 +1,50 @@
+{
+  "request_hash": "b476b932cb26a3d063872f74572a8b8e448d9af1f2da6e78267c3dd828abac6e",
+  "raw_response": {
+    "id": "chatcmpl-Eou77ttTMjYSMWmAgxJJddDcF5I5P",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is a cross-reference to notes in financial statements, not a claim.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes dependency of cash generation on selling prices, a current condition.\",\"is_boilerplate\":false,\"time_reference\":\"period to period\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports specific cash and investment amounts at two dates.\",\"is_boilerplate\":false,\"time_reference\":\"as of May 28, 2026, and as of August 28, 2025\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes composition and diversification of cash and investments.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes policy to mitigate credit risk by investing through high-credit-quality institutions and limiting concentration.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"subsidiary\"],\"annotation_note\":\"Reports amount of cash and investments held by foreign subsidiaries as of a date.\",\"is_boilerplate\":false,\"time_reference\":\"As of May 28, 2026\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Reports recent execution of strategic customer agreements, including after May 28, 2026.\",\"is_boilerplate\":false,\"time_reference\":\"subsequent to May 28, 2026\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Describes binding commitments in the agreements for specific volumes over multi-year terms.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Describes typical inclusion of substantial deposits and financial commitments in strategic agreements.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"forward_looking\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Expresses expectation to receive cash deposits and commitments of $22 billion for agreements concluded to date.\",\"is_boilerplate\":false,\"time_reference\":\"to date\"},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Specifies that approximately $18 billion of commitments will be cash deposits.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses ongoing evaluation of funding alternatives, a plan or expectation about the future.\",\"is_boilerplate\":true,\"time_reference\":\"continuously\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports amount available to draw under credit facility as of a date.\",\"is_boilerplate\":false,\"time_reference\":\"As of May 28, 2026\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"States that funding of capital projects is supported by government incentives.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800809,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 827,
+      "prompt_tokens": 2000,
+      "total_tokens": 2827,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a3335155ec0046868a9aaf3fd53d320b",
+  "latency_ms": 8874
+}

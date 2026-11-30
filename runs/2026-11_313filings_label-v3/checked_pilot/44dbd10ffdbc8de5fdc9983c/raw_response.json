@@ -1,0 +1,50 @@
+{
+  "request_hash": "44dbd10ffdbc8de5fdc9983c482caff210467bce8646cd7b8e03c9fac252503d",
+  "raw_response": {
+    "id": "chatcmpl-Eoui8yWVmdpuCks7pdAT3G2o9Xzz3",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\"],\"subject_scope\":[\"company\",\"macro\"],\"annotation_note\":\"Mentions possible future risks due to global economic and geopolitical conditions and unforeseen events; hedged risk because it states possibility without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"States possible indirect material adverse effect on the company due to risks impacting customers; hedged risk due to possibility.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses beliefs and opinions about factors that could adversely affect the company in the future; hedged risk due to uncertainty and future orientation.\",\"is_boilerplate\":true,\"time_reference\":\"in the future\"},{\"id\":\"s4\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Explains the purpose of references to past events; not a claim about the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Heading or title, not a statement by the company.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current competitive environment and competitors; stated fact about the company.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States facts about competitors' resources and brand recognition; stated fact about the company context.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795803104,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 428,
+      "prompt_tokens": 1708,
+      "total_tokens": 2136,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a96d2bbe30e84a788fbbee6e823af712",
+  "latency_ms": 6215
+}

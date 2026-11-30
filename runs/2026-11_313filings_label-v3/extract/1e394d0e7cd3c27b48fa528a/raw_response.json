@@ -1,0 +1,50 @@
+{
+  "request_hash": "1e394d0e7cd3c27b48fa528a754d2017ef2a73260b5707112080081e6e8fe164",
+  "raw_response": {
+    "id": "chatcmpl-EoxL3GN0tvPOgctdS0N7GdpRzUeut",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"U.S. Customs and Border Protection\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. Customs and Border Protection (\\\"CBP\\\")\"},{\"mention_text\":\"CBP\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"(\\\"CBP\\\")\"},{\"mention_text\":\"International Emergency Economic Powers Act\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"International Emergency Economic Powers Act\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"cash_flow\",\"costs\",\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"CBP process\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"pursuant to the CBP process\"}],\"metrics\":[{\"metric_text\":\"tariff refunds\",\"value_text\":\"approximately $2.9 billion\",\"value\":2900000000,\"unit\":\"USD\",\"period_text\":\"During the quarter ended July 31, 2026\",\"direction\":\"none\"}],\"event_type\":\"regulatory_action\",\"affected_object\":[\"cash_flow\",\"costs\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"investment\",\"affected_object\":[\"margin\",\"costs\",\"demand\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813205,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 939,
+      "prompt_tokens": 1809,
+      "total_tokens": 2748,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ce9be3063aa44fa183c1263aeff4c80e",
+  "latency_ms": 8851
+}

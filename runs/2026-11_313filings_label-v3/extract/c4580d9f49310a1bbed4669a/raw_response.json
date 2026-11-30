@@ -1,0 +1,50 @@
+{
+  "request_hash": "c4580d9f49310a1bbed4669ab2dbc3d65429039f3d2cc6d9c85f406cfc6e60ca",
+  "raw_response": {
+    "id": "chatcmpl-Eox4A0tZGfOnfIeLJRP9M8ZDYTorI",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"10b5-1 share repurchase program\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"10b5-1 share repurchase program\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"share_repurchase\",\n      \"affected_object\": [\n        \"stock_price\",\n        \"cash_flow\",\n        \"liquidity\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812158,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 505,
+      "prompt_tokens": 1672,
+      "total_tokens": 2177,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 320,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_4df9cf7e009e4a6f9f8b3b95ac39efb0",
+  "latency_ms": 6469
+}

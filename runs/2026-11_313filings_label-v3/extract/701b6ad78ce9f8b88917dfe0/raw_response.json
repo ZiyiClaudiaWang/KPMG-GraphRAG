@@ -1,0 +1,50 @@
+{
+  "request_hash": "701b6ad78ce9f8b88917dfe0da1951e5eb1050a9559fd7545f856cd41f89eb04",
+  "raw_response": {
+    "id": "chatcmpl-EozDWAd4YfrzufVDeEZie6I94sRDP",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Grand Theft Auto products\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Grand Theft Auto products contributed 14.7% of our net revenue for the fiscal year ended March 31, 2024\"},{\"mention_text\":\"the five best-selling franchises (including Grand Theft Auto)\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the five best-selling franchises (including Grand Theft Auto), which may change year over year, in the aggregate accounted for 56.5% of our net revenue for the fiscal year ended March 31, 2024\"}],\"metrics\":[{\"metric_text\":\"net revenue\",\"value_text\":\"14.7%\",\"value\":14.7,\"unit\":\"percent\",\"period_text\":\"for the fiscal year ended March 31, 2024\",\"direction\":\"none\"},{\"metric_text\":\"net revenue\",\"value_text\":\"56.5%\",\"value\":56.5,\"unit\":\"percent\",\"period_text\":\"for the fiscal year ended March 31, 2024\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"product_launch\",\"affected_object\":[\"revenue\",\"margin\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820426,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 810,
+      "prompt_tokens": 1967,
+      "total_tokens": 2777,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_921f5689ecf343f2ae50eea2eb093202",
+  "latency_ms": 7834
+}

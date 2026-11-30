@@ -1,0 +1,50 @@
+{
+  "request_hash": "3a309246089951fc70742db90924e25b93467ae0f1787fa565b130e9f9d3d5d8",
+  "raw_response": {
+    "id": "chatcmpl-Eoxi2tGIp8KcWc6jaX9f5IuJHOTH4",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Consolidated gross margin\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Consolidated gross margin was 320 basis points lower than the prior year primarily due to:\"},{\"mention_text\":\"NIKE Brand ASP\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Lower NIKE Brand ASP (decreasing gross margin approximately 250 basis points)\"},{\"mention_text\":\"NIKE Brand product costs\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Higher NIKE Brand product costs (decreasing gross margin approximately 100 basis points)\"},{\"mention_text\":\"tariffs in North America\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"primarily due to higher tariffs in North America\"},{\"mention_text\":\"North America\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"tariffs in North America\"},{\"mention_text\":\"Converse\",\"entity_type\":\"organization\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Lower gross margin from Converse (decreasing gross margin approximately 30 basis points)\"}],\"metrics\":[{\"metric_text\":\"Consolidated gross margin\",\"value_text\":\"320 basis points lower\",\"value\":320,\"unit\":\"percentage_points\",\"period_text\":null,\"direction\":\"decrease\"},{\"metric_text\":\"decreasing gross margin approximately 250 basis points\",\"value_text\":\"approximately 250 basis points\",\"value\":250,\"unit\":\"percentage_points\",\"period_text\":null,\"direction\":\"decrease\"},{\"metric_text\":\"decreasing gross margin approximately 100 basis points\",\"value_text\":\"approximately 100 basis points\",\"value\":100,\"unit\":\"percentage_points\",\"period_text\":null,\"direction\":\"decrease\"},{\"metric_text\":\"decreasing gross margin approximately 30 basis points\",\"value_text\":\"approximately 30 basis points\",\"value\":30,\"unit\":\"percentage_points\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"increasing gross margin approximately 50 basis points\",\"value_text\":\"approximately 50 basis points\",\"value\":50,\"unit\":\"percentage_points\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"increasing gross margin approximately 30 basis points\",\"value_text\":\"approximately 30 basis points\",\"value\":30,\"unit\":\"percentage_points\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795814630,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1195,
+      "prompt_tokens": 1770,
+      "total_tokens": 2965,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c46b36dab6ba446fb294bf0e4ed0195c",
+  "latency_ms": 14304
+}

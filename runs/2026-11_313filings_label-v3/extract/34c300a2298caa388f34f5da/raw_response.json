@@ -1,0 +1,50 @@
+{
+  "request_hash": "34c300a2298caa388f34f5da06cd12d1b8e764f0273104acaac8db3debfc7513",
+  "raw_response": {
+    "id": "chatcmpl-EoybQlL12DmrQ34mytv2bgUEwoXWh",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"certain tax laws\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"certain tax laws\"},{\"mention_text\":\"authorities\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"authorities\"},{\"mention_text\":\"judicial, administrative, and regulatory processes\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"judicial, administrative, and regulatory processes\"},{\"mention_text\":\"certain jurisdictions\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"certain jurisdictions\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\",\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Government Contracts\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Government Contracts\"},{\"mention_text\":\"Procurement Regulations\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Procurement Regulations\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S.\"},{\"mention_text\":\"state, local, and foreign, government entities\",\"entity_type\":\"government\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"state, local, and foreign, government entities\"},{\"mention_text\":\"procurement regulations\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"procurement regulations\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818064,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1025,
+      "prompt_tokens": 1803,
+      "total_tokens": 2828,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f5c9c9a795504b10be2f6883556ebbb7",
+  "latency_ms": 12884
+}

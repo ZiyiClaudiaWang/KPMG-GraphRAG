@@ -1,0 +1,50 @@
+{
+  "request_hash": "5ea91d61bf0573c4e7b8a97ec524d45eaa19c94bc7e43e41e4fd004a32773d4b",
+  "raw_response": {
+    "id": "chatcmpl-Eou0oFcTb65P3fyBfczeGEvlB4Lbu",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\",\"government\",\"competitors\"],\"annotation_note\":\"States a possible adverse event (threat of increasing competition) due to investments by Chinese government and state-owned entities.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"government\",\"competitors\"],\"annotation_note\":\"Possible adverse events: restrictions by Chinese government limiting participation or competition in China market.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\",\"government\",\"customers\"],\"annotation_note\":\"Describes a regulatory decision and its expected negative impact on revenue, a possible adverse outcome.\",\"is_boilerplate\":false,\"time_reference\":\"following the May 21, 2023 conclusion of its cybersecurity review\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s3\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Possible adverse impact on revenue with customers outside China.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"forward_looking\",\"context_ids\":[\"s3\",\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Forward-looking expectation about revenue and business results due to mitigation efforts and changes in product or customer mix.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"s5\"],\"subject_scope\":[\"company\",\"government\"],\"annotation_note\":\"Possible adverse effects on business, operations, or financial condition from further actions by China.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"competitors\"],\"annotation_note\":\"Possible adverse outcome of increased supply and downward price pressure.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"industry\"],\"annotation_note\":\"Describes causes of increased supply as current or ongoing facts.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"forward_looking\",\"context_ids\":[\"s7\",\"s8\"],\"subject_scope\":[\"competitors\"],\"annotation_note\":\"Plans by competitors to increase capital expenditures leading to future supply increases.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s10\",\"label\":\"forward_looking\",\"context_ids\":[\"s7\",\"s8\",\"s9\"],\"subject_scope\":[\"company\",\"competitors\"],\"annotation_note\":\"Plans and ongoing actions to ramp production at new facilities, indicating future developments.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800418,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 603,
+      "prompt_tokens": 1958,
+      "total_tokens": 2561,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_666aaf3285f34bcba8fee6bfebd6aa3e",
+  "latency_ms": 7801
+}

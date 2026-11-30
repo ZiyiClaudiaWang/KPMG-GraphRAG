@@ -1,0 +1,50 @@
+{
+  "request_hash": "7a7bce33e3bf8caf765410e92e3e616868922eda2a27e5e48c7261ddb0a73b50",
+  "raw_response": {
+    "id": "chatcmpl-EozSZKDiDDvKZEX6PBurzAYwa2efK",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"federal, state, and foreign income taxes\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"federal, state, and foreign income taxes\"},{\"mention_text\":\"US\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"the US\"},{\"mention_text\":\"the many jurisdictions in which we operate\",\"entity_type\":\"unknown\",\"role\":\"location\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the many jurisdictions in which we operate\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"legal_or_regulatory\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821359,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 566,
+      "prompt_tokens": 1676,
+      "total_tokens": 2242,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c821bb00663c4d5ca4166947b3ad1eaf",
+  "latency_ms": 5767
+}

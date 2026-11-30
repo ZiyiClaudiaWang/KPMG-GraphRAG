@@ -1,0 +1,50 @@
+{
+  "request_hash": "7847f61132e77a8f0a8974861d3d30ad1c70354bae87c4bd3b2201d47a082f96",
+  "raw_response": {
+    "id": "chatcmpl-EoxDHkZ1qNkRUmkGpZpaukH3kSONW",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"acquisitions and similar transactions\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"acquisitions and similar transactions\"},{\"mention_text\":\"pending acquisition of Filtration Group\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"pending acquisition of Filtration Group\"},{\"mention_text\":\"Curtis\",\"entity_type\":\"organization\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"named\",\"evidence_quote\":\"integration of Curtis\"}],\"metrics\":[],\"event_type\":\"acquisition\",\"affected_object\":[\"operations\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"divest businesses planned for divestiture\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"divest businesses planned for divestiture\"}],\"metrics\":[],\"event_type\":\"divestiture\",\"affected_object\":[\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"business realignment activities\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"business realignment activities\"},{\"mention_text\":\"expected costs\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"expected costs, including cost savings\"}],\"metrics\":[],\"event_type\":\"restructuring\",\"affected_object\":[\"costs\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"business and operating initiatives\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"business and operating initiatives\"},{\"mention_text\":\"share repurchases\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"share repurchases and other capital initiatives\"}],\"metrics\":[],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"raw materials\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"raw materials\"},{\"mention_text\":\"component products\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"component products\"},{\"mention_text\":\"commodities\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"commodities\"}],\"metrics\":[],\"event_type\":\"supply_disruption\",\"affected_object\":[\"supply_chain\",\"costs\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812723,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1030,
+      "prompt_tokens": 1785,
+      "total_tokens": 2815,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_7c98114d14674ccb9b76818487263045",
+  "latency_ms": 10517
+}

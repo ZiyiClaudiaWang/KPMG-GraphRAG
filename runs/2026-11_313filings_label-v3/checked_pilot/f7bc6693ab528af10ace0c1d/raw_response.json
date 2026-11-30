@@ -1,0 +1,50 @@
+{
+  "request_hash": "f7bc6693ab528af10ace0c1d4d9c12eb400aa3fc6a8e16e5b056eb4a5c79737c",
+  "raw_response": {
+    "id": "chatcmpl-EotJwJ0WzVrGPIjPdJecAizDTEDXu",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states a possible adverse event (risks from economic uncertainty) that may harm the company, without asserting it will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\",\"customers\",\"suppliers\",\"industry\"],\"annotation_note\":\"The sentence describes possible adverse effects of future macroeconomic downturns on the company and related parties.\",\"is_boilerplate\":true,\"time_reference\":\"Future\"},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"macro\",\"company\",\"customers\",\"suppliers\",\"industry\"],\"annotation_note\":\"Lists economic factors that may have an adverse effect, indicating possible risks without asserting occurrence.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795797760,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 241,
+      "prompt_tokens": 1499,
+      "total_tokens": 1740,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b845f29610c84eb2bc068f92c6d1c184",
+  "latency_ms": 3131
+}

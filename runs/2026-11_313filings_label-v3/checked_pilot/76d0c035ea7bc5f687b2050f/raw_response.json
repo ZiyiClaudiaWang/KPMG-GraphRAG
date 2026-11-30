@@ -1,0 +1,50 @@
+{
+  "request_hash": "76d0c035ea7bc5f687b2050f4c2ff2293099e6a0ae16cf2905315d9081985342",
+  "raw_response": {
+    "id": "chatcmpl-EottvYNErBcevTWOUUGJ8YxVHvw5r",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse effects on the company due to changes in response to DMA or other laws; hedged risk because it states potential adverse outcomes without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible material adverse impact from ongoing antitrust investigations and litigation; hedged risk due to uncertainty of outcomes.\",\"is_boilerplate\":false,\"time_reference\":\"currently\"},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse outcomes if investigations or litigation are resolved against the company; hedged risk due to conditional language.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"partners\",\"industry\"],\"annotation_note\":\"Possible adverse effects on company’s commercial relationships if partners are adversely affected by investigations or litigation; hedged risk due to conditional language.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"c6\"],\"subject_scope\":[\"company\",\"partners\"],\"annotation_note\":\"States current licensing arrangements and ongoing investigations affecting some partners.\",\"is_boilerplate\":false,\"time_reference\":\"currently\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"named_organization\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"On August 5, 2024\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"named_organization\",\"government\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"on September 2, 2025\"},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"named_organization\",\"government\"],\"annotation_note\":\"Possible changes to court order remedies; hedged risk due to uncertainty and conditional language.\",\"is_boilerplate\":false,\"time_reference\":\"future (implied by 'may result')\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"named_organization\",\"government\"],\"annotation_note\":\"States current appeal status of court order.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"named_organization\",\"government\"],\"annotation_note\":\"Possible reversal of court order on appeal and resulting remedies; hedged risk due to conditional language.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible material adverse effect on company revenue if remedies are implemented; hedged risk due to conditional language.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible material adverse effects from outcomes of investigations, litigation or regulatory changes in the future; hedged risk due to conditional language.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible negative impact on company product reputation due to changes in business practices; hedged risk due to conditional language.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799991,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 940,
+      "prompt_tokens": 2237,
+      "total_tokens": 3177,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_32cd187675c34edda9c78a035295042c",
+  "latency_ms": 9835
+}

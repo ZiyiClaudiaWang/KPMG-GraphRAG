@@ -1,0 +1,50 @@
+{
+  "request_hash": "5991fb4f6611eaef5d5d89853fdcc7aaf0f43a6a47bc12a46c153f02bc262225",
+  "raw_response": {
+    "id": "chatcmpl-EotyateWUiNxmLJhKMEHbzT8zKZoX",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\",\"c5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Part of a list of possible adverse events or outcomes; the sentence states a possible risk of increased cost and limited access to capital.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\",\"c5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Part of a list of possible adverse events or outcomes; states a possible adverse impact on stock price.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\",\"c5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse effect if the company fails or is perceived to fail to meet expectations or ESG goals; hedged risk about future adverse effects.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse effect of a downturn in the worldwide economy on the company; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States past harm and possible future harm from economic downturns; primarily a hedged risk about future downturns.\",\"is_boilerplate\":true,\"time_reference\":\"in the past\"},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\"],\"annotation_note\":\"States how adverse economic conditions affect demand for devices incorporating the company's products; factual statement about industry demand.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible consequence of reduced demand leading to decreases in prices and sales; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\",\"customers\",\"industry\"],\"annotation_note\":\"States a possible decrease in demand and pricing declines due to elevated inventory levels; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s9\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible limitation on obtaining financing due to credit market deterioration; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible loss on cash and investments due to failures of financial institutions; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible higher rate of losses on accounts receivable due to credit defaults; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\",\"s5\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Summarizes possible material adverse effects of economic downturns on the company; hedged risk.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795800280,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 761,
+      "prompt_tokens": 1899,
+      "total_tokens": 2660,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e947e3c8eb4d4e0e853855514bd2dc97",
+  "latency_ms": 8326
+}

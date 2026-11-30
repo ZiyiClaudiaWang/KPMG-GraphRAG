@@ -1,0 +1,50 @@
+{
+  "request_hash": "27c80a424cd9e40551cdce0dece5c70d9c50aa16559bb9a08420e734df5d026c",
+  "raw_response": {
+    "id": "chatcmpl-EoyKjSwaM3sYPMI2kMU6hSwc8147x",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"the Board\",\"entity_type\":\"organization\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"the Board authorized\"},{\"mention_text\":\"shares of common stock\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"shares of common stock\"},{\"mention_text\":\"July 2023\",\"entity_type\":\"unknown\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"In July 2023\"},{\"mention_text\":\"July 2024\",\"entity_type\":\"unknown\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"July 2024\"}],\"metrics\":[{\"metric_text\":\"repurchase up to an additional $6.0 billion\",\"value_text\":\"$6.0 billion\",\"value\":6000000000,\"unit\":\"USD\",\"period_text\":\"In July 2023\",\"direction\":\"none\"},{\"metric_text\":\"repurchase up to an additional $4.0 billion\",\"value_text\":\"$4.0 billion\",\"value\":4000000000,\"unit\":\"USD\",\"period_text\":\"July 2024\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"stock_price\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817029,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 847,
+      "prompt_tokens": 1619,
+      "total_tokens": 2466,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_d8029db1bf16438cace550d66f82dd73",
+  "latency_ms": 9880
+}

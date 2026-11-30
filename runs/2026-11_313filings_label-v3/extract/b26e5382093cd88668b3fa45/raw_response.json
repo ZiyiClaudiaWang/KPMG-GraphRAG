@@ -1,0 +1,50 @@
+{
+  "request_hash": "b26e5382093cd88668b3fa4551163d9969689f09b7d3a0589341a97cd48f0aad",
+  "raw_response": {
+    "id": "chatcmpl-EozSc7ArZZL3Q4jdL8jUYuHzev8jt",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Research and development expenses\",\n          \"value_text\": \"$11.8 billion\",\n          \"value\": 11800000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from 2024 to 2025\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"employee compensation expenses\",\n          \"value_text\": \"$6.9 billion\",\n          \"value\": 6900000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from 2024 to 2025\",\n          \"direction\": \"increase\"\n        },\n        {\n          \"metric_text\": \"depreciation expense\",\n          \"value_text\": \"$2.4 billion\",\n          \"value\": 2400000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"from 2024 to 2025\",\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"SBC expenses\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"SBC expenses\"\n        },\n        {\n          \"mention_text\": \"Waymo\",\n          \"entity_type\": \"organization\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Waymo\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"SBC expenses\",\n          \"value_text\": \"$4.2 billion\",\n          \"value\": 4200000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821362,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 848,
+      "prompt_tokens": 1607,
+      "total_tokens": 2455,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 384,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_49f8c137f3b44afaa5f1c46ed8e1a2d7",
+  "latency_ms": 8338
+}

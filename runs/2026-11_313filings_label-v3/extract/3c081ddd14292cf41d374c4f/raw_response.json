@@ -1,0 +1,50 @@
+{
+  "request_hash": "3c081ddd14292cf41d374c4f0439e6f75397f3c9bb5cfe3d09c4e0d13c934a3d",
+  "raw_response": {
+    "id": "chatcmpl-EoxankKnM7DRLSBFGIkADuSZKtJHa",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Central banks\",\"entity_type\":\"government\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"Central banks may deploy various strategies to combat inflation\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"U.S. policy changes\",\"entity_type\":\"government\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"U.S. policy changes\"},{\"mention_text\":\"the Russia and Ukraine conflict\",\"entity_type\":\"geography\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"the Russia and Ukraine conflict\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"foreign currencies\",\"entity_type\":\"geography\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"foreign currencies\"},{\"mention_text\":\"U.S. Dollars\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. Dollars\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"financial_condition\",\"margin\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"costs\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"revenue\",\"margin\"]},{\"id\":\"s6\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"cash_flow\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795814181,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1175,
+      "prompt_tokens": 1966,
+      "total_tokens": 3141,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0d931de951de413bbb9379ea2e4f81eb",
+  "latency_ms": 12410
+}

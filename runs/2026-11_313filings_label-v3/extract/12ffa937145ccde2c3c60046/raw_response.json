@@ -1,0 +1,50 @@
+{
+  "request_hash": "12ffa937145ccde2c3c6004615b7949c4494d08794518f68aa2f2ec44310debc",
+  "raw_response": {
+    "id": "chatcmpl-EoyXQW7m0DG27Y4aFQtM90eyGWvBh",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"these plans\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"these plans\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Acquisition-related expenses\",\"value_text\":\"$1 million\",\"value\":1000000,\"unit\":\"USD\",\"period_text\":\"the third quarter\",\"direction\":\"decrease\"},{\"metric_text\":\"Acquisition-related expenses\",\"value_text\":\"$5 million\",\"value\":5000000,\"unit\":\"USD\",\"period_text\":\"first nine months of fiscal 2025\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"costs\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817816,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 876,
+      "prompt_tokens": 1676,
+      "total_tokens": 2552,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_dbfa159ee77e44a790822040a8611f9b",
+  "latency_ms": 10478
+}

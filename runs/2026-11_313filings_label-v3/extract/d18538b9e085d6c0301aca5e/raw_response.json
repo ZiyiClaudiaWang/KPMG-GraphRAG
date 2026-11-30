@@ -1,0 +1,50 @@
+{
+  "request_hash": "d18538b9e085d6c0301aca5e6fbec457c96b0ce691316b842901eb92bb51a1df",
+  "raw_response": {
+    "id": "chatcmpl-Eoyw9lCnkBXykxKRTLsxHdIQkXI7p",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Medical Surgical\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Medical Surgical’s net sales for fiscal year 2021 were $8.7 billion, an increase of 5 percent as compared to fiscal year 2020.\"}],\"metrics\":[{\"metric_text\":\"net sales\",\"value_text\":\"$8.7 billion\",\"value\":8700000000,\"unit\":\"USD\",\"period_text\":\"for fiscal year 2021\",\"direction\":\"increase\"},{\"metric_text\":\"an increase of 5 percent\",\"value_text\":\"5 percent\",\"value\":5,\"unit\":\"percent\",\"period_text\":\"as compared to fiscal year 2020\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"net sales\",\"value_text\":\"$87 million\",\"value\":87000000,\"unit\":\"USD\",\"period_text\":\"for fiscal year 2021\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"COVID-19\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"the pandemic and increased demand for COVID-19 related diagnostics and therapies, particularly ventilator and airway products\"},{\"mention_text\":\"ventilator and airway products\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"particularly ventilator and airway products\"}],\"metrics\":[{\"metric_text\":\"Net sales growth\",\"value_text\":\"Net sales growth\",\"value\":null,\"unit\":null,\"period_text\":\"as compared to fiscal year 2020\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"demand\",\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819349,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1160,
+      "prompt_tokens": 1819,
+      "total_tokens": 2979,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 768,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_92bf87c072f14af4a9c2d15ac85ce8f0",
+  "latency_ms": 15395
+}

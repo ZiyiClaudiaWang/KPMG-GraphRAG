@@ -1,0 +1,50 @@
+{
+  "request_hash": "22edc46b2552e1fbeee9b999b86181ca0dcbc0a845c8104657e6816f0629781d",
+  "raw_response": {
+    "id": "chatcmpl-EoyJTCqiMwPyUg8A2vlKHykLC1z7S",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Canadian retail disposal group\",\"entity_type\":\"subsidiary\",\"role\":\"acquired_or_divested\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the sale of our Canadian retail disposal group\"},{\"mention_text\":\"cash payment\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"a cash payment of $9 million, received upon closing\"},{\"mention_text\":\"a note\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"a note of $120 million, measured at fair value and accruing interest upon satisfaction of certain conditions, and payable to the Company at the end of six years.\"}],\"metrics\":[{\"metric_text\":\"a cash payment of $9 million\",\"value_text\":\"$9 million\",\"value\":9000000,\"unit\":\"USD\",\"period_text\":\"received upon closing\",\"direction\":\"none\"},{\"metric_text\":\"a note of $120 million\",\"value_text\":\"$120 million\",\"value\":120000000,\"unit\":\"USD\",\"period_text\":\"payable to the Company at the end of six years\",\"direction\":\"none\"}],\"event_type\":\"divestiture\",\"affected_object\":[\"cash_flow\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Canadian retail disposal group\",\"entity_type\":\"subsidiary\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"to remeasure the Canadian retail disposal group to fair value less costs to sell\"}],\"metrics\":[{\"metric_text\":\"a charge of $666 million\",\"value_text\":\"$666 million\",\"value\":666000000,\"unit\":\"USD\",\"period_text\":\"for the nine months ended December 31, 2024\",\"direction\":\"none\"}],\"event_type\":\"divestiture\",\"affected_object\":[\"financial_condition\",\"reputation\",\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"the disposal group\",\"entity_type\":\"subsidiary\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"associated with the disposal group\"}],\"metrics\":[{\"metric_text\":\"$48 million loss\",\"value_text\":\"$48 million\",\"value\":48000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"divestiture\",\"affected_object\":[\"financial_condition\",\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816951,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1134,
+      "prompt_tokens": 1736,
+      "total_tokens": 2870,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ff46cbe6a883448faa2cb52364eb9d8b",
+  "latency_ms": 12309
+}

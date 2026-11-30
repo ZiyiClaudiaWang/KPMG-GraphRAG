@@ -1,0 +1,50 @@
+{
+  "request_hash": "d8262a3346dec902fa2c7233dc73dd141d728101ec4674979a0c396af8ce0715",
+  "raw_response": {
+    "id": "chatcmpl-Eoz7ZoobKVvHhpHxjfam6AwtSboDM",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"held outside of the U.S.\"},{\"mention_text\":\"our foreign subsidiaries\",\"entity_type\":\"subsidiary\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"held outside of the U.S. by our foreign subsidiaries\"}],\"metrics\":[{\"metric_text\":\"cash and cash equivalents held outside of the U.S. by our foreign subsidiaries\",\"value_text\":\"$517.8 million\",\"value\":517800000,\"unit\":\"USD\",\"period_text\":\"As of June 30, 2021\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"various locations around the world\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"dispersed across various locations around the world\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"our foreign affiliates\",\"entity_type\":\"subsidiary\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"meets the business and liquidity needs of our foreign affiliates\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"The Tax Cuts and Jobs Act\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"The Tax Cuts and Jobs Act, as enacted in December 2017\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820057,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 899,
+      "prompt_tokens": 1865,
+      "total_tokens": 2764,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_ae22e28eac7949deb63357a1e251b28e",
+  "latency_ms": 8758
+}

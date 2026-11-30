@@ -1,0 +1,50 @@
+{
+  "request_hash": "fede82b4da17a4ade6bd13f91085601b9a71b561534bab574944a35a8013ec9a",
+  "raw_response": {
+    "id": "chatcmpl-EoyzWzaIcn4Gl55rlNtrOTIbdm4ep",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Operating Activities\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Operating Activities\"}],\"metrics\":[{\"metric_text\":\"net cash provided\",\"value_text\":\"$209 million decrease\",\"value\":209000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"supply chain challenges\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"supply chain challenges\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"annual incentive plan payouts\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"annual incentive plan payouts\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"cash_flow\",\"workforce\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Investing Activities\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Investing Activities\"}],\"metrics\":[{\"metric_text\":\"cash used\",\"value_text\":\"$801 million increase\",\"value\":801000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"cash paid for acquisitions\",\"value_text\":\"$1.2 billion\",\"value\":1200000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"net purchases of investments\",\"value_text\":\"$332 million\",\"value\":332000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":\"acquisition\",\"affected_object\":[\"cash_flow\",\"liquidity\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819558,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1360,
+      "prompt_tokens": 1767,
+      "total_tokens": 3127,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 960,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b268eb21c0dd45e0b0d36c298181d0fe",
+  "latency_ms": 13863
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "3e0e5613515074026ed9c764c25c7d307b1a8ba90bfe17579a3c0ece7fd4f0cc",
+  "raw_response": {
+    "id": "chatcmpl-Eoyeidm2BWPFodHffpAmzHlYqlM7u",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Sales\",\"value_text\":\"11%\",\"value\":11,\"unit\":\"percent\",\"period_text\":\"in 2024\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"foreign exchange rates\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Changes in foreign exchange rates\"}],\"metrics\":[{\"metric_text\":\"net sales\",\"value_text\":\"$2.3 billion\",\"value\":2300000000,\"unit\":\"USD\",\"period_text\":\"in 2024\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818268,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 491,
+      "prompt_tokens": 1550,
+      "total_tokens": 2041,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 320,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_3ee1effda3b9420b99c3888a74ff1bc0",
+  "latency_ms": 9192
+}

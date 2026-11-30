@@ -1,0 +1,50 @@
+{
+  "request_hash": "998c96b1751c4ffb6b9ed7fff1ad9ba5d423295ea4c44127b87d54bf9838db71",
+  "raw_response": {
+    "id": "chatcmpl-EozMpFLDpcztW6SoatKm8wn76Clcd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Sales and marketing expenses\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Sales and marketing expenses increased $1.3 billion from the three months ended March 31, 2021 to the three months ended March 31, 2022 primarily driven by an increase in compensation expenses of $599 million and an increase in advertising and promotional activities of $494 million.\"},{\"mention_text\":\"compensation expenses\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"an increase in compensation expenses of $599 million\"},{\"mention_text\":\"advertising and promotional activities\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"an increase in advertising and promotional activities of $494 million\"}],\"metrics\":[{\"metric_text\":\"increased\",\"value_text\":\"$1.3 billion\",\"value\":1300000000,\"unit\":\"USD\",\"period_text\":\"from the three months ended March 31, 2021 to the three months ended March 31, 2022\",\"direction\":\"increase\"},{\"metric_text\":\"an increase in compensation expenses\",\"value_text\":\"$599 million\",\"value\":599000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"an increase in advertising and promotional activities\",\"value_text\":\"$494 million\",\"value\":494000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"compensation expenses\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"The increase in compensation expenses was largely due to a 21% increase in headcount.\"}],\"metrics\":[{\"metric_text\":\"a 21% increase in headcount\",\"value_text\":\"21%\",\"value\":21,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"workforce\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"advertising and promotional activities\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"The increase in advertising and promotional activities was driven by both increased spending in the current period and a reduction in spending in the prior year comparable period due to COVID-19.\"},{\"mention_text\":\"COVID-19\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"due to COVID-19\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821003,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1131,
+      "prompt_tokens": 1663,
+      "total_tokens": 2794,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_964b393fb13b43e48b2a52cebc50df0d",
+  "latency_ms": 12291
+}

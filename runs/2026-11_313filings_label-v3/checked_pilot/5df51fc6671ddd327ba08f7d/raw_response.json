@@ -1,0 +1,50 @@
+{
+  "request_hash": "5df51fc6671ddd327ba08f7da13091871ef388f5721b414fd0839c7d62a06799",
+  "raw_response": {
+    "id": "chatcmpl-EotdAD9ckpEuOJxfS7XBZofkRRGf0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"on July 22, 2020\"},{\"id\":\"s2\",\"label\":\"forward_looking\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states expected future charges and workforce reduction, which are plans or predictions about the future.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[\"s2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes current evaluation and changes in assumptions related to prior estimates.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[\"s2\",\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Combines past incurred charges with expectation about completion timing; primary label is forward_looking due to future expectation.\",\"is_boilerplate\":false,\"time_reference\":\"For the first six months of fiscal 2021\"},{\"id\":\"s5\",\"label\":\"forward_looking\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses expectation about future reinvestment of wage-related savings.\",\"is_boilerplate\":false,\"time_reference\":\"future\"},{\"id\":\"s6\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Cross-reference to another note, not a statement about the company itself.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes ongoing impact of COVID-19 and operational changes as current facts.\",\"is_boilerplate\":false,\"time_reference\":\"continues\"},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States financial results demonstrating ability to navigate pandemic uncertainty.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter and first six months of fiscal 2021\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports revenue growth percentages as past facts.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter and first six months of fiscal 2021\"},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports inventory level decline as a past fact.\",\"is_boilerplate\":false,\"time_reference\":\"ended the second quarter of fiscal 2021\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[\"s10\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States actions taken regarding spending and investment as current facts.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"stated_fact\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports expense declines as past facts.\",\"is_boilerplate\":false,\"time_reference\":\"for the second quarter and first six months of fiscal 2021\"},{\"id\":\"s13\",\"label\":\"forward_looking\",\"context_ids\":[\"s12\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses expectation about future increase in demand creation expense and investments.\",\"is_boilerplate\":false,\"time_reference\":\"in future periods\"},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports liquidity position as a current fact.\",\"is_boilerplate\":false,\"time_reference\":\"ended the second quarter\"},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[\"s7\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes ongoing business performance and strategy during pandemic as current fact.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798952,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 836,
+      "prompt_tokens": 2158,
+      "total_tokens": 2994,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2fb2231321b14fac9766899b68e1dcc7",
+  "latency_ms": 10818
+}

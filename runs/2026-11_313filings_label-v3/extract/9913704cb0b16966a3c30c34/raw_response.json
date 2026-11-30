@@ -1,0 +1,50 @@
+{
+  "request_hash": "9913704cb0b16966a3c30c34ffe10d55514b612a857b2500e8ebaeee34d51d56",
+  "raw_response": {
+    "id": "chatcmpl-EoyScC4jJjjyDyodoibnXMbLvWzxQ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Cash from operations\",\"value_text\":\"$15.1 billion\",\"value\":15100000000,\"unit\":\"USD\",\"period_text\":\"for the six months ended December 31, 2023\",\"direction\":\"increase\"},{\"metric_text\":\"Cash from operations\",\"value_text\":\"$49.4 billion\",\"value\":49400000000,\"unit\":\"USD\",\"period_text\":\"for the six months ended December 31, 2023\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Cash from financing\",\"value_text\":\"$26.8 billion\",\"value\":26800000000,\"unit\":\"USD\",\"period_text\":\"for the six months ended December 31, 2023\",\"direction\":\"increase\"},{\"metric_text\":\"Cash from financing\",\"value_text\":\"$4.6 billion\",\"value\":4600000000,\"unit\":\"USD\",\"period_text\":\"for the six months ended December 31, 2023\",\"direction\":\"none\"},{\"metric_text\":\"proceeds from issuance of debt, net of repayments\",\"value_text\":\"$25.4 billion\",\"value\":25400000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":\"financing\",\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Cash used in investing\",\"value_text\":\"$61.1 billion\",\"value\":61100000000,\"unit\":\"USD\",\"period_text\":\"for the six months ended December 31, 2023\",\"direction\":\"increase\"},{\"metric_text\":\"Cash used in investing\",\"value_text\":\"$71.4 billion\",\"value\":71400000000,\"unit\":\"USD\",\"period_text\":\"for the six months ended December 31, 2023\",\"direction\":\"none\"},{\"metric_text\":\"cash used for acquisitions of companies, net of cash acquired, and purchases of intangible and other assets\",\"value_text\":\"$65.2 billion\",\"value\":65200000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":\"investment\",\"affected_object\":[\"cash_flow\",\"financial_condition\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"financing\",\"affected_object\":[\"liquidity\",\"cash_flow\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"Software Assurance (“SA”)\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Software Assurance (“SA”)\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[] }]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817518,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1294,
+      "prompt_tokens": 1935,
+      "total_tokens": 3229,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f93d00c95bb248fab1ea2e2cab6f7245",
+  "latency_ms": 16676
+}

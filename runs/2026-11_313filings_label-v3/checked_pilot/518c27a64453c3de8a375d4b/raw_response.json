@@ -1,0 +1,50 @@
+{
+  "request_hash": "518c27a64453c3de8a375d4b1e4709151478e8ac2a84e16312ace68911dc3a60",
+  "raw_response": {
+    "id": "chatcmpl-EovEz4NKTjo8zUOHtdkm9IDQ3nIdx",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"customers\",\"company\"],\"annotation_note\":\"Mentions past effect as fact and possible future effect as risk; primary is hedged_risk due to 'may do so in the future'.\",\"is_boilerplate\":true,\"time_reference\":\"in the past and may do so in the future\"},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\",\"competitors\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Describes possible adverse events (bankruptcies or consolidations) that could hurt the company.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805141,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 188,
+      "prompt_tokens": 1481,
+      "total_tokens": 1669,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_6eae6d4896294662a0b6e0f9f6d066f2",
+  "latency_ms": 2725
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "5fc5058818b16b0111b0b5acc3000fbac79243957abd9b6ff9111e0af175e3ab",
+  "raw_response": {
+    "id": "chatcmpl-EoyYhRdzxtEAnsLCGJziBEfLHsaXW",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Internal Revenue Service (\\\"IRS\\\")\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Internal Revenue Service (\\\"IRS\\\")\"\n        },\n        {\n          \"mention_text\": \"Danish Supreme Court\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Danish Supreme Court ruling\"\n        },\n        {\n          \"mention_text\": \"certain IP\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"intra-entity asset transfer of certain IP\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"IRS\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"the IRS substantially completed the examination\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"tax benefit\",\n          \"value_text\": \"$36 million\",\n          \"value\": 36000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"During the fourth quarter of fiscal 2025\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"intra-entity asset transfer\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"an intra-entity asset transfer of certain IP\"\n        },\n        {\n          \"mention_text\": \"the \\\"IP Transfer\\\"\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"(the \\\"IP Transfer\\\")\"\n        },\n        {\n          \"mention_text\": \"our international headquarters\",\n          \"entity_type\": \"subsidiary\",\n          \"role\": \"location\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"to our international headquarters\"\n        },\n        {\n          \"mention_text\": \"IP\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"certain IP\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"other\",\n      \"affected_object\": [\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"deferred tax asset\",\n          \"value_text\": \"$524 million\",\n          \"value\": 524000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"during the second quarter of fiscal 2023\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"IP\",\n          \"entity_type\": \"product\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"the fair value of the IP\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s6\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"third-party valuation specialists\",\n          \"entity_type\": \"organization\",\n          \"role\": \"supplier\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"With the assistance of third-party valuation specialists\"\n        },\n        {\n          \"mention_text\": \"IP\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"projected cash flows related to the IP\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\",\n        \"other\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817895,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1906,
+      "prompt_tokens": 2068,
+      "total_tokens": 3974,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 896,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_8f572e856d4f4530924d659d8bdc6753",
+  "latency_ms": 18891
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "4c40c7436ad42107fccad9256d22ac98f06f20e5c4f0e446e0f42bff91b38954",
+  "raw_response": {
+    "id": "chatcmpl-EoxngzCzU1TPjNqsYoVyWugnaPdAA",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"effective tax rate\",\n          \"value_text\": \"lower\",\n          \"value\": null,\n          \"unit\": \"percent\",\n          \"period_text\": \"for the first nine months of 2025\",\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"cash, cash equivalents and marketable securities\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"cash, cash equivalents and marketable securities\"\n        },\n        {\n          \"mention_text\": \"ongoing operations\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"ongoing operations\"\n        },\n        {\n          \"mention_text\": \"debt markets\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"debt markets\"\n        },\n        {\n          \"mention_text\": \"capital return program\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"capital return program\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"liquidity\",\n        \"cash_flow\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"contractual cash requirements\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"contractual cash requirements\"\n        },\n        {\n          \"mention_text\": \"2024 Form 10-K\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"2024 Form 10-K\"\n        },\n        {\n          \"mention_text\": \"manufacturing purchase obligations\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"manufacturing purchase obligations\"\n        },\n        {\n          \"mention_text\": \"State Aid Decision tax payable\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"State Aid Decision tax payable\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"contractual cash requirements\",\n          \"value_text\": \"have not changed materially\",\n          \"value\": null,\n          \"unit\": null,\n          \"period_text\": \"since the 2024 Form 10-K\",\n          \"direction\": \"unchanged\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795814980,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1342,
+      "prompt_tokens": 1835,
+      "total_tokens": 3177,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_56dc01bdff8f4a12a8b7eeb9e0a5c7b0",
+  "latency_ms": 14100
+}

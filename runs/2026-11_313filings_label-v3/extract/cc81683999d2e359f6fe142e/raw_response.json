@@ -1,0 +1,50 @@
+{
+  "request_hash": "cc81683999d2e359f6fe142ef7da0fd3264a34657f21549c34e040103b0043f9",
+  "raw_response": {
+    "id": "chatcmpl-EoyUiQunccL3LOHfjbOgRoDJOt1Af",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"macroeconomic uncertainties\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"macroeconomic uncertainties\"},{\"mention_text\":\"technological developments\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"technological developments\"},{\"mention_text\":\"new product introductions\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"new product introductions\"},{\"mention_text\":\"customer requirements\",\"entity_type\":\"unknown\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"customer requirements\"},{\"mention_text\":\"competition\",\"entity_type\":\"organization\",\"role\":\"competitor\",\"reference_kind\":\"generic\",\"evidence_quote\":\"competition\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"margin\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"market conditions\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"market conditions\"}],\"metrics\":[{\"metric_text\":\"gross margins\",\"value_text\":\"\" ,\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"gross profits\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"environmental laws\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"environmental laws\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"operations\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"current regulations\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"generic\",\"evidence_quote\":\"current regulations\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817648,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 945,
+      "prompt_tokens": 1873,
+      "total_tokens": 2818,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2e69150457794605964c75a27c752f92",
+  "latency_ms": 11954
+}

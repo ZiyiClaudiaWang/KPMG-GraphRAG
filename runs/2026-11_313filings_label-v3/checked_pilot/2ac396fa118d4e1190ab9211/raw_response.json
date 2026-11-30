@@ -1,0 +1,50 @@
+{
+  "request_hash": "2ac396fa118d4e1190ab9211bb4a2d07d63e7866b1bf227b6ca28073b3a8be75",
+  "raw_response": {
+    "id": "chatcmpl-EovCxPtMZ3YX3wsv1FPPZHBkD0qPX",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States a possible adverse outcome if proposals are enacted into law.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"other\"],\"annotation_note\":\"About laws in other countries, not the company itself.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes legislative proposals by state legislators.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse effect if such legislation is adopted into law.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\",\"industry\"],\"annotation_note\":\"Describes ongoing discussions in various jurisdictions.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Possible adverse outcomes if new regulations are imposed or interpreted to apply.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"industry\",\"named_organization\"],\"annotation_note\":\"Describes published industry guidance by a trade body.\",\"is_boilerplate\":false,\"time_reference\":\"July 2023\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s8\"],\"subject_scope\":[\"industry\",\"named_organization\"],\"annotation_note\":null,\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes future regulatory guidelines going into effect late 2024.\",\"is_boilerplate\":false,\"time_reference\":\"late 2024\"},{\"id\":\"s11\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes a letter outlining a Consumer Agenda including a ban proposal.\",\"is_boilerplate\":false,\"time_reference\":\"June 2023\"},{\"id\":\"s12\",\"label\":\"forward_looking\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"government\",\"industry\"],\"annotation_note\":\"Describes expected completion of a regulatory review later this year.\",\"is_boilerplate\":false,\"time_reference\":\"later this year\"},{\"id\":\"s13\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"competitors\"],\"annotation_note\":\"Describes a court ruling about a competitor's game.\",\"is_boilerplate\":false,\"time_reference\":\"February 2023\"},{\"id\":\"s14\",\"label\":\"forward_looking\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes plans to promote regulation in April 2024.\",\"is_boilerplate\":false,\"time_reference\":\"April 2024\"},{\"id\":\"s15\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":\"Possible future regulatory actions by courts or agencies.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805015,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 744,
+      "prompt_tokens": 2462,
+      "total_tokens": 3206,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_74667067483a4c7696aa685538c20bdf",
+  "latency_ms": 7937
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "12ff7ba0d5fd7b22d90e92a9cbf6f8d692fc74a3ef3c271a784908be6f21d6c7",
+  "raw_response": {
+    "id": "chatcmpl-EoywylAhCwNZAB7fPYFWtKWiROrgy",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Selling, general, and administrative expense\",\n          \"value_text\": \"$2.5 billion\",\n          \"value\": 2500000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"the three months ended July 30, 2021\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"Selling, general, and administrative expense\",\n          \"value_text\": \"$2.4 billion\",\n          \"value\": 2400000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"the corresponding period in the prior fiscal year\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"margin\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819400,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 788,
+      "prompt_tokens": 1794,
+      "total_tokens": 2582,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_08afa375435c447682a96e6ab587625f",
+  "latency_ms": 8368
+}

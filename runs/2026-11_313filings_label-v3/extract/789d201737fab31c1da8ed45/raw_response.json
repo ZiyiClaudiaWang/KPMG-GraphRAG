@@ -1,0 +1,50 @@
+{
+  "request_hash": "789d201737fab31c1da8ed45bc563e1c722215bd94ee165558a1176c5c04a039",
+  "raw_response": {
+    "id": "chatcmpl-Eox5endi16YRSGdOpClEdC902x7gz",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"our business segments\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our business segments\"},{\"mention_text\":\"electric power\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"electric power\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"operations\",\"supply_chain\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"electric power\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"electric power\"},{\"mention_text\":\"coal and natural gas\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"coal and natural gas\"},{\"mention_text\":\"coal and natural gas reserves\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"coal and natural gas reserves available to electric utilities\"},{\"mention_text\":\"electric utilities\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"named\",\"evidence_quote\":\"electric utilities\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"supply_chain\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"governmental regulations\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"governmental regulations\"},{\"mention_text\":\"the United States\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"the United States\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"legal_or_regulatory\",\"supply_chain\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795812250,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 857,
+      "prompt_tokens": 1685,
+      "total_tokens": 2542,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_1f7273bd0a7b452792bc1c739c70c5e3",
+  "latency_ms": 9683
+}

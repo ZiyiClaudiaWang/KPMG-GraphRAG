@@ -1,0 +1,50 @@
+{
+  "request_hash": "a5b5022424aa1178b60bb72e0cb641797082750e33078e0cee858856dfe817ca",
+  "raw_response": {
+    "id": "chatcmpl-EoxbDLwlhCOH52SdvXz6m4Ewy0rxq",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Brazil transaction\",\"entity_type\":\"geography\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"closing the Brazil transaction\"},{\"mention_text\":\"Argentina, Chile, and Uruguay entities\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"classifying the Argentina, Chile, and Uruguay entities as held-for-sale\"},{\"mention_text\":\"Corporate\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"included within Corporate\"},{\"mention_text\":\"APLA operating segment results\",\"entity_type\":\"segment\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"not reflected in the APLA operating segment results\"}],\"metrics\":[],\"event_type\":\"divestiture\",\"affected_object\":[\"revenue\",\"operations\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795814207,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1020,
+      "prompt_tokens": 1656,
+      "total_tokens": 2676,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_76dca18e0da24d6e8717c527824f5a4a",
+  "latency_ms": 10289
+}

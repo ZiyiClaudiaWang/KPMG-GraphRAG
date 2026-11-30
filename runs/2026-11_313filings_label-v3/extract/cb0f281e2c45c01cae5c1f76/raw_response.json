@@ -1,0 +1,50 @@
+{
+  "request_hash": "cb0f281e2c45c01cae5c1f760531603ec75647a050272a997e01681152753005",
+  "raw_response": {
+    "id": "chatcmpl-EoxvxaVpGuL4P0wtyQjay0LU0HHtX",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"CNBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"CNBU revenue increased 12%\"},{\"mention_text\":\"cloud\",\"entity_type\":\"unknown\",\"role\":\"customer\",\"reference_kind\":\"named\",\"evidence_quote\":\"cloud\"},{\"mention_text\":\"enterprise\",\"entity_type\":\"unknown\",\"role\":\"customer\",\"reference_kind\":\"named\",\"evidence_quote\":\"enterprise\"},{\"mention_text\":\"networking markets\",\"entity_type\":\"unknown\",\"role\":\"customer\",\"reference_kind\":\"named\",\"evidence_quote\":\"networking markets\"}],\"metrics\":[{\"metric_text\":\"revenue\",\"value_text\":\"increased 12%\",\"value\":12,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"MBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"MBU revenue was relatively unchanged\"},{\"mention_text\":\"DRAM\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"DRAM revenue was relatively flat\"},{\"mention_text\":\"NAND\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"NAND revenue was relatively flat\"}],\"metrics\":[{\"metric_text\":\"MBU revenue\",\"value_text\":\"relatively unchanged\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"unchanged\"},{\"metric_text\":\"DRAM and NAND revenue\",\"value_text\":\"relatively flat\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"unchanged\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"EBU\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"EBU revenue increased 24%\"},{\"mention_text\":\"industrial\",\"entity_type\":\"unknown\",\"role\":\"customer\",\"reference_kind\":\"named\",\"evidence_quote\":\"industrial\"},{\"mention_text\":\"automotive markets\",\"entity_type\":\"unknown\",\"role\":\"customer\",\"reference_kind\":\"named\",\"evidence_quote\":\"automotive markets\"}],\"metrics\":[{\"metric_text\":\"revenue\",\"value_text\":\"increased 24%\",\"value\":24,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815493,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1096,
+      "prompt_tokens": 1665,
+      "total_tokens": 2761,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_0bec5c796abc4562b98e56a6ddd93cc6",
+  "latency_ms": 12476
+}

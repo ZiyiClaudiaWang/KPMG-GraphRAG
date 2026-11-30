@@ -1,0 +1,50 @@
+{
+  "request_hash": "df42d5b02b1fb5180cb9081e8d5efb52097befd9b54cc65119b344ca119a69d4",
+  "raw_response": {
+    "id": "chatcmpl-EoymrcWQqZEqkqXmuafAFcOSKg1be",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"restructuring\",\n      \"affected_object\": [\n        \"workforce\",\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": \"restructuring\",\n      \"affected_object\": [\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Spot Inc.\",\n          \"entity_type\": \"organization\",\n          \"role\": \"acquired_or_divested\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Spot Inc.\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"acquisition-related costs\",\n          \"value_text\": \"$14 million\",\n          \"value\": 14000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"In the first nine months of fiscal 2021\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"acquisition\",\n      \"affected_object\": [\n        \"costs\",\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Sunnyvale, California\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Sunnyvale, California\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"divestiture\",\n      \"affected_object\": [\n        \"cash_flow\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"net book value\",\n          \"value_text\": \"$53 million\",\n          \"value\": 53000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"cash proceeds\",\n          \"value_text\": \"$96 million\",\n          \"value\": 96000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"gain\",\n          \"value_text\": \"$38 million\",\n          \"value\": 38000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"divestiture\",\n      \"affected_object\": [\n        \"financial_condition\",\n        \"cash_flow\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818773,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1239,
+      "prompt_tokens": 1926,
+      "total_tokens": 3165,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c89a396671934e29844188028d84bf8e",
+  "latency_ms": 16799
+}

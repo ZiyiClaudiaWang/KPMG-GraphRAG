@@ -1,0 +1,50 @@
+{
+  "request_hash": "cd6a7e03c44ebd36fc1c77c970335e1c23e5d8ae6557bb3c4efa8bff1a6284ce",
+  "raw_response": {
+    "id": "chatcmpl-EovHuUAs001g714GjgByBGf2pVAUM",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists various factors that could adversely affect tax rate or payable, indicating possible adverse outcomes.\",\"is_boilerplate\":false,\"time_reference\":\"in the future\"},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that audits could adversely affect income tax provision, a possible adverse event.\",\"is_boilerplate\":false,\"time_reference\":\"regularly\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that if ultimate tax liability exceeds estimates, financial results could be materially affected, a possible adverse outcome.\",\"is_boilerplate\":false,\"time_reference\":\"Should our ultimate tax liability exceed estimates\"},{\"id\":\"s4\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"forward_looking\",\"context_ids\":[\"s4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Expresses expectation to provide valuation allowance until positive evidence arises.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"On July 4, 2025\"},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"government\"],\"annotation_note\":\"Describes provisions included in the legislation.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\",\"s7\"],\"subject_scope\":[\"government\"],\"annotation_note\":\"States effective dates of legislation provisions.\",\"is_boilerplate\":false,\"time_reference\":\"in the fiscal year ended March 31, 2026 and others implemented in future periods\"},{\"id\":\"s9\",\"label\":\"stated_fact\",\"context_ids\":[\"s6\",\"s7\",\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Company's estimate of accounting impact of OBBB reducing cash tax liability.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s10\",\"label\":\"stated_fact\",\"context_ids\":[\"s9\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States no impact on deferred tax assets/liabilities due to full valuation allowance.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s11\",\"label\":\"forward_looking\",\"context_ids\":[\"s6\",\"s7\",\"s8\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Company is continuing evaluation of OBBB impact, indicating ongoing assessment.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s12\",\"label\":\"hedged_risk\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States possibility of adverse impact from changes, a possible adverse outcome.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s13\",\"label\":\"hedged_risk\",\"context_ids\":[\"s11\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Notes complexity and possibility of interpretive guidance affecting assumptions and actions, indicating risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s14\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"government\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s15\",\"label\":\"stated_fact\",\"context_ids\":[\"s14\"],\"subject_scope\":[\"government\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":\"for the fiscal year ended March 31, 2024\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795805322,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 843,
+      "prompt_tokens": 2272,
+      "total_tokens": 3115,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_5a0fe7ee67f8434b82bcbe81212ca285",
+  "latency_ms": 9381
+}

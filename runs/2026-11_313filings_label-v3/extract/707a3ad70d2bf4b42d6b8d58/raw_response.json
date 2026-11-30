@@ -1,0 +1,50 @@
+{
+  "request_hash": "707a3ad70d2bf4b42d6b8d58527f92af9bd7aa0a9d1778b28a6d10d37da4b1c9",
+  "raw_response": {
+    "id": "chatcmpl-EozJg57fv0MD2hxZBgiubTCpqgYNR",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Irish dividend withholding tax\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Irish dividend withholding tax\"\n        },\n        {\n          \"mention_text\": \"Irish residents\",\n          \"entity_type\": \"geography\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Irish residents\"\n        },\n        {\n          \"mention_text\": \"certain other shareholders\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"certain other shareholders\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"legal_or_regulatory\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"dividend withholding tax\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"dividend withholding tax (currently at a rate of 25%)\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"rate\",\n          \"value_text\": \"25%\",\n          \"value\": 25,\n          \"unit\": \"percent\",\n          \"period_text\": \"currently\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"legal_or_regulatory\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"exemptions from dividend withholding tax\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"exemptions from dividend withholding tax\"\n        },\n        {\n          \"mention_text\": \"shareholders resident in the U.S.\",\n          \"entity_type\": \"geography\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"shareholders resident in the U.S.\"\n        },\n        {\n          \"mention_text\": \"tax treaty with Ireland\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"tax treaty with Ireland\"\n        },\n        {\n          \"mention_text\": \"U.S.\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"U.S.\"\n        },\n        {\n          \"mention_text\": \"Ireland\",\n          \"entity_type\": \"geography\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Ireland\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"cash_flow\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Shareholders resident in the U.S.\",\n          \"entity_type\": \"geography\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Shareholders resident in the U.S.\"\n        },\n        {\n          \"mention_text\": \"DTC\",\n          \"entity_type\": \"organization\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"DTC\"\n        },\n        {\n          \"mention_text\": \"a qualifying intermediary\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"a qualifying intermediary appointed by us\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"legal_or_regulatory\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820808,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1347,
+      "prompt_tokens": 1845,
+      "total_tokens": 3192,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_32f4fb4faff1473d8df5215447eddcc4",
+  "latency_ms": 13267
+}

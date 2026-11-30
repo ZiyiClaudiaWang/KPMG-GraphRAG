@@ -1,0 +1,50 @@
+{
+  "request_hash": "43cc2b0e883326901a4573b4b1f59b28c198d087cbae424b7d64f1e58304b279",
+  "raw_response": {
+    "id": "chatcmpl-Eoy9WhJm3GL7lsI8tsIIcWtCbDl1Y",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"the Company's term loan facility\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"the Company's term loan facility\"},{\"mention_text\":\"the incremental term loan facility\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"the incremental term loan facility\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"deferred compensation\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"deferred compensation\"}],\"metrics\":[{\"metric_text\":\"a $14,152 obligation for deferred compensation\",\"value_text\":\"$14,152\",\"value\":14152,\"unit\":\"USD\",\"period_text\":\"at April 30, 2026\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"deferred compensation outstanding\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"deferred compensation outstanding\"},{\"mention_text\":\"retirement dates\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"retirement dates of many of the participants\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"other accrued expenses\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other accrued expenses\"}],\"metrics\":[{\"metric_text\":\"known payments of $4,698\",\"value_text\":\"$4,698\",\"value\":4698,\"unit\":\"USD\",\"period_text\":\"over the next 5 years\",\"direction\":\"none\"},{\"metric_text\":\"$647 recognized in other accrued expenses\",\"value_text\":\"$647\",\"value\":647,\"unit\":\"USD\",\"period_text\":\"as of April 30, 2026\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816334,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1181,
+      "prompt_tokens": 1885,
+      "total_tokens": 3066,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_41b9f6406111483693ab8ca65092a9d0",
+  "latency_ms": 12906
+}

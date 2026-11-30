@@ -1,0 +1,50 @@
+{
+  "request_hash": "c9b3591cb111e20b0b326e71cab07be1b9515c6f71c721707a615b96c368c065",
+  "raw_response": {
+    "id": "chatcmpl-EoyuP6j0eRoXLNFoPmiROF4T1ww1D",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"operations\",\"reputation\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Exchange Server\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Exchange Server\"},{\"mention_text\":\"our customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"our customers\"}],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"cyber_incident\",\"affected_object\":[\"operations\",\"technology\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819241,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 760,
+      "prompt_tokens": 1982,
+      "total_tokens": 2742,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f3337674f5f8435d9255b51f1ab9d8a2",
+  "latency_ms": 8202
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "d0b4d41d7b50d0b592d685a4ccbf4a3d3a2b30e92e54ca38c8c40079fe0c468c",
+  "raw_response": {
+    "id": "chatcmpl-EotR3uHcEURTHGx7sTxj5Exa8fCmf",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"suppliers\",\"macro\"],\"annotation_note\":\"Lists multiple possible adverse events and circumstances affecting suppliers and supply chain that could impact the company; does not assert these have occurred but states they are beyond company control.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"suppliers\",\"government\"],\"annotation_note\":\"Describes possible adverse impacts from trade policies and restrictions beyond company control; hedged risk about foreign trade factors.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s2\"],\"subject_scope\":[\"company\",\"suppliers\"],\"annotation_note\":\"Explicitly states that factors affecting suppliers and product access could adversely affect company operations and financial performance; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s6\"],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":\"Possible adverse outcomes if products are unsafe or fail customer expectations; hedged risk about loss of customers, liability, and brand impact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"States risk related to third-party sales on digital platforms; possible reputational and other risks without asserting occurrence.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s6\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\",\"customers\"],\"annotation_note\":null,\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"customers\",\"suppliers\"],\"annotation_note\":\"Possible adverse customer behavior due to safety concerns about sourced or prepared products, even if concerns are outside company control; hedged risk.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795798201,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 482,
+      "prompt_tokens": 1874,
+      "total_tokens": 2356,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_a907949ebc2e41adb58f1a3819369271",
+  "latency_ms": 5764
+}

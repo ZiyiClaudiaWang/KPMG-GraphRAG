@@ -1,0 +1,50 @@
+{
+  "request_hash": "a63c628ed702094b3ecb1e84369582892a87ea6fbf409ffc1eb1d7a864f2be05",
+  "raw_response": {
+    "id": "chatcmpl-EovhmaR9eldtjX1y9wzzjvC1JJtlS",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence lists various types of claims that have been and are expected to be brought against the company, indicating possible adverse legal events without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence describes past and possible future regulatory actions and their potential adverse consequences, indicating possible risks without asserting certainty.\",\"is_boilerplate\":false,\"time_reference\":\"in the past, and may in the future\"},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence outlines possible negative outcomes from legal proceedings, indicating potential adverse effects without asserting they will occur.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence explains the complexity and uncertainty in estimating liabilities, highlighting the possibility that actual liabilities may differ from estimates.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states that resolution of proceedings has resulted and may result in adverse sanctions, indicating possible future adverse events without asserting certainty.\",\"is_boilerplate\":false,\"time_reference\":\"may in the future\"},{\"id\":\"s6\",\"label\":\"not_a_claim\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"This is a cross-reference directing to another section for more information, not a statement by the company.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795806926,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 389,
+      "prompt_tokens": 1775,
+      "total_tokens": 2164,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_090158c9a83043f48046fa268a3d8c7d",
+  "latency_ms": 5197
+}

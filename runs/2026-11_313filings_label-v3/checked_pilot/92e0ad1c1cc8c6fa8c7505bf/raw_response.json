@@ -1,0 +1,50 @@
+{
+  "request_hash": "92e0ad1c1cc8c6fa8c7505bf40880762c1fd30904793d607d1390d0c332c72c9",
+  "raw_response": {
+    "id": "chatcmpl-EottcxQl1Del8FUPbFk4EAeGAxlpk",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\",\"c3\",\"c4\"],\"subject_scope\":[\"company\",\"suppliers\",\"partners\"],\"annotation_note\":\"Describes possible adverse impacts on various partners and suppliers due to economic uncertainty or decline; does not assert these impacts will occur.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\",\"suppliers\",\"partners\"],\"annotation_note\":\"Lists potential negative outcomes related to financial instability and credit issues; stated as possibilities, not facts.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s3\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes possible adverse financial impacts due to economic conditions; hedged risk because outcomes are not asserted as certain.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s4\",\"label\":\"hedged_risk\",\"context_ids\":[\"s1\",\"s2\",\"s3\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States that these impacts can materially adversely affect the company; hedged risk because it is a possible adverse outcome, not certain.\",\"is_boilerplate\":true,\"time_reference\":null},{\"id\":\"s5\",\"label\":\"hedged_risk\",\"context_ids\":[\"c1\",\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Lists various possible adverse events that can impact the company; hedged risk because these are potential risks, not asserted facts.\",\"is_boilerplate\":true,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795799972,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_fefa4ad383",
+    "usage": {
+      "completion_tokens": 348,
+      "prompt_tokens": 1628,
+      "total_tokens": 1976,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_f94433cd6809419b84b275e8b39b297c",
+  "latency_ms": 4534
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "41c479b9ff687a268bccc22198ff91520909df5c21fd049595e6df94933f139d",
+  "raw_response": {
+    "id": "chatcmpl-Eoz0UkPqGGd1VUFyDA9ioeflfabgF",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"a $3.3 billion decrease in net cash used\",\n          \"value_text\": \"$3.3 billion\",\n          \"value\": 3300000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"during the nine months ended January 27, 2023\",\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": \"financing\",\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Euro-denominated Senior Notes\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Euro-denominated Senior Notes\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"approximately $3.4 billion\",\n          \"value_text\": \"approximately $3.4 billion\",\n          \"value\": 3400000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"In the second quarter of fiscal year 2023\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"financing\",\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Medtronic Luxco Senior Notes\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Medtronic Luxco Senior Notes\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"€750 million\",\n          \"value_text\": \"€750 million\",\n          \"value\": 750000000,\n          \"unit\": \"other\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"$772 million of total consideration\",\n          \"value_text\": \"$772 million\",\n          \"value\": 772000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"in December 2022\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"financing\",\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"commercial paper\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"commercial paper\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"$625 million\",\n          \"value_text\": \"$625 million\",\n          \"value\": 625000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"at the end of the current period\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"financing\",\n      \"affected_object\": [\n        \"liquidity\",\n        \"cash_flow\"\n      ]\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Fiscal 2023 Loan Agreement\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Fiscal 2023 Loan Agreement\"\n        },\n        {\n          \"mention_text\": \"senior notes\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"generic\",\n          \"evidence_quote\": \"senior notes\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"approximately $2.3 billion\",\n          \"value_text\": \"approximately $2.3 billion\",\n          \"value\": 2300000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"In the first quarter of fiscal year 2023\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"total consideration of $2.3 billion\",\n          \"value_text\": \"$2.3 billion\",\n          \"value\": 2300000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"financing\",\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819618,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1852,
+      "prompt_tokens": 1908,
+      "total_tokens": 3760,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e16e6a4806814128968fade02d602c2c",
+  "latency_ms": 18963
+}

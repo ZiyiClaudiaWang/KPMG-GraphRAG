@@ -1,0 +1,50 @@
+{
+  "request_hash": "93f6854257730d7fdb1b99edb71238235b0659f143b5c2916b31fbda1ba16e95",
+  "raw_response": {
+    "id": "chatcmpl-EozNpTXliUl96CEg3N88nSPMNc8PR",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Google\",\"entity_type\":\"subsidiary\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Google.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Google\",\"entity_type\":\"subsidiary\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"We report Google in two segments, Google Services and Google Cloud;\"},{\"mention_text\":\"Google Services\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Google Services\"},{\"mention_text\":\"Google Cloud\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Google Cloud\"},{\"mention_text\":\"Other Bets\",\"entity_type\":\"segment\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Other Bets.\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821065,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 553,
+      "prompt_tokens": 1612,
+      "total_tokens": 2165,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 320,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_28f7d530164a42cb9379cf378849e32a",
+  "latency_ms": 5547
+}

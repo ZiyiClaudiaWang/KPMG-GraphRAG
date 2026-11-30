@@ -1,0 +1,50 @@
+{
+  "request_hash": "17d2934c977f5f22be651d2ea780b800a5ca6f2e370afcdcde90bc392d9a01a5",
+  "raw_response": {
+    "id": "chatcmpl-EoyjfMGvNb6D7G4Usn1AEoDZyDTUw",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Interest income\",\"value_text\":\"relatively flat\",\"value\":null,\"unit\":null,\"period_text\":\"fiscal 2026\",\"direction\":\"unchanged\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Senior Notes\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Senior Notes\"}],\"metrics\":[{\"metric_text\":\"Interest expense\",\"value_text\":\"increased\",\"value\":null,\"unit\":null,\"period_text\":\"fiscal 2026\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Other, net\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Other, net\"},{\"mention_text\":\"foreign exchange gains and losses\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"fluctuations in foreign exchange gains and losses year-over-year\"}],\"metrics\":[{\"metric_text\":\"Other, net\",\"value_text\":\"difference\",\"value\":null,\"unit\":null,\"period_text\":\"fiscal 2026\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"cash_flow\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"other (expense) income, net\",\"value_text\":\"relatively flat\",\"value\":null,\"unit\":null,\"period_text\":\"fiscal 2025\",\"direction\":\"unchanged\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818575,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1008,
+      "prompt_tokens": 1777,
+      "total_tokens": 2785,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b3da4120fe5c44a9b6200cba31bc9d5c",
+  "latency_ms": 11098
+}

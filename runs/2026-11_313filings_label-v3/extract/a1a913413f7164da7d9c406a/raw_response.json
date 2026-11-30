@@ -1,0 +1,50 @@
+{
+  "request_hash": "a1a913413f7164da7d9c406af0421197ccf2bff23a8ca7f99aceb8582dd58f35",
+  "raw_response": {
+    "id": "chatcmpl-EoxuZcAuyDl6lcWh7m12tFnW7IWbN",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"additional charges\",\"value_text\":\"$60 million\",\"value\":60000000,\"unit\":\"USD\",\"period_text\":\"the second half of 2023\",\"direction\":\"none\"}],\"event_type\":\"restructuring\",\"affected_object\":[\"costs\",\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"future cash payments\",\"value_text\":\"$120 million\",\"value\":120000000,\"unit\":\"USD\",\"period_text\":\"in 2023\",\"direction\":\"none\"}],\"event_type\":\"restructuring\",\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":\"restructuring\",\"affected_object\":[\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"2023 Restructure Plan\",\"entity_type\":\"unknown\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"2023 Restructure Plan\"}],\"metrics\":[{\"metric_text\":\"cost savings\",\"value_text\":\"$130 million per quarter\",\"value\":130000000,\"unit\":\"USD\",\"period_text\":\"per quarter\",\"direction\":\"none\"},{\"metric_text\":\"approximately 60% in cost of goods sold\",\"value_text\":\"approximately 60%\",\"value\":60,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"30% in R&D\",\"value_text\":\"30%\",\"value\":30,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"10% in SG&A\",\"value_text\":\"10%\",\"value\":10,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"restructuring\",\"affected_object\":[\"costs\",\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815407,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1211,
+      "prompt_tokens": 1761,
+      "total_tokens": 2972,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_dbcfe768cc144e66ae54eb82845fea1b",
+  "latency_ms": 14084
+}

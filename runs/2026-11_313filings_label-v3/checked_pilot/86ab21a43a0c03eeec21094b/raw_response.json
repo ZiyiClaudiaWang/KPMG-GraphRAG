@@ -1,0 +1,50 @@
+{
+  "request_hash": "86ab21a43a0c03eeec21094b4caa0b2ed5c7025cb764cda71c32df2d8172ac45",
+  "raw_response": {
+    "id": "chatcmpl-EovC43JEv3r0JVu3fQudD7ZPDPLMB",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"The sentence states sales figures and brand status as presented by the company; sales units appear incomplete but treated as stated facts.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s2\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports past sales and release date as facts; includes product feature (access to GTA Online).\",\"is_boilerplate\":false,\"time_reference\":\"released in 2013\"},{\"id\":\"s3\",\"label\":\"forward_looking\",\"context_ids\":[\"c1\",\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Includes current investment (fact) and future plan to release GTA VI in 2025 (forward-looking).\",\"is_boilerplate\":false,\"time_reference\":\"in 2025\"},{\"id\":\"s4\",\"label\":\"forward_looking\",\"context_ids\":[\"c3\",\"c4\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Announcement of trailer release (past fact) and intention to share more details over time (forward-looking).\",\"is_boilerplate\":false,\"time_reference\":\"in December 2023\"},{\"id\":\"s5\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Reports sales and success of Red Dead Redemption 2 as facts.\",\"is_boilerplate\":false,\"time_reference\":\"to date\"},{\"id\":\"s6\",\"label\":\"forward_looking\",\"context_ids\":[\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes ongoing development and content provision as current and future activities (mixed content, primarily forward-looking).\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s7\",\"label\":\"stated_fact\",\"context_ids\":[\"c1\",\"c2\"],\"subject_scope\":[\"company\"],\"annotation_note\":\"States current publishing platforms as fact.\",\"is_boilerplate\":false,\"time_reference\":null},{\"id\":\"s8\",\"label\":\"stated_fact\",\"context_ids\":[],\"subject_scope\":[\"company\"],\"annotation_note\":\"Describes past publishing activity and product range as fact.\",\"is_boilerplate\":false,\"time_reference\":null}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795804960,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": "fp_21a621df3c",
+    "usage": {
+      "completion_tokens": 482,
+      "prompt_tokens": 1731,
+      "total_tokens": 2213,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_47eb16cfdc034b5294e95ae1f9df7c80",
+  "latency_ms": 6636
+}

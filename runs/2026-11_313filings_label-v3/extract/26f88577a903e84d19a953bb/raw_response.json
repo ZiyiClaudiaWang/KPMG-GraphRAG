@@ -1,0 +1,50 @@
+{
+  "request_hash": "26f88577a903e84d19a953bb3d956ff050685be8eb89735c02a63fc8f8e7c2a9",
+  "raw_response": {
+    "id": "chatcmpl-EoxzZUpNFZDvNwqcSTu59xt6u7iSd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"top ten customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our top ten customers\"}],\"metrics\":[{\"metric_text\":\"total revenue\",\"value_text\":\"over half of our total revenue\",\"value\":null,\"unit\":\"percent\",\"period_text\":\"In the first nine months of 2025\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"data center end market\",\"entity_type\":\"segment\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"the data center end market\"}],\"metrics\":[{\"metric_text\":\"total revenue\",\"value_text\":\"approximately one-half of our total revenue\",\"value\":null,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"top customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"any of our top customers\"},{\"mention_text\":\"data center products\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"our data center products\"},{\"mention_text\":\"overall data center end market\",\"entity_type\":\"segment\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"the overall data center end market\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815717,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1085,
+      "prompt_tokens": 1815,
+      "total_tokens": 2900,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_c48cb91d69584aca935b375604634ead",
+  "latency_ms": 9407
+}

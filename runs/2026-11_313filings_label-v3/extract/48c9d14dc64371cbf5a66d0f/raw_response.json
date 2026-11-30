@@ -1,0 +1,50 @@
+{
+  "request_hash": "48c9d14dc64371cbf5a66d0f1f3e4a1b9fe3c38d9b49d65afb91274125376689",
+  "raw_response": {
+    "id": "chatcmpl-EozNlcg8Qo44EDBdIvB5ECFkPuR9n",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Larry Page\",\n          \"entity_type\": \"person\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Larry Page\"\n        },\n        {\n          \"mention_text\": \"Sergey Brin\",\n          \"entity_type\": \"person\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Sergey Brin\"\n        },\n        {\n          \"mention_text\": \"Class B stock\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Class B stock\"\n        },\n        {\n          \"mention_text\": \"common stock\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"common stock\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"beneficially owned approximately 85.8% of our outstanding Class B stock\",\n          \"value_text\": \"85.8%\",\n          \"value\": 85.8,\n          \"unit\": \"percent\",\n          \"period_text\": \"As of December 31, 2022\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"represented approximately 51.2% of the voting power of our outstanding common stock\",\n          \"value_text\": \"51.2%\",\n          \"value\": 51.2,\n          \"unit\": \"percent\",\n          \"period_text\": \"As of December 31, 2022\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Larry\",\n          \"entity_type\": \"person\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Larry\"\n        },\n        {\n          \"mention_text\": \"Sergey\",\n          \"entity_type\": \"person\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Sergey\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Class C stock\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Class C stock\"\n        },\n        {\n          \"mention_text\": \"Larry\",\n          \"entity_type\": \"person\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Larry\"\n        },\n        {\n          \"mention_text\": \"Sergey\",\n          \"entity_type\": \"person\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Sergey\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"share repurchases\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"share repurchases\"\n        },\n        {\n          \"mention_text\": \"repurchase program\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"repurchase program\"\n        },\n        {\n          \"mention_text\": \"Larry\",\n          \"entity_type\": \"person\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Larry and Sergey\\u0009\\u0019s relative voting power\"\n        },\n        {\n          \"mention_text\": \"Sergey\",\n          \"entity_type\": \"person\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Larry and Sergey\\u0009\\u0019s relative voting power\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"other stockholders\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"other stockholders\"\n        },\n        {\n          \"mention_text\": \"Class A stock\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Class A stock\"\n        },\n        {\n          \"mention_text\": \"Class C stock\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Class C stock\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"stock_price\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795821061,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1849,
+      "prompt_tokens": 1935,
+      "total_tokens": 3784,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_18c5770c264b4d8d8e29574e295ca11d",
+  "latency_ms": 17770
+}

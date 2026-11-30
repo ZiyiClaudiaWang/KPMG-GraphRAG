@@ -1,0 +1,50 @@
+{
+  "request_hash": "790c7de804210e69d14334d7e07728d26608161fa18d3fca7a8f1c56f96f8914",
+  "raw_response": {
+    "id": "chatcmpl-EoydXHGTQxxS6JxYUhoIYmJPFAqoY",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Sales\",\"value_text\":\"12%\",\"value\":12,\"unit\":\"percent\",\"period_text\":\"in 2023\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"foreign exchange rates\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Changes in foreign exchange rates reduced net sales by $71 million in 2023.\"}],\"metrics\":[{\"metric_text\":\"net sales\",\"value_text\":\"$71 million\",\"value\":71000000,\"unit\":\"USD\",\"period_text\":\"in 2023\",\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818195,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 436,
+      "prompt_tokens": 1548,
+      "total_tokens": 1984,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 256,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_d922bd6c480f4830ab2792247b144192",
+  "latency_ms": 6013
+}

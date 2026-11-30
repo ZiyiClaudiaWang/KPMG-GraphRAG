@@ -1,0 +1,50 @@
+{
+  "request_hash": "f8cff964b827561cddf7e14b634b5c6050a1b5b68a01a60cf8cd709534145c54",
+  "raw_response": {
+    "id": "chatcmpl-EoyzAajiKKR2BQGUVK2LTwunPIVD5",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Affera, Inc. (Affera)\",\n          \"entity_type\": \"organization\",\n          \"role\": \"acquired_or_divested\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Affera, Inc. (Affera)\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"will acquire Affera for $925 million\",\n          \"value_text\": \"$925 million\",\n          \"value\": 925000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"up to $250 million of contingent consideration\",\n          \"value_text\": \"up to $250 million\",\n          \"value\": 250000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"acquisition\",\n      \"affected_object\": [\n        \"financial_condition\",\n        \"cash_flow\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"anti-trust filings\",\n          \"entity_type\": \"regulation\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"anti-trust filings and other closing conditions\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"regulatory_action\",\n      \"affected_object\": [\n        \"legal_or_regulatory\",\n        \"financial_condition\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Intersect ENT\",\n          \"entity_type\": \"organization\",\n          \"role\": \"acquired_or_divested\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"acquired Intersect ENT.\"\n        }\n      ],\n      \"metrics\": [],\n      \"event_type\": \"acquisition\",\n      \"affected_object\": [\n        \"financial_condition\",\n        \"operations\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Intersect ENT\",\n          \"entity_type\": \"organization\",\n          \"role\": \"acquired_or_divested\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"acquire all outstanding shares of Intersect ENT\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"approximately $1.2 billion\",\n          \"value_text\": \"$1.2 billion\",\n          \"value\": 1200000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"$28.25 per share\",\n          \"value_text\": \"$28.25 per share\",\n          \"value\": 28.25,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": \"acquisition\",\n      \"affected_object\": [\n        \"financial_condition\",\n        \"cash_flow\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819536,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1404,
+      "prompt_tokens": 1786,
+      "total_tokens": 3190,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2d9205f92ff44b30b4bb6ae29672310f",
+  "latency_ms": 14641
+}

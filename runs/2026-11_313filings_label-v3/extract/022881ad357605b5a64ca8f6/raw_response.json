@@ -1,0 +1,50 @@
+{
+  "request_hash": "022881ad357605b5a64ca8f6920511d575246372b4a8c467331517c0c21357f2",
+  "raw_response": {
+    "id": "chatcmpl-EozGrSexgME808rzxZWHmPo9DeyPJ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"customers\",\"entity_type\":\"organization\",\"role\":\"customer\",\"reference_kind\":\"generic\",\"evidence_quote\":\"cash collected from customers\"},{\"mention_text\":\"suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"cash paid to suppliers\"},{\"mention_text\":\"certain litigation payments\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"certain litigation payments\"}],\"metrics\":[{\"metric_text\":\"net cash provided\",\"value_text\":\"$69 million\",\"value\":69000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"net purchases of investments\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"net purchases of investments of $562 million\"}],\"metrics\":[{\"metric_text\":\"cash used\",\"value_text\":\"$597 million increase\",\"value\":597000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"net purchases of investments\",\"value_text\":\"$562 million\",\"value\":562000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"net cash used\",\"value_text\":\"$511 million increase\",\"value\":511000000,\"unit\":\"USD\",\"period_text\":\"during the six months ended October 24, 2025, as compared to the corresponding period in the prior fiscal year.\",\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"cash_flow\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Euro-denominated Senior Notes\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Euro-denominated Senior Notes\"},{\"mention_text\":\"two tranches\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"two tranches\"}],\"metrics\":[{\"metric_text\":\"aggregate principal\",\"value_text\":\"€1.5 billion, or $1.7 billion\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"two tranches\",\"value_text\":\"two\",\"value\":2,\"unit\":\"other\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"financing\",\"affected_object\":[\"liquidity\",\"cash_flow\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"Senior Notes\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Senior Notes\"}],\"metrics\":[{\"metric_text\":\"€1.5 billion, or $1.8 billion\",\"value_text\":\"€1.5 billion, or $1.8 billion\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"financing\",\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"Senior Notes\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Senior Notes\"}],\"metrics\":[{\"metric_text\":\"€1.0 billion, or $1.2 billion\",\"value_text\":\"€1.0 billion, or $1.2 billion\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"financing\",\"affected_object\":[\"cash_flow\",\"liquidity\"]},{\"id\":\"s7\",\"entity_mentions\":[{\"mention_text\":\"Euro-denominated Senior Notes\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"Euro-denominated Senior Notes\"},{\"mention_text\":\"net share repurchases\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"net share repurchases\"}],\"metrics\":[{\"metric_text\":\"aggregate principal\",\"value_text\":\"€3.0 billion, or $3.2 billion\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"net share repurchases\",\"value_text\":\"$2.6 billion\",\"value\":2600000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":\"financing\",\"affected_object\":[\"cash_flow\",\"stock_price\",\"liquidity\"]},{\"id\":\"s8\",\"entity_mentions\":[{\"mention_text\":\"short-term borrowings\",\"entity_type\":\"product\",\"role\":\"supplier\",\"reference_kind\":\"named\",\"evidence_quote\":\"short-term borrowings\"}],\"metrics\":[{\"metric_text\":\"increase in short-term borrowings\",\"value_text\":\"$1.4 billion\",\"value\":1400000000,\"unit\":\"USD\",\"period_text\":\"as compared to a decrease of $67 million in the prior year.\",\"direction\":\"increase\"},{\"metric_text\":\"decrease of $67 million\",\"value_text\":\"$67 million\",\"value\":67000000,\"unit\":\"USD\",\"period_text\":\"as compared to a decrease of $67 million in the prior year.\",\"direction\":\"decrease\"}],\"event_type\":\"financing\",\"affected_object\":[\"cash_flow\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795820633,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 2174,
+      "prompt_tokens": 2048,
+      "total_tokens": 4222,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1088,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_fa9dfd97c19b401aa8f15de70601d84f",
+  "latency_ms": 21215
+}

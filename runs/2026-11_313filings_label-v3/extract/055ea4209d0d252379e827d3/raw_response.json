@@ -1,0 +1,50 @@
+{
+  "request_hash": "055ea4209d0d252379e827d3971c1b232dceba2d0c6df9fc6c842e47f76e5bfe",
+  "raw_response": {
+    "id": "chatcmpl-EowrLlngEpy4S7V0A1zWr1zNuPRQq",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Aerospace Systems Segment\",\n          \"entity_type\": \"segment\",\n          \"role\": \"subject\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Aerospace Systems Segment backlog as of December 31, 2021 decreased from the prior-year quarter and from the June 30, 2021 amount of $3,264 million primarily due to shipments exceeding orders in the military OEM and aftermarket businesses, partially offset by orders exceeding shipments in the commercial OEM and aftermarket businesses.\"\n        },\n        {\n          \"mention_text\": \"military OEM and aftermarket businesses\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"military OEM and aftermarket businesses\"\n        },\n        {\n          \"mention_text\": \"commercial OEM and aftermarket businesses\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"other\",\n          \"reference_kind\": \"uncertain\",\n          \"evidence_quote\": \"commercial OEM and aftermarket businesses\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"backlog\",\n          \"value_text\": \"$3,264 million\",\n          \"value\": 3264000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"June 30, 2021\",\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"demand\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s5\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": []\n    },\n    {\n      \"id\": \"s6\",\n      \"entity_mentions\": [],\n      \"metrics\": [],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"costs\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795811363,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1455,
+      "prompt_tokens": 1918,
+      "total_tokens": 3373,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 896,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_2cade33f70f84a06a4d2b2dffe3ee1e1",
+  "latency_ms": 15224
+}

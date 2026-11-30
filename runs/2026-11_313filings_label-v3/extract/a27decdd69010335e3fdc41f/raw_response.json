@@ -1,0 +1,50 @@
+{
+  "request_hash": "a27decdd69010335e3fdc41f83a5ff5e2b5f0d7b2c61d56c0173faee77a96de0",
+  "raw_response": {
+    "id": "chatcmpl-Eoz52GDoLSKNZk7QZwDgVIrjseOJk",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"workforce\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"The Medtronic Employee Emergency Assistance Fund\",\"entity_type\":\"organization\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"The Medtronic Employee Emergency Assistance Fund is supported by donations from employees and the Medtronic Foundation\"},{\"mention_text\":\"the Medtronic Foundation\",\"entity_type\":\"organization\",\"role\":\"partner\",\"reference_kind\":\"named\",\"evidence_quote\":\"donations from employees and the Medtronic Foundation\"}],\"metrics\":[{\"metric_text\":\"has provided $4 million in grants to employees experiencing unexpected events creating a financial hardship\",\"value_text\":\"$4 million\",\"value\":4000000,\"unit\":\"USD\",\"period_text\":\"over the last five years\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"workforce\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819900,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 659,
+      "prompt_tokens": 1674,
+      "total_tokens": 2333,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_e19c06c1b4ca48bebb56a68401ffef30",
+  "latency_ms": 6513
+}

@@ -1,0 +1,50 @@
+{
+  "request_hash": "bd8ec44cacba167ed2699f43d06d7d0cb39d7618a3081474bdca97a844be571a",
+  "raw_response": {
+    "id": "chatcmpl-EoxJ9Gr3925UAnvUHMtvUm9V8pgdM",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"net sales\",\"value_text\":\"\" ,\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"gross profit margin\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"margin\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"customers and members\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"customers and members\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"demand\",\"revenue\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"our suppliers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"our suppliers\"},{\"mention_text\":\"private label brands\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"private label brands\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"supply_chain\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"gross profit as a percentage of net sales\",\"value_text\":\"\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"inflationary trends\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"inflationary trends\"},{\"mention_text\":\"tariffs and trade restrictions\",\"entity_type\":\"regulation\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"tariffs and trade restrictions\"},{\"mention_text\":\"fluctuations in global currencies\",\"entity_type\":\"geography\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"fluctuations in global currencies\"},{\"mention_text\":\"volatility in employment trends\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"volatility in employment trends\"},{\"mention_text\":\"supply chain pressures\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"supply chain pressures\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"financial_condition\",\"supply_chain\",\"demand\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795813087,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1202,
+      "prompt_tokens": 1934,
+      "total_tokens": 3136,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 704,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_952fdbc7a31a440fa91e305a16819177",
+  "latency_ms": 12805
+}

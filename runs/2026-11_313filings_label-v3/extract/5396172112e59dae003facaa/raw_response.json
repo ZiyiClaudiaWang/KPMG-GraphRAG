@@ -1,0 +1,50 @@
+{
+  "request_hash": "5396172112e59dae003facaa66e405ed9252e6ad1b41a842893f929179f63abe",
+  "raw_response": {
+    "id": "chatcmpl-EoyHVuAWOK4fYQ3HujIDTfToKKwxl",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"shareholders\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"returned $2.6 billion of cash to shareholders\"},{\"mention_text\":\"common stock repurchases\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"$2.3 billion of common stock repurchases through open market transactions\"},{\"mention_text\":\"dividend payments\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"$232 million of dividend payments\"}],\"metrics\":[{\"metric_text\":\"returned $2.6 billion of cash to shareholders\",\"value_text\":\"$2.6 billion\",\"value\":2600000000,\"unit\":\"USD\",\"period_text\":\"during the nine months ended December 31, 2023\",\"direction\":\"none\"},{\"metric_text\":\"$2.3 billion of common stock repurchases through open market transactions\",\"value_text\":\"$2.3 billion\",\"value\":2300000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"$232 million of dividend payments\",\"value_text\":\"$232 million\",\"value\":232000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"cash_flow\",\"stock_price\",\"liquidity\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"Board of Directors\",\"entity_type\":\"organization\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"Board of Directors (the “Board”) approved an increase of $6.0 billion\"},{\"mention_text\":\"the Company’s common stock\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"authorization for repurchase of the Company’s common stock\"},{\"mention_text\":\"quarterly dividend\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"raised our quarterly dividend to $0.62 from $0.54 per share of common stock\"}],\"metrics\":[{\"metric_text\":\"increase of $6.0 billion in the authorization for repurchase of the Company’s common stock\",\"value_text\":\"$6.0 billion\",\"value\":6000000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"raised our quarterly dividend to $0.62 from $0.54 per share of common stock\",\"value_text\":\"$0.62\",\"value\":0.62,\"unit\":\"other\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"raised our quarterly dividend to $0.62 from $0.54 per share of common stock\",\"value_text\":\"$0.54\",\"value\":0.54,\"unit\":\"other\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"financial_condition\",\"cash_flow\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"the Company’s common stock\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"repurchases of the Company’s common stock at December 31, 2023\"}],\"metrics\":[{\"metric_text\":\"The total remaining authorization outstanding for repurchases of the Company’s common stock\",\"value_text\":\"$7.3 billion\",\"value\":7300000000,\"unit\":\"USD\",\"period_text\":\"at December 31, 2023\",\"direction\":\"none\"}],\"event_type\":\"share_repurchase\",\"affected_object\":[\"stock_price\",\"liquidity\",\"financial_condition\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"U.S. government\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S. government enacted the Inflation Reduction Act of 2022 (the “IRA”).\"},{\"mention_text\":\"Inflation Reduction Act of 2022 (the “IRA”)\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"the Inflation Reduction Act of 2022 (the “IRA”)\"}],\"metrics\":[],\"event_type\":\"regulatory_action\",\"affected_object\":[\"legal_or_regulatory\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"the IRA\",\"entity_type\":\"regulation\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"the IRA includes a 15% corporate minimum tax, a 1% excise tax on certain repurchases of an entity’s own common stock after December 31, 2022, and various drug pricing reforms.\"},{\"mention_text\":\"an entity’s own common stock\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"a 1% excise tax on certain repurchases of an entity’s own common stock after December 31, 2022\"}],\"metrics\":[{\"metric_text\":\"15% corporate minimum tax\",\"value_text\":\"15%\",\"value\":15,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"a 1% excise tax on certain repurchases of an entity’s own common stock after December 31, 2022\",\"value_text\":\"1%\",\"value\":1,\"unit\":\"percent\",\"period_text\":\"after December 31, 2022\",\"direction\":\"none\"}],\"event_type\":\"regulatory_action\",\"affected_object\":[\"costs\",\"legal_or_regulatory\",\"financial_condition\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795816829,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 2468,
+      "prompt_tokens": 2034,
+      "total_tokens": 4502,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1344,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_21b9ba36d68f4759aae3c15d3d3c787e",
+  "latency_ms": 24761
+}

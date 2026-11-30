@@ -1,0 +1,50 @@
+{
+  "request_hash": "6d6c2cfd608eeb050e62e177fa7af1a261c0bdc5b83486998586096066469d29",
+  "raw_response": {
+    "id": "chatcmpl-EoyYkGvYVFmaAEvemdRse8ElEGFWv",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"results\": [\n    {\n      \"id\": \"s1\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Accounts receivable\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Accounts receivable increased by $219 million\"\n        },\n        {\n          \"mention_text\": \"fourth quarter of fiscal 2025\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"fourth quarter of fiscal 2025\"\n        },\n        {\n          \"mention_text\": \"fourth quarter of fiscal 2024\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"location\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"fourth quarter of fiscal 2024\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Accounts receivable\",\n          \"value_text\": \"$219 million\",\n          \"value\": 219000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Deferred revenue and financed unearned services revenue\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Deferred revenue and financed unearned services revenue increased by $208 million\"\n        },\n        {\n          \"mention_text\": \"deferred revenue for software and hardware support contracts\",\n          \"entity_type\": \"product\",\n          \"role\": \"other\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"deferred revenue for software and hardware support contracts\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Deferred revenue and financed unearned services revenue\",\n          \"value_text\": \"$208 million\",\n          \"value\": 208000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"increase\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"revenue\",\n        \"cash_flow\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"entity_mentions\": [\n        {\n          \"mention_text\": \"Long-term taxes payable\",\n          \"entity_type\": \"unknown\",\n          \"role\": \"affected\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"Long-term taxes payable decreased by $207 million\"\n        },\n        {\n          \"mention_text\": \"IRS\",\n          \"entity_type\": \"government\",\n          \"role\": \"authority\",\n          \"reference_kind\": \"named\",\n          \"evidence_quote\": \"certain IRS tax examinations\"\n        }\n      ],\n      \"metrics\": [\n        {\n          \"metric_text\": \"Long-term taxes payable\",\n          \"value_text\": \"$207 million\",\n          \"value\": 207000000,\n          \"unit\": \"USD\",\n          \"period_text\": null,\n          \"direction\": \"decrease\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"liquidity\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"entity_mentions\": [],\n      \"metrics\": [\n        {\n          \"metric_text\": \"net income\",\n          \"value_text\": \"$1.0 billion\",\n          \"value\": 1000000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"During fiscal 2024\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"depreciation and amortization expense\",\n          \"value_text\": \"$255 million\",\n          \"value\": 255000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"During fiscal 2024\",\n          \"direction\": \"none\"\n        },\n        {\n          \"metric_text\": \"stock-based compensation expense\",\n          \"value_text\": \"$357 million\",\n          \"value\": 357000000,\n          \"unit\": \"USD\",\n          \"period_text\": \"During fiscal 2024\",\n          \"direction\": \"none\"\n        }\n      ],\n      \"event_type\": null,\n      \"affected_object\": [\n        \"cash_flow\",\n        \"financial_condition\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795817898,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1548,
+      "prompt_tokens": 1855,
+      "total_tokens": 3403,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 576,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_144f8cd833144a7da50abf4ace7a8621",
+  "latency_ms": 17399
+}

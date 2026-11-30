@@ -1,0 +1,50 @@
+{
+  "request_hash": "b53cca4b3e6ffc44eb72f13710a54bd791b9e5f88478e947c3905e7f62c0ce3b",
+  "raw_response": {
+    "id": "chatcmpl-EoybzYbMcNuT1Ffj5YRCYQjWG2EnY",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"our sellers\",\"entity_type\":\"organization\",\"role\":\"supplier\",\"reference_kind\":\"generic\",\"evidence_quote\":\"the products and services offered by us or our sellers\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"margin\",\"demand\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"the U.S.\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"the U.S.\"}],\"metrics\":[{\"metric_text\":\"revenue\",\"value_text\":\"decreased revenue\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"},{\"metric_text\":\"growth\",\"value_text\":\"growth\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795818099,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 651,
+      "prompt_tokens": 1616,
+      "total_tokens": 2267,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_82a702a0de094424abd57800506b1d02",
+  "latency_ms": 9700
+}

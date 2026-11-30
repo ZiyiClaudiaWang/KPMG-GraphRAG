@@ -1,0 +1,50 @@
+{
+  "request_hash": "8eb76d86f6ed0f0e3f5b571a3d616daa290cb3872b4f265afe8959562fff1e59",
+  "raw_response": {
+    "id": "chatcmpl-EoxsUdANsQ0xspptIQRdDn1CHSNvk",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"debt\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"debt with a carrying value of $7.08 billion\"},{\"mention_text\":\"$7.08 billion\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"$7.08 billion\"},{\"mention_text\":\"Revolving Credit Facility\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"$2.50 billion of our Revolving Credit Facility was available to us\"},{\"mention_text\":\"$2.50 billion\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"$2.50 billion of our Revolving Credit Facility was available to us\"}],\"metrics\":[{\"metric_text\":\"debt with a carrying value of $7.08 billion\",\"value_text\":\"$7.08 billion\",\"value\":7080000000,\"unit\":\"USD\",\"period_text\":\"As of March 3, 2022\",\"direction\":\"none\"},{\"metric_text\":\"$2.50 billion of our Revolving Credit Facility was available to us\",\"value_text\":\"$2.50 billion\",\"value\":2500000000,\"unit\":\"USD\",\"period_text\":\"As of March 3, 2022\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"liquidity\",\"cash_flow\",\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"cash_flow\",\"liquidity\",\"operations\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"liquidity\",\"financial_condition\",\"legal_or_regulatory\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\",\"financial_condition\",\"liquidity\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815278,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1263,
+      "prompt_tokens": 1848,
+      "total_tokens": 3111,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_84582895a7dd494a87b691357c331db9",
+  "latency_ms": 15778
+}

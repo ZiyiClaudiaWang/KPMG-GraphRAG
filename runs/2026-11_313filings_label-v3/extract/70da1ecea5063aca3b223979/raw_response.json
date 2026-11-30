@@ -1,0 +1,50 @@
+{
+  "request_hash": "70da1ecea5063aca3b223979dff9c266af0421d17ab40596973a5580cf5148b1",
+  "raw_response": {
+    "id": "chatcmpl-Eoxq6n65QPtMP18zyVifRNZHlEe2Z",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"selling prices\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"selling prices\"},{\"mention_text\":\"inventory\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"inventory\"}],\"metrics\":[{\"metric_text\":\"5% variance in the estimated selling prices\",\"value_text\":\"5%\",\"value\":5,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"none\"},{\"metric_text\":\"estimated net realizable value of our inventory\",\"value_text\":\"$400 million\",\"value\":400000000,\"unit\":\"USD\",\"period_text\":\"as of June 3, 2021\",\"direction\":\"none\"}],\"event_type\":null,\"affected_object\":[\"financial_condition\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"semiconductor memory and storage markets\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"semiconductor memory and storage markets\"},{\"mention_text\":\"cost of goods sold\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"cost of goods sold\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"costs\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"U.S. GAAP\",\"entity_type\":\"regulation\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"U.S. GAAP\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"inventory write-down\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"inventory write-down\"},{\"mention_text\":\"inventory categories\",\"entity_type\":\"unknown\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"inventory categories\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"DRAM\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"DRAM\"},{\"mention_text\":\"NAND\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"named\",\"evidence_quote\":\"NAND\"},{\"mention_text\":\"other memory\",\"entity_type\":\"product\",\"role\":\"other\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other memory\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815130,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 954,
+      "prompt_tokens": 1843,
+      "total_tokens": 2797,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 448,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_02fb3592f15c48ecb8b7357710de7795",
+  "latency_ms": 10394
+}

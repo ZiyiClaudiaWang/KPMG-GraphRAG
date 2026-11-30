@@ -1,0 +1,50 @@
+{
+  "request_hash": "f2d6fee3222a1f329e41da1b7000f160c6bfc86100fddea844e7fb01e555e6af",
+  "raw_response": {
+    "id": "chatcmpl-Eoxz1RTj89SpMAviTQ5yH9lqTs3xb",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[{\"mention_text\":\"Chinese government\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"significant investment in the semiconductor industry by the Chinese government\"},{\"mention_text\":\"YMTC\",\"entity_type\":\"organization\",\"role\":\"competitor\",\"reference_kind\":\"named\",\"evidence_quote\":\"such as YMTC\"},{\"mention_text\":\"CXMT\",\"entity_type\":\"organization\",\"role\":\"competitor\",\"reference_kind\":\"named\",\"evidence_quote\":\"and CXMT\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"demand\",\"revenue\"]},{\"id\":\"s2\",\"entity_mentions\":[{\"mention_text\":\"CAC\",\"entity_type\":\"government\",\"role\":\"authority\",\"reference_kind\":\"named\",\"evidence_quote\":\"the CAC’s decision that critical information infrastructure operators in China may not purchase Micron products\"},{\"mention_text\":\"critical information infrastructure operators\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"critical information infrastructure operators in China may not purchase Micron products\"},{\"mention_text\":\"China\",\"entity_type\":\"geography\",\"role\":\"location\",\"reference_kind\":\"named\",\"evidence_quote\":\"in China\"}],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"revenue\",\"demand\",\"operations\"]},{\"id\":\"s3\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\",\"demand\",\"revenue\"]},{\"id\":\"s4\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\"]},{\"id\":\"s5\",\"entity_mentions\":[],\"metrics\":[],\"event_type\":null,\"affected_object\":[\"supply_chain\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795815683,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1132,
+      "prompt_tokens": 1857,
+      "total_tokens": 2989,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 768,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_531978b257ab4ee8b187ef302101be52",
+  "latency_ms": 13426
+}

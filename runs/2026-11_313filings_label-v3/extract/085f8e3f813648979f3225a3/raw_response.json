@@ -1,0 +1,50 @@
+{
+  "request_hash": "085f8e3f813648979f3225a3a163434cce7bc8ddc3026fd6adb64cf223e80422",
+  "raw_response": {
+    "id": "chatcmpl-Eoyr6U6zy47bK3NL3uJACJ2DF1vEW",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"id\":\"s1\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Gross margin\",\"value_text\":\"$5.5 billion\",\"value\":5500000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"Gross margin\",\"value_text\":\"21%\",\"value\":21,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s2\",\"entity_mentions\":[],\"metrics\":[{\"metric_text\":\"Gross margin percentage\",\"value_text\":\"decreased slightly\",\"value\":null,\"unit\":null,\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s3\",\"entity_mentions\":[{\"mention_text\":\"Productivity and Business Processes\",\"entity_type\":\"segment\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Productivity and Business Processes\"},{\"mention_text\":\"Intelligent Cloud\",\"entity_type\":\"segment\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Intelligent Cloud\"}],\"metrics\":[{\"metric_text\":\"gross margin percentage\",\"value_text\":\"1 point\",\"value\":1,\"unit\":\"percentage_points\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s4\",\"entity_mentions\":[{\"mention_text\":\"Microsoft Cloud\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Microsoft Cloud gross margin percentage\"}],\"metrics\":[{\"metric_text\":\"Microsoft Cloud gross margin percentage\",\"value_text\":\"71%\",\"value\":71,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"decrease\"}],\"event_type\":null,\"affected_object\":[\"margin\"]},{\"id\":\"s5\",\"entity_mentions\":[{\"mention_text\":\"Microsoft Cloud\",\"entity_type\":\"product\",\"role\":\"subject\",\"reference_kind\":\"named\",\"evidence_quote\":\"Microsoft Cloud gross margin percentage\"},{\"mention_text\":\"Azure\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Azure\"},{\"mention_text\":\"other cloud services\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"generic\",\"evidence_quote\":\"other cloud services\"}],\"metrics\":[{\"metric_text\":\"Microsoft Cloud gross margin percentage\",\"value_text\":\"4 points\",\"value\":4,\"unit\":\"percentage_points\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"margin\",\"revenue\"]},{\"id\":\"s6\",\"entity_mentions\":[{\"mention_text\":\"cloud engineering\",\"entity_type\":\"unknown\",\"role\":\"affected\",\"reference_kind\":\"uncertain\",\"evidence_quote\":\"cloud engineering\"},{\"mention_text\":\"Gaming\",\"entity_type\":\"product\",\"role\":\"affected\",\"reference_kind\":\"named\",\"evidence_quote\":\"Gaming\"}],\"metrics\":[{\"metric_text\":\"Operating expenses\",\"value_text\":\"$1.2 billion\",\"value\":1200000000,\"unit\":\"USD\",\"period_text\":null,\"direction\":\"increase\"},{\"metric_text\":\"Operating expenses\",\"value_text\":\"11%\",\"value\":11,\"unit\":\"percent\",\"period_text\":null,\"direction\":\"increase\"}],\"event_type\":null,\"affected_object\":[\"costs\",\"margin\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795819036,
+    "model": "gpt-5-mini-2025-08-07",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1491,
+      "prompt_tokens": 1935,
+      "total_tokens": 3426,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 832,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "api_request_id": "req_b46c85da9f744a1883037e9766e7bcc7",
+  "latency_ms": 18528
+}
