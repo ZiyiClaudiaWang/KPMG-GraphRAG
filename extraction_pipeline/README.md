@@ -33,7 +33,7 @@ flowchart LR
     CO["<b>Company</b><br/>cik<br/>name<br/>ticker"]
     FI["<b>Filing</b><br/>accession_number<br/>cik<br/>form<br/>filing_date<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period<br/>fiscal_year_end<br/>dei_fiscal_year_focus<br/>dei_fiscal_period_focus"]
     SE["<b>Section</b><br/>section_id<br/>accession_number<br/>section_key<br/>section_type<br/>title<br/>part<br/>item<br/>xpath<br/>processing_set_id"]
-    CL["<b>Claim</b><br/>claim_id (= unit_id)<br/>quote<br/>claim_type<br/>multi_fragment<br/>accession_number<br/>section_id<br/>extraction_status<br/>context<br/>annotation_note<br/>subject_scope<br/>is_boilerplate<br/>time_reference<br/>event_type<br/>affected_object<br/>metrics_json<br/>typed_mentions_json<br/>is_lead_sentence<br/>risk_summary<br/>risk_factor_id<br/>risk_category_text<br/>risk_category_unit_id<br/>heading_risk_group<br/>risk_theme_status<br/>fiscal_year<br/>fiscal_period"]
+    CL["<b>Claim</b><br/>claim_id (= unit_id)<br/>quote<br/>claim_type<br/>multi_fragment<br/>accession_number<br/>section_id<br/>extraction_status<br/>context<br/>annotation_note<br/>subject_scope<br/>is_boilerplate<br/>time_reference<br/>event_type<br/>affected_object<br/>metrics_json<br/>typed_mentions_json<br/>is_lead_sentence<br/>risk_summary<br/>risk_factor_id<br/>risk_category_text<br/>risk_category_unit_id<br/>heading_risk_group<br/>risk_theme_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"]
     RT["<b>RiskTheme</b><br/>theme_id<br/>group_id<br/>definition<br/>ey_2016_category<br/>taxonomy_version"]
     RG["<b>RiskGroup</b><br/>group_id<br/>definition<br/>taxonomy_version"]
     SU["<b>Subsidiary</b><br/>sub_id<br/>name<br/>normalised_name<br/>entity_key<br/>parent_cik<br/>jurisdiction_raw<br/>country<br/>state_or_region<br/>extraction_status"]
@@ -45,7 +45,7 @@ flowchart LR
     CL -->|"<b>HAS_RISK_THEME</b><br/>rank<br/>scope<br/>source<br/>agrees_with_heading<br/>model<br/>taxonomy_version<br/>extraction_status"| RT
     RT -->|"<b>IN_RISK_GROUP</b>"| RG
     CO -->|"<b>OWNS</b> (one per 10-K)<br/>accession_number<br/>reporting_period_end<br/>name_as_filed<br/>jurisdiction_raw<br/>country<br/>state_or_region<br/>ownership_pct<br/>level<br/>immediate_parent<br/>relationship<br/>row_order<br/>parse_method<br/>flags<br/>source_url<br/>source_file<br/>parser_version<br/>fiscal_year<br/>fiscal_period<br/>evidence<br/>extraction_status"| SU
-    CO -->|"<b>HAS_SEGMENT</b> (one per filing)<br/>accession_number<br/>xbrl_members<br/>fiscal_year<br/>fiscal_period<br/>evidence<br/>extraction_status"| SG
+    CO -->|"<b>HAS_SEGMENT</b> (one per filing)<br/>accession_number<br/>reporting_period_end<br/>xbrl_members<br/>fiscal_year<br/>fiscal_period<br/>evidence<br/>extraction_status"| SG
     CL -->|"<b>MENTIONS</b><br/>mention_text<br/>match_status<br/>found_by (dictionary / model / heading)<br/>heading_unit_id<br/>entity_annotation_version<br/>extraction_status"| SU
     CL -->|"<b>MENTIONS</b><br/>(same properties)"| SG
     CL -.->|"<b>SAME_TEXT / NEAR_TEXT / SIMILAR_TO</b><br/>layer<br/>same_company<br/>from_accession<br/>to_accession<br/>similarity (NEAR_TEXT)<br/>single_token<br/>changes<br/>score (SIMILAR_TO)"| CL
@@ -57,7 +57,7 @@ flowchart LR
 - Dotted: step 9b Claim links, loaded only for the layers switched on in `load.claim_links`.
 - `fiscal_year` / `fiscal_period`: the RAG team's `fiscal_label()` (fiscal year = the calendar year
   the fiscal year ends; [`fiscal.py`](src/fiscal.py)), on Filing and copied to Claim, OWNS and
-  HAS_SEGMENT. Filing also keeps the cover page's `dei_fiscal_year_focus` /
+  HAS_SEGMENT, together with `reporting_period_end` (no hop to Filing needed). Filing also keeps the cover page's `dei_fiscal_year_focus` /
   `dei_fiscal_period_focus` to cross-check. Dates stay `YYYY-MM-DD` strings.
 - Not in the graph yet: `context_unit_ids` and `lead_unit_id` are properties on SUPPORTS, not
   Claim→Claim edges.

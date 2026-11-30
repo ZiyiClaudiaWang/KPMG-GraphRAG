@@ -13,7 +13,8 @@ Inputs, all local (no download):
   - dei:DocumentFiscalYearFocus / DocumentFiscalPeriodFocus from the same cover page, loaded as
     separate properties for cross-checking (the label does not use them).
 
-Loaded on Filing, copied to Claim and to the per-filing edges OWNS and HAS_SEGMENT.
+Loaded on Filing; fiscal_year, fiscal_period and reporting_period_end are copied to Claim and to
+the per-filing edges OWNS and HAS_SEGMENT.
 reporting_period_end and the other dates stay strings: the graph arm compares them as strings.
 
 Usage:
@@ -121,7 +122,7 @@ def labels(rows: list[dict] | None = None) -> dict[str, dict]:
         own_fy, own_fp = fiscal_label(period_end, own, form) if own else (None, None)
         focus_year = d["DocumentFiscalYearFocus"]
         out[f["accession"]] = {
-            "fiscal_year": fy, "fiscal_period": fp, "fiscal_year_end": fye,
+            "reporting_period_end": period_end, "fiscal_year": fy, "fiscal_period": fp, "fiscal_year_end": fye,
             "dei_fiscal_year_focus": int(focus_year) if focus_year and focus_year.isdigit() else None,
             "dei_fiscal_period_focus": d["DocumentFiscalPeriodFocus"],
             "own_fiscal_year_end": own, "own_fiscal_year": own_fy, "own_fiscal_period": own_fp,
@@ -145,7 +146,7 @@ def write_check(rows: list[dict] | None = None) -> dict[str, int]:
     out_dir = checks_dir(STEP)
     out_dir.mkdir(parents=True, exist_ok=True)
     counts = {"filings": len(rows), "no_label": 0, "differs_from_dei": 0, "differs_with_own_fye": 0}
-    fields = ["ticker", "accession", "form", "reporting_period_end", *by_accession[rows[0]["accession"]].keys(),
+    fields = ["ticker", "accession", "form", *by_accession[rows[0]["accession"]].keys(),
               "agrees_with_dei", "agrees_with_own_fye"] if rows else []
     with open(out_dir / "fiscal_labels.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
@@ -159,8 +160,7 @@ def write_check(rows: list[dict] | None = None) -> dict[str, int]:
             counts["no_label"] += lab["fiscal_year"] is None
             counts["differs_from_dei"] += lab["fiscal_year"] is not None and not agrees_dei
             counts["differs_with_own_fye"] += lab["fiscal_year"] is not None and not agrees_own
-            w.writerow({"ticker": f["ticker"], "accession": f["accession"], "form": f["form"],
-                        "reporting_period_end": f["reporting_period_end"], **lab,
+            w.writerow({"ticker": f["ticker"], "accession": f["accession"], "form": f["form"], **lab,
                         "agrees_with_dei": agrees_dei, "agrees_with_own_fye": agrees_own})
     return counts
 

@@ -97,10 +97,15 @@ class Labels(unittest.TestCase):
 class LoadRows(unittest.TestCase):
     def test_with_fiscal_copies_the_filing_label(self):
         from src import load
-        labels = {"A": {"fiscal_year": 2026, "fiscal_period": "Q1"}}
-        rows = load.with_fiscal([{"accession_number": "A", "x": 1}, {"accession_number": "B"}], labels)
-        self.assertEqual(rows, [{"accession_number": "A", "x": 1, "fiscal_year": 2026, "fiscal_period": "Q1"},
-                                {"accession_number": "B", "fiscal_year": None, "fiscal_period": None}])
+        labels = {"A": {"reporting_period_end": "2025-07-25", "fiscal_year": 2026, "fiscal_period": "Q1"}}
+        rows = load.with_fiscal([{"accession_number": "A", "x": 1}, {"accession_number": "B"},
+                                 {"accession_number": "C", "reporting_period_end": "2024-06-30"}], labels)
+        self.assertEqual(rows, [
+            {"accession_number": "A", "x": 1, "reporting_period_end": "2025-07-25",
+             "fiscal_year": 2026, "fiscal_period": "Q1"},
+            {"accession_number": "B", "reporting_period_end": None, "fiscal_year": None, "fiscal_period": None},
+            {"accession_number": "C", "reporting_period_end": "2024-06-30", "fiscal_year": None,
+             "fiscal_period": None}])
 
     def test_queries_set_the_properties_and_keep_dates_as_strings(self):
         from src import load
@@ -109,6 +114,8 @@ class LoadRows(unittest.TestCase):
                      "f.fiscal_year_end = r.fiscal_year_end", "f.dei_fiscal_year_focus", "f.dei_fiscal_period_focus"):
             self.assertIn(text, q["filings"])
         self.assertIn("c.fiscal_year = r.fiscal_year", q["claims"])
+        self.assertIn("c.reporting_period_end = r.reporting_period_end", q["claims"])
+        self.assertIn("h.reporting_period_end = r.reporting_period_end", q["segments"])
         self.assertIn("o.fiscal_period = r.fiscal_period", q["subsidiaries"])
         self.assertIn("h.fiscal_year = r.fiscal_year", q["segments"])
         self.assertNotIn("date(", "".join(q.values()))

@@ -35,8 +35,8 @@ the layer's score (similarity + changes as JSON text for NEAR_TEXT, score + mode
 
 Fiscal time (src/fiscal.py, the RAG team's fiscal_label()): Filing gets fiscal_year,
 fiscal_period, fiscal_year_end ('MMDD') and the filing's own dei_fiscal_year_focus /
-dei_fiscal_period_focus; Claim, OWNS and HAS_SEGMENT get fiscal_year and fiscal_period of their
-filing. Dates (filing_date, reporting_period_end) stay 'YYYY-MM-DD' strings.
+dei_fiscal_period_focus; Claim, OWNS and HAS_SEGMENT get reporting_period_end, fiscal_year and
+fiscal_period of their filing. Dates (filing_date, reporting_period_end) stay 'YYYY-MM-DD' strings.
 
 Segment nodes come from the XBRL segment members in data/entity_catalog.json (step 6b), keyed
 by segment_id (uuid5 of cik + normalised name). Like OWNS, HAS_SEGMENT is one edge per filing
@@ -143,8 +143,8 @@ SET c.quote = r.quote, c.claim_type = r.claim_type, c.accession_number = r.acces
     c.heading_risk_group = r.heading_risk_group, c.risk_theme_status = r.risk_theme_status,
     c.is_boilerplate = r.is_boilerplate, c.time_reference = r.time_reference, c.event_type = r.event_type,
     c.affected_object = r.affected_object, c.metrics_json = r.metrics_json,
-    c.typed_mentions_json = r.typed_mentions_json, c.fiscal_year = r.fiscal_year,
-    c.fiscal_period = r.fiscal_period
+    c.typed_mentions_json = r.typed_mentions_json, c.reporting_period_end = r.reporting_period_end,
+    c.fiscal_year = r.fiscal_year, c.fiscal_period = r.fiscal_period
 WITH c, r
 MATCH (s:Section {section_id: r.section_id, pipeline_scope: $scope})
 MERGE (s)-[x:SUPPORTS {pipeline_scope: $scope}]->(c)
@@ -182,7 +182,8 @@ WITH g, r
 MERGE (c:Company {cik: r.cik, pipeline_scope: $scope})
 MERGE (c)-[h:HAS_SEGMENT {accession_number: r.accession_number, pipeline_scope: $scope}]->(g)
 SET h.evidence = 'XBRL StatementBusinessSegmentsAxis', h.xbrl_members = r.members,
-    h.fiscal_year = r.fiscal_year, h.fiscal_period = r.fiscal_period,
+    h.reporting_period_end = r.reporting_period_end, h.fiscal_year = r.fiscal_year,
+    h.fiscal_period = r.fiscal_period,
     h.extraction_status = 'needs_review'""",
     "mentions_subsidiary": """
 UNWIND $rows AS r
@@ -301,10 +302,20 @@ def flat_provenance(p: dict) -> dict:
     }
 
 
+COPIED = ("reporting_period_end", "fiscal_year", "fiscal_period")
+
+
 def with_fiscal(rows: list[dict], labels: dict[str, dict]) -> list[dict]:
-    """Each row with its filing's fiscal_year / fiscal_period (None when unknown), by accession_number."""
-    return [{**r, "fiscal_year": (labels.get(r["accession_number"]) or {}).get("fiscal_year"),
-             "fiscal_period": (labels.get(r["accession_number"]) or {}).get("fiscal_period")} for r in rows]
+    """Each row with its filing's reporting_period_end, fiscal_year and fiscal_period, by accession_number.
+
+    A filing missing from config/filings.yaml gives None, except a reporting_period_end the row
+    already has (OWNS rows carry their own).
+    """
+    out = []
+    for r in rows:
+        label = labels.get(r["accession_number"]) or {}
+        out.append({**r, **{k: label.get(k) if label.get(k) is not None else r.get(k) for k in COPIED}})
+    return out
 
 
 def segment_rows() -> list[dict]:
