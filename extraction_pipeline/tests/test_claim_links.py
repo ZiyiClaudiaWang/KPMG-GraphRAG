@@ -96,11 +96,25 @@ class Load(unittest.TestCase):
             from src.common import Paths, write_jsonl
             Paths.claim_links().parent.mkdir(parents=True, exist_ok=True)
             write_jsonl(Paths.claim_links(), cl.exact_links(es))
-            self.assertEqual(sum(map(len, load.claim_link_rows().values())), 0)   # default: all off
             real = load.settings
 
+            # Ask for nothing explicitly rather than leaning on the shipped
+            # default. This used to assert the default was all-off, which made
+            # it a test of config rather than of behaviour, and it broke the
+            # moment the default changed.
+            def off():
+                # dict(real()) first: settings() is lru_cache'd and hands back
+                # the same object every call, so assigning into it rewrites the
+                # config for every test that runs after this one.
+                s = dict(real())
+                s["load"] = dict(s["load"], claim_links={
+                    "exact": False, "edit": False, "semantic": False})
+                return s
+            with patch.object(load, "settings", off):
+                self.assertEqual(sum(map(len, load.claim_link_rows().values())), 0)
+
             def on():
-                s = real()
+                s = dict(real())
                 s["load"] = dict(s["load"], claim_links={"exact": True, "edit": False, "semantic": False})
                 return s
             with patch.object(load, "settings", on):
@@ -111,3 +125,13 @@ class Load(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ShippedDefault(unittest.TestCase):
+    def test_the_layers_the_config_ships_with(self):
+        """Pins what a load actually writes. The graph holds SAME_TEXT and
+        NEAR_TEXT and not SIMILAR_TO; if that is ever changed by accident,
+        this says so rather than the instance quietly gaining a layer."""
+        from src import load
+        on = load.settings()["load"]["claim_links"]
+        self.assertEqual(on, {"exact": True, "edit": True, "semantic": False})
