@@ -41,3 +41,12 @@ class LlmCostTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IncompleteReply(unittest.TestCase):
+    def test_cut_off_reply_is_reported_as_incomplete(self):
+        from src.llm.client import INCOMPLETE, parse_reply
+        raw = {"choices": [{"finish_reason": "length", "message": {"content": "{\"results\": ["}}]}
+        hard, parsed = parse_reply(raw, {"type": "object"}, "results")
+        self.assertEqual(hard, [INCOMPLETE])
+        self.assertEqual(parsed, {})

@@ -50,7 +50,7 @@ from concurrent.futures import ThreadPoolExecutor
 from .common import PROMPTS_DIR, Paths, Progress, checks_dir, log, read_jsonl, settings, write_jsonl
 from .label.requests import plan_batches
 from .label.reuse import reuse_plan
-from .llm.client import Client, StopRun, canonical, parse_reply
+from .llm.client import INCOMPLETE, Client, StopRun, canonical, parse_reply
 from .llm.cost import REASONING_GUESS, is_reasoning, step_cfg
 from .validate import CLAIM_TYPES, held_ids, reviewed_labels
 
@@ -252,10 +252,10 @@ def run(dry_run: bool = False, limit: int | None = None, workers: int | None = N
         # Every row the model gave is a batch id: keep the rows of ids given once; ids left out or
         # given more than once are sent again in the retry round (none: only the order differs).
         split = salvage(p["batch"], parsed["results"]) if problems and not hard else None
+        keep, again = split if split else (set(), [])
         if split:
-            keep, again = split
             parsed = {"results": [r for r in parsed["results"] if r["id"] in keep]}
-        if split and again:
+        if again:
             to_unit = dict(zip(p["batch"]["local_ids"], p["batch"]["unit_ids"]))
             missing = [to_unit[n] for n in again]
             log(STEP, f"{p['batch']['batch_id']}: {len(missing)} of {len(p['batch']['unit_ids'])} Claims "
@@ -266,7 +266,7 @@ def run(dry_run: bool = False, limit: int | None = None, workers: int | None = N
             state["left_out"].update(missing)
         if split:
             problems = []
-        if hard and hard[0].startswith("Missing or incomplete completion"):
+        if hard and hard[0] == INCOMPLETE:
             # cut off at max_completion_tokens (a reasoning model can spend it all on reasoning):
             # every Claim of the batch is sent again in the retry round, in smaller batches
             log(STEP, f"{p['batch']['batch_id']}: reply cut off; its {len(p['batch']['unit_ids'])} Claims "

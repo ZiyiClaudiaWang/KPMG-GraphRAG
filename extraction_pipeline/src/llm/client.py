@@ -87,12 +87,17 @@ def no_duplicate_keys(pairs):
     return out
 
 
+# parse_reply's problem for a reply that did not finish with "stop" (e.g. cut off at
+# max_completion_tokens). Step 8b compares against this to send such a batch again.
+INCOMPLETE = "Missing or incomplete completion; raw response retained."
+
+
 def parse_reply(raw: dict, schema: dict, envelope: str, duplicate_keys_ok: bool = True) -> tuple[list[str], dict]:
     """Hard problems with a raw reply (these reject it whole), and the parsed JSON when there are none."""
     from jsonschema import Draft202012Validator
     choices = raw.get("choices") or []
     if len(choices) != 1 or choices[0].get("finish_reason") != "stop":
-        return ["Missing or incomplete completion; raw response retained."], {}
+        return [INCOMPLETE], {}
     msg = choices[0].get("message") or {}
     if msg.get("refusal"):
         return ["Model refusal; raw response retained."], {}

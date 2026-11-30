@@ -160,7 +160,10 @@ def compare_models(step: str, plans: list[dict], cfg: dict, answer_tokens_per_re
         # plans were built for the configured model: their max_completion_tokens has the reasoning
         # room only when that model reasons, so the worst case is moved by the difference.
         room = int(cfg.get("max_reasoning_tokens") or 0) * len(plans) * (c.get("price_output_per_1m") or 0) / 1e6
-        e = dict(e, worst=e["worst"] + room * (is_reasoning(model) - is_reasoning(cfg["model"])))
+        if is_reasoning(model) and not is_reasoning(cfg["model"]):
+            e = dict(e, worst=e["worst"] + room)      # this model reasons, the plans have no room: add it
+        elif is_reasoning(cfg["model"]) and not is_reasoning(model):
+            e = dict(e, worst=e["worst"] - room)      # the plans have room this model does not use: take it off
         note = f" (incl. ~{REASONING_GUESS.get(effort, 0)} reasoning tokens a request, a guess)" if is_reasoning(model) else ""
         mark = " <- configured" if model == cfg["model"] else ""
         log(step, f"{model:<14}{'$%.2f' % e['typical']:>10}{'$%.2f' % e['worst']:>12}{mark}{note}")
