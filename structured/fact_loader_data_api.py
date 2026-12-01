@@ -5,8 +5,10 @@ EDGAR; this reads facts the Data team has already extracted, and writes the same
 three tables, so `structured_query_v1.py` runs unchanged against either one.
 
 Why bother: their columns carry real types (`numeric_value` numeric,
-`period_start` date, `dimensions` jsonb) where ours are all VARCHAR, and they
-hold 660 filings where we build 20.
+`period_start` date, `dimensions` jsonb), and they hold 660 filings where we
+build 20. The store keeps those types (see `FACT_COLUMNS`): numbers are DOUBLE,
+dates are DATE, `decimals` and `scale` are INTEGER, so `sum(numeric_value)`
+and `ORDER BY numeric_value` work in SQL. `raw_value` stays the filed text.
 
 Two sources, because they are not the same thing:
 
@@ -41,7 +43,37 @@ import sys
 import re
 from pathlib import Path
 
-LOADER_VERSION = "data-api-loader-v1"
+LOADER_VERSION = "data-api-loader-v2"  # v2: typed fact columns (#37)
+
+# financial_facts_v1, column by column. The table is created from this list
+# with an explicit CAST, not from whatever pandas guesses: a column that is
+# None on every row (scale, sign, format) otherwise lands as DuckDB type
+# "NULL", and a number held as text sorts '99999000' above '100000000'.
+# Order is the order the table has always had; decimals_inf is new and last.
+FACT_COLUMNS = (
+    ("cik", "VARCHAR"),
+    ("ticker", "VARCHAR"),
+    ("accession_number", "VARCHAR"),
+    ("filing_date", "DATE"),
+    ("concept_name", "VARCHAR"),
+    ("context_ref", "VARCHAR"),
+    ("period_start", "DATE"),
+    ("period_end", "DATE"),
+    ("period_type", "VARCHAR"),
+    ("dimensions", "VARCHAR"),       # JSON text: structured_search json.loads() it
+    ("raw_value", "VARCHAR"),        # as filed, never parsed
+    ("unit_ref", "VARCHAR"),
+    ("unit", "VARCHAR"),
+    ("scale", "INTEGER"),
+    ("sign", "VARCHAR"),
+    ("decimals", "INTEGER"),         # NULL when absent or INF; see decimals_inf
+    ("format", "VARCHAR"),
+    ("is_nil", "BOOLEAN"),
+    ("source_fact_id", "VARCHAR"),
+    ("numeric_value", "DOUBLE"),
+    ("fact_id", "VARCHAR"),
+    ("decimals_inf", "BOOLEAN"),     # XBRL decimals="INF": the value is exact
+)
 
 # Their concepts and dimensions are in Clark notation, "{namespace}LocalName".
 # Ours are prefixed QNames, "us-gaap:RevenueFromContract...". Every comparison
@@ -237,6 +269,7 @@ def to_rows(records, prefixes):
         # An instant fact has no span. Ours puts the date in period_end and
         # leaves period_start null, which is what the gold set expects.
         instant = r.get("instant_date")
+        decimals, decimals_inf = _decimals(r.get("reported_decimals"))
         concept = ref.get("qname") or qname(
             f"{{{r.get('concept_namespace')}}}{r.get('concept_name')}", prefixes, unknown)
         row = {
@@ -255,19 +288,36 @@ def to_rows(records, prefixes):
             "unit": unit,
             "scale": None,          # not recorded upstream
             "sign": None,           # not recorded upstream
-            "decimals": r.get("reported_decimals"),
+            "decimals": decimals,
             "format": None,         # not recorded upstream
             "is_nil": bool(r.get("is_nil")),
             "source_fact_id": str(r.get("id")) if r.get("id") else None,
-            "numeric_value": None if r.get("numeric_value") is None else str(r["numeric_value"]),
+            "numeric_value": None if r.get("numeric_value") is None else float(r["numeric_value"]),
         }
+        # Computed from the text fields above, before any column is typed, so
+        # every fact keeps the id it had when this store was all VARCHAR.
         row["fact_id"] = make_fact_id(row)
+        row["decimals_inf"] = decimals_inf
         rows.append(row)
     return rows, unknown
 
 
 def _date(value):
     return str(value) if value else None
+
+
+def _decimals(value) -> tuple[int | None, bool]:
+    """XBRL `decimals` -> (an integer or None, whether it was INF).
+
+    INF means the value is exact and has no integer form, so it is kept as a
+    flag beside a NULL rather than dropped or turned into a magic number.
+    """
+    if value is None or str(value).strip() == "":
+        return None, False
+    text = str(value).strip()
+    if text.upper() == "INF":
+        return None, True
+    return int(text), False
 
 
 def canonicalise(rows):
@@ -291,7 +341,8 @@ def write(rows_df, filings_df, output, source, snapshot):
     out = Path(output).expanduser()
     conn = duckdb.connect(str(out))
     try:
-        conn.execute("CREATE OR REPLACE TABLE financial_facts_v1 AS SELECT * FROM rows_df", )
+        typed = ", ".join(f"CAST({name} AS {kind}) AS {name}" for name, kind in FACT_COLUMNS)
+        conn.execute(f"CREATE OR REPLACE TABLE financial_facts_v1 AS SELECT {typed} FROM rows_df")
         conn.execute("""
             CREATE TABLE IF NOT EXISTS filings_v1 (
                 accession_number VARCHAR PRIMARY KEY,

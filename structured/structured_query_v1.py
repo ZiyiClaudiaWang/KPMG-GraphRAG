@@ -1,4 +1,5 @@
 import os
+import datetime
 import duckdb
 import json
 
@@ -259,8 +260,11 @@ def query_database(query, filters=None, top_k=10, trace_id=None):
         "cik": "cik",
         "accession_number": "accession_number",
         "concept": "concept_name",
-        "reporting_period_end": "period_end",
-        "filing_date": "filing_date"
+        # Typed DATE in a v2 store, text in an older one. Compared as text, so
+        # "2025-09-27" matches in both and a malformed value matches nothing
+        # instead of raising a cast error.
+        "reporting_period_end": "CAST(period_end AS VARCHAR)",
+        "filing_date": "CAST(filing_date AS VARCHAR)"
     }.items():
         if key in filters:
             clause, values = _match_one_or_many(key, column, filters[key])
@@ -312,9 +316,34 @@ def query_database(query, filters=None, top_k=10, trace_id=None):
         # rank_records() below, after the question has been read.
         sql += " ORDER BY fact_id"
 
-        return conn.execute(sql, params).df().to_dict("records")
+        return _records(conn.execute(sql, params))
     finally:
         conn.close()
+
+
+def _records(cursor):
+    """Rows as dicts of plain Python values, dates as ISO text.
+
+    Not `.df()`: pandas turns a NULL in a DOUBLE column into NaN, which passes
+    `is not None`, and a DATE into a Timestamp. The envelope promises dates as
+    "YYYY-MM-DD" strings, whichever store type they came from.
+    """
+    columns = [d[0] for d in cursor.description]
+    out = []
+    for row in cursor.fetchall():
+        record = dict(zip(columns, row))
+        for key, value in record.items():
+            if isinstance(value, (datetime.date, datetime.datetime)):
+                record[key] = value.isoformat()[:10]
+        out.append(record)
+    return out
+
+
+def _value_text(value):
+    """5718000000.0 -> "5718000000"; 0.25 -> "0.25"; text passes through."""
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
 
 
 def rank_records(records, query, filters, top_k):
@@ -425,7 +454,7 @@ def structured_search(query, filters=None, top_k=10, trace_id=None):
             "ticker": r["ticker"],
             "cik": r["cik"],
             "accession_number": r["accession_number"],
-            "text": f"{r['concept_name']}: {r['numeric_value']} {r['unit']}",
+            "text": f"{r['concept_name']}: {_value_text(r['numeric_value'])} {r['unit']}",
             "quote": None,
             "score": score,
             "section_id": None,
