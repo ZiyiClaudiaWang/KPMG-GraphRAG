@@ -117,50 +117,50 @@ Two older stores are still on various laptops and both are wrong to use now:
   most structured queries
 
 The store meta line in the provenance block tells you which one you have opened.
-The current one says `corpus_version=data-api-raw:20 · source=data-api:raw`, and it
+The current one says `corpus_version=data-api-raw:313 · source=data-api:raw`, and it
 says `source is the UNVALIDATED set, not the validated view` because that is true and
 worth seeing every time.
 
-## What you should see, 16 Nov 2026
+## What you should see, 1 Dec 2026
 
 If your numbers differ from these, your environment differs — that is the point of
 listing them.
 
-**Graph, `internal`** — scope `kelly-extraction-pilot-v1`
+**Graph, `canonical`** — scope `kelly-extraction-pilot-v2`, 313 filings, measured 1 Dec
+(after the fiscal-label reload). `internal` holds the same v2 graph.
 
 | | |
 | --- | --- |
-| Claim | 10,774 |
-| Subsidiary | 752 |
-| Section | 48 |
-| Filing | 20 |
-| Company | 10 |
-| RiskFactor | 10 |
+| Claim | 137,966 |
+| Subsidiary | 1,186 |
+| Section | 671 |
+| Filing | 313 |
+| Segment | 55 |
+| RiskTheme | 32 |
+| Company | 14 |
+| RiskGroup | 7 |
 
-Edges: `SUPPORTS` 10,774 · `CONCERNS_RISK` 6,198 · `OWNS` 752 · `CONTAINS` 48 ·
-`FILES` 20. Subsidiary coverage 10 of 10 10-Ks. No orphans.
+Edges: `SUPPORTS` 137,966 · `SAME_TEXT` 79,085 · `HAS_RISK_THEME` 59,585 ·
+`NEAR_TEXT` 32,323 · `MENTIONS` 14,380 · `OWNS` 4,901 · `HAS_SEGMENT` 823 ·
+`CONTAINS` 671 · `FILES` 313 · `IN_RISK_GROUP` 32. Subsidiaries for 14 parents over
+79 10-Ks. No orphans. Claims per section: median 195, max 839.
 
-**Graph, `canonical`** — as of 16 Nov, identical to the table above: 752 `Subsidiary`,
-752 `OWNS`, coverage 10 of 10, no orphans. The Exhibit 21 load has now run on both
-instances, so the nine subsidiary questions are answerable through the instance Eval
-and Agents are given.
+The two instances can differ at any time: read the provenance block rather than this
+file.
 
-This line said the opposite three days ago, and the change was found by running the
-report rather than by being told. Treat the two instances as able to differ at any
-time and read the provenance block rather than this file.
+**Structured arm** — 313 filings · 14 companies · 356,154 facts · 3,927 concepts (typed
+columns, #37). Every filing is in both arms.
 
-**Structured arm** — 20 filings · 10 companies · 24,533 facts · 2,063 concepts.
+**Checks, 1 Dec** — the ones worth a look, so a flag is only news if it is a
+*different* flag.
 
-**Checks: 5 of 19 want a look**, and these are the five, so a flag is only news if it
-is a *different* flag.
-
-| Check | Today | |
+| Check | 1 Dec | |
 | --- | --- | --- |
 | columns entirely NULL | `scale`, `sign`, `format` | an all-null column gets no type |
-| parseable numbers left empty | 187 | `raw_value` holds a number, `numeric_value` does not |
-| filings missing a key concept | 6 | 2 with no net income, 4 with no operating income |
-| comparatives that disagree on value | 32 | a restatement, or two loaders disagreeing. Nobody has looked |
-| quarterly filing over a year | 2 | a period that cannot be right for its form |
+| parseable numbers left empty | 2,377 | `raw_value` holds a number, `numeric_value` does not |
+| filings missing a key concept | 20 / 47 | 20 with no net income, 47 with no operating income |
+| comparatives that disagree on value | 4,801 | a restatement, or two loaders disagreeing. Nobody has looked |
+| quarterly filing over a year | 71 | a period that cannot be right for its form |
 
 ## Three things that look like bugs and are not
 

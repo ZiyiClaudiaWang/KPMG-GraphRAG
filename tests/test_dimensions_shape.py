@@ -55,8 +55,12 @@ def test_the_mock_returns_the_shape_the_arm_returns():
 def test_the_real_arm_returns_it_too():
     import structured_query_v1
 
+    # A segment question with the segment filter, as the mock test asks it.
+    # "Microsoft revenue" ranked only undimensioned totals into the top 10 on
+    # the 313-filing store, so nothing was checked and the test failed.
     seen_populated = False
-    for item in structured_query_v1.structured_search("Microsoft revenue", {"ticker": "MSFT"}):
+    for item in structured_query_v1.structured_search(
+            "Intelligent Cloud revenue", {"ticker": "MSFT", "segment": "Intelligent Cloud"}):
         check_dimensions(item["metadata"]["dimensions"], "structured arm")
         seen_populated = seen_populated or bool(item["metadata"]["dimensions"])
     assert seen_populated, "no fact carried a dimension, so nothing was checked"

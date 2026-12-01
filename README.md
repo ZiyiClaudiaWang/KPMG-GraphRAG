@@ -104,24 +104,30 @@ broken database cannot read as a missing fact.
 
 ## The ontology
 
-Eight node types, agreed 17 Oct (decisions 2.1–2.8). A node needs a question it unlocks
-or it does not earn its place.
+Node types agreed 17 Oct (decisions 2.1–2.8); `RiskFactor` was replaced by `RiskTheme`
+and `RiskGroup` on 26 Nov. A node needs a question it unlocks or it does not earn its
+place. This is what the v2 graph (313 filings) holds — every node, edge and property is
+in the [extraction pipeline README](extraction_pipeline/README.md#the-graph-what-step-10-loads).
 
 ```mermaid
 erDiagram
   Company    ||--o{ Filing : FILES
   Company    ||--o{ Subsidiary : OWNS
   Company    ||--o{ Segment : HAS_SEGMENT
-  Filing     ||--o| Filing : AMENDS
   Filing     ||--o{ Section : CONTAINS
-  Filing     ||--o{ Fact : REPORTS
-  Section    ||--o{ Section : CONTAINS
   Section    ||--o{ Claim : SUPPORTS
-  Claim      }o--o| RiskTheme : HAS_RISK_THEME
+  Claim      }o--o{ RiskTheme : HAS_RISK_THEME
   RiskTheme  }o--|| RiskGroup : IN_RISK_GROUP
-  Subsidiary ||--o| Segment : CONSOLIDATED_INTO
-  Segment    ||--o{ Fact : SCOPES
+  Claim      }o--o{ Subsidiary : MENTIONS
+  Claim      }o--o{ Segment : MENTIONS
+  Claim      }o--o{ Claim : "SAME_TEXT / NEAR_TEXT"
 ```
+
+**Agreed, not loaded yet:** `Fact` with `(Filing)-[:REPORTS]->(Fact)` and
+`(Segment)-[:SCOPES]->(Fact)` (facts live in the DuckDB fact store for now),
+`(Filing)-[:AMENDS]->(Filing)`, `(Section)-[:CONTAINS]->(Section)`,
+`(Subsidiary)-[:CONSOLIDATED_INTO]->(Segment)`, and the semantic Claim link
+`SIMILAR_TO` (off by default).
 
 **Still open:** `Document`, `Table` and `Cell`. All three came from reading the Data
 team's schema rather than from a question, and each needs one named or it is cut.

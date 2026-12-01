@@ -3,13 +3,21 @@
 18 Nov 2026. Covers README "Not built yet" 3.2. Numbers are from
 `runs/2026-11_20filings_label-v2` (20 filings, gpt-4.1-mini, `label_v2`).
 
-## 1. What step 5 does today with a sentence that names a subsidiary or segment
+> **Status, 1 Dec 2026.** P1 and P3 are done (#91): step 6b builds `data/entity_catalog.json`,
+> step 9 matches mentions in code, and step 10 loads `(Claim)-[:MENTIONS]->(Subsidiary|Segment)`
+> (14,380 edges in the 313-filing v2 graph). P2 was not done as proposed: step 7 now uses `label_v3` (fewer fields) and step 8b returns
+> typed mentions, but neither prompt gets `registrant` or `known_entities`.
+> Step numbers below follow the current pipeline (see the step table in
+> [`extraction_pipeline/README.md`](../extraction_pipeline/README.md)); the 18 Nov analysis
+> itself is kept as written.
 
-Step 5 (`src/label.py`, prompt `prompts/label_v2.txt`) asks the model, per sentence, for
+## 1. What the label step (step 5 then, step 7 now) did on 18 Nov with a sentence that names a subsidiary or segment
+
+Step 5 on 18 Nov (`src/label.py`, prompt `prompts/label_v2.txt`; now step 7, `src/label/`) asked the model, per sentence, for
 `entity_mentions`: `mention_text`, `entity_type` (segment / subsidiary / unknown),
 `reference_kind` (named / generic / uncertain) and an `evidence_quote`. The model never sees a
-list of the company's subsidiaries or segments. Step 7b (`entity_annotation.annotate_mentions`)
-then checks the quote and tries to match the mention to `data/entity_catalog.json`.
+list of the company's subsidiaries or segments. Step 9 (`src/entities/annotation.py`, `annotate_mentions`;
+step 7b `entity_annotation.py` on 18 Nov) then checks the quote and tries to match the mention to `data/entity_catalog.json`.
 
 What came out of the 20-filing run:
 
@@ -28,15 +36,15 @@ What came out of the 20-filing run:
 
 ### Why nothing links: four gates, three of them in code
 
-1. **The catalog is empty.** Step 7b reads `data/entity_catalog.json`, which does not exist.
-   Step 1b already writes the Exhibit 21 list in the same format
+1. **The catalog is empty.** Step 9 reads `data/entity_catalog.json`, which did not exist
+   (step 6b builds it now). Step 6a (then 1b) already writes the Exhibit 21 list in the same format
    (`data/output/subsidiary_catalog.json`), but nothing reads it. There is no segment catalog
    at all.
 2. **Every catalog entry would be `needs_review`.** Even when the catalog is filled, an Exhibit
    21 hit can only reach `candidate_match_needs_review`, never `matched`.
-3. **`build_claims.py` clears the links anyway** (lines 111–114: `related_*_ids=[]`,
+3. **`src/build_claims.py` (step 9) clears the links anyway** (lines 111–114: `related_*_ids=[]`,
    `matched_entity_id=None`, "no confirmed entity links in this unreviewed run").
-4. **Nothing loads them.** `load.py` writes no Claim → Subsidiary/Segment edge, and the schema
+4. **Nothing loads them.** `src/load.py` (step 10) writes no Claim → Subsidiary/Segment edge, and the schema
    (`schema-ids-operations.md`) has no such edge.
 
 ### Where the matching logic itself loses mentions
@@ -75,7 +83,7 @@ request hash (`request_key()`), so no relabel is needed. Change the prompt in th
 
 ### P1: code only, no LLM cost, testable on the 20 filings today
 
-1. **Build `data/entity_catalog.json`** from `subsidiary_catalog.json` (step 1b) plus a
+1. **Build `data/entity_catalog.json`** from `subsidiary_catalog.json` (step 6a) plus a
    segment catalog from XBRL (section 4).
 2. **Match on keys, not raw strings:** normalise Unicode dashes, strip a trailing
    "segment(s)" for segments, compare on `entity_key` (legal form stripped) for subsidiaries.
@@ -111,7 +119,7 @@ before `load.py` writes it.
 ## 3. Subsidiaries at 233 filings, across years
 
 `config/filings.yaml` now has 233 filings: 59 10-Ks and 174 10-Qs, about 6 years per company. Only
-10-Ks carry Exhibit 21, so step 1b downloads 59 exhibits (no LLM; needs `SEC_USER_AGENT`).
+10-Ks carry Exhibit 21, so step 6a downloads 59 exhibits (no LLM; needs `SEC_USER_AGENT`).
 
 What already works across years: `sub_id` = parent CIK + normalised name, so the same legal
 entity in 2021 and 2025 is one node. `OWNS` is keyed by accession, so each year that lists it
@@ -130,7 +138,7 @@ What breaks at more than one year:
    candidates in `subsidiary_qa.csv`; do not merge them automatically.
 3. **Missing or odd exhibits.** A year with no EX-21 attached, or a jump in `rows_parsed`
    between years, is a CHECK row. A missing year falls back to the nearest year, with a flag.
-4. **Idempotent reload.** Run step 8 twice at 233 filings and check that node and edge counts do not
+4. **Idempotent reload.** Run step 10 (Load) twice at 233 filings and check that node and edge counts do not
    change (this is also the v2 "Done when").
 
 ## 4. Segments: where the list comes from
@@ -138,7 +146,7 @@ What breaks at more than one year:
 | Option | Coverage | Cross-year | Cost | Problems |
 |---|---|---|---|---|
 | **XBRL segment members** (`structured/segments.py`, `StatementBusinessSegmentsAxis`) | Every filer that tags segments | Per accession, so reorganisations show up | Free | Labels come from QNames ("CDBU"), so prose names need aliases |
-| Regex on Item 1 (`source_review.py`) | AAPL and MSFT only | Per filing | Free | Two hand-written patterns |
+| Regex on Item 1 (`src/source_review.py`, step 8) | AAPL and MSFT only | Per filing | Free | Two hand-written patterns |
 | LLM pass over Item 1 / the segment note | Any | Per filing | One small call per filing | 10-Q segment note sits inside Item 1 (not addressable, `data-contract.md`); output needs validation |
 
 **Recommendation:** the XBRL members are the segment list for each accession. A small LLM pass

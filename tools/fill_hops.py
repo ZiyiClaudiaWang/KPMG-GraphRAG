@@ -43,7 +43,7 @@ CLAIM_HOPS = 3
 
 # A risk theme is one edge past the claim, and an intersection walks back down
 # the other side: claim, theme, claim.
-RISK_PATH = CLAIM_PATH + " -CONCERNS_RISK-> RiskFactor"
+RISK_PATH = CLAIM_PATH + " -HAS_RISK_THEME-> RiskTheme"
 RISK_HOPS = CLAIM_HOPS + 1
 
 # Exhibit 21 lands as one edge, Company -OWNS-> Subsidiary. Jurisdiction is a
@@ -55,7 +55,8 @@ OWNS_PATH = "Company -OWNS-> Subsidiary"
 OWNS_HOPS = 1
 
 STRUCTURED_NOTE = "XBRL facts are not in the graph; the structured arm answers this"
-EX21_NOTE = "needs the Exhibit 21 pipeline merged and loaded"
+EX21_NOTE = "Exhibit 21 is loaded as Company -OWNS-> Subsidiary (extraction step 6a), one edge per 10-K"
+SEGMENT_NOTE = "Subsidiary -CONSOLIDATED_INTO-> Segment is agreed but not loaded, so the segment attribution is not there"
 JURISDICTION_NOTE = (
     "gold path assumes a Jurisdiction node; ours is a property on Subsidiary "
     "(country, state_or_region), so this is two OWNS edges and a property join"
@@ -91,11 +92,12 @@ SETTLED = {
     "EV1R-001": {
         "hops": str(OWNS_HOPS),
         "graph_path": OWNS_PATH,
-        "graph_support": "blocked",
+        "graph_support": "yes",
         "graph_note": (
             "Exhibit 21 is outside our section scope (Items 1, 1A, 2, 7), so the "
-            "list is not in the graph as claims either; " + EX21_NOTE
+            "list is not in the graph as claims; " + EX21_NOTE
         ),
+        "filled_by": "graphrag:ex21-loaded",
     },
     "EV1R-003": {
         "hops": str(CLAIM_HOPS),
@@ -110,7 +112,8 @@ SETTLED = {
         "hops": str(OWNS_HOPS),
         "graph_path": OWNS_PATH + " -> product line -> segment",
         "graph_support": "blocked",
-        "graph_note": EX21_NOTE + "; the segment attribution is not available either",
+        "graph_note": EX21_NOTE + "; " + SEGMENT_NOTE,
+        "filled_by": "graphrag:ex21-loaded",
     },
 }
 
@@ -123,7 +126,8 @@ def classify(row: dict) -> dict:
 
     settled = SETTLED.get(row["qid"])
     if settled:
-        return {**settled, "filled_by": "graphrag:week8-reply"}
+        # An entry revised after the week 8 reply names its own filled_by.
+        return {"filled_by": "graphrag:week8-reply", **settled}
 
     # Half the answer is prose and half is a number. The graph walks to the
     # prose and stops, so count that leg and say where the figure comes from.
@@ -189,14 +193,13 @@ def classify(row: dict) -> dict:
             "filled_by": "graphrag:derived",
         }
 
-    # Exhibit 21. The edge ships in the subsidiary pipeline but is not loaded,
-    # so the path is known and the support is not there yet.
+    # Exhibit 21: Company -OWNS-> Subsidiary, loaded by extraction step 6a.
     if pattern == "relationship":
         joins_two_companies = "<-" in (graph.get("path") or "")
         return {
             "hops": str(OWNS_HOPS * 2 if joins_two_companies else OWNS_HOPS),
             "graph_path": OWNS_PATH + (" x2, joined on country" if joins_two_companies else ""),
-            "graph_support": "blocked",
+            "graph_support": "yes",
             "graph_note": EX21_NOTE + ("; " + JURISDICTION_NOTE if joins_two_companies else ""),
             "filled_by": "graphrag:derived",
         }
