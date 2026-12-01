@@ -66,7 +66,7 @@ def ranked_facts(rows, question, filers=None, ticker=None, limit=3):
             filers.get(row_ticker, frozenset())
         )
         if score > 0:
-            scored.append((score, period_end or "", fact_id, concept, dimensions))
+            scored.append((score, str(period_end or ""), fact_id, concept, dimensions))
     scored.sort(key=lambda r: (-r[0], [-ord(c) for c in r[1]], r[2]))
     return scored[:limit]
 

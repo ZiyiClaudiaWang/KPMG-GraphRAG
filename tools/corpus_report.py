@@ -636,9 +636,10 @@ def store_date_checks(con) -> dict:
         "start_after_end": count(
             "try_cast(period_start AS DATE) > try_cast(period_end AS DATE)"),
         "duration_typed_instant": count(
-            "period_type = 'instant' AND period_start IS NOT NULL AND period_start <> '' "
-            "AND period_start <> period_end"),
-        "missing_period_end": count("period_end IS NULL OR period_end = ''"),
+            "period_type = 'instant' AND period_start IS NOT NULL "
+            "AND CAST(period_start AS VARCHAR) <> '' AND period_start <> period_end"),
+        # As text: a v2 store types these DATE, where '' would be a cast error.
+        "missing_period_end": count("period_end IS NULL OR CAST(period_end AS VARCHAR) = ''"),
         # Over a year, not over a quarter. A 10-Q legitimately carries six and
         # nine month year-to-date figures - about 1,765 of them here - so a
         # threshold near one quarter flags normal filings as broken. Only a span
