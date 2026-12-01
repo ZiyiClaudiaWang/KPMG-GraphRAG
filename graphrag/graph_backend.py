@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import contract
+from . import contract, traversal
 
 # The fiscal calendar lives with the structured arm, which imports by bare
 # name, so its directory goes on the path the way backends.py does it. A
@@ -553,6 +553,16 @@ def search(query: str, filters: dict | None = None, top_k: int = 10,
                 decision = _ownership_guard(session, *ownership)
                 if decision is not None:
                     return decision
+
+            # A question about subsidiaries or segments is answered by walking
+            # the edge, not by ranking text about it. Same inspection the
+            # ownership guard above already does, widened from refusing to
+            # answering. None means "not a traversal question" and falls
+            # through; an empty list means it was one and the walk found
+            # nothing, which is an answer rather than a reason to try text.
+            walked = traversal.search(query, filters, top_k, trace_id, session)
+            if walked is not None:
+                return walked
 
             if where:
                 # Every claim the query matches, so the filter chooses from all
