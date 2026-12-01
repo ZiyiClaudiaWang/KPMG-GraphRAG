@@ -224,8 +224,8 @@ def graph_orphans(run: Callable, scope: str) -> dict:
         "AND NOT (s)-[:SUPPORTS]->(:Claim) AND NOT (s)<-[:SUPPORTS]-(:Claim) RETURN count(s) AS c",
         "filings_without_sections": "MATCH (f:Filing) WHERE f.pipeline_scope = $scope "
         "AND NOT (f)-[:CONTAINS]->(:Section) RETURN count(f) AS c",
-        "risks_without_claims": "MATCH (r:RiskFactor) WHERE r.pipeline_scope = $scope "
-        "AND NOT ()-[:CONCERNS_RISK]->(r) RETURN count(r) AS c",
+        "risk_themes_without_claims": "MATCH (r:RiskTheme) WHERE r.pipeline_scope = $scope "
+        "AND NOT ()-[:HAS_RISK_THEME]->(r) RETURN count(r) AS c",
         "subsidiaries_without_parent": "MATCH (s:Subsidiary) WHERE s.pipeline_scope = $scope "
         "AND NOT ()-[:OWNS]->(s) RETURN count(s) AS c",
         "companies_without_filings": "MATCH (c:Company) WHERE c.pipeline_scope = $scope "
@@ -255,8 +255,8 @@ def graph_spread(run: Callable, scope: str) -> dict:
         scope=scope,
     )
     per_risk = run(
-        "MATCH (:Claim)-[:CONCERNS_RISK]->(r:RiskFactor) WHERE r.pipeline_scope = $scope "
-        "RETURN r.name AS risk, count(*) AS c ORDER BY c DESC",
+        "MATCH (:Claim)-[:HAS_RISK_THEME]->(r:RiskTheme) WHERE r.pipeline_scope = $scope "
+        "RETURN r.theme_id AS risk, count(*) AS c ORDER BY c DESC",
         scope=scope,
     )
     return {
@@ -322,7 +322,7 @@ def graph_identity(run: Callable, scope: str) -> dict:
 def graph_status(run: Callable, scope: str) -> dict:
     """Extraction statuses other than ok, by label."""
     out = {}
-    for label in ("Claim", "Subsidiary", "RiskFactor"):
+    for label in ("Claim", "Subsidiary"):
         rows = run(
             f"MATCH (n:{label}) WHERE n.pipeline_scope = $scope AND n.extraction_status IS NOT NULL "
             "RETURN n.extraction_status AS status, count(*) AS c ORDER BY c DESC",
