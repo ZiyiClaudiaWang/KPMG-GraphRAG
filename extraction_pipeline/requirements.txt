@@ -1,11 +1,11 @@
 pyyaml>=6.0
-openai==3.40.0   # step 5 only; pinned to the version Claudia's first run used
-jsonschema>=4.0  # step 5 only
-neo4j>=5.0       # step 8 only
-beautifulsoup4>=4.12  # subsidiaries step only (Exhibit 21)
-lxml>=4.9
-duckdb
-pandas
-psycopg[binary]
-python-dotenv
-numpy>=1.24     # step 9b semantic layer only
+openai==3.40.0        # paid steps 2b, 5b, 7, 8b and the 9b semantic layer; pinned to the version of the first run
+jsonschema>=4.0       # checks the paid steps' replies (src/llm/client.py)
+numpy>=1.24           # step 9b semantic layer
+beautifulsoup4>=4.12  # step 6a (Exhibit 21)
+lxml>=4.9             # steps 3b and 6a (filing HTML)
+duckdb                # step 6b (XBRL segment members from the fact store)
+pandas                # src/headings/step.py read_output(), to read the step 3b review files
+neo4j>=5.0            # step 10
+psycopg[binary]       # step 1 --from-db (tools/graphrag_data.py)
+python-dotenv         # step 1 --from-db (tools/graphrag_data.py)

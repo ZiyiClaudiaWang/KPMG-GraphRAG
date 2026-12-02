@@ -1,20 +1,21 @@
-"""Review report for the steps before labelling (1-6): which checks fail, what is stale, what
-changed since the last report, and which result and check files to open.
+"""Review report for every step (1-10): which checks fail, what is stale, what changed since the
+last report, and which result and check files to open.
 
 Steps are numbered, named and ordered as in the pipeline README's step table (README.md
-"2. Steps"; 2b runs before 2); each step's section links to its README entry
-("4. Step details", anchors step-1 ... step-6b), its code and its files. Keep the two in step when
-a step is added, renamed or renumbered.
+"Steps"; 2b runs before 2); each step's section links to its README entry ("Step details",
+anchors step-1 ... step-10), its code and its files. Keep the two in step when a step is added,
+renamed or renumbered. Steps 1-6 are counted here; steps 7-10 in report_claims.py.
 
   python -m src.checks.report           read what the steps wrote, write data/checks/report/
   python -m src.checks.report --against FILE   compare with a saved report.json instead of the last one
 
 Reads files only: no step is re-run, nothing in output/ or interim/ is written, no API, no
-database. run_pipeline.py runs it at the end of every run that includes one of these steps.
+database. run_pipeline.py runs it at the end of every run.
 
 Checks (section 1 of the report). Every number the report gives can carry a limit in
 config/settings.yaml `report.checks` (max or min, a level, and why it matters):
-  error   must be fixed before the label run (a filing with no export, no HTML, ...)
+  error   must be fixed before the next paid step or the load (a filing with no export, a
+          Claim with no extraction, a link to a Claim that is gone, ...)
   warn    look at it: a rate above what the 18 Nov diagnostics found normal, unmapped
           categories, renames not reviewed, ...
   info    worth knowing; not a problem in itself
@@ -23,9 +24,10 @@ that moves more than `report.big_change_pct` from the last report is a warning; 
 checks list the filings far above the usual rate (outlier_filings). The `report:` block is
 read by no step, so changing a limit never makes a step stale.
 
-A step is *stale* when one of its inputs (an earlier step's result, its code under src/, its
-config file, or its own block of settings.yaml) is newer than its result: run that step again
-before reading its numbers. The changes section compares every number with the report before
+A step is *stale* when one of its inputs is newer than its result: an earlier step's result,
+or a code or config file whose content changed since the step ran (a git checkout that leaves the
+content as it was does not count: the report keeps a hash of the step's code and config), or its
+own block of settings.yaml. Run that step again before reading its numbers. The changes section compares every number with the report before
 (report_previous.json), so a before / after check of a rule change needs no throwaway script
 for the counts; read the examples in the check files for the cases themselves.
 
@@ -60,7 +62,8 @@ from urllib.parse import quote
 
 from ..risk import factors as risk_factors, taxonomy as risk_taxonomy, themes as risk_themes
 from ..clean import ITEM_MARKER
-from ..common import ROOT, Paths, checks_dir, data_dir, filings, load_config, log, read_csv, read_jsonl, settings, write_csv
+from ..common import PROMPTS_DIR, ROOT, Paths, checks_dir, data_dir, filings, load_config, log, read_csv, read_jsonl, settings, write_csv
+from . import report_claims
 from .diagnose import BRAND, TABLE_TITLE, md_table
 from .entity_inputs import subsidiaries_by_year
 from ..entities.subsidiaries import BY_REFERENCE
@@ -87,9 +90,9 @@ def per_filing(kind) -> list[Path]:
     return [p for p in (kind(f) for f in filings()) if p.exists()]
 
 
-# Each step, in the order of the README's step table (README.md "2. Steps"): its number and name
+# Each step, in the order of the README's step table (README.md "Steps"): its number and name
 # there, its `--steps` name (the id), its code, whether it calls the LLM, and the anchor of its
-# entry in README "4. Step details". Then what it writes (results), what it reads (inputs: earlier
+# entry in README "Step details". Then what it writes (results), what it reads (inputs: earlier
 # results, its code, its config files), the blocks of config/settings.yaml it reads (settings),
 # and the check files to open with what to look at. Paths are functions, read late.
 STEPS = [
@@ -170,6 +173,54 @@ STEPS = [
      "checks": [(Paths.entity_catalog, "entries by `entity_type`; segments come from the fact store"),
                 (Paths.heading_entities, "headings that name a catalog entity; the Claims under them inherit it "
                                          "(`MENTIONS {found_by: heading}`)")]},
+    {"id": "label", "num": "7", "label": "Label", "code": ["label/"], "llm": "paid",
+     "results": lambda: [Paths.labels()],
+     "inputs": lambda: [Paths.sentences(), SRC / "label", PROMPTS_DIR],
+     "settings": ["label"],
+     "checks": [(lambda: checks_dir("validate") / "not_a_claim.csv",
+                 "every unit the model labelled `not_a_claim` (written by step 8): to release one, add it to "
+                 "config/label_overrides.csv"),
+                (Paths.usage, "the step's ledger (cost per request)")]},
+    {"id": "validate", "num": "8", "label": "Validate", "code": ["validate.py", "source_review.py"], "llm": "no",
+     "results": lambda: [Paths.errors(), Paths.review_queue()],
+     "inputs": lambda: [Paths.labels(), Paths.sentences(), CONFIG / "label_overrides.csv",
+                        SRC / "validate.py", SRC / "source_review.py"],
+     "checks": [(Paths.errors, "should be empty"),
+                (Paths.review_queue, "held units (`candidate_retained: false`) and Claims with rule flags"),
+                (lambda: CONFIG / "label_overrides.csv", "labels set by hand (reviewer, note)")]},
+    {"id": "extract", "num": "8b", "label": "Extract", "code": ["extract.py"], "llm": "paid",
+     "results": lambda: [Paths.extractions()],
+     "inputs": lambda: [Paths.review_queue(), CONFIG / "label_overrides.csv", SRC / "extract.py",
+                        PROMPTS_DIR / f"{(settings().get('extract') or {}).get('prompt_version', 'extract_v1')}.txt"],
+     "settings": ["extract"],
+     "checks": [(lambda: checks_dir("extract") / "dropped.jsonl", "quoted fields not in the sentence (dropped by code)"),
+                (lambda: checks_dir("extract") / "rejected_batches.jsonl", "replies rejected after the retry"),
+                (lambda: checks_dir("extract") / "missing.jsonl", "Claims still without an extraction")]},
+    {"id": "build_claims", "num": "9", "label": "Build Claims",
+     "code": ["build_claims.py", "entities/annotation.py", "entities/companies.py"], "llm": "no",
+     "results": lambda: [Paths.claims(), Paths.claim_id_report()],
+     "inputs": lambda: [Paths.extractions(), Paths.review_queue(), Paths.risk_assignments(), Paths.risk_themes(),
+                        Paths.entity_catalog(), Paths.heading_entities(), CONFIG / "entity_linking.yaml",
+                        SRC / "build_claims.py", SRC / "entities" / "annotation.py", SRC / "entities" / "companies.py"],
+     "checks": [(Paths.claim_id_report, "ids added, gone or with a changed quote since the last build"),
+                (lambda: checks_dir("build_claims") / "entity_match_status.csv",
+                 "segment / subsidiary mentions per company, type and `match_status` (linked or not)"),
+                (lambda: checks_dir("build_claims") / "company_mentions.csv",
+                 "every decision on a mention of another pipeline company (`link`, `reason`)")]},
+    {"id": "claim_links", "num": "9b", "label": "Claim links", "code": ["claim_links.py"],
+     "llm": "semantic layer only: paid",
+     "results": lambda: [Paths.claim_links()],
+     "inputs": lambda: [Paths.claims(), SRC / "claim_links.py"],
+     "settings": ["claim_links"],
+     "checks": [(lambda: checks_dir("claim_links") / "summary.csv", "links per layer, same company or not"),
+                (lambda: checks_dir("claim_links") / "scores.csv", "pairs per score, to choose the thresholds"),
+                (lambda: checks_dir("claim_links") / "samples.csv", "examples of each layer with both quotes")]},
+    {"id": "load", "num": "10", "label": "Load", "code": ["load.py", "fiscal.py"], "llm": "no",
+     "results": lambda: [Paths.cypher()],
+     "inputs": lambda: [],            # a real load writes no file: freshness is the preview_older_than_claims check
+     "checks": [(Paths.cypher, "what `--steps load --dry-run` would write: rows per query, the first row of each"),
+                (lambda: checks_dir("fiscal") / "fiscal_labels.csv",
+                 "fiscal label of every filing, against the cover page (DEI)")]},
 ]
 for _s in STEPS:
     _s["name"] = f"{_s['num']} {_s['label']}"
@@ -197,9 +248,39 @@ def settings_hash(keys: list[str]) -> str:
     return hashlib.sha256(json.dumps(blocks, sort_keys=True, default=str).encode()).hexdigest()[:16]
 
 
+def is_data(p: Path) -> bool:
+    """A file under the data folder (a step's result), as opposed to code or config in the repo."""
+    for path in (p.absolute(), p.resolve()):
+        try:
+            path.relative_to(data_dir())
+            return True
+        except ValueError:
+            continue
+    return False
+
+
+def code_hash(paths: list[Path]) -> str:
+    """One hash of the content of the code and config files given (folders: every file under them)."""
+    h = hashlib.sha256()
+    for p in paths:
+        files = [p] if p.is_file() else (sorted(q for q in p.rglob("*") if q.is_file() and q.suffix != ".pyc")
+                                         if p.is_dir() else [])
+        for q in files:
+            h.update(rel(q).encode())
+            h.update(q.read_bytes())
+    return h.hexdigest()[:16]
+
+
 def freshness(step: dict, last: dict | None) -> dict:
-    """status: missing (no result), stale (an input is newer than the oldest result, or the
-    step's blocks of settings.yaml changed since it ran), or ok.
+    """status: missing (no result), stale (an earlier step's result is newer than the oldest
+    result, the step's code or config changed since it ran, or its blocks of settings.yaml
+    changed), or ok.
+
+    Code and config: a git checkout or pull rewrites files and their times even when the content
+    ends up the same, so a newer time alone is no proof. The report keeps, per step, a hash of its
+    code and config files, taken when the step's result is newer than all of them (or, the first
+    time a report sees the step, as the code is then); when a file is newer, a different hash now
+    means the step ran with other code.
 
     settings.yaml holds every step's settings, so its time alone would make every step stale.
     The report keeps, per step, a hash of the blocks the step reads, taken when the step's result
@@ -208,10 +289,26 @@ def freshness(step: dict, last: dict | None) -> dict:
     if not results:
         return {"status": "missing", "written": None, "reason": ""}
     written = min(p.stat().st_mtime for p in results)
-    t, which = newest(step["inputs"]())
+    inputs = step["inputs"]()
     out = {"status": "ok", "written": stamp(written), "reason": ""}
+    t, which = newest([p for p in inputs if is_data(p)])
     if which is not None and t > written + 1:
         out.update(status="stale", reason=f"{rel(which)} is newer ({stamp(t)})")
+    code = [p for p in inputs if not is_data(p)]
+    if code:
+        now = code_hash(code)
+        t, which = newest(code)
+        seen = ((last or {}).get("fresh", {}).get(step["id"]) or {}).get("code_hash")
+        if which is None or t <= written + 1:
+            seen = now                    # every code and config file is older than the result
+        elif seen is None:                # no earlier report recorded it: take the code as it is now
+            seen = now
+            if out["status"] == "ok":
+                out["reason"] = (f"{rel(which)} is newer ({stamp(t)}); no earlier report recorded this step's "
+                                 "code, so it is taken as it is now")
+        out["code_hash"] = seen
+        if out["status"] == "ok" and seen != now:
+            out.update(status="stale", reason=f"{rel(which)} changed since this step ran ({stamp(t)})")
     keys = step.get("settings")
     if keys:
         now = settings_hash(keys)
@@ -220,9 +317,11 @@ def freshness(step: dict, last: dict | None) -> dict:
             seen = now                    # it ran after the last edit of settings.yaml
         out["settings_hash"] = seen
         blocks = ", ".join(f"`{k}:`" for k in keys)
-        if out["status"] == "ok" and seen is None:
-            out.update(status="stale", reason="config/settings.yaml was edited after this step ran "
-                                              "(no earlier report to tell which block)")
+        if seen is None:                  # no earlier report recorded the blocks: take them as they are now
+            out["settings_hash"] = now
+            if out["status"] == "ok":
+                out["reason"] = ("config/settings.yaml was edited after this step ran; no earlier report recorded "
+                                 f"its {blocks} blocks, so they are taken as they are now")
         elif out["status"] == "ok" and seen != now:
             out.update(status="stale", reason=f"config/settings.yaml {blocks} changed since this step ran")
     return out
@@ -258,7 +357,7 @@ def readme_link(anchor_id: str, text: str) -> str:
 
 
 def readme_anchor(step: dict) -> str:
-    """The anchor of the step's entry in README "4. Step details" (`<a id="step-3b">`)."""
+    """The anchor of the step's entry in README "Step details" (`<a id="step-3b">`)."""
     return f"step-{step['num']}"
 
 
@@ -780,6 +879,7 @@ def build(last: dict | None, before: dict | None) -> tuple[dict, dict, list[dict
         "clean": clean_numbers(), "filter": filter_numbers(), "headings": headings_numbers(),
         "segment": segment_numbers(units), "risk_factors": risk_numbers(units),
         "risk_themes": risk_themes_numbers(units),
+        **report_claims.numbers(units),
     }
     checks_m, checks_notes, checks_lines, samples = unit_checks(units) if units else ({}, [], [], [])
     seg_m, seg_notes, seg_lines = numbers["segment"]
@@ -797,7 +897,7 @@ def build(last: dict | None, before: dict | None) -> tuple[dict, dict, list[dict
                            "reuses these labels (label.reuse_repeats)" if lv == used else ""] for lv in levels])
         numbers["segment"] = ({**seg[0], **{f"repeats_{k}": v for k, v in rep.items()}}, seg[1],
                               seg[2] + ["**Repeats** (a check after step 4, not a step: "
-                                        f"{link(checks_dir('unit_repeats'))}; {readme_link('2-steps', 'README')})",
+                                        f"{link(checks_dir('unit_repeats'))}; {readme_link('steps', 'README')})",
                                         "", table, ""])
     # Check folders written by their own scripts, not by a step: say when they are older than their input.
     for step_id, folder, inputs, script in (
@@ -831,11 +931,11 @@ def markdown(report: dict, numbers: dict, before: dict | None, against: Path | N
     def step_link(step_id: str) -> str:
         return f"[{STEP_NAME.get(step_id, step_id)}](#{anchor(step_id)})"
 
-    L = ["# Review report: steps 1–6 (before labelling)", "",
+    L = ["# Review report: steps 1–10", "",
          f"Written {report['written']} from `{report['data_dir']}`. Reads files only; numbers are "
          f"those of the last run of each step. Limits: {link(CONFIG / 'settings.yaml')} `report:`. "
-         f"Steps, names and numbers as in the pipeline {readme_link('2-steps', 'README')}; how to use "
-         f"this report: {readme_link('what-to-review', 'What to review')}.", "",
+         f"Steps, names and numbers as in the pipeline {readme_link('steps', 'README')}; how to use "
+         f"this report: {readme_link('review', 'Review')}.", "",
          " · ".join(f"{ICON[k]} {count[k]} {k}" for k in ("error", "warn", "info", "pass", "not run") if count[k]), "",
          "## Contents", "",
          f"1. [Checks](#checks): {count['error']} errors, {count['warn']} warnings",
@@ -850,7 +950,7 @@ def markdown(report: dict, numbers: dict, before: dict | None, against: Path | N
     L += [""]
 
     L += ['<a id="checks"></a>', "## 1. Checks", "",
-          "Errors first. `error`: fix before the label run; `warn`: look at it; `info`: worth knowing. "
+          "Errors first. `error`: fix before the next paid step or the load; `warn`: look at it; `info`: worth knowing. "
           "Details and check files are in the step's section.", ""]
     def row(c: dict) -> list:
         value = c["value"] if c["value"] is not None else "–"
@@ -869,7 +969,7 @@ def markdown(report: dict, numbers: dict, before: dict | None, against: Path | N
     L += ['<a id="stale"></a>', "## 2. Stale steps", ""]
     if stale:
         L += ["An input is newer than the step's result: run these again before reading their numbers, "
-              f"in run order (2b before 2: {readme_link('2-steps', 'README')}).", "",
+              f"in run order (2b before 2: {readme_link('steps', 'README')}).", "",
               md_table(["step", "result written", "why"],
                        [[step_link(s["id"]), fresh[s["id"]]["written"], fresh[s["id"]]["reason"]] for s in stale]), ""]
     else:

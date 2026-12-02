@@ -1,6 +1,6 @@
 """Run the extraction pipeline, all steps or a chosen few.
 
-  python run_pipeline.py                            every step (step 7 calls the OpenAI API)
+  python run_pipeline.py                            every step (steps 7 and 8b call the OpenAI API)
   python run_pipeline.py --steps clean,filter       only these steps
   python run_pipeline.py --until segment            from the start up to and including segment
   python run_pipeline.py --dry-run                  no API calls and no database writes
@@ -24,14 +24,14 @@ Steps, in order (the number is the README's):
                      only units that became Claims in steps 7-8 are sent)
   9   build_claims   claims.jsonl
   9b  claim_links    claim_links.jsonl: Claims with the same or similar text in other filings
-                     (no LLM; the semantic layer is paid and off unless claim_links.semantic.compute)
-  10  load           Neo4j (Claims, risk themes, subsidiaries, segments)
+                     (no LLM; the semantic layer is paid: --semantic or claim_links.semantic.compute)
+  10  load           Neo4j (Claims, risk themes, subsidiaries, segments, mentions, Claim links)
 
   python run_pipeline.py --steps subsidiaries,load --dry-run   subsidiaries only, no database
 
 After segment, the repeats check (src/checks/unit_repeats.py, no step reads it) writes
-data/checks/unit_repeats/. A run that includes any step up to entity_catalog ends with the
-review report, data/checks/report/report.md (python -m src.checks.report).
+data/checks/unit_repeats/. Every run ends with the review report of all steps,
+data/checks/report/report.md (python -m src.checks.report).
 
 Paid steps besides label:
   page_breaks  not in a default run; once written, clean reads its answers on every later run:
@@ -58,8 +58,6 @@ STEPS = ["fetch", "page_breaks", "clean", "filter", "headings", "segment", "risk
          "claim_links", "load"]
 OPT_IN = {"page_breaks"}                  # paid; only when named in --steps
 SEND_WHEN_NAMED = {"risk_themes"}         # paid; in a default run it reads saved replies only
-# Steps the review report covers (no labels needed): a run with any of them ends with the report.
-REPORTED = set(STEPS[:STEPS.index("entity_catalog") + 1])
 
 
 def main() -> None:
@@ -71,6 +69,8 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="paid steps: at most this many new API requests")
     parser.add_argument("--workers", type=int, help="label, extract, risk_themes: requests in flight at once")
     parser.add_argument("--from-db", metavar="FOLDER", help="fetch: export from the database via this folder")
+    parser.add_argument("--semantic", action="store_true",
+                        help="claim_links: also build the semantic layer (embeddings are cached: pays only for new Claims)")
     args = parser.parse_args()
 
     steps = [s for s in STEPS if s not in OPT_IN]
@@ -101,7 +101,7 @@ def main() -> None:
         "extract": lambda: extract.run(dry_run=args.dry_run, limit=args.limit, workers=args.workers),
         "risk_factors": risk_factors.run,
         "build_claims": build_claims.run,
-        "claim_links": lambda: claim_links.run(dry_run=args.dry_run),
+        "claim_links": lambda: claim_links.run(semantic=args.semantic or None, dry_run=args.dry_run),
         "load": lambda: load.run(dry_run=args.dry_run),
     }
     chosen = [s for s in STEPS if s in steps]
@@ -118,7 +118,7 @@ def main() -> None:
                     unit_repeats.run()
                 except Exception as e:    # a check never fails a run
                     print(f"[unit_repeats] not written: {type(e).__name__}: {e}", flush=True)
-    if REPORTED & set(steps):
+    if chosen:                            # every run ends with the review report (all steps)
         try:
             report.run()
         except Exception as e:            # the report never fails a run

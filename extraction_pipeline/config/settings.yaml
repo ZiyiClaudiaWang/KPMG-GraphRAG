@@ -150,11 +150,14 @@ load:
                                      # true, false, or cross_company (only links between two companies)
   mentions_company: true             # (Claim)-[:MENTIONS]->(Company): another pipeline company the Claim names (step 9)
 
-report:                              # python -m src.checks.report (checks of steps 1-6, README "What to review"); read by no step
+report:                              # python -m src.checks.report (checks of every step, README "Review"); read by no step
   big_change_pct: 5                  # warn when one of these moves more than this % from the last report
   big_change: [clean.paragraphs, filter.sections_keep, headings.headings, headings.level_1,
                segment.units, segment.to_llm, subsidiaries.rows, risk_factors.categories,
-               risk_factors.item_1a_units_with_group, risk_factors.risk_factors]
+               risk_factors.item_1a_units_with_group, risk_factors.risk_factors, label.labels,
+               validate.claims_expected, extract.extractions, build_claims.claims, build_claims.with_risk_theme,
+               build_claims.mention_segment, build_claims.mention_subsidiary, claim_links.links_exact,
+               claim_links.links_edit, claim_links.links_semantic]
   checks:                            # number: max or min, level (error / warn / info), why it matters
     fetch.exports_missing: {max: 0, level: error, why: "passed filings in filings.yaml with no export"}
     subsidiaries.10k_unchecked: {max: 0, level: error, why: "10-Ks with no Exhibit 21 read: their subsidiaries are missing"}
@@ -195,3 +198,21 @@ report:                              # python -m src.checks.report (checks of st
     risk_factors.check_summary_mismatch: {max: 0, level: warn, why: "a category in the risk factor summary has no level-1 heading in the full text"}
     risk_factors.check_risk_heading_below_1: {max: 0, level: warn, why: "a heading naming a group of risks sits below level 1"}
     risk_factors.check_suspect_category: {max: 0, level: info, why: "a level-1 heading that may not be a category (few units, no 'risk')"}
+    label.units_sent_without_label: {max: 0, level: info, why: "a rejected reply left these without a model label; a hand label in label_overrides.csv fills the gap (step 8 errors if not)"}
+    label.label_needs_review: {max: 300, level: info, why: "units the model could not decide (252 on 27 Nov); held unless released in label_overrides.csv"}
+    validate.errors: {max: 0, level: error, why: "a unit with no label, two labels or an unknown label; an override for a unit that no longer exists"}
+    validate.held: {max: 0, level: info, why: "units held from Claims (needs_review): release or drop them in label_overrides.csv"}
+    extract.claims_without_extraction: {max: 0, level: warn, why: "Claims step 9 builds without mentions, metrics or event type: run --steps validate,extract (only these are sent)"}
+    extract.extractions_not_a_claim: {max: 0, level: info, why: "extractions of units that are no Claim any more (an override dropped them); step 9 ignores them"}
+    extract.rejected_batches: {max: 30, level: info, why: "replies rejected after the retry (24 on 27 Nov); their Claims are in missing.jsonl"}
+    build_claims.missing_claims: {max: 0, level: error, why: "expected Claims (Claim-type label, not held) not in claims.jsonl: run step 9 again"}
+    build_claims.unexpected_claims: {max: 0, level: error, why: "Claims whose label or hold changed since step 9 ran: run step 9 again"}
+    build_claims.without_extraction: {max: 0, level: warn, why: "Claims built without a step 8b extraction (no mentions, metrics)"}
+    build_claims.without_step7_fields: {max: 30, level: info, why: "Claims labelled by hand with no model reply: no subject_scope, is_boilerplate, time_reference (23 on 2 Dec)"}
+    build_claims.ids_gone: {max: 0, level: warn, why: "claim_ids gone since the last build stay in the graph after a MERGE load: wipe the scope first"}
+    build_claims.risk_not_classified: {max: 0, level: warn, why: "Item 1A Claims in a risk factor with no step 5b answer"}
+    claim_links.dangling_links: {max: 0, level: error, why: "links to a Claim not in claims.jsonl: step 9 ran after 9b; run 9b again"}
+    claim_links.layers_on_without_links: {max: 0, level: error, why: "load.claim_links switches on a layer with no links in claim_links.jsonl (9b ran without --semantic?)"}
+    load.filings_without_fiscal_label: {max: 0, level: error, why: "filings whose Claims and edges would load with no fiscal_year / fiscal_period"}
+    load.fiscal_differs_from_dei: {max: 4, level: info, why: "fiscal label differs from the cover page's DEI (4 known on 30 Nov: NTAP, TTWO, where DEI is early)"}
+    load.preview_older_than_claims: {max: 0, level: info, why: "the last dry run is older than claims.jsonl: its counts are not what a load writes now"}
