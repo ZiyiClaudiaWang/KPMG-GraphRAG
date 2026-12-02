@@ -20,6 +20,21 @@ registrant_names:
   WDC: [Western Digital, Western Digital Corporation]
   WMT: [Walmart, Walmart Inc.]
 
+# Another pipeline company named in a Claim (step 9, src/entities/companies.py; review doc E3):
+# (Claim)-[:MENTIONS]->(Company). The names are registrant_names plus extra_names; a mention
+# links only when its whole text is one of them (or several joined by "and" / "or" / commas).
+# Not here on purpose: products ("Microsoft Azure", "Google Cloud") and subsidiaries or brands
+# ("LinkedIn", "Activision Blizzard", "SanDisk"), whose owner changes over the years.
+company_mentions:
+  extra_names:
+    GOOGL: [Google, Google LLC, Google Inc.]     # other filers name Alphabet as "Google"
+    AMZN: [AWS, Amazon Web Services]             # Amazon's segment; linked to the Company
+    WMT: [Wal-Mart, Wal-Mart Stores]
+    INTC: [Intel, Intel Corporation]             # on hold: linked once INTC has a Company node
+    CAH: [Cardinal Health, "Cardinal Health, Inc."]
+  # A Claim in a section whose path matches this is about people (careers), not companies.
+  executive_section: "executive officers|directors and executive officers"
+
 # Segment names that are also places or everyday words. Such a hit counts only when the
 # sentence says "segment(s)", or the name is followed by one of guard_context_after
 # ("Europe net sales", "Cardiovascular's net sales", "the Medical Surgical Portfolio");
