@@ -69,6 +69,83 @@ multi-input arithmetic). Not the 7 near-misses (ranking inside the structured ar
 traversal, which bypasses the index since #161. The blast radius is roughly the 39
 `route=text` benchmark rows plus whatever the Agent routes to `graph`.
 
+### The stop list, in full
+
+39 words. Short on purpose, and **deliberately not a standard English stop list** — a
+standard list drops words this corpus needs.
+
+```
+a      an     and    are    as     at     be     been   by
+did    do     does   for    from   had    has    have   in
+is     it     its    of     on     or     that   the    their
+then   there  these  this   to     was    were   what   when
+which  who    with
+```
+
+Kept out on purpose, with the reason:
+
+| Word | Why it stays searchable |
+|---|---|
+| `general` | Casey's **General** Stores — it is part of a filer's name |
+| `may`, `will` | risk-factor modality: "we **may** be unable to" is the sentence pattern Item 1A is made of |
+| `no`, `not` | they invert a claim; dropping them merges a disclosure with its denial |
+| `we`, `our` | the filer referring to itself, which is what `subject_scope` exists to distinguish |
+
+A test pins these (`test_the_stop_list_keeps_words_this_corpus_needs`), because the list
+looks like boilerplate and the next person to touch it will reach for a standard one.
+
+### Measured, 2 December 2026
+
+Run against the canonical instance (Claim 137,966 · Filing 313 · Company 14 ·
+`claim_quote_fulltext` ONLINE) on the 39 `route=text` rows of `benchmark_v2.jsonl`,
+`top_k=8`. `before` is `origin/main` with the harness copied in; `after` is the change.
+
+**Match-set size.** The last two rows are the control — neither question contains a stop
+word, so neither should move, and neither does.
+
+| Question | Old | New | Change |
+|---|---|---|---|
+| the company | 82,104 (59.5%) | 5,540 (4.0%) | **−93.3%** |
+| What are the principal risks to Apple's supply chain? | 114,814 (83.2%) | 8,131 (5.9%) | **−92.9%** |
+| Name Microsoft's reportable segments in this filing. | 66,772 (48.4%) | 1,643 (1.2%) | **−97.5%** |
+| What was Microsoft total revenue for the three months…? | 96,895 (70.2%) | 23,182 (16.8%) | **−76.1%** |
+| our products | 69,030 (50.0%) | 69,030 (50.0%) | 0% |
+| we may | 53,762 (39.0%) | 53,762 (39.0%) | 0% |
+
+**Answers kept.** The line this harness exists for.
+
+| | Before | After |
+|---|---|---|
+| Questions answered | **39/39** | **39/39** |
+| Questions that began abstaining | — | **0** |
+| Questions returning fewer than 8 rows | 0 | **0** |
+
+⚠️ **All 39 questions carry filters**, so the filtered path — the one that worries me,
+because the filter chooses from the match set and a smaller set is a smaller pool — was
+exercised rather than skipped. Row counts did not change on a single question. The #107
+failure mode did not appear.
+
+**Latency.**
+
+| | Before | After | Change |
+|---|---|---|---|
+| Median | 1,063 ms | 569 ms | **−46%** |
+| Mean | 2,422 ms | 818 ms | **−66%** |
+| Slowest | 9,588 ms | 3,274 ms | **−66%** |
+
+#124's headline was 2,249 ms warm. The mean lands at 818 ms with no denormalising and no
+reload, which was the alternative on the table.
+
+**Ranking churn.** 30 rows left the top 8, 25 entered, 71 ranks moved (39 up, 32 down).
+
+⚠️ **This is the part the harness cannot judge.** Churn is the intended effect — the
+ranking is discriminating where before it was ordering tens of thousands of
+near-identical scores — but *whether it moved toward the right answers* needs Eval's
+scorer. These 39 rows have gold answers and we did not score them. Nothing above should
+be quoted as an accuracy result.
+
+`PHRASE_BOOST = 4` remains a guess. Nothing measured here distinguishes it from 2 or 8.
+
 ## Part 3 — the harness, and why it is not specific to #162
 
 Every measurement we have done so far was a one-off script, and the results are not
