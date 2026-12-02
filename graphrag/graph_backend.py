@@ -334,10 +334,85 @@ def _where_clause(filters: dict) -> tuple[str, dict]:
 _LUCENE_SPECIAL = set('+-&|!(){}[]^"~*?:\\/')
 
 
+# Words that carry no signal here and appear in almost every claim. The index
+# cannot drop them — its analyzer is `standard-no-stop-words`, which indexes
+# them on every claim — so they have to come out of the query instead.
+#
+# Measured on the 313-filing corpus for #124: "the company" matched 82,104
+# claims, 59.5% of the corpus, because `the` alone reaches nearly all of it.
+# A term matching 60% of the corpus contributes nothing to ranking and costs a
+# full match-set materialisation plus a three-hop walk per row.
+#
+# Deliberately short, and deliberately not a standard English stop list. A
+# standard list drops words this corpus needs: "general" is in Casey's General
+# Stores, "may" and "will" carry risk-factor modality, and "no"/"not" invert a
+# claim's meaning.
+_STOP_WORDS = frozenset({
+    "a", "an", "and", "are", "as", "at", "be", "been", "by", "did", "do",
+    "does", "for", "from", "had", "has", "have", "in", "is", "it", "its",
+    "of", "on", "or", "that", "the", "their", "then", "there", "these",
+    "this", "to", "was", "were", "what", "when", "which", "who", "with",
+})
+
+# How much more a claim containing the whole question in order is worth than
+# one containing a single word of it. The phrase clause only adds — it can
+# promote a row but never excludes one — so this is a ranking dial, not a
+# recall risk.
+PHRASE_BOOST = 4
+
+# Lucene's keyword operators, which it recognises only in upper case. Stripping
+# the punctuation forms is not enough: `NOT` survives as a word and is then
+# parsed as syntax, so "Revenue NOT recognised" becomes a malformed query and
+# the whole search raises.
+#
+# Lower-casing is the fix rather than dropping, because `not` inverts a claim
+# and the stop list keeps it on purpose. The index analyzer lower-cases what it
+# stores, so a lower-case term matches exactly what an upper-case one would
+# have, minus the syntax.
+#
+# `AND`, `OR` and `TO` are already stop words and never reach here. They are
+# listed anyway, so this does not quietly break if that list is edited.
+_LUCENE_OPERATORS = frozenset({"AND", "OR", "NOT", "TO"})
+
+
+def _as_term(token: str) -> str:
+    """A word, never an operator."""
+    return token.lower() if token in _LUCENE_OPERATORS else token
+
+
 def _lucene_safe(query: str) -> str:
+    """Build the full-text query for a typed question.
+
+    Three clauses, and the order of concern is recall first:
+
+    1. Content words, OR'd. This is what decides the match set.
+    2. The whole question as a phrase, boosted. Promotes an exact run of words
+       without narrowing anything.
+    3. If every word was a stop word, fall back to OR-ing them, because
+       returning nothing would abstain with `missing_fact` and tell the caller
+       the corpus does not hold what it does.
+
+    Lucene's own operators are stripped rather than escaped: a question typed
+    by a person is not Lucene, and `revenue AND "cloud"` means the words, not
+    the syntax.
+    """
     cleaned = "".join(" " if ch in _LUCENE_SPECIAL else ch for ch in query)
-    terms = [t for t in cleaned.split() if t]
-    return " OR ".join(terms)
+    terms = [_as_term(t) for t in cleaned.split() if t]
+    if not terms:
+        return ""
+
+    content = [t for t in terms if t.lower() not in _STOP_WORDS]
+    if not content:
+        # "what is it", or a question whose every word is structural. Better to
+        # search badly than to abstain on a question the corpus may answer.
+        content = terms
+
+    clauses = [" OR ".join(content)]
+    if len(terms) > 1:
+        # The phrase keeps the stop words: "three months ended" only means
+        # anything with them in.
+        clauses.append(f'"{" ".join(terms)}"^{PHRASE_BOOST}')
+    return " OR ".join(clauses)
 
 
 def source_url(cik: str, accession_number: str) -> str:
