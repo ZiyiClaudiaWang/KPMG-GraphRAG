@@ -103,8 +103,8 @@ Then run the pipeline as usual (`extraction_pipeline/README.md`, "Run").
 
 ## Adding a new run
 
-1. Run the pipeline in `data/` and check the results (`extraction_pipeline/README.md`,
-   "What to review").
+1. Run the pipeline in `data/` and check the results (`data/checks/report/report.md`;
+   `extraction_pipeline/README.md`, "Review").
 2. Copy to `runs/<YYYY-MM>_<scope>_<prompt version>/` only the inputs, the LLM replies
    (`raw_response.json`, not `request.json`) and the usage ledgers, without `.DS_Store` files.
 3. Write the run's `README.md` (copy `2026-11_313filings_label-v3/README.md`: code commit,

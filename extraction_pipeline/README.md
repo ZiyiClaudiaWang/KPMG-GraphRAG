@@ -1,14 +1,30 @@
 # Claim extraction pipeline
 
 - Turns the Data team's section text of SEC 10-K and 10-Q filings ([Form 10-K][form-10k],
-  [Form 10-Q][form-10q]) into `Claim` nodes in Neo4j.
+  [Form 10-Q][form-10q]) into a Neo4j graph of `Claim` nodes and the companies, subsidiaries,
+  segments and risk themes they belong to or name.
 - Ontology: [`docs/ontology-reconciliation.md`](../docs/ontology-reconciliation.md) (decisions
   [2.3](../docs/ontology-reconciliation.md#23-claim-with-a-type--take-it-from-the-proposal) and
   [2.4](../docs/ontology-reconciliation.md#24-riskfactor--its-own-node-or-a-label-on-a-section)).
 - Code does everything that must be exact and repeatable; the LLM only judges meaning.
-- Last updated 27 Nov 2026 by Kelly Zhou (segmentation `kelly_sentence_v16`).
+- Every run ends with one [review report](#review) of all steps.
+- Last updated 2 Dec 2026 by Kelly Zhou (segmentation `kelly_sentence_v16`, graph scope
+  `kelly-extraction-pilot-v2`: 313 filings, 14 companies).
 
-### The graph (what step 10 loads)
+## Contents
+
+- [The graph](#the-graph-what-step-10-loads) · [Data](#data) · [Workflow](#workflow) · [Steps](#steps)
+- [Diagrams](#diagrams): [heading levels](#a-heading-levels-step-3b), [lists](#b-lists-step-4),
+  [risk factors and themes](#c-risk-factors-and-themes-steps-5-and-5b),
+  [entities and mentions](#d-entities-and-mentions-steps-6-9), [ids and labels](#e-units-labels-and-claims),
+  [illustration](#f-illustration)
+- [Step details](#step-details) · [Unit ID and Claim ID](#unit-id-and-claim-id)
+- [Setup](#setup) · [Run](#run) · [Tests](#tests) · [Cost tracking](#cost-tracking) · [Review](#review)
+- [Remaining issues](#remaining-issues)
+- [Appendix A: Output fields](#appendix-a-output-fields) · [Appendix B: Risk taxonomy](#appendix-b-risk-taxonomy) ·
+  [References](#references)
+
+## The graph (what step 10 loads)
 
 **a. Overview**
 
@@ -23,8 +39,8 @@ flowchart LR
     CO -->|HAS_SEGMENT| SG[Segment]
     CL -->|MENTIONS| SU
     CL -->|MENTIONS| SG
-    CL -->|"MENTIONS<br/>(another company)"| CO
-    CL -.->|"SAME_TEXT / NEAR_TEXT / SIMILAR_TO<br/>(step 9b, off by default)"| CL
+    CL -->|"MENTIONS<br/>(another pipeline company)"| CO
+    CL -.->|"SAME_TEXT / NEAR_TEXT<br/>SIMILAR_TO (cross-company only)"| CL
 ```
 
 **b. Every property** (one per line; every node and edge also has `pipeline_scope`)
@@ -53,48 +69,34 @@ flowchart LR
     CL -.->|"<b>SAME_TEXT / NEAR_TEXT / SIMILAR_TO</b><br/>layer<br/>same_company<br/>from_accession<br/>to_accession<br/>similarity (NEAR_TEXT)<br/>single_token<br/>changes<br/>score (SIMILAR_TO)"| CL
 ```
 
-- One Claim node per `claim_id` (= `unit_id`: one statement at one place). Claims and the entity
+- One Claim node per `claim_id` (= `unit_id`: one statement at one place). Claims and entity
   edges have `extraction_status: needs_review`.
 - No node per risk factor or heading: those are Claim properties (`risk_factor_id`, …).
-- Dotted: step 9b Claim links, loaded only for the layers switched on in `load.claim_links`
-  (`SIMILAR_TO`: cross-company links only).
-- `fiscal_year` / `fiscal_period`: the RAG team's `fiscal_label()` (fiscal year = the calendar year
-  the fiscal year ends; [`fiscal.py`](src/fiscal.py)), on Filing and copied to Claim, OWNS,
-  HAS_SEGMENT and every MENTIONS (the Claim's filing), together with `reporting_period_end` (no hop to Filing needed). Filing also keeps the cover page's `dei_fiscal_year_focus` /
-  `dei_fiscal_period_focus` to cross-check. Dates stay `YYYY-MM-DD` strings.
-- Not in the graph yet: `context_unit_ids` and `lead_unit_id` are properties on SUPPORTS, not
-  Claim→Claim edges.
-
-## Contents
-
-- [The graph](#the-graph-what-step-10-loads)
-- [Data](#data)
-- [How it works](#how-it-works)
-    1. [Workflow](#1-workflow)
-    2. [Steps](#2-steps)
-    3. [Diagrams](#3-diagrams): [heading levels](#a-heading-levels-step-3b), [lists](#b-lists-step-4), [risk factors and themes](#c-risk-factors-and-themes-steps-5-and-5b), [segments and subsidiaries](#d-segments-and-subsidiaries-step-6), [ids](#e-unit_id-and-claim_id), [illustration](#f-illustration)
-    4. [Step details](#4-step-details)
-- [Unit ID and Claim ID](#unit-id-and-claim-id)
-- [Setup](#setup) · [Run](#run) · [Tests](#tests) · [Cost tracking](#cost-tracking)
-- [What to review](#what-to-review)
-- [Remaining issues](#remaining-issues)
-- [Appendix A: Output fields](#appendix-a-output-fields)
-- [Appendix B: Risk taxonomy](#appendix-b-risk-taxonomy)
-- [References](#references)
+- Dotted: step 9b Claim links, per layer as `load.claim_links` says: `SAME_TEXT` and `NEAR_TEXT`
+  in full, `SIMILAR_TO` only between two companies (2,828 links at 0.85).
+- Fiscal time: `fiscal_year` / `fiscal_period` from the RAG team's `fiscal_label()`
+  ([`fiscal.py`](src/fiscal.py); fiscal year = the calendar year it ends), with
+  `reporting_period_end`, on Filing and copied to Claim, OWNS, HAS_SEGMENT and every MENTIONS (no
+  hop to Filing needed). Filing also keeps the cover page's `dei_fiscal_year_focus` /
+  `dei_fiscal_period_focus`. Dates stay `YYYY-MM-DD` strings.
+- Not in the graph: `context_unit_ids` and `lead_unit_id` are SUPPORTS properties, not
+  Claim→Claim edges; `Subsidiary -[:CONSOLIDATED_INTO]-> Segment` (decision 2.8) is not built
+  ([E8](#remaining-issues)).
 
 ## Data
 
-The scope is every 10-K and 10-Q of 16 companies in the Data team database
-([`docs/data-access.md`](../docs/data-access.md)), listed in
-[`config/filings.yaml`](config/filings.yaml). 313 filings of 14 companies are `status: passed`;
-the 40 filings of CAH and INTC are `on_hold` until the Data team fixes them, and every step skips
-them. The pipeline reads one export per filing, `data/sections/<TICKER>_<accession>.jsonl`, and
-keeps Item 1A (Risk Factors, [Reg. S-K Item 105][sk-105]), MD&A ([Item 303][sk-303]) and Business
-([Item 101][sk-101]).
+- Scope: every 10-K and 10-Q of 16 companies in the Data team database
+  ([`docs/data-access.md`](../docs/data-access.md)), listed in [`config/filings.yaml`](config/filings.yaml).
+- 313 filings of 14 companies are `status: passed`; the 40 filings of CAH and INTC are `on_hold`
+  until the Data team fixes them, and every step skips them.
+- Input: one export per filing, `data/sections/<TICKER>_<accession>.jsonl`.
+- Kept sections: Item 1A (Risk Factors, [Reg. S-K Item 105][sk-105]), MD&A ([Item 303][sk-303]) and
+  Business ([Item 101][sk-101]).
+- `data/` is git-ignored: results the next steps read are in `data/output/` and `data/interim/`;
+  review files in `data/checks/<step>/` (no step reads them); downloads and saved LLM replies in
+  `data/edgar/`, `data/ex21/`, `data/cache/`. Agreed runs are frozen in [`runs/`](../runs/).
 
-## How it works
-
-### 1. Workflow
+## Workflow
 
 ```mermaid
 flowchart TD
@@ -108,30 +110,29 @@ flowchart TD
     UNITS -->|"5 Risk factors"| RF["Risk factors and categories"]
     RF -->|"5b Risk themes (LLM)"| RT["Themes per risk factor"]
     EDGAR -->|"Exhibit 21"| SUB["6a Subsidiaries"]
-    FACTS[("XBRL fact store")] --> CAT["6b Entity catalog"]
+    FACTS[("XBRL fact store")] --> CAT["6b Entity catalog,<br/>entities in headings"]
     SUB --> CAT
     UNITS -.->|"repeats check"| REP["Repeats across filings"]
     UNITS -->|"7 Label (LLM)"| LAB["Labels"]
     REP -.->|"label reused"| LAB
+    OVR["label_overrides.csv<br/>(by hand)"] --> VAL
     LAB -->|"8 Validate"| VAL["Errors, review queue"]
     VAL -->|"8b Extract (LLM, Claims only)"| EXT["Mentions, metrics, events"]
     EXT -->|"9 Build Claims"| CLM["claims.jsonl"]
     RF --> CLM
     RT --> CLM
     CAT --> CLM
-    CLM -.->|"9b Claim links"| LNK["Same / similar Claims"]
+    CLM -->|"9b Claim links"| LNK["Same / similar Claims"]
     CLM -->|"10 Load"| NEO[("Neo4j")]
-    LNK -.->|"layers switched on"| NEO
+    LNK -->|"layers switched on"| NEO
     SUB --> NEO
+    CLM -.-> REV["Review report<br/>(every step)"]
 ```
 
-- Steps 1–6 need no labels; their results are checked in one [review report](#what-to-review)
-  ([`src/checks/report.py`](src/checks/report.py), [#122][pr-122]), which follows the numbers
-  and names of the table below.
-- Results the next steps read are in `data/output/` and `data/interim/`; review files are in
-  `data/checks/<step>/` (no step reads them).
+- Paid steps: 2b, 5b, 7, 8b, and the semantic layer of 9b. The others need no API key.
+- Every run ends with the [review report](#review) of all steps.
 
-### 2. Steps
+## Steps
 
 | # | Step (`--steps` name) | Code | Main output (under `data/`) | LLM |
 |---|---|---|---|---|
@@ -148,24 +149,21 @@ flowchart TD
 | [7](#step-7) | Label (`label`) | [`label/`](src/label/) | `output/labels.jsonl` | paid |
 | [8](#step-8) | Validate (`validate`) | [`validate.py`](src/validate.py), [`source_review.py`](src/source_review.py) | `output/errors.jsonl`, `review_queue.jsonl` | no |
 | [8b](#step-8b) | Extract (`extract`) | [`extract.py`](src/extract.py) | `output/extractions.jsonl` | paid |
-| [9](#step-9) | Build Claims (`build_claims`) | [`build_claims.py`](src/build_claims.py), [`entities/annotation.py`](src/entities/annotation.py) | `output/claims.jsonl` | no |
-| [9b](#step-9b) | Claim links (`claim_links`) | [`claim_links.py`](src/claim_links.py) | `output/claim_links.jsonl` | semantic layer only: paid, off by default |
-| [10](#step-10) | Load (`load`) | [`load.py`](src/load.py) | Neo4j | no |
+| [9](#step-9) | Build Claims (`build_claims`) | [`build_claims.py`](src/build_claims.py), [`entities/annotation.py`](src/entities/annotation.py), [`entities/companies.py`](src/entities/companies.py) | `output/claims.jsonl` | no |
+| [9b](#step-9b) | Claim links (`claim_links`) | [`claim_links.py`](src/claim_links.py) | `output/claim_links.jsonl` | semantic layer only: paid |
+| [10](#step-10) | Load (`load`) | [`load.py`](src/load.py), [`fiscal.py`](src/fiscal.py) | Neo4j | no |
 
-- Run order follows the table. A letter runs after its number (3b after 3, 5b after 5), except 2b:
-  it runs before 2, once, and step 2 reads its answers on every later run.
-- Code paths are under `src/`; output paths under `data/` (git-ignored, so not linked here; the
-  review report links them).
-- Shared code: [`common.py`](src/common.py) (paths, settings, ids), [`llm/`](src/llm/) (the
-  OpenAI client and costs of steps 2b, 5b and 7), [`checks/`](src/checks/) (the review report and
-  the checks behind it; no step reads them).
+- Run order follows the table; a letter runs after its number (3b after 3), except 2b: it runs
+  before 2, once, and step 2 reads its answers on every later run.
+- Shared code: [`common.py`](src/common.py) (paths, settings, ids), [`llm/`](src/llm/) (OpenAI client,
+  costs), [`checks/`](src/checks/) (the review report and the checks behind it; no step reads them).
 - **Repeats** are a check, not a step: after step 4 the run writes `checks/unit_repeats/`
-  ([`checks/unit_repeats.py`](src/checks/unit_repeats.py)), and step 7 finds the same repeats
-  itself to reuse labels (`label.reuse_repeats`, [`label/reuse.py`](src/label/reuse.py); [#88][pr-88]).
+  ([`checks/unit_repeats.py`](src/checks/unit_repeats.py)); step 7 finds the same repeats itself to
+  reuse labels (`label.reuse_repeats`, [`label/reuse.py`](src/label/reuse.py); [#88][pr-88]).
 
-### 3. Diagrams
+## Diagrams
 
-#### a. Heading levels (step 3b)
+### a. Heading levels (step 3b)
 
 ```mermaid
 flowchart LR
@@ -177,14 +175,15 @@ flowchart LR
     M -->|"yes"| L{"level"}
     L -->|"table cell, contents,<br/>'(In millions)'"| L0["0: not a heading"]
     L -->|"by style: first style = 1,<br/>more prominent = higher"| L1["1, 2, 3 ..."]
-    L -->|"Item 1A lead sentence<br/>read as a heading"| LM["-1: a sentence"]
+    L -->|"Item 1A lead sentence<br/>read as a heading"| LM["-1: a sentence (flagged)"]
     L0 & L1 & LM & SIB --> OUT["heading_levels.jsonl"]
     OUT --> P["step 4: heading_path,<br/>section_path"]
     B --> LEADS["lead_sentences.jsonl"] --> LU["step 4: lead_unit_id"]
     B --> TAB["html_tables.jsonl"] --> PF["step 4: prefilter<br/>(table_residue, definition)"]
+    H --> FY["cover page DEI:<br/>fiscal year end"] --> FL["step 10: fiscal_label()"]
 ```
 
-#### b. Lists (step 4)
+### b. Lists (step 4)
 
 ```mermaid
 flowchart LR
@@ -195,7 +194,7 @@ flowchart LR
     IT -.->|"list_intro_id"| I
 ```
 
-#### c. Risk factors and themes (steps 5 and 5b)
+### c. Risk factors and themes (steps 5 and 5b)
 
 ```mermaid
 flowchart LR
@@ -210,24 +209,28 @@ flowchart LR
     T -->|"IN_RISK_GROUP"| G["RiskGroup (7)"]
 ```
 
-#### d. Segments and subsidiaries (step 6)
+### d. Entities and mentions (steps 6-9)
 
 ```mermaid
 flowchart LR
     EX[("EDGAR Exhibit 21<br/>of each 10-K")] -->|"6a"| SUB["subsidiaries.jsonl<br/>sub_id = parent CIK + name"]
-    SUB --> SC["subsidiary_catalog.json"]
     XB[("XBRL fact store<br/>segment members")] -->|"6b"| CAT["entity_catalog.json<br/>subsidiaries, segments,<br/>registrant names"]
-    SC -->|"6b"| CAT
-    LAB["8b: model's entity_mentions<br/>(segment, subsidiary, unknown)"] --> M{"9: match_key()"}
+    SUB -->|"6b"| CAT
+    CAT -->|"6b: names in headings"| HE["heading_entities.jsonl"]
+    EXT["8b: entity_mentions<br/>(segment, subsidiary, organization,<br/>product, geography, ...)"] --> M{"9: match_status<br/>(annotation.py)"}
     CAT -->|"9: dictionary pass"| M
     M -->|"one exact hit"| LINK["related_subsidiary_ids,<br/>related_segment_ids"]
-    M -->|"ambiguous, prior year only"| CAND["candidate (not linked)"]
+    M -->|"ambiguous, typed as product, ...,<br/>part of a longer name"| NO["kept, not linked"]
+    EXT -->|"9: organization = whole name of<br/>another pipeline company (companies.py)"| CM["company_mentions"]
+    HE -->|"9: Claims under the heading"| HL["heading_entity_links"]
     SUB -->|"10"| OWNS["Company -OWNS-> Subsidiary"]
     CAT -->|"10"| HS["Company -HAS_SEGMENT-> Segment"]
-    LINK -->|"10"| MEN["Claim -MENTIONS-> Subsidiary | Segment | Company"]
+    LINK -->|"10"| MEN["Claim -MENTIONS-> Subsidiary | Segment"]
+    HL -->|"10: found_by heading"| MEN
+    CM -->|"10"| MC["Claim -MENTIONS-> Company<br/>{role}"]
 ```
 
-#### e. unit_id and claim_id
+### e. Units, labels and Claims
 
 ```mermaid
 flowchart TD
@@ -243,15 +246,16 @@ flowchart TD
     LLM -->|"not_a_claim"| X["no Claim"]
     LLM -->|"needs_review"| H["8: held (review_queue)"]
     LLM -->|"stated_fact, forward_looking,<br/>hedged_risk"| V{"8 Validate"}
-    V -->|"kept (rule flags: kept, flagged)"| E["8b Extract<br/>(Claims only)"]
+    OV["label_overrides.csv:<br/>release or drop by hand"] -.-> X & H
+    V -->|"kept (rule flags only flag)"| E["8b Extract<br/>(Claims only)"]
     E --> C["9: Claim<br/>claim_id = unit_id"]
 ```
 
-#### f. Illustration
+### f. Illustration
 
 ![Illustration: how units, lists and risk fields are assigned in Item 1A (made-up text)](docs/illustration.png)
 
-### 4. Step details
+## Step details
 
 Each module's docstring has the full rules; below is what each step does and what to know.
 
@@ -262,223 +266,189 @@ Each module's docstring has the full rules; below is what each step does and wha
 
 <a id="step-2"></a>
 **[2] Clean**
-- Removes page furniture: page numbers, repeated page headers, "Table of Contents" and navigation
+- Removes page furniture: page numbers, repeated page headers, "Table of Contents", navigation
   lines, "(Continued)" running headers.
 - Rejoins paragraphs cut by a page break (next starts lower case, first ends on "the" / "of" / a
-  comma, an open quote or parenthesis, an amount next). A closing parenthesis or quote with no
-  sentence end before it is no sentence end when lower case follows ("...changes in compensation)"
-  / "to our overall ..."; 3 boundaries, 27 Nov). Never joins table rows, list items ending
+  comma, an open quote or parenthesis, an amount next). Never joins table rows, list items ending
   "; and", titles.
 - Never rewrites words: every character maps back to the export, so each quote can be found in
   the source.
-- <a id="step-2b"></a>**2b Page breaks** (paid, on purpose; [`page_breaks.py`](src/page_breaks.py)): asks the model about the "gray" boundaries the rules
-  leave open (83 on the 313 filings, 27 Nov); step 2 reads the answers on every later run.
-  The report compares boundaries and answers by id (`not_answered`).
+
+<a id="step-2b"></a>
+**[2b] Page breaks** (paid, on purpose; [`page_breaks.py`](src/page_breaks.py))
+- Asks the model about the "gray" boundaries the rules leave open (83 on the 313 filings); step 2
+  reads the answers on every later run.
 
 <a id="step-3"></a>
 **[3] Filter**
-- Keeps Item 1A, MD&A and Business ([`config/sections.yaml`](config/sections.yaml), by `section_type`); drops the rest
-  with a reason or marks it `review`.
+- Keeps Item 1A, MD&A and Business ([`config/sections.yaml`](config/sections.yaml), by
+  `section_type`); drops the rest with a reason or marks it `review`.
 
 <a id="step-3b"></a>
 **[3b] Heading levels** ([`src/headings/`](src/headings/); [diagram](#a-heading-levels-step-3b))
-- Levels come from the filing's own HTML on EDGAR (needs `SEC_USER_AGENT`, [SEC fair access][edgar-access]); the LLM version was removed
-  on 25 Nov 2026.
+- Levels come from the filing's own HTML on EDGAR (needs `SEC_USER_AGENT`,
+  [SEC fair access][edgar-access]); no LLM.
 - Gives a level only to headings step 4 found; it cannot add one.
-- Also writes the lead sentences (bold / italic / underlined sentence followed by plain text)
-  and the HTML table rows (`data`, `layout` or `definition` table) that step 4 reads.
-- Flags for review only: `risk_sentence` (a 10+ word Item 1A heading), `before_table`.
+- Also writes lead sentences (bold / italic / underlined sentence followed by plain text) and
+  HTML table rows (`data`, `layout`, `definition`), which step 4 reads.
+- Flags for review only: `risk_sentence` (level -1: a 10+ word Item 1A heading), `before_table`.
 - Review: `checks/headings/` (`heading_summary.csv`, `heading_review.csv` with `open_in_edgar`
-  links, `heading_html_diff.csv`). Read them with `read_output()` in [`src/headings/step.py`](src/headings/step.py).
+  links, `heading_html_diff.csv`).
 
 <a id="step-4"></a>
-**[4] Segment** ([`src/segment/`](src/segment/), one module per part; [lists](#b-lists-step-4), [ids](#e-unit_id-and-claim_id))
+**[4] Segment** ([`src/segment/`](src/segment/), one module per part; [lists](#b-lists-step-4), [ids](#e-units-labels-and-claims))
 - One unit per sentence; abbreviations ("U.S.", "Inc.") end a sentence only before a typical
   opener (`OPENERS`, [`segment/sentences.py`](src/segment/sentences.py)).
-- **Lists:** a ":" intro with bullets or numbered items. Short fragment lists become one
-  `list_group`; other lists are split, each item pointing to its intro (`list_intro_id`).
-- **Headings:** short lines without sentence punctuation, title-case lines ending ":" or ".".
-  With step 3b levels, `heading_path` / `section_path` keep every heading above the unit.
-- **Item 1A:** a level-1 heading is a risk category (Item 105 asks for risks under headings and
-  subcaptions, [Reg. S-K Item 105][sk-105]); the risk factor summary (MU, TTWO) is marked
-  `risk_summary`.
-- **Lead sentences** (every section): from the HTML (`html`, `html_runin`), or the rule
-  (`rule_heading`) for filings without HTML. `lead_unit_id` links each unit to the lead above it,
-  up to the next lead or heading.
-- **Prefilter** ([`segment/prefilter.py`](src/segment/prefilter.py); `not_a_claim`, not sent to the LLM): headings, `table_residue` (data-table rows
-  that are no full sentence), `definition` (definition-table rows), `cross_reference`,
-  `list_intro`, `too_short`.
-- `segmentation_version` records the rules; it is not in the label request hash.
+- **Lists:** short fragment lists become one `list_group`; other lists are split, each item
+  pointing to its intro (`list_intro_id`).
+- **Headings:** with step 3b levels, `heading_path` / `section_path` keep every heading above the
+  unit. In Item 1A a level-1 heading is a risk category; the risk factor summary (MU, TTWO) is
+  marked `risk_summary`.
+- **Lead sentences** (every section): from the HTML (`html`, `html_runin`) or the rule
+  (`rule_heading`); `lead_unit_id` links each unit to the lead above it.
+- **Prefilter** ([`segment/prefilter.py`](src/segment/prefilter.py); `not_a_claim`, not sent to the
+  LLM): headings, `table_residue`, `definition`, `cross_reference`, `list_intro`, `too_short`
+  (a residual: each kind has its own rule first).
+- `segmentation_version` records the rules (bump it with every change of step 4's output; it is not
+  in the label request hash).
 - Review: `checks/segment/lead_summary.csv`, `lead_review.csv`.
 
 <a id="step-5"></a>
 **[5] Risk factors** ([`src/risk/factors.py`](src/risk/factors.py); [diagram](#c-risk-factors-and-themes-steps-5-and-5b))
 - **Risk category:** the Item 1A level-1 heading above each unit, mapped to groups by
-  [`config/risk_taxonomy/risk_category_map.csv`](config/risk_taxonomy/risk_category_map.csv) (`heading_risk_group`; `broad` headings name none).
+  [`risk_category_map.csv`](config/risk_taxonomy/risk_category_map.csv) (`heading_risk_group`;
+  `broad` headings name none).
 - **Risk factor:** a lead sentence and the units after it, up to the next lead or heading at its
-  level (sub-headings below the lead stay inside; wider than `lead_unit_id`).
-- **Members:** the lead, the units step 7 labels, list intros and sub-headings (all shown in
-  step 5b). Other `not_a_claim` units (`table_residue`, `definition`, `cross_reference`,
-  `too_short`) are left out (`risk_theme_status: not_a_claim`) but do not end the risk factor.
+  level.
+- **Members:** the lead, the units step 7 labels, list intros and sub-headings. Other
+  `not_a_claim` units are left out (`risk_theme_status: not_a_claim`) but do not end the factor.
 - Units under no lead get no risk factor and no theme.
-- Review: `checks/risk_factors/category_checks.csv` (missing or doubtful categories); a new
-  company's categories show up as `unmapped` ([#125][pr-125]).
+- Review: `checks/risk_factors/category_checks.csv`; a new company's categories show up as
+  `unmapped` ([#125][pr-125]).
 
 <a id="step-5b"></a>
 **[5b] Risk themes** (paid; [`src/risk/themes.py`](src/risk/themes.py))
-- One request per risk factor: its sentences and the 32 themes ([`config/risk_taxonomy/themes.csv`](config/risk_taxonomy/themes.csv)). The model returns one primary
-  theme (or `unknown`) and up to two secondary themes with their sentences; it never sees the
-  heading.
-- A default run only reads saved replies; it sends when named (`--steps risk_themes`).
-- Same text in another filing = same request: paid once per distinct risk text.
-- A taxonomy change touches only these requests, never step 7's.
-- Requests run in parallel (`risk_themes.concurrency: 8`, `--workers` overrides). A reply may use
-  100 + 8 output tokens per sentence (at least `answer_tokens`), so a long risk factor whose
-  secondary themes list many sentence ids is not cut.
+- One request per risk factor: its sentences and the 32 themes
+  ([`themes.csv`](config/risk_taxonomy/themes.csv)). The model returns one primary theme (or
+  `unknown`) and up to two secondary themes with their sentences; it never sees the heading.
+- A default run only reads saved replies; it sends when named (`--steps risk_themes`). Same text
+  in another filing = same request, paid once.
 - Review: `checks/risk_themes/risk_factor_themes.csv` (`review`: `not_classified`, `unknown`,
   `differs_from_reference`, `overrules_heading`).
 
 <a id="step-6a"></a>
-**[6a] Subsidiaries** ([`src/entities/subsidiaries.py`](src/entities/subsidiaries.py); [diagram](#d-segments-and-subsidiaries-step-6))
-- Reads Exhibit 21 (subsidiaries of the registrant, [Reg. S-K Item 601(b)(21)][sk-601]) of every
-  10-K in `filings.yaml` from EDGAR (needs `SEC_USER_AGENT`, [SEC fair access][edgar-access]); no LLM
-  ([#34][pr-34]).
-- `sub_id` = uuid5 of parent CIK + normalised name; a renamed subsidiary gets a new id.
-  Reviewed renames go in [`config/subsidiary_aliases.yaml`](config/subsidiary_aliases.yaml) (`same_entity` / `distinct`).
-- [`src/entities/ex21/`](src/entities/ex21/) is a library: `edgar.py` downloads, `parse.py` reads, `normalize.py`
-  maps jurisdictions and builds the keys.
-- Review: `checks/subsidiaries/subsidiary_qa.csv` (CHECK rows), `subsidiary_renames.csv`;
-  `python -m src.checks.entity_inputs` ([`checks/entity_inputs.py`](src/checks/entity_inputs.py)) for year-to-year changes.
+**[6a] Subsidiaries** ([`src/entities/subsidiaries.py`](src/entities/subsidiaries.py); [diagram](#d-entities-and-mentions-steps-6-9))
+- Reads Exhibit 21 ([Reg. S-K Item 601(b)(21)][sk-601]) of every 10-K in `filings.yaml` from EDGAR
+  (needs `SEC_USER_AGENT`); no LLM ([#34][pr-34]). An Exhibit 21 incorporated by reference reuses
+  the 10-K it points to.
+- `sub_id` = uuid5 of parent CIK + normalised name; a renamed subsidiary gets a new id. Reviewed
+  renames go in [`config/subsidiary_aliases.yaml`](config/subsidiary_aliases.yaml)
+  (`same_entity` / `distinct`).
+- [`src/entities/ex21/`](src/entities/ex21/) is a library: `edgar.py` downloads, `parse.py` reads,
+  `normalize.py` maps jurisdictions and builds the keys.
+- Review: `checks/subsidiaries/subsidiary_qa.csv`, `subsidiary_renames.csv`;
+  `python -m src.checks.entity_inputs` for year-to-year changes.
 
 <a id="step-6b"></a>
 **[6b] Entity catalog** ([`src/entities/catalog.py`](src/entities/catalog.py))
-- `entity_catalog.json`: the subsidiaries of 6a, the XBRL segment members of a fact store
-  (`--facts`, `PIPELINE_FACT_STORE`, or `MSFT_FACT_DB_PATH` in `.env`), and the registrant's own names (never linked); settings in
-  [`config/entity_linking.yaml`](config/entity_linking.yaml); `subsidiary_short_names` adds a short
-  name the filing defines ("Medtronic Luxco", "CIFSA") as an alias of its Exhibit 21 entry. A model
-  mention with a trailing defined term ("… S.C.A. (Medtronic Luxco)") is matched on the name before it.
-  A name right before `not_an_entity_before` ("CIFSA Senior Notes", "CIFSA Subsidiary Guarantors")
-  names the notes or the group, so it is not linked (`match_status` `part_of_longer_name`).
-- Without a fact store the catalog has no segments.
-- `interim/heading_entities.jsonl` ([`entities/headings.py`](src/entities/headings.py)): catalog names
-  found in headings (dictionary pass, no LLM). Step 9 gives every Claim under such a heading
-  `heading_entity_links`; step 10 loads them as `MENTIONS {found_by: ["heading"]}`. Step 9 stops
-  when the file is missing (rerun 6b), and the report counts it (`heading_entities_missing`).
-- A reviewed name in `segment_names` wins over `segment_member_skip`: GOOGL's Other Bets is tagged
-  `AllOtherSegmentsMember`. NIKE's geographic operating segments are not on the XBRL segment axis
-  (only NIKE Brand and Converse are).
-- Dictionary pass: `dictionary_skip` leaves out names that are mostly products ("Google": Google
-  Maps, Google Play). In step 9, a dictionary hit inside a mention step 8b typed as product,
-  geography, regulation, government or person is kept with `match_status: typed_as_<type>` and not
-  linked ("iTunes" is not iTunes K.K.).
+- `entity_catalog.json`: the subsidiaries of 6a, the XBRL segment members of the fact store
+  (`--facts`, `PIPELINE_FACT_STORE` or `MSFT_FACT_DB_PATH` in `.env`; without it, no segments),
+  and the registrant's own names (never linked). Settings:
+  [`config/entity_linking.yaml`](config/entity_linking.yaml).
+- Aliases only for names of the entity itself: `subsidiary_short_names` ("Medtronic Luxco",
+  "CIFSA"); a name inside a notes or guarantor-group name ("CIFSA Senior Notes") is not linked
+  (`not_an_entity_before`, `match_status: part_of_longer_name`).
+- Segments only from XBRL, plus reviewed names in `segment_names` (GOOGL's Other Bets). NIKE's
+  geographic segments are not on the XBRL axis ([E15](#remaining-issues)).
+- `dictionary_skip`: names that are mostly products ("Google").
+- `interim/heading_entities.jsonl` ([`entities/headings.py`](src/entities/headings.py)): catalog
+  names in headings; step 9 stops when it is missing (rerun 6b).
 
 <a id="step-7"></a>
 **[7] Label** (paid; [`src/label/`](src/label/))
 - Batches of up to 15 sentences per section, with 4 context units before them and any missing
-  list intro. The model sees short numbers (`s1`, `c1`), mapped back to `unit_id`.
+  list intro; the model sees short ids (`s1`, `c1`), mapped back to `unit_id`.
 - Prompt [`label_v3`](prompts/label_v3.txt): a label (`stated_fact`, `forward_looking`,
-  `hedged_risk`, `not_a_claim`, `needs_review`), cited context, `subject_scope` (1–3 of company,
-  segment, subsidiary, named_organization, competitors, suppliers, customers, partners, industry,
-  government, macro, other; main first), `annotation_note`, `is_boilerplate`, `time_reference`.
-  List items and list groups are Claims (they cite their intro). No entity mentions: step 8b.
+  `hedged_risk`, `not_a_claim`, `needs_review`), cited context, `subject_scope` (1–3 values, main
+  first), `annotation_note`, `is_boilerplate`, `time_reference`. Every sentence gets a label; no
+  entity mentions (step 8b).
 - Repeats of an earlier filing (same sentence, 4 units before, `section_path`, form and list
-  intro: all the model sees) reuse its label (`llm_reused`; [#88][pr-88], [#113][pr-113]).
-- Each sentence is rebuilt from the source before sending; a mismatch stops the step.
-- A bad reply stops the run (`stop_on_failure`); single bad sentences become `needs_review`
-  (quarantine), and missing ones go into one targeted repair request.
+  intro) reuse its label (`llm_reused`; [#88][pr-88], [#113][pr-113]).
+- Each sentence is rebuilt from the source before sending; a mismatch stops the step. A bad
+  reply stops the run (`stop_on_failure`); single bad sentences become `needs_review`.
 
 <a id="step-8"></a>
 **[8] Validate** ([`src/validate.py`](src/validate.py))
 - `errors.jsonl`: every unit has exactly one valid label (should be empty).
-- `review_queue.jsonl`: held units (`needs_review`, no Claim), and retained Claims with rule flags
-  (`claim_review_flags`, Claudia's rules in [`source_review.py`](src/source_review.py); flag only,
-  they hold nothing). List items and list groups are Claims. Entity mentions are checked in step 9.
-- Manual decisions: [`config/label_overrides.csv`](config/label_overrides.csv) (`unit_id, label,
-  reviewer, note`) sets a unit's label by hand over the model's or the prefilter's: a Claim type
-  releases a `not_a_claim` or held unit, `not_a_claim` drops a Claim. Steps 8, 8b and 9 read the
-  labels with it applied; `labels.jsonl` stays the model's. To choose: `checks/validate/not_a_claim.csv`
-  (every unit the model labelled `not_a_claim`) and `review_queue.jsonl` (held units).
+- `review_queue.jsonl`: held units (`needs_review`, no Claim) and Claims with rule flags
+  (Claudia's rules in [`source_review.py`](src/source_review.py); they only flag).
+- [`config/label_overrides.csv`](config/label_overrides.csv) (`unit_id, label, reviewer, note`):
+  a label set by hand. A Claim type releases a `not_a_claim` or held unit; `not_a_claim` drops a
+  Claim. Steps 8, 8b and 9 read the labels with it applied; `labels.jsonl` stays the model's.
+  Overrides are approved by group (`group` column).
+- To choose: `checks/validate/not_a_claim.csv` (every unit the model labelled `not_a_claim`) and
+  `review_queue.jsonl`.
 
 <a id="step-8b"></a>
 **[8b] Extract** (paid; [`src/extract.py`](src/extract.py), prompt [`extract_v1`](prompts/extract_v1.txt))
-- Only the units that became Claims in steps 7–8 are sent, so not_a_claim and held units never
-  cost anything here, and a change here never touches step 7's labels.
+- Only Claims (after step 8 and the overrides) are sent, so a change here never touches step 7.
 - Per Claim: `entity_mentions` (segment, subsidiary, organization, product, geography,
-  regulation, government, person, unknown; each with `role` and `reference_kind`), `metrics`
-  (metric, value, unit, period, direction), `event_type`, `affected_object`. Every quoted field
-  must be part of the sentence; code drops what is not.
-- Step 7's batches and context; repeats copy the first occurrence's extraction (`llm_reused`).
-  Own model, budget and ledger (`extract:` in settings, `output/usage_extract.jsonl`).
-- No validate step after it: an extraction only adds to a Claim. Review files in `checks/extract/`:
-  `dropped.jsonl` (quoted fields not in the sentence), `rejected_batches.jsonl`, `missing.jsonl`.
+  regulation, government, person, unknown; each with `role` and `reference_kind`), `metrics`,
+  `event_type`, `affected_object`. A quoted field that is not part of the sentence is dropped.
+- Repeats copy the first occurrence's extraction (`llm_reused`). Own model, budget and ledger
+  (`extract:` in settings).
+- Review: `checks/extract/` (`dropped.jsonl`, `rejected_batches.jsonl`, `missing.jsonl`).
 
 <a id="step-9"></a>
 **[9] Build Claims** ([`src/build_claims.py`](src/build_claims.py))
-- One record per Claim: ontology fields, provenance (spans, context, request hash, model,
-  prompt), lead fields, risk fields (step 5) with themes (step 5b), entity links (6b; matching in
-  [`docs/claim-entity-linking.md`](../docs/claim-entity-linking.md), [#91][pr-91], which still uses
-  the old step numbers).
+- One record per Claim: ontology fields, provenance, lead fields, risk fields (5, 5b), entity
+  links (6b, 8b; [`docs/claim-entity-linking.md`](../docs/claim-entity-linking.md), [#91][pr-91]).
 - `claim_id` = `unit_id`; a multi-fragment Claim (list group, page-break join) is matched by
-  `source_fragments`, not `quote`.
-- `output/claim_id_report.json`: ids added, gone, or with a changed quote since the last build.
-- Step 8b mentions ([`entities/companies.py`](src/entities/companies.py)): self references
-  ("the Company", "we", "us", "our", "companies"; not "US") are dropped. `company_mentions`: another
-  pipeline company the Claim names, only when the whole `organization` mention is its name
-  (`registrant_names` + `company_mentions.extra_names` in
-  [`config/entity_linking.yaml`](config/entity_linking.yaml)) or several names joined ("Apple and
-  Google platforms"), not the filer, not in the executive-officers section. Products ("Microsoft
-  Azure") and subsidiaries or brands ("LinkedIn") are not linked. Every decision:
-  `checks/build_claims/company_mentions.csv`.
-- Which segment / subsidiary mentions link (`MENTIONS`) is `match_status` from
-  [`entities/annotation.py`](src/entities/annotation.py): `checks/build_claims/entity_match_status.csv`
-  counts it per company, type and status. `source_review.py`'s old pilot flags
-  (`product_or_business_line_may_be_mislabelled_as_segment`, `named_subsidiary_requires_catalog_review`,
-  `uncertain_entity_type`) are no longer raised (review doc E2): its vocabulary knew only AAPL / MSFT.
+  `source_fragments`, not `quote`. `claim_id_report.json`: ids added, gone or with a changed quote.
+- Segment / subsidiary mentions link by `match_status`
+  ([`entities/annotation.py`](src/entities/annotation.py)); counts in
+  `checks/build_claims/entity_match_status.csv`.
+- Company mentions ([`entities/companies.py`](src/entities/companies.py)): self references
+  ("the Company", "we"; not "US") are dropped; an `organization` mention links to another
+  pipeline company only when it is that company's whole name (not the filer, not the
+  executive-officers section). Products ("Microsoft Azure") and other companies' subsidiaries
+  ("LinkedIn") are not linked. Every decision: `checks/build_claims/company_mentions.csv`.
 
 <a id="step-9b"></a>
 **[9b] Claim links** ([`src/claim_links.py`](src/claim_links.py); no LLM except embeddings)
-- Claims with the same or similar text in another filing, of any company: `SAME_TEXT` (same
-  quote), `NEAR_TEXT` (one token changed or token similarity ≥ `claim_links.edit.min_similarity`,
-  difflib, Claudia's [#111][pr-111]), `SIMILAR_TO` (OpenAI embeddings, top-k, cosine ≥
-  `semantic.min_score`; paid, built only with `semantic.compute: true` or `--semantic`).
-- Edges point from the later Claim to the earlier one, with `same_company`. Within a company the
-  links follow the years (each to the one before), so an unchanged sentence is a chain.
-- `checks/claim_links/scores.csv` counts pairs per score, to choose the thresholds;
-  `samples.csv` shows both quotes. Step 10 loads a layer only when `load.claim_links.<layer>` is
-  true, or `cross_company` for only its links between two companies. Loaded: `SAME_TEXT` and
-  `NEAR_TEXT` in full, `SIMILAR_TO` cross-company only (2,828 of 320,355 links at 0.85 on the
-  313-filing run; within a company the nearest Claims are its own earlier filings, which the
-  other two layers already link).
+- `SAME_TEXT` (same quote), `NEAR_TEXT` (one token changed or token similarity ≥ 0.90; Claudia's
+  [#111][pr-111]), `SIMILAR_TO` (embeddings, top 5, cosine ≥ 0.85; paid, built only with
+  `--semantic`).
+- Edges point from the later Claim to the earlier one, with `same_company`; within a company each
+  occurrence links to the one before it.
+- Step 10 loads a layer when `load.claim_links.<layer>` is `true`, or `cross_company` for its links
+  between two companies only. Loaded: `SAME_TEXT`, `NEAR_TEXT`, `SIMILAR_TO` cross-company.
+- **Run it with `--semantic`**: without it, `claim_links.jsonl` has no `SIMILAR_TO` links and
+  step 10 loads none. Embeddings are cached, so only new Claims are paid.
+- Review: `checks/claim_links/` (`summary.csv`, `scores.csv` to choose thresholds, `samples.csv`).
 
 <a id="step-10"></a>
 **[10] Load** ([`src/load.py`](src/load.py))
-- One Claim node per `claim_id`; all `RiskTheme` / `RiskGroup` nodes; `HAS_RISK_THEME` per theme.
-- `Subsidiary` + `OWNS` per 10-K (cited by accession + Exhibit 21 URL), `Segment` + `HAS_SEGMENT`,
-  `MENTIONS` for matched links, and to `Company` for `company_mentions` (`load.mentions_company`;
-  INTC and CAH get edges once they have a Company node). Every `MENTIONS` carries its Claim's
-  `reporting_period_end`, `fiscal_year` and `fiscal_period`.
-- Only adds and updates (Cypher [`MERGE`][neo4j-merge]); every node and edge carries `pipeline_scope`
-  (`python -m src.load --wipe` deletes them, 5,000 nodes per transaction).
-- First creates one composite index per node key (`claim_id` + `pipeline_scope`, ...): without
-  them every MERGE scans all nodes of its label.
-- Fiscal time from [`src/fiscal.py`](src/fiscal.py): `fiscal_label()` copied unchanged from the RAG
-  team's [`rag/ingest.py`][rag-ingest] (agreed 23 Nov). Its inputs are the filing's
-  `reporting_period_end` and form, and the company's fiscal year end (`MMDD`): the cover page's
-  `dei:CurrentFiscalYearEndDate` in its latest filing (the step 3b copy in `data/edgar/primary/`,
-  like EDGAR's company-level `fiscalYearEnd`). Writes `checks/fiscal/fiscal_labels.csv` (label,
-  DEI values, the label with the filing's own fiscal year end); `python -m src.fiscal` writes it
-  alone. On the 313 filings: no filing without a label, the same label with each filing's own
-  fiscal year end, 4 differ from DEI where DEI is a year early (NTAP 10-Q Jul / Oct 2025 and
-  Jul 2026) or a quarter early (TTWO 10-Q Dec 2021).
-- Logs the expected node and relationship counts against AuraDB Free (200,000 / 400,000,
-  [Aura limits][aura-limits]); the Claim link layers can pass it.
+- One Claim node per `claim_id`; all `RiskTheme` / `RiskGroup` nodes; `Subsidiary` + `OWNS` per
+  10-K; `Segment` + `HAS_SEGMENT` per filing; `MENTIONS` to Subsidiary, Segment and Company
+  (`load.mentions_company`); the Claim links switched on.
+- Only adds and updates (Cypher [`MERGE`][neo4j-merge]); every node and edge has `pipeline_scope`.
+  Ids that changed stay in the graph: `python -m src.load --wipe` before a reload.
+- Creates one composite index per node key first.
+- Fiscal labels ([`src/fiscal.py`](src/fiscal.py)): `fiscal_label()` copied from the RAG team's
+  [`rag/ingest.py`][rag-ingest], from `reporting_period_end`, form and the company's fiscal year
+  end (cover page DEI). `checks/fiscal/fiscal_labels.csv`: 4 differ from DEI, where DEI is early.
+- `--dry-run` writes `output/load_preview.cypher` and the expected counts against AuraDB Free
+  (200,000 nodes / 400,000 relationships, [Aura limits][aura-limits]).
+- Instances: `.env` = internal (testing), `.env.canonical` = canonical (handover); check `.env`
+  before every load or wipe ([`docs/neo4j-instances.md`](../docs/neo4j-instances.md)).
 
 ## Unit ID and Claim ID
 
 - `unit_id` = [uuid5][py-uuid5] of `<accession>|<section_key>|<raw_spans>` (`unit_id()` in
-  [`common.py`](src/common.py), [#45][pr-45]); the
-  text is not part of it. `claim_id` = the unit's `unit_id` (`source_span_position_v1`).
-- The same sentence at another place or in another filing is another Claim.
+  [`common.py`](src/common.py), [#45][pr-45]); the text is not part of it.
+- `claim_id` = the unit's `unit_id` (`source_span_position_v1`). The same sentence at another place
+  or in another filing is another Claim.
 
 | Change | `unit_id` / `claim_id` |
 |---|---|
@@ -494,108 +464,123 @@ Each module's docstring has the full rules; below is what each step does and wha
 cd extraction_pipeline
 uv venv --python 3.11 && source .venv/bin/activate
 uv pip install -r requirements.txt pytest
-cp .env.example .env     # OpenAI key (2b, 5b, 7), SEC_USER_AGENT (3b, 6a), Neo4j (10)
+cp .env.example .env     # OpenAI key (2b, 5b, 7, 8b, 9b semantic), SEC_USER_AGENT (3b, 6a), Neo4j (10)
 ```
 
-- Settings: [`config/settings.yaml`](config/settings.yaml) (one block per step: model, budget,
+- Settings: [`config/settings.yaml`](config/settings.yaml), one block per step (model, budget,
   limits); risk taxonomy: [`config/risk_taxonomy/`](config/risk_taxonomy/).
 - If the OpenAI key is refused on the US endpoint, set `label.base_url` to `https://api.openai.com/v1`.
-- Never commit `.env` or `.env.aws`.
+- Never commit `.env`, `.env.canonical`, `.env.internal` or `.env.aws`.
 
 ## Run
 
 ```bash
-python run_pipeline.py --until entity_catalog        # steps 1-6; ends with the review report
-python run_pipeline.py --steps page_breaks           # 2b (paid): new gray page breaks only
-python run_pipeline.py --until entity_catalog        # then 2-6 again, so the answers are used
+python run_pipeline.py --until entity_catalog        # steps 1-6
+python run_pipeline.py --steps page_breaks           # 2b (paid): new gray page breaks only; then 2-6 again
 python run_pipeline.py --steps risk_themes --dry-run # 5b cost; then --limit 20, then without
-python run_pipeline.py --steps label --dry-run       # 7 cost; then --filing <acc> --limit 3, then all
+python run_pipeline.py --steps label --dry-run       # 7 cost; then --limit 20, then without
 python run_pipeline.py --steps validate              # 8; then fill config/label_overrides.csv
-python run_pipeline.py --steps validate,extract --dry-run   # 8b cost, after the overrides
-python run_pipeline.py --steps validate,extract      # 8b (paid)
-python run_pipeline.py --steps build_claims,claim_links     # 9, 9b (semantic layer only with --semantic)
-python run_pipeline.py --steps load --dry-run        # writes output/load_preview.cypher; then without
+python run_pipeline.py --steps validate,extract --dry-run   # 8b cost, after the overrides; then without
+python run_pipeline.py --steps build_claims,claim_links --semantic   # 9, 9b
+python run_pipeline.py --steps load --dry-run        # 10: load_preview.cypher; then without
 ```
 
-- Paid steps send 8 requests at a time (`concurrency` in each block of `config/settings.yaml`;
-  `--workers` overrides). While they send, a progress line every 10 seconds shows requests done /
-  to go, a bar, time elapsed and left, and the step's spend; `[run] step k/n` marks each step.
-- Do the manual overrides before 8b: a released unit joins two runs of Claims, so the 8b requests
-  of that run change (and are paid again if they were already sent).
-- `python run_pipeline.py --help` lists the steps. Each module also runs alone
+- Paid steps: dry run → `--limit 20` → read the replies → full run. A saved reply is never sent
+  again.
+- Paid steps send 8 requests at a time (`concurrency`; `--workers` overrides) and print progress
+  every 10 seconds.
+- Do the overrides before 8b: a released unit changes the 8b batches of its run.
+- `python run_pipeline.py --help` lists the steps; each module also runs alone
   (`python -m src.label --report`, `python -m src.risk.themes --dry-run --compare`).
 - In zsh, paste commands without the `#` comments.
-- If step 7 stops: `validation_errors.json` in the named request folder says why; an
-  `attempt.json` without `raw_response.json` may have been charged (check usage first).
 
 ## Tests
 
 ```bash
-uv run python -m pytest tests -q
+uv run python -m pytest tests -q          # the pipeline (extraction_pipeline/)
+uv run --with-requirements ../requirements-dev.txt python -m pytest ../tests -q   # repo root tests
 ```
 
 - No API key, database or network needed: a fake model stands in for OpenAI, and
   [`tests/fixtures/`](tests/fixtures/) holds a small synthetic filing.
+- The root's live graph tests read `.env.internal` and skip without it.
 
 ## Cost tracking
 
-- Paid steps: 2b, 5b, 7, 8b, and the semantic layer of 9b. Each has its own `budget_usd` and
-  ledger (`output/usage.jsonl` for 7, `output/usage_<step>.jsonl` for 2b, 5b and 8b,
-  `output/usage_claim_links.jsonl` for 9b) and stops before a request could pass the budget.
-- Prices: the `prices:` table of `config/settings.yaml` ([OpenAI API pricing][openai-pricing], per
-  1M tokens); `regional_uplift` models cost more on a regional endpoint ([data residency][openai-data]).
-- A saved reply is never requested again; nothing is resent automatically.
-- The request hash covers only what reaches the model (request + runner version): changing the
-  model, prompt, a sentence, its context or `section_path` sends new requests.
-- `--dry-run` shows the worst case (full output allowance) and, for 7 and 8b, a typical cost
-  (`answer_tokens_per_sentence`); real cost is about a fifth of the worst case
-  (MSFT FY2026 10-K: $0.14 against $0.79, [#47][pr-47];
-  [`docs/extraction-run-msft-fy2026.md`](../docs/extraction-run-msft-fy2026.md)).
+- Each paid step has its own `budget_usd` and ledger (`output/usage.jsonl` for 7,
+  `output/usage_<step>.jsonl` for 2b, 5b, 8b and 9b) and stops before a request could pass it.
+- Prices: the `prices:` table of `config/settings.yaml` ([OpenAI API pricing][openai-pricing]);
+  `regional_uplift` models cost more on a regional endpoint ([data residency][openai-data]).
+- The request hash covers only what reaches the model: changing the model, prompt, a sentence,
+  its context or `section_path` sends new requests.
+- `--dry-run` shows the worst case and, for 7 and 8b, a typical cost.
+- 313-filing run: 5b $5.58 (gpt-5.4-mini), 7 $16.51 (gpt-4.1-mini), 8b $44.20 (gpt-5-mini, low).
 
-## What to review
+## Review
 
-- Open `data/checks/report/report.md` (written after every run up to step 6;
-  `python -m src.checks.report`, [`src/checks/report.py`](src/checks/report.py)). It lists failing
-  checks, stale steps and changes since the last report; then one section per step, numbered and
-  named as in the [step table](#2-steps), with its code, results and check files linked and a link
-  back to its [step details](#4-step-details). Limits: `config/settings.yaml` `report:`.
-- After labelling: `output/errors.jsonl` (empty), `review_queue.jsonl`, `claims.jsonl`,
-  `claim_id_report.json`.
+- Open `data/checks/report/report.md`, written at the end of every run (or
+  `python -m src.checks.report`, [`src/checks/report.py`](src/checks/report.py)).
+- It lists failing checks, stale steps and changes since the last report; then one section per
+  step, numbered as in the [step table](#steps), with its code, results and check files linked.
+- Steps 7–10 ([`report_claims.py`](src/checks/report_claims.py)) are checked against each other:
+  every expected Claim (Claim-type label, overrides applied, not held) has an extraction and is in
+  `claims.jsonl`; no Claim link points at a missing Claim; every layer `load.claim_links` switches
+  on has links; every filing has a fiscal label.
+- A step is stale when an earlier result is newer, or its code, config or settings block
+  changed since it ran (by content: a git checkout alone does not count).
+- Limits: `config/settings.yaml` `report:`. Reading claims.jsonl makes it take about 30 seconds.
 
 ## Remaining issues
 
-### 1. Improvement
+Ids are the review doc's (E, F).
 
-1. **Sections to extract** (step 3): undecided for legal proceedings (concrete legal events vs
-   MSFT refers to notes), market risk (mostly numbers for `Fact`) and cybersecurity Item 1C
-   (process descriptions; the risks are already in Item 1A).
-2. **Released units** (step 8): `config/label_overrides.csv` is per `unit_id`; after a step 4 change that moves a unit's spans, its override no longer matches (step 8 lists it in `errors.jsonl`). To do: who signs off the file.
-3. **Id changes counted too late:** `claim_id_report.json` comes in step 9, after paying for
-   step 7. To do: the same report in step 4 (units added, gone, changed).
-4. **Old Claims after a rebuild** (step 10): load only MERGEs, so Claims whose ids changed stay.
-   For now `python -m src.load --wipe` before loading; to do: delete this scope's Claims that are
-   not in `claims.jsonl`.
+### 1. Open decisions
 
-### 2. Decide but can be open
+1. **E7 Claim links and overrides:** thresholds / top-k of `NEAR_TEXT` and `SIMILAR_TO`;
+   `context_unit_ids` / `lead_unit_id` as edges; who signs off `label_overrides.csv` (it is per
+   `unit_id`: after a step 4 change that moves spans, an override no longer matches and step 8
+   lists it in `errors.jsonl`).
+2. **E8 `Subsidiary -[:CONSOLIDATED_INTO]-> Segment`** (decision 2.8): not built; it needs reading
+   across sections (acquisition and segment notes), not one sentence. Keep as future work or drop
+   (with Adeline).
+3. **Sections to extract** (step 3): legal proceedings, market risk, cybersecurity Item 1C.
+4. **`multi_fragment` Claims:** the merge rule (under 600 characters); bullets after a non-intro
+   paragraph get no `list_intro_id`.
+5. **Sentence or paragraph** as the extraction unit (decision 2.3): with the retrieval team.
 
-1. **`multi_fragment` Claims:** the merge rule (under 600 characters); step 8 holds every split
-   item that cites its intro, complete sentences too; bullets after a non-intro paragraph get no
-   `list_intro_id` (mostly full sentences; PH product lists are the cut ones).
-2. **Sentence or paragraph** as the extraction unit (ontology decision 2.3): later, with the
-   retrieval team.
+### 2. Improvements
 
-### 3. Todo
+1. **E5 Item 1A intros as leads** (16 risk factors `unknown`): exclude them in step 5, mark broad
+   headings in `risk_category_map.csv`, rerun 5b for those factors only.
+2. **E6 `hedged_risk` vs `forward_looking`** (step 7): a rule plus overrides, no rerun.
+3. **E10 Headings:** `before_table` (NKE, NTAP, WMT), `step4_plain` (67), level -1 (459 flagged),
+   CASY / GOOGL headings, levels across years.
+4. **Id changes counted late:** `claim_id_report.json` comes in step 9, after paying for step 7;
+   the same report in step 4 would show it before.
+5. **Old Claims after a rebuild** (step 10): wipe the scope before loading (the report warns on
+   `ids_gone`); to do: delete this scope's Claims that are not in `claims.jsonl`.
+6. **E9** the review report as a dashboard page.
 
-1. Tell the UI and Eval teams (and the data contract) that a `multi_fragment` Claim is matched by
-   `source_fragments`, not `quote`.
+### 3. New content (later)
+
+1. **E11** nodes from 8b mentions and metrics (→ XBRL facts), MSFT glossary definitions, WMT
+   Exhibit 21 business column, Claim embeddings.
+2. **E12** segment history: a reviewed predecessor edge across renamed segments.
+3. **E13** other companies' products ("Microsoft Azure", ~280): needs Product nodes.
+4. **E14** other companies' subsidiaries and brands ("LinkedIn"): link only when that year's
+   `OWNS` lists them.
+5. **E15** NKE geographic segments (~200 mentions) are not on the XBRL axis; adding segments by
+   hand is a separate decision.
 
 ### Note: rules that fit only this data
 
-1. [`source_review.py`](src/source_review.py) reads segment names from Apple's and Microsoft's Business text only; other
-   companies' segment mentions are all flagged. To do: check against the entity catalog.
-2. Hand-written lists: `TABLE_NOTES` ([`segment/prefilter.py`](src/segment/prefilter.py)), `OPENERS`
-   ([`segment/sentences.py`](src/segment/sentences.py)),
-   [`risk_category_map.csv`](config/risk_taxonomy/risk_category_map.csv) (a new company's categories are `unmapped` until added).
+- Hand-written lists: `TABLE_NOTES` ([`segment/prefilter.py`](src/segment/prefilter.py)),
+  `OPENERS` ([`segment/sentences.py`](src/segment/sentences.py)),
+  [`risk_category_map.csv`](config/risk_taxonomy/risk_category_map.csv) (a new company's
+  categories are `unmapped` until added), `subsidiary_short_names` and `company_mentions.extra_names`
+  ([`entity_linking.yaml`](config/entity_linking.yaml)).
+- Tell the UI and Eval teams that a `multi_fragment` Claim is matched by `source_fragments`, not
+  `quote`.
 
 ## Appendix A: Output fields
 

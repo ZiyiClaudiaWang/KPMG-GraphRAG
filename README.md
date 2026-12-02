@@ -120,14 +120,19 @@ erDiagram
   RiskTheme  }o--|| RiskGroup : IN_RISK_GROUP
   Claim      }o--o{ Subsidiary : MENTIONS
   Claim      }o--o{ Segment : MENTIONS
-  Claim      }o--o{ Claim : "SAME_TEXT / NEAR_TEXT"
+  Claim      }o--o{ Company : MENTIONS
+  Claim      }o--o{ Claim : "SAME_TEXT / NEAR_TEXT / SIMILAR_TO"
 ```
+
+`Claim -MENTIONS-> Company` is another pipeline company the Claim names (its whole name);
+`SIMILAR_TO` (embeddings) is loaded only between two companies. Every MENTIONS, OWNS and
+HAS_SEGMENT carries the filing's `fiscal_year`, `fiscal_period` and `reporting_period_end`.
 
 **Agreed, not loaded yet:** `Fact` with `(Filing)-[:REPORTS]->(Fact)` and
 `(Segment)-[:SCOPES]->(Fact)` (facts live in the DuckDB fact store for now),
-`(Filing)-[:AMENDS]->(Filing)`, `(Section)-[:CONTAINS]->(Section)`,
-`(Subsidiary)-[:CONSOLIDATED_INTO]->(Segment)`, and the semantic Claim link
-`SIMILAR_TO` (off by default).
+`(Filing)-[:AMENDS]->(Filing)`, `(Section)-[:CONTAINS]->(Section)` and
+`(Subsidiary)-[:CONSOLIDATED_INTO]->(Segment)` (not built in this project: it needs reading
+across sections, not one sentence).
 
 **Still open:** `Document`, `Table` and `Cell`. All three came from reading the Data
 team's schema rather than from a question, and each needs one named or it is cut.
@@ -151,9 +156,9 @@ the amendment replaces that same concept for that same period.
 | [`docs/sprints/`](docs/sprints/) | One file per week — owners, done conditions, decisions the week is waiting on |
 | [`graphrag/`](graphrag/) | The package. `contract.py` is the evidence shape and validation, mirroring the RAG team's `rag/contract.py`; `retrieve.py` is the public tools; `backends.py` registers the real arms from the environment |
 | [`structured/`](structured/) | The XBRL fact arm — the loaders that build the DuckDB store, and the query and concept matching over it |
-| [`extraction_pipeline/`](extraction_pipeline/) | The extraction pipeline to build the graph. See its [README](extraction_pipeline/README.md) for details.|
+| [`extraction_pipeline/`](extraction_pipeline/) | The extraction pipeline that builds the graph from filing text; its [README](extraction_pipeline/README.md) has the steps, the graph and how to review a run |
 | [`tools/`](tools/) | CLIs around the arms — build the fact store, read Data's database, score entity resolution, build the corpus report |
-| [`tests/`](tests/) | 240 tests on `main`. Say which suite a number refers to: the contract suite alone is 63, and the two get mistaken for each other |
+| [`tests/`](tests/) | 399 tests on `main` (2 Dec; `extraction_pipeline/tests/` is a separate suite). Say which suite a number refers to: the contract suite alone is 63, and the two get mistaken for each other |
 | [`runs/`](runs/) | Frozen results of agreed `extraction_pipeline/` runs, one folder per run, never edited after commit. |
 | [`mock/`](mock/) | INT-0 mocks for both tools. Standalone, standard library only |
 | [`toy_graph/`](toy_graph/) | A small Neo4j graph used to test the schema against a question needing several hops. It found two gaps; both are closed |
@@ -162,8 +167,11 @@ the amendment replaces that same concept for that same period.
 ## Quick start
 
 ```bash
-# Contract conformance — no credentials, no network
-python3 -m pytest tests/ -q
+# Root tests — no credentials, no network (the live graph tests read .env.internal, skip without it)
+uv run --with-requirements requirements-dev.txt python -m pytest tests -q
+
+# The extraction pipeline's own tests
+cd extraction_pipeline && uv run python -m pytest tests -q && cd ..
 
 # Rebuild the toy graph and reproduce both schema findings
 cd toy_graph && python3 toy_graph.py && python3 check_findings.py
