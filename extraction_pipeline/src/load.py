@@ -29,7 +29,8 @@ Graph (names from the ontology):
   (Claim)-[:SAME_TEXT | NEAR_TEXT | SIMILAR_TO]->(Claim)   step 9b, only layers switched on
 
 Claim links (step 9b, data/output/claim_links.jsonl): a layer is loaded only when
-load.claim_links.<layer> is true (exact, edit, semantic; all false by default). The edge points
+load.claim_links.<layer> is true, or "cross_company" to load only its links between two
+companies (same_company false). The edge points
 from the later Claim to the earlier one and carries layer, same_company, the two accessions and
 the layer's score (similarity + changes as JSON text for NEAR_TEXT, score + model for SIMILAR_TO).
 
@@ -364,15 +365,19 @@ def mention_rows(occurrences: list[dict]) -> dict[str, list[dict]]:
 def claim_link_rows() -> dict[str, list[dict]]:
     """Step 9b links of the layers switched on in load.claim_links.
 
-    `exact` and `edit` are on, `semantic` is off: SAME_TEXT and NEAR_TEXT are
-    loaded, SIMILAR_TO is not. Read the setting rather than assuming.
+    A layer's setting is true (all its links), false (none) or "cross_company"
+    (only links whose two Claims belong to different companies). Read the
+    setting rather than assuming what is loaded.
     """
     on = settings()["load"].get("claim_links") or {}
     out: dict[str, list[dict]] = {layer: [] for layer in ("exact", "edit", "semantic")}
     if not any(on.values()) or not Paths.claim_links().exists():
         return out
     for l in read_jsonl(Paths.claim_links()):
-        if on.get(l["layer"]):
+        mode = on.get(l["layer"])
+        if mode == "cross_company" and l["same_company"]:
+            continue
+        if mode:
             props = {k: v for k, v in l.items() if k not in ("from_claim_id", "to_claim_id", "relationship")}
             if "changes" in props:
                 props["changes"] = json.dumps(props["changes"], ensure_ascii=False)   # Neo4j: no maps in lists

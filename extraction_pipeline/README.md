@@ -54,7 +54,8 @@ flowchart LR
 - One Claim node per `claim_id` (= `unit_id`: one statement at one place). Claims and the entity
   edges have `extraction_status: needs_review`.
 - No node per risk factor or heading: those are Claim properties (`risk_factor_id`, …).
-- Dotted: step 9b Claim links, loaded only for the layers switched on in `load.claim_links`.
+- Dotted: step 9b Claim links, loaded only for the layers switched on in `load.claim_links`
+  (`SIMILAR_TO`: cross-company links only).
 - `fiscal_year` / `fiscal_period`: the RAG team's `fiscal_label()` (fiscal year = the calendar year
   the fiscal year ends; [`fiscal.py`](src/fiscal.py)), on Filing and copied to Claim, OWNS and
   HAS_SEGMENT, together with `reporting_period_end` (no hop to Filing needed). Filing also keeps the cover page's `dei_fiscal_year_focus` /
@@ -425,7 +426,10 @@ Each module's docstring has the full rules; below is what each step does and wha
   links follow the years (each to the one before), so an unchanged sentence is a chain.
 - `checks/claim_links/scores.csv` counts pairs per score, to choose the thresholds;
   `samples.csv` shows both quotes. Step 10 loads a layer only when `load.claim_links.<layer>` is
-  true (all false).
+  true, or `cross_company` for only its links between two companies. Loaded: `SAME_TEXT` and
+  `NEAR_TEXT` in full, `SIMILAR_TO` cross-company only (2,828 of 320,355 links at 0.85 on the
+  313-filing run; within a company the nearest Claims are its own earlier filings, which the
+  other two layers already link).
 
 <a id="step-10"></a>
 **[10] Load** ([`src/load.py`](src/load.py))
