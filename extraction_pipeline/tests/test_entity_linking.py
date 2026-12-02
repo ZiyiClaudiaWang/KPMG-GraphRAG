@@ -290,7 +290,7 @@ class LoadMentions(unittest.TestCase):
         from src.load import mention_rows
         text = "Rockstar Games released a new title."
         out = annotate(text, accession=PRIOR_ACC)            # prior-year-only: a candidate
-        self.assertEqual(mention_rows([{"claim_id": "c1", **out}]), {"subsidiary": [], "segment": []})
+        self.assertEqual(mention_rows([{"claim_id": "c1", **out}]), {"subsidiary": [], "segment": [], "company": []})
 
 
 class HeadingEntities(unittest.TestCase):
