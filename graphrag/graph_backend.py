@@ -125,6 +125,14 @@ _IGNORED_FILTERS: set[str] = set()
 # window by _fiscal_clause, so _check_filters has to know they are served.
 _DERIVED_FILTERS = {"fiscal_year", "fiscal_period"}
 
+# Served by walking HAS_RISK_THEME rather than by reading a property, so they
+# are neither in _FILTER_TO_PROPERTY nor derived. _risk_clause builds them.
+#
+# `risk_group` reads RiskTheme.group_id rather than walking IN_RISK_GROUP: the
+# theme carries its own group, so the second hop would cost a traversal and
+# return the same answer.
+_RISK_FILTERS = set(contract.RISK_FILTERS)
+
 _YEAR_SPAN = 364
 _QUARTER_SPAN = 90
 _CALENDAR = None
@@ -221,7 +229,7 @@ def _check_filters(filters: dict) -> None:
     """Refuse a filter this graph cannot serve, by name and with a reason."""
     for key in filters:
         if (key in _FILTER_TO_PROPERTY or key in _IGNORED_FILTERS
-                or key in _DERIVED_FILTERS):
+                or key in _DERIVED_FILTERS or key in _RISK_FILTERS):
             continue
         reason = _UNSUPPORTED_FILTERS.get(key)
         if reason:
@@ -301,9 +309,84 @@ def _fiscal_clause(filters: dict) -> tuple[str, dict]:
     return "(" + " OR ".join(parts) + ")", params
 
 
+_RISK_VOCABULARY = None
+
+
+def _risk_vocabulary(driver=None) -> dict:
+    """The theme and group ids this graph actually holds, read once.
+
+    The taxonomy is closed — 32 themes in 7 groups — so a value outside it is a
+    mistake rather than a search that found nothing. Without this check a typo
+    returns no rows and the envelope says `abstain / missing_fact`, which tells
+    the caller the corpus does not cover that risk. That is #134's defect in a
+    new place: the arm reporting absence when it means "I do not know that
+    word".
+    """
+    global _RISK_VOCABULARY
+    if _RISK_VOCABULARY is None:
+        driver = driver or connect()
+        with driver.session(database=_database) as session:
+            rows = session.run(
+                "MATCH (t:RiskTheme) "
+                "RETURN collect(DISTINCT t.theme_id) AS themes, "
+                "       collect(DISTINCT t.group_id) AS groups"
+            ).single()
+        _RISK_VOCABULARY = {"risk_theme": set(rows["themes"] or []),
+                            "risk_group": set(rows["groups"] or [])}
+    return _RISK_VOCABULARY
+
+
+def _check_risk_values(filters: dict, driver=None) -> None:
+    """Refuse an id the taxonomy does not have, and say what is valid."""
+    known = _risk_vocabulary(driver)
+    for key in contract.RISK_FILTERS:
+        if key not in filters:
+            continue
+        value = filters[key]
+        values = list(value) if isinstance(value, (list, tuple, set)) else [value]
+        unknown = [v for v in values if v not in known[key]]
+        if unknown:
+            raise ValueError(
+                f"{key}={unknown[0]!r} is not in this graph's taxonomy. "
+                f"Valid values: {', '.join(sorted(known[key]))}"
+            )
+
+
+def _risk_clause(filters: dict) -> tuple[list[str], dict]:
+    """Keep claims whose risk factor was classified under a theme or group.
+
+    An EXISTS subquery rather than a MATCH in the main pattern, because a claim
+    can carry several themes — one primary for its risk factor and up to two
+    secondaries at sentence scope — and joining them in would return the claim
+    once per theme. The envelope de-duplicates on nothing, so that would be a
+    row count nobody could explain.
+
+    Both keys take a list, the way every other filter does since #70 and #101.
+    """
+    clauses, params = [], {}
+    for key, prop in (("risk_theme", "theme_id"), ("risk_group", "group_id")):
+        if key not in filters:
+            continue
+        value = filters[key]
+        values = list(value) if isinstance(value, (list, tuple, set)) else [value]
+        if not values:
+            raise ValueError(
+                f"{key} is an empty list; give at least one value or drop the filter"
+            )
+        params[key] = values
+        clauses.append(
+            f"EXISTS {{ MATCH (c)-[:HAS_RISK_THEME]->(rt:RiskTheme) "
+            f"WHERE rt.{prop} IN ${key} }}"
+        )
+    return clauses, params
+
+
 def _where_clause(filters: dict) -> tuple[str, dict]:
     """Turn the supported filters into Cypher and its parameters."""
     clauses, params = [], {}
+    risk_clauses, risk_params = _risk_clause(filters)
+    clauses.extend(risk_clauses)
+    params.update(risk_params)
     if "fiscal_year" in filters or "fiscal_period" in filters:
         clause, fiscal_params = _fiscal_clause(filters)
         clauses.append(clause)
@@ -374,6 +457,17 @@ RETURN c.claim_id AS claim_id, c.quote AS quote, c.claim_type AS claim_type,
        coalesce(c.is_lead_sentence, c.risk_lead_sentence) AS is_lead_sentence,
        c.risk_summary AS risk_summary,
        c.multi_fragment AS multi_fragment,
+       // The risk grain, three levels of it. 50,357 claims group into 4,133
+       // individual risk factors, and nothing downstream could see that: the
+       // ids were on the node and never left it. A caller grouping by
+       // risk_factor_id gets the factor rather than a handful of its
+       // sentences.
+       c.risk_factor_id AS risk_factor_id,
+       c.risk_category_text AS risk_category_text,
+       // A pattern comprehension, so themes cost no extra round trip and no
+       // row duplication. Primary and secondary together; rank is on the edge.
+       [(c)-[:HAS_RISK_THEME]->(rt:RiskTheme) | rt.theme_id] AS risk_themes,
+       [(c)-[:HAS_RISK_THEME]->(rt:RiskTheme) | rt.group_id] AS risk_groups,
        fl.accession_number AS accession_number, fl.form AS form,
        fl.filing_date AS filing_date, fl.reporting_period_end AS reporting_period_end,
        co.cik AS cik, co.name AS company_name, co.ticker AS ticker
@@ -445,6 +539,17 @@ def _to_evidence(row: dict, trace_id: str | None) -> dict[str, Any]:
             "is_lead_sentence": row.get("is_lead_sentence"),
             "risk_summary": row.get("risk_summary"),
             "multi_fragment": row.get("multi_fragment"),
+            # The risk grain. `risk_factor_id` is the one that was missing:
+            # it groups these claims into the 4,133 risk factors they were
+            # extracted from, which is the unit a reader means by "a risk".
+            # `risk_category_text` is the filer's own heading, kept so an
+            # agrees/overrules comparison against our themes stays possible.
+            "risk_factor_id": row.get("risk_factor_id"),
+            "risk_category_text": row.get("risk_category_text"),
+            # Deduplicated: a claim reached by both a primary and a secondary
+            # edge would otherwise list its group twice.
+            "risk_themes": sorted(set(row.get("risk_themes") or [])),
+            "risk_groups": sorted(set(row.get("risk_groups") or [])),
             "hops": TRAVERSAL_HOPS,
         },
     }
@@ -546,6 +651,10 @@ def search(query: str, filters: dict | None = None, top_k: int = 10,
     cypher = SEARCH_CYPHER.replace("{where}", f"WHERE {where}" if where else "")
 
     driver = connect()
+    # After connect, because the taxonomy is read from the graph. A bad value
+    # is the caller's mistake and must not look like an empty corpus.
+    if set(filters) & contract.RISK_FILTERS:
+        _check_risk_values(filters, driver)
 
     try:
         with driver.session(database=_database) as session:
