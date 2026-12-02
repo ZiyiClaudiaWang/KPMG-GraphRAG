@@ -40,8 +40,12 @@ ENVELOPE = [{
     # Arm-specific keys the published schema does not name. If declaring a
     # schema trimmed these, the endpoint would hand out a different envelope
     # than the arm returned.
+    # This stub serves as both the graph and the structured arm below, so it
+    # writes the mock's method, which every arm may emit. It used to say
+    # "stub", which no arm owns — that passed only because the wrapper's old
+    # check defaulted an unrecognised method to whichever arm was running.
     "metadata": {"trace_id": "t-1", "hops": 3, "section_title": "Risk Factors",
-                 "retrieval_method": "stub"},
+                 "retrieval_method": contract.MOCK_METHOD},
 }]
 
 # The stub stands in for an arm, so what it returns has to be something an arm

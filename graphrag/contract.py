@@ -93,12 +93,43 @@ STRUCTURED_FILTERS = SHARED_FILTERS | {"concept", "segment", "basis"}
 # because nothing says it happened.
 CYPHER_FILTERS = GRAPH_FILTERS
 
-# The value each arm writes to metadata.retrieval_method. The wrapper checks it,
-# so a row can never claim to come from an arm that did not produce it.
+# The value each arm writes to metadata.retrieval_method by default. The
+# wrapper checks it, so a row can never claim to come from an arm that did not
+# produce it.
 RETRIEVAL_METHODS = {
     "graph": "neo4j_fulltext_claim",
     "structured": "duckdb_concept_match",
     "cypher": "neo4j_text2cypher",
+}
+
+# A traversal answer. The graph arm reaches most rows through the full-text
+# index, but a question about subsidiaries or segments is answered by walking
+# named edges instead, and the two are different retrieval methods: one ranks
+# text, the other follows a relationship that either exists or does not.
+#
+# Eval groups rows by this key, so the row says which produced it rather than
+# the arm claiming one method for both.
+NEIGHBOURS_METHOD = "neo4j_graph_neighbours"
+
+# What the INT-0 mock writes. It stands in for whichever arm is being mocked,
+# so every arm may emit it, and the name says plainly that the row did not come
+# from a store. Keeping it in the permitted set rather than special-casing the
+# mock means `--mock` runs through exactly the same check as a live arm.
+MOCK_METHOD = "mock_keyword_overlap"
+
+# Every method an arm is allowed to emit. An arm may own more than one; a real
+# method belongs to exactly one arm.
+#
+# This exists because the check it drives used to read RETRIEVAL_METHODS
+# backwards, which silently let an unknown method through: an unrecognised
+# value fell back to "whichever arm is running" and passed. That meant a typo,
+# or a made-up method like a fusion tag, validated by accident — and the mock's
+# own method had been riding on that accident since it was written. Listing the
+# permitted values makes an unknown one an error instead.
+ARM_METHODS = {
+    "graph": frozenset({RETRIEVAL_METHODS["graph"], NEIGHBOURS_METHOD, MOCK_METHOD}),
+    "structured": frozenset({RETRIEVAL_METHODS["structured"], MOCK_METHOD}),
+    "cypher": frozenset({RETRIEVAL_METHODS["cypher"], MOCK_METHOD}),
 }
 
 # Old names that turned up in earlier drafts. Hint rather than guess.

@@ -156,17 +156,25 @@ def _run(
 
     # Eval groups rows by this key, so a row must say which arm produced it and
     # must not claim to be another arm's. Checked here so no adapter can forget.
-    owner = {v: k for k, v in contract.RETRIEVAL_METHODS.items()}
+    #
+    # Checked against the arm's permitted set rather than by inverting
+    # RETRIEVAL_METHODS. The inverted map defaulted an unrecognised method to
+    # the running arm, so an unknown value passed instead of failing — which
+    # made a typo, or a method nobody had agreed, validate by accident.
+    allowed = contract.ARM_METHODS[backend_name]
+    owner = {m: arm for arm, methods in contract.ARM_METHODS.items() for m in methods}
     for item in normalized:
         method = item["metadata"].get("retrieval_method")
         if not method:
             raise ValueError(
                 f"{backend_name} backend returned a row with no retrieval_method"
             )
-        if owner.get(method, backend_name) != backend_name:
+        if method not in allowed:
+            whose = owner.get(method)
+            belongs = f"which belongs to the {whose} arm" if whose else "which no arm owns"
             raise ValueError(
                 f"{backend_name} backend returned retrieval_method={method!r}, "
-                f"which belongs to the {owner[method]} arm"
+                f"{belongs}"
             )
     return status, reason, normalized
 

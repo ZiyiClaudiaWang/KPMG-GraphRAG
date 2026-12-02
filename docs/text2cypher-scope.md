@@ -1,5 +1,147 @@
 # Text2Cypher — scope
 
+1 December 2026. Owner: Adeline. Shadow: Alison. Reviewer: Kelly.
+
+**Revised again. This replaces the 19 November version**, which is kept below the
+line. The 19 November decision was to build `neighbours()` first and judge
+Text2Cypher against what it left unanswered. `neighbours()` shipped on 29 November
+(#148), so that judgement can now be made on numbers instead of expectations.
+
+**This version makes it.** The answer is that Text2Cypher's measurable advantage
+over a written traversal, on our own benchmark, is **two questions out of fifteen**.
+That is not a reason to skip the work — it is the result, and the 19 November scope
+said in advance that a negative outcome was acceptable and should be said out loud
+rather than discovered in December. It is now December, so here it is.
+
+The work proposed below is therefore split: **step 1 closes a seam that currently
+lies**, and **step 2 measures the claim without shipping the arm**.
+
+## Where the claim stands, measured
+
+`neighbours(entity, relation_types, depth, as_of)` reaches a named entity and walks
+outward over five allow-listed relations. Every relational row in the current
+benchmark — `Week 8/data/benchmark_v2.jsonl`, 155 rows — mapped against it:
+
+| Reachable how | Count | Rows |
+| --- | --- | --- |
+| One `neighbours()` call | 7 | EV1R-001, EV1R-004, EV3-001, EV3-004, EV3-005, EV3-006, EV3-007 |
+| Several `neighbours()` calls, composed by the caller | 3 | EV3-002, EV1R-002, EV1R-005 |
+| **One-shot win for a generated query** | **2** | EV3-003, EV1R-002 |
+| Not a traversal question at all | 3 | EV3-008, EV3-009, EV1R-003 |
+
+EV1R-002 appears twice on purpose: a caller can answer it with two `as_of` calls and
+a set difference, and a generated query answers it in one. That is the honest shape
+of the whole result — Text2Cypher is mostly a *convenience* over composition, not a
+capability nobody else has.
+
+**The two genuine wins:**
+
+- **EV3-003** — *"Apple, Casey's and Micron each list an insurance company among
+  their subsidiaries. Name each one."* Three entities and an attribute predicate over
+  subsidiary names, in one query. Composing it needs three calls and a filter the
+  caller writes.
+- **EV1R-002** — *"Did Microsoft change its reportable segments between FY2025 and
+  FY2026?"* A set difference over `HAS_SEGMENT` across two filings.
+
+⚠️ **Two questions cannot settle anything.** `experiments.md` already says one
+question is worth six to eight points and that E7 "can show categorical failure and
+cannot rank arms that are close". This is that situation, stated before the work
+rather than after it.
+
+## Step 1 — stop the contract advertising an arm that always errors
+
+`contract.RETRIEVAL_METHODS` publishes three tags. Two are live. The third,
+`neo4j_text2cypher`, is reserved against a module that does not exist, so
+`backends._register_cypher()` returns `skipped:` on every start and `cypher_search`
+raises for every caller. **The published contract currently describes a capability
+nobody can reach.**
+
+Closing that is one file, `graphrag/cypher_backend.py`, because the seam around it
+is already built and nothing else needs to move:
+
+| Already on main | Where |
+| --- | --- |
+| `cypher_search()` entry point | `retrieve.py:259` |
+| `configure_cypher_backend()` | `retrieve.py:44` |
+| `CYPHER_FILTERS` | `contract.py:81` |
+| `neo4j_text2cypher` method tag | `contract.py:88` |
+| Registration from the environment | `backends.py:105` |
+| `QueryGenerationError`, handled as generator fault not outage | `contract.py:179`, `retrieve.py:117` |
+| `block` status, reserved for this guard | `contract.py:104` |
+
+Two of those are worth calling out because they were built for this arm and have
+been sitting unused:
+
+- **`QueryGenerationError` already exists** and `_run` already re-raises it rather
+  than folding it into `RetrievalUnavailableError`, with the comment *"Eval counts
+  this against the generator rather than the infrastructure."* The failure taxonomy
+  this step needs is half-written already.
+- **`block` is already a valid status**, reserved in
+  `retrieval-implementation-status.md` as *"a disallowed operation such as a future
+  Text2Cypher write guard."* This is that guard.
+
+**What step 1 builds:**
+
+- A **stubbed model**, no LLM call. The generator is an injectable callable so the
+  whole path is testable offline.
+- The model returns a **fragment binding `c` to a `Claim`** and nothing else. The
+  adapter appends `SEARCH_CYPHER`'s existing `RETURN` clause and hydrates through the
+  same `_to_evidence()` the graph arm uses, so envelope conformance holds by
+  construction rather than by inspection.
+- A **guard** rejecting write clauses, procedure calls, multiple statements, and any
+  fragment that writes its own `RETURN`. Plus `session.execute_read` underneath it —
+  two layers, because the Aura credential can write and this tier has no read-only
+  user, and a parser we wrote is not a thing to stake the database on.
+- The **failure table**, tested offline: parse failure and guard refusal are
+  distinct outcomes, an empty result is not a failure, and a driver error stays an
+  outage.
+
+**One decision step 1 forces, and it needs an answer:** `block` is valid but
+`validate_search_decision` requires `reason=None` on it, and the decision dict
+accepts exactly `{status, reason, results}` with no extra keys. So a client sees
+*that* a query was blocked and never *why* — a write-guard refusal and a refused
+procedure call are indistinguishable at the contract boundary. The detail can only
+live in the per-call log. Either that is accepted, or `block` grows a reason.
+**This is Alison's open interface question 1 from the 19 November scope, arriving
+for real.** Step 1 ships with `block`/`None` and the detail logged, because widening
+a frozen contract unilaterally is worse than naming the gap.
+
+**Scoring note.** A generated traversal has no relevance score — a row matches the
+pattern or it does not. So every row gets the same `score`, and the backend returns
+them in the order the query produced. That is legal and deliberate:
+`contract.sort_key` is `(-score,)` with a stable sort, and its docstring says a
+backend owns the order of its own ties. Inventing a score gradient here would be a
+number with no meaning behind it.
+
+## Step 2 — measure the claim without shipping the arm
+
+`tools/measure_text2cypher.py`. The 15 relational rows, one real model call each,
+against the live graph.
+
+- **Valid-Cypher rate** — E2's headline measure, and the one thing that cannot be
+  recovered after the fact.
+- **Failure types** — parse failure, guard refusal, ran-but-empty, wrong shape.
+- **Head to head against `neighbours()`** on the 7 rows both reach, and on the 2
+  where a generated query is the only one-shot route.
+- **No automatic retry on a charged request.** One follow-up carrying the error,
+  then stop.
+
+Model: the extraction pipeline's `OPENAI_API_KEY`, which is the only key on this
+machine — **open question 5a from the 19 November scope, settled by default.**
+
+This is the half that earns its place in the readout. It produces a result whether
+the arm ships or not, and the result does not depend on beating `neighbours()`.
+
+## What is still not in scope
+
+Unchanged from 19 November, and the reasons have not moved: **no aggregation or
+counting** (retrieval returns evidence, not numbers), **no cache** until there is a
+cost to amortise, **no routing** between this arm and the others.
+
+---
+
+## The 19 November scope, kept for the record
+
 19 November 2026. Owner: Adeline. Shadow: Alison. Reviewer: Kelly.
 
 **Revised. This replaces the 15 November version of this document.** The decision
@@ -16,7 +158,7 @@ good and only one of its premises turned out to be false.
 > still walks none of them, and there is now more to walk. Only the numbers need
 > rereading. Current census: [`neo4j-instances.md`](./neo4j-instances.md).
 
-## What changed
+### What changed
 
 Three things, all measured since the scope was written.
 
@@ -55,7 +197,7 @@ anyone through our contract, and there has not been since W4.
 answer *does X own Y?* — the first traversal in the arm. It is a regex fitted to
 one sentence, and the valuable thing underneath it is the Cypher, not the regex.
 
-## Why this is a rescope and not a delay
+### Why this is a rescope and not a delay
 
 Text2Cypher's claim is that **a generated traversal answers questions the fixed
 query cannot, often enough to justify the cost of generating it.** That claim is
@@ -92,7 +234,7 @@ it is a W9 deliverable. Rescoping is partly a response to that. It is still the
 right call, and it is cheaper to say both things than to let the second one be
 discovered.
 
-## What is proposed instead
+### What is proposed instead
 
 **W9 — `neighbours(entity, relation_types, depth)`, from the Layer 2 catalogue.**
 
@@ -118,7 +260,7 @@ against a stubbed model, no LLM call.
 from the old scope, and more likely to be reached now that it is not first in the
 queue.
 
-## The dependency on #86, stated plainly
+### The dependency on #86, stated plainly
 
 **If Alison generalises the guard into `neighbours()`**, it is hers, the W9 item
 is review rather than build, and this document's W9 line is already most of the
@@ -131,7 +273,7 @@ and takes it for the design.
 Either is fine. Both need the answer before the W9 item can be assigned, and it is
 the only thing in here that is blocking.
 
-## Two interface questions — still open, still Alison's
+### Two interface questions — still open, still Alison's
 
 Both move from Text2Cypher to `neighbours()` unchanged, because a written
 traversal has the same two problems a generated one does:
@@ -144,7 +286,7 @@ traversal has the same two problems a generated one does:
    whether it parsed and whether the guard passed. Built from the first call
    rather than added once the shape is already wrong.
 
-## Boundaries that are not negotiable
+### Boundaries that are not negotiable
 
 Unchanged, and the first three now apply to `neighbours()` as well.
 
@@ -165,7 +307,7 @@ Unchanged, and the first three now apply to `neighbours()` as well.
   then stop. Eval re-runs 155 questions and sweeps more than once; the extraction
   pipeline already learned this the expensive way.
 
-## Open, carried from the plan
+### Open, carried from the plan
 
 Unchanged, and all three are now W10 questions rather than this week's.
 
@@ -182,11 +324,11 @@ Unchanged, and all three are now W10 questions rather than this week's.
 
 ---
 
-## The 15 November scope, kept for the record
+### The 15 November scope, kept for the record
 
 Owner: Adeline. Shadow: Alison. Reviewer: Kelly.
 
-### Why this exists at all
+#### Why this exists at all
 
 The graph arm runs one fixed query. It is a good query, and it is the only one it
 has. A question whose shape the query does not anticipate gets the full-text index
@@ -204,7 +346,7 @@ If the measurement says otherwise, this arm is a cut candidate at the freeze and
 will have learned that for the price of two weeks. That is an acceptable outcome and
 it should be said out loud now, not discovered in December.
 
-### What it is not
+#### What it is not
 
 - **Not a replacement for the graph arm.** It lands as a third tool, `cypher_search`,
   behind PR #67. Two names, because Eval is scoring the graph arm now and a flag that
@@ -220,7 +362,7 @@ it should be said out loud now, not discovered in December.
   **False as of 18 November — 752 `Subsidiary` nodes and 752 `OWNS` edges are
   loaded. This is the premise that collapsed and took the ordering with it.**
 
-### The split
+#### The split
 
 The shape of the split follows what each part can be tested against. Alison's two
 pieces both need the adapter's interfaces to exist first, so she is reading and
@@ -240,7 +382,7 @@ the end is a formality if Alison has read each step and a re-derivation if she h
 not. She has three other W9 items, so the reviewing is the commitment being made
 here — the building is not.
 
-### Done, at three levels
+#### Done, at three levels
 
 - **This week.** Step 1 merges on its own: the projection and hydrator proving the
   envelope end to end against a stubbed model, with the failure table tested offline.
