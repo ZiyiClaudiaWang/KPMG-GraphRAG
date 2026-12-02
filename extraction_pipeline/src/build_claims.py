@@ -58,6 +58,12 @@ Step 8b (extract.py, data/output/extractions.jsonl) fields, empty without its ro
                            [{mention_text, entity_type, role, reference_kind, evidence_quote}]
   metrics                  [{metric_text, value_text, value, unit, period_text, direction}]
   event_type, affected_object, extraction_source (llm | llm_reused | null)
+  Self references ("the Company", "we", "us", "our", "companies"; not "US") are dropped from both
+  mention lists (entities/companies.py).
+  company_mentions         [{cik, ticker, mention_text, role, found_by, version}]: another pipeline
+                           company the Claim names (entities/companies.py: whole name, organization,
+                           not the filer, not the officers section); step 10: MENTIONS to Company.
+                           Every decision: data/checks/build_claims/company_mentions.csv
 A label_v2 file (step 7 with entity_mentions) without extractions.jsonl still builds as before.
 Entities named in a heading above the Claim (step 6b, entities/headings.py):
   heading_entity_links     [{entity_id, entity_type, mention_text, match_status, heading_unit_id,
@@ -73,7 +79,8 @@ from collections import Counter
 
 from . import source_review
 from .entities import annotation as entity_annotation
-from .common import UNIT_IDENTITY_VERSION, Paths, log, read_jsonl, write_jsonl
+from .entities import companies
+from .common import UNIT_IDENTITY_VERSION, Paths, checks_dir, log, read_jsonl, write_jsonl
 
 from .validate import CLAIM_TYPES, assessment, held_ids, reviewed_labels
 
@@ -105,15 +112,17 @@ def split_mentions(extraction: dict | None, result: dict) -> tuple[list[dict], l
     from .extract import CATALOG_TYPES
     if extraction is None:
         return result["entity_mentions"], []
-    mentions = extraction["entity_mentions"]
+    mentions, _ = companies.drop_self_references(extraction["entity_mentions"])
     return ([m for m in mentions if m["entity_type"] in CATALOG_TYPES],
             [m for m in mentions if m["entity_type"] not in CATALOG_TYPES])
 
 
 def candidate(unit: dict, label: dict, units: dict[str, dict], source: dict, cleaned: dict,
               vocabulary: list[dict], catalog: list[dict], risk: dict = NO_RISK,
-              extraction: dict | None = None) -> dict:
-    """Claudia's candidate record for one occurrence; extraction is the unit's step 8b row."""
+              extraction: dict | None = None, company_review: list[dict] | None = None) -> dict:
+    """Claudia's candidate record for one occurrence; extraction is the unit's step 8b row.
+
+    company_review, if given, collects every decision on a mention of a pipeline company."""
     result = assessment(label)
     catalog_mentions, typed_mentions = split_mentions(extraction, result)
     spans = unit["raw_spans"]
@@ -133,6 +142,9 @@ def candidate(unit: dict, label: dict, units: dict[str, dict], source: dict, cle
         "subject_scope": result["subject_scope"], "annotation_note": result["annotation_note"],
         "is_boilerplate": result["is_boilerplate"], "time_reference": result["time_reference"],
         "typed_mentions": typed_mentions,
+        "company_mentions": companies.company_mentions(typed_mentions, source["cik"], unit["section_path"],
+                                                       company_review, unit["unit_id"],
+                                                       " ".join(f["quote"] for f in fragments)),
         **{k: (extraction or {}).get(k, [] if k != "event_type" else None) for k in EXTRACT_FIELDS},
         "extraction_source": (extraction or {}).get("source"),
         "section_type": unit["section_type"],
@@ -202,6 +214,26 @@ def id_report(records: list[dict], examples: int = 20) -> dict:
     return report
 
 
+def write_match_status(records: list[dict]):
+    """checks/build_claims/entity_match_status.csv: segment / subsidiary / unknown mentions by
+    company, type and match_status (entities/annotation.py), and whether they link (MENTIONS).
+    This, not source_review's old flags, says which mentions reach the graph (review doc E2)."""
+    import csv
+    from .entities.annotation import LINKED
+    count = Counter((r["provenance"].get("cik"), m.get("entity_type"), m.get("match_status"))
+                    for r in records for m in r.get("entity_mentions") or [])
+    path = checks_dir(STEP) / "entity_match_status.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(["cik", "entity_type", "match_status", "linked", "mentions"])
+        for (cik, kind, status), n in sorted(count.items(), key=lambda x: (x[0][0] or "", -x[1])):
+            w.writerow([cik, kind, status, status in LINKED, n])
+    linked = sum(n for (_, _, st), n in count.items() if st in LINKED)
+    log(STEP, f"entity mentions: {linked} of {sum(count.values())} link to a Segment or Subsidiary -> {path}")
+    return path
+
+
 def risk_assignments() -> list[dict]:
     """Step 5's Item 1A rows with step 5b's themes put on them; empty when step 5 has not run."""
     from .risk import factors as risk_factors, themes as risk_themes
@@ -232,7 +264,9 @@ def run() -> None:
     under_headings = headings.inherited(list(units.values()), headings.read_rows())
     extractions = {r["unit_id"]: r for r in read_jsonl(Paths.extractions())} if Paths.extractions().exists() else {}
 
-    records, skipped = [], Counter()
+    records, skipped, company_review = [], Counter(), []
+    self_refs = sum(companies.is_self_reference(m.get("mention_text"))
+                    for r in extractions.values() for m in r.get("entity_mentions") or [])
     for label in reviewed_labels(unit_ids=units):
         unit = units[label["unit_id"]]
         if label["label"] not in CLAIM_TYPES:
@@ -243,7 +277,8 @@ def run() -> None:
             continue
         key = (unit["accession_number"], unit["section_key"])
         record = candidate(unit, label, units, sources[key], cleaned[key], vocabulary, catalog,
-                           risks.get(unit["unit_id"], NO_RISK), extractions.get(unit["unit_id"]))
+                           risks.get(unit["unit_id"], NO_RISK), extractions.get(unit["unit_id"]),
+                           company_review)
         if extractions and unit["unit_id"] not in extractions:
             skipped["no step 8b extraction yet (built without mentions)"] += 1
         direct = set(record["related_segment_ids"]) | set(record["related_subsidiary_ids"])
@@ -253,6 +288,13 @@ def run() -> None:
 
     report = id_report(records)
     write_jsonl(Paths.claims(), records)
+    status_path = write_match_status(records)
+    review_path = checks_dir(STEP) / "company_mentions.csv"
+    companies.write_review(review_path, company_review)
+    reasons = Counter(r["reason"] for r in company_review)
+    log(STEP, f"step 8b mentions: {self_refs} self references dropped (\"the Company\", \"we\", \"companies\"); "
+              f"{sum(bool(r['company_mentions']) for r in records)} occurrences mention another pipeline company "
+              f"({', '.join(f'{k}={v}' for k, v in reasons.most_common())}) -> {review_path}")
     by_type = Counter(r["claim_type"] for r in records)
     log(STEP, f"{len(records)} occurrences of {len({r['claim_id'] for r in records})} Claims "
               f"({', '.join(f'{k}={v}' for k, v in sorted(by_type.items()))}); skipped {dict(skipped)} "

@@ -25,18 +25,25 @@ Graph (names from the ontology):
   (RiskTheme)-[:IN_RISK_GROUP]->(RiskGroup)
   (Company)-[:OWNS]->(Subsidiary)
   (Company)-[:HAS_SEGMENT]->(Segment)
-  (Claim)-[:MENTIONS]->(Subsidiary | Segment)
+  (Claim)-[:MENTIONS]->(Subsidiary | Segment | Company)
   (Claim)-[:SAME_TEXT | NEAR_TEXT | SIMILAR_TO]->(Claim)   step 9b, only layers switched on
 
 Claim links (step 9b, data/output/claim_links.jsonl): a layer is loaded only when
-load.claim_links.<layer> is true (exact, edit, semantic; all false by default). The edge points
+load.claim_links.<layer> is true, or "cross_company" to load only its links between two
+companies (same_company false). The edge points
 from the later Claim to the earlier one and carries layer, same_company, the two accessions and
 the layer's score (similarity + changes as JSON text for NEAR_TEXT, score + model for SIMILAR_TO).
 
+MENTIONS to a Company: another pipeline company the Claim names (step 9 company_mentions,
+entities/companies.py), with mention_text, role (step 8b's, as given), found_by ["model"] and
+company_mentions_version; loaded when load.mentions_company is true. A company with no Company
+node (on hold: INTC, CAH) gets no edge until it has one.
+
 Fiscal time (src/fiscal.py, the RAG team's fiscal_label()): Filing gets fiscal_year,
 fiscal_period, fiscal_year_end ('MMDD') and the filing's own dei_fiscal_year_focus /
-dei_fiscal_period_focus; Claim, OWNS and HAS_SEGMENT get reporting_period_end, fiscal_year and
-fiscal_period of their filing. Dates (filing_date, reporting_period_end) stay 'YYYY-MM-DD' strings.
+dei_fiscal_period_focus; Claim, OWNS, HAS_SEGMENT and every MENTIONS get reporting_period_end,
+fiscal_year and fiscal_period of their filing (on MENTIONS: the filing of the Claim, so a
+query can filter the edge by time without going through the Claim). Dates (filing_date, reporting_period_end) stay 'YYYY-MM-DD' strings.
 
 Segment nodes come from the XBRL segment members in data/entity_catalog.json (step 6b), keyed
 by segment_id (uuid5 of cik + normalised name). Like OWNS, HAS_SEGMENT is one edge per filing
@@ -197,6 +204,12 @@ MATCH (c:Claim {claim_id: r.claim_id, pipeline_scope: $scope})
 MATCH (g:Segment {segment_id: r.entity_id, pipeline_scope: $scope})
 MERGE (c)-[m:MENTIONS {pipeline_scope: $scope}]->(g)
 SET m += r.props""",
+    "mentions_company": """
+UNWIND $rows AS r
+MATCH (c:Claim {claim_id: r.claim_id, pipeline_scope: $scope})
+MATCH (o:Company {cik: r.entity_id, pipeline_scope: $scope})
+MERGE (c)-[m:MENTIONS {pipeline_scope: $scope}]->(o)
+SET m += r.props""",
 }
 # Step 9b Claim links: one query per layer (a relationship type cannot be a parameter).
 for _layer, _rel in (("exact", "SAME_TEXT"), ("edit", "NEAR_TEXT"), ("semantic", "SIMILAR_TO")):
@@ -334,10 +347,19 @@ def segment_rows() -> list[dict]:
     return rows
 
 
-def mention_rows(occurrences: list[dict]) -> dict[str, list[dict]]:
-    """MENTIONS edges by target label: one per (claim_id, entity_id) in related_*_ids."""
-    out: dict[str, dict[tuple, dict]] = {"subsidiary": {}, "segment": {}}
+def mention_rows(occurrences: list[dict], labels: dict[str, dict] | None = None) -> dict[str, list[dict]]:
+    """MENTIONS edges by target label: one per (claim_id, entity_id) in related_*_ids, and one
+    per (claim_id, cik) in company_mentions. Every edge gets its Claim's filing time
+    (reporting_period_end, fiscal_year, fiscal_period; labels = fiscal.labels())."""
+    labels = labels or {}
+    out: dict[str, dict[tuple, dict]] = {"subsidiary": {}, "segment": {}, "company": {}}
     for occ in occurrences:
+        for c in occ.get("company_mentions") or []:
+            key = (occ["claim_id"], c["cik"])
+            if key not in out["company"]:
+                out["company"][key] = {"claim_id": occ["claim_id"], "entity_id": c["cik"], "props": {
+                    "mention_text": c["mention_text"], "role": c.get("role"), "found_by": c["found_by"],
+                    "company_mentions_version": c.get("version"), "extraction_status": "needs_review"}}
         for kind in ("subsidiary", "segment"):
             for entity_id in occ.get(f"related_{kind}_ids") or []:
                 key = (occ["claim_id"], entity_id)
@@ -358,21 +380,35 @@ def mention_rows(occurrences: list[dict]) -> dict[str, list[dict]]:
                     "found_by": ["heading"], "heading_unit_id": link["heading_unit_id"],
                     "entity_annotation_version": occ.get("entity_annotation_version"),
                     "extraction_status": "needs_review"}}
+    time = {}                                            # claim_id -> its filing's time
+    for occ in occurrences:
+        if occ["claim_id"] not in time:
+            row = with_fiscal([{"accession_number": occ.get("accession_number"),
+                                "reporting_period_end": (occ.get("provenance") or {}).get("reporting_period_end")}],
+                              labels)[0]
+            time[occ["claim_id"]] = {k: row.get(k) for k in COPIED}
+    for rows in out.values():
+        for r in rows.values():
+            r["props"].update(time[r["claim_id"]])
     return {k: list(v.values()) for k, v in out.items()}
 
 
 def claim_link_rows() -> dict[str, list[dict]]:
     """Step 9b links of the layers switched on in load.claim_links.
 
-    `exact` and `edit` are on, `semantic` is off: SAME_TEXT and NEAR_TEXT are
-    loaded, SIMILAR_TO is not. Read the setting rather than assuming.
+    A layer's setting is true (all its links), false (none) or "cross_company"
+    (only links whose two Claims belong to different companies). Read the
+    setting rather than assuming what is loaded.
     """
     on = settings()["load"].get("claim_links") or {}
     out: dict[str, list[dict]] = {layer: [] for layer in ("exact", "edit", "semantic")}
     if not any(on.values()) or not Paths.claim_links().exists():
         return out
     for l in read_jsonl(Paths.claim_links()):
-        if on.get(l["layer"]):
+        mode = on.get(l["layer"])
+        if mode == "cross_company" and l["same_company"]:
+            continue
+        if mode:
             props = {k: v for k, v in l.items() if k not in ("from_claim_id", "to_claim_id", "relationship")}
             if "changes" in props:
                 props["changes"] = json.dumps(props["changes"], ensure_ascii=False)   # Neo4j: no maps in lists
@@ -421,13 +457,16 @@ def build_rows() -> dict[str, list[dict]]:
 
     claim_rows = with_fiscal([{**{k: v for k, v in c.items() if k != "provenance"},
                               "provenance": flat_provenance(c["provenance"])} for c in claims], labels)
-    mentions = mention_rows(occurrences)
+    mentions = mention_rows(occurrences, labels)
+    if not settings()["load"].get("mentions_company", True):
+        mentions["company"] = []
     links = claim_link_rows()
     return {**{f"claim_links_{layer}": rows for layer, rows in links.items()},"companies": list(companies.values()), "filings": list(filing_rows.values()),
             "sections": list(sections.values()), "risk_groups": groups, "risk_themes": themes,
             "claims": claim_rows,
             "subsidiaries": with_fiscal(subsidiaries, labels), "segments": with_fiscal(segment_rows(), labels),
-            "mentions_subsidiary": mentions["subsidiary"], "mentions_segment": mentions["segment"]}
+            "mentions_subsidiary": mentions["subsidiary"], "mentions_segment": mentions["segment"],
+            "mentions_company": mentions["company"]}
 
 
 def write_preview(rows: dict[str, list[dict]], scope: str) -> None:
@@ -461,6 +500,7 @@ def expected_size(rows: dict[str, list[dict]]) -> tuple[int, int]:
     relationships = (len(rows["filings"]) + len(rows["sections"]) + len(rows["claims"]) + themes
                      + len(rows["risk_themes"]) + len(rows["subsidiaries"]) + len(rows["segments"])
                      + len(rows["mentions_subsidiary"]) + len(rows["mentions_segment"])
+                     + len(rows.get("mentions_company") or [])
                      + sum(len(v) for k, v in rows.items() if k.startswith("claim_links_")))
     return nodes, relationships
 
@@ -507,9 +547,9 @@ def run(dry_run: bool = False, wipe: bool = False) -> None:
         result = session.run(COUNT_QUERY, scope=scope)
         log(STEP, "in the graph: " + ", ".join(f"{r['label']}={r['n']}" for r in result))
         n = session.run(MENTIONS_COUNT, scope=scope).single()["n"]
-        expected = len(rows["mentions_subsidiary"]) + len(rows["mentions_segment"])
-        log(STEP, f"MENTIONS edges: {n}" + (f" (of {expected} links; the rest point at a Subsidiary "
-                                            "or Segment that is not loaded)" if n < expected else ""))
+        expected = len(rows["mentions_subsidiary"]) + len(rows["mentions_segment"]) + len(rows["mentions_company"])
+        log(STEP, f"MENTIONS edges: {n}" + (f" (of {expected} links; the rest point at a Subsidiary, "
+                                            "Segment or Company that is not loaded)" if n < expected else ""))
 
 
 def main() -> None:

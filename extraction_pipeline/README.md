@@ -23,6 +23,7 @@ flowchart LR
     CO -->|HAS_SEGMENT| SG[Segment]
     CL -->|MENTIONS| SU
     CL -->|MENTIONS| SG
+    CL -->|"MENTIONS<br/>(another company)"| CO
     CL -.->|"SAME_TEXT / NEAR_TEXT / SIMILAR_TO<br/>(step 9b, off by default)"| CL
 ```
 
@@ -46,18 +47,20 @@ flowchart LR
     RT -->|"<b>IN_RISK_GROUP</b>"| RG
     CO -->|"<b>OWNS</b> (one per 10-K)<br/>accession_number<br/>reporting_period_end<br/>name_as_filed<br/>jurisdiction_raw<br/>country<br/>state_or_region<br/>ownership_pct<br/>level<br/>immediate_parent<br/>relationship<br/>row_order<br/>parse_method<br/>flags<br/>source_url<br/>source_file<br/>parser_version<br/>fiscal_year<br/>fiscal_period<br/>evidence<br/>extraction_status"| SU
     CO -->|"<b>HAS_SEGMENT</b> (one per filing)<br/>accession_number<br/>reporting_period_end<br/>xbrl_members<br/>fiscal_year<br/>fiscal_period<br/>evidence<br/>extraction_status"| SG
-    CL -->|"<b>MENTIONS</b><br/>mention_text<br/>match_status<br/>found_by (dictionary / model / heading)<br/>heading_unit_id<br/>entity_annotation_version<br/>extraction_status"| SU
+    CL -->|"<b>MENTIONS</b><br/>mention_text<br/>match_status<br/>found_by (dictionary / model / heading)<br/>heading_unit_id<br/>entity_annotation_version<br/>extraction_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"| SU
     CL -->|"<b>MENTIONS</b><br/>(same properties)"| SG
+    CL -->|"<b>MENTIONS</b> (another company)<br/>mention_text<br/>role (step 8b)<br/>found_by (model)<br/>company_mentions_version<br/>extraction_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"| CO
     CL -.->|"<b>SAME_TEXT / NEAR_TEXT / SIMILAR_TO</b><br/>layer<br/>same_company<br/>from_accession<br/>to_accession<br/>similarity (NEAR_TEXT)<br/>single_token<br/>changes<br/>score (SIMILAR_TO)"| CL
 ```
 
 - One Claim node per `claim_id` (= `unit_id`: one statement at one place). Claims and the entity
   edges have `extraction_status: needs_review`.
 - No node per risk factor or heading: those are Claim properties (`risk_factor_id`, …).
-- Dotted: step 9b Claim links, loaded only for the layers switched on in `load.claim_links`.
+- Dotted: step 9b Claim links, loaded only for the layers switched on in `load.claim_links`
+  (`SIMILAR_TO`: cross-company links only).
 - `fiscal_year` / `fiscal_period`: the RAG team's `fiscal_label()` (fiscal year = the calendar year
-  the fiscal year ends; [`fiscal.py`](src/fiscal.py)), on Filing and copied to Claim, OWNS and
-  HAS_SEGMENT, together with `reporting_period_end` (no hop to Filing needed). Filing also keeps the cover page's `dei_fiscal_year_focus` /
+  the fiscal year ends; [`fiscal.py`](src/fiscal.py)), on Filing and copied to Claim, OWNS,
+  HAS_SEGMENT and every MENTIONS (the Claim's filing), together with `reporting_period_end` (no hop to Filing needed). Filing also keeps the cover page's `dei_fiscal_year_focus` /
   `dei_fiscal_period_focus` to cross-check. Dates stay `YYYY-MM-DD` strings.
 - Not in the graph yet: `context_unit_ids` and `lead_unit_id` are properties on SUPPORTS, not
   Claim→Claim edges.
@@ -221,7 +224,7 @@ flowchart LR
     M -->|"ambiguous, prior year only"| CAND["candidate (not linked)"]
     SUB -->|"10"| OWNS["Company -OWNS-> Subsidiary"]
     CAT -->|"10"| HS["Company -HAS_SEGMENT-> Segment"]
-    LINK -->|"10"| MEN["Claim -MENTIONS-> Subsidiary | Segment"]
+    LINK -->|"10"| MEN["Claim -MENTIONS-> Subsidiary | Segment | Company"]
 ```
 
 #### e. unit_id and claim_id
@@ -351,7 +354,11 @@ Each module's docstring has the full rules; below is what each step does and wha
 **[6b] Entity catalog** ([`src/entities/catalog.py`](src/entities/catalog.py))
 - `entity_catalog.json`: the subsidiaries of 6a, the XBRL segment members of a fact store
   (`--facts`, `PIPELINE_FACT_STORE`, or `MSFT_FACT_DB_PATH` in `.env`), and the registrant's own names (never linked); settings in
-  [`config/entity_linking.yaml`](config/entity_linking.yaml).
+  [`config/entity_linking.yaml`](config/entity_linking.yaml); `subsidiary_short_names` adds a short
+  name the filing defines ("Medtronic Luxco", "CIFSA") as an alias of its Exhibit 21 entry. A model
+  mention with a trailing defined term ("… S.C.A. (Medtronic Luxco)") is matched on the name before it.
+  A name right before `not_an_entity_before` ("CIFSA Senior Notes", "CIFSA Subsidiary Guarantors")
+  names the notes or the group, so it is not linked (`match_status` `part_of_longer_name`).
 - Without a fact store the catalog has no segments.
 - `interim/heading_entities.jsonl` ([`entities/headings.py`](src/entities/headings.py)): catalog names
   found in headings (dictionary pass, no LLM). Step 9 gives every Claim under such a heading
@@ -414,6 +421,19 @@ Each module's docstring has the full rules; below is what each step does and wha
 - `claim_id` = `unit_id`; a multi-fragment Claim (list group, page-break join) is matched by
   `source_fragments`, not `quote`.
 - `output/claim_id_report.json`: ids added, gone, or with a changed quote since the last build.
+- Step 8b mentions ([`entities/companies.py`](src/entities/companies.py)): self references
+  ("the Company", "we", "us", "our", "companies"; not "US") are dropped. `company_mentions`: another
+  pipeline company the Claim names, only when the whole `organization` mention is its name
+  (`registrant_names` + `company_mentions.extra_names` in
+  [`config/entity_linking.yaml`](config/entity_linking.yaml)) or several names joined ("Apple and
+  Google platforms"), not the filer, not in the executive-officers section. Products ("Microsoft
+  Azure") and subsidiaries or brands ("LinkedIn") are not linked. Every decision:
+  `checks/build_claims/company_mentions.csv`.
+- Which segment / subsidiary mentions link (`MENTIONS`) is `match_status` from
+  [`entities/annotation.py`](src/entities/annotation.py): `checks/build_claims/entity_match_status.csv`
+  counts it per company, type and status. `source_review.py`'s old pilot flags
+  (`product_or_business_line_may_be_mislabelled_as_segment`, `named_subsidiary_requires_catalog_review`,
+  `uncertain_entity_type`) are no longer raised (review doc E2): its vocabulary knew only AAPL / MSFT.
 
 <a id="step-9b"></a>
 **[9b] Claim links** ([`src/claim_links.py`](src/claim_links.py); no LLM except embeddings)
@@ -425,13 +445,18 @@ Each module's docstring has the full rules; below is what each step does and wha
   links follow the years (each to the one before), so an unchanged sentence is a chain.
 - `checks/claim_links/scores.csv` counts pairs per score, to choose the thresholds;
   `samples.csv` shows both quotes. Step 10 loads a layer only when `load.claim_links.<layer>` is
-  true (all false).
+  true, or `cross_company` for only its links between two companies. Loaded: `SAME_TEXT` and
+  `NEAR_TEXT` in full, `SIMILAR_TO` cross-company only (2,828 of 320,355 links at 0.85 on the
+  313-filing run; within a company the nearest Claims are its own earlier filings, which the
+  other two layers already link).
 
 <a id="step-10"></a>
 **[10] Load** ([`src/load.py`](src/load.py))
 - One Claim node per `claim_id`; all `RiskTheme` / `RiskGroup` nodes; `HAS_RISK_THEME` per theme.
 - `Subsidiary` + `OWNS` per 10-K (cited by accession + Exhibit 21 URL), `Segment` + `HAS_SEGMENT`,
-  `MENTIONS` for matched links.
+  `MENTIONS` for matched links, and to `Company` for `company_mentions` (`load.mentions_company`;
+  INTC and CAH get edges once they have a Company node). Every `MENTIONS` carries its Claim's
+  `reporting_period_end`, `fiscal_year` and `fiscal_period`.
 - Only adds and updates (Cypher [`MERGE`][neo4j-merge]); every node and edge carries `pipeline_scope`
   (`python -m src.load --wipe` deletes them, 5,000 nodes per transaction).
 - First creates one composite index per node key (`claim_id` + `pipeline_scope`, ...): without
@@ -625,6 +650,7 @@ One line per unit; "Data team" fields come from the export.
 | `risk_theme_status` | `classified`, `unknown`, `not_classified`, `no_risk_factor`, `risk_summary`; null outside Item 1A | `Claim` |
 | `risk_themes` | Step 5b: `theme_id`, `rank`, `scope`, `source`, `agrees_with_heading`, `model`, `taxonomy_version` | one `HAS_RISK_THEME` edge each |
 | `related_subsidiary_ids`, `related_segment_ids` | Matched entity links (6b catalog) | `MENTIONS` edges |
+| `company_mentions` | Another pipeline company named (step 9, `entities/companies.py`) | `MENTIONS` to `Company` |
 | `heading_entity_links` | Entities named in a heading above (6b), not linked by the sentence itself | `MENTIONS {found_by: ["heading"]}` |
 | `provenance` | Section path, XPath, Data team versions, `raw_spans`, `context_unit_ids`, `lead_unit_id`, `lead_source`, `request_hash`, `model`, `prompt_version` | part, on `SUPPORTS` |
 | `claim_identity_version` | `source_span_position_v1` | no |

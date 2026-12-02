@@ -354,7 +354,7 @@ def run(semantic: bool | None = None, dry_run: bool = False, client=None) -> Non
             log(STEP, f"semantic: {len(more)} SIMILAR_TO links (top {scfg['top_k']}, score >= {scfg['min_score']})")
     write_jsonl(Paths.claim_links(), links)
     write_checks(links, scores, es)
-    on = [k for k, v in (settings()["load"].get("claim_links") or {}).items() if v]
+    on = [k if v is True else f"{k} ({v})" for k, v in (settings()["load"].get("claim_links") or {}).items() if v]
     log(STEP, f"-> {Paths.claim_links()}; step 10 loads: {', '.join(on) or 'none (load.claim_links all false)'}")
 
 

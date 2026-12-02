@@ -146,7 +146,9 @@ claim_links:                         # step 9b: Claims with the same or similar 
 
 load:
   scope: kelly-extraction-pilot-v2   # stamped on every node and edge, so the pilot can be deleted cleanly
-  claim_links: {exact: true, edit: true, semantic: false}   # step 9b layers loaded into Neo4j
+  claim_links: {exact: true, edit: true, semantic: cross_company}   # step 9b layers loaded into Neo4j:
+                                     # true, false, or cross_company (only links between two companies)
+  mentions_company: true             # (Claim)-[:MENTIONS]->(Company): another pipeline company the Claim names (step 9)
 
 report:                              # python -m src.checks.report (checks of steps 1-6, README "What to review"); read by no step
   big_change_pct: 5                  # warn when one of these moves more than this % from the last report
