@@ -93,7 +93,7 @@ class Load(unittest.TestCase):
         from src import load
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"PIPELINE_DATA_DIR": tmp}):
             es = cl.entries(claims())
-            from src.common import Paths, write_jsonl
+            from src.common import Paths, read_jsonl, write_jsonl
             Paths.claim_links().parent.mkdir(parents=True, exist_ok=True)
             write_jsonl(Paths.claim_links(), cl.exact_links(es))
             real = load.settings
@@ -122,6 +122,16 @@ class Load(unittest.TestCase):
             self.assertEqual(len(rows["exact"]), 3)
             self.assertIn("same_company", rows["exact"][0]["props"])
 
+            def cross():
+                s = dict(real())
+                s["load"] = dict(s["load"], claim_links={"exact": "cross_company", "edit": False, "semantic": False})
+                return s
+            with patch.object(load, "settings", cross):
+                rows = load.claim_link_rows()
+            links = list(read_jsonl(Paths.claim_links()))
+            self.assertEqual(len(rows["exact"]), sum(not l["same_company"] for l in links))
+            self.assertTrue(all(not r["props"]["same_company"] for r in rows["exact"]))
+
 
 if __name__ == "__main__":
     unittest.main()
@@ -134,4 +144,4 @@ class ShippedDefault(unittest.TestCase):
         this says so rather than the instance quietly gaining a layer."""
         from src import load
         on = load.settings()["load"]["claim_links"]
-        self.assertEqual(on, {"exact": True, "edit": True, "semantic": False})
+        self.assertEqual(on, {"exact": True, "edit": True, "semantic": "cross_company"})
