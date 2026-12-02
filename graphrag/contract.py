@@ -66,7 +66,20 @@ SHARED_FILTERS = frozenset({
     "section",
     "is_table",
 })
-GRAPH_FILTERS = SHARED_FILTERS | {"max_hops"}
+# The graph holds a risk taxonomy that no filter could reach: 32 themes in 7
+# groups, derived from EY/IRRCi's 2016 risk-factor study, carried on 59,585
+# HAS_RISK_THEME edges. The question bank asks for a risk theme ten times and
+# the contract had no key for it, so those questions could only be asked as
+# free text and ranked.
+#
+# Two keys rather than one because they are different grains and a caller
+# asking for "cybersecurity" is not asking for "technology_data". The
+# individual risk factor is a third grain; it is exposed in the envelope as
+# `metadata.risk_factor_id` rather than as a filter, because a caller cannot
+# know an id before seeing one.
+RISK_FILTERS = frozenset({"risk_theme", "risk_group"})
+
+GRAPH_FILTERS = SHARED_FILTERS | {"max_hops"} | RISK_FILTERS
 STRUCTURED_FILTERS = SHARED_FILTERS | {"concept", "segment", "basis"}
 # The generated-Cypher arm takes the same keys as the graph arm. It is a
 # separate name because the two arms answer differently, not because they are

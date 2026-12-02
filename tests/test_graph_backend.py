@@ -495,6 +495,67 @@ def test_live_a_filter_that_matches_nothing_is_empty_not_an_error(live_graph):
     assert retrieve.graph_search("revenue", filters={"ticker": "NOSUCHTICKER"}) == []
 
 
+# ---- risk filters ---------------------------------------------------------
+
+def test_risk_filters_are_in_the_graph_contract():
+    assert contract.RISK_FILTERS <= contract.GRAPH_FILTERS
+    # Not the structured arm's: it has no claims and no taxonomy.
+    assert not (contract.RISK_FILTERS & contract.STRUCTURED_FILTERS)
+
+
+def test_a_risk_filter_builds_an_exists_subquery_not_a_join():
+    """A claim can carry a primary theme and two secondaries.
+
+    Joining them into the main pattern would return the claim once per theme,
+    and nothing downstream deduplicates.
+    """
+    clauses, params = graph_backend._risk_clause({"risk_theme": "cybersecurity"})
+    assert len(clauses) == 1
+    assert clauses[0].startswith("EXISTS {")
+    assert "HAS_RISK_THEME" in clauses[0]
+    assert params == {"risk_theme": ["cybersecurity"]}
+
+
+def test_risk_group_reads_the_theme_rather_than_walking_a_second_hop():
+    """RiskTheme carries group_id, so IN_RISK_GROUP would cost a hop for nothing."""
+    clauses, _ = graph_backend._risk_clause({"risk_group": "technology_data"})
+    assert "rt.group_id IN $risk_group" in clauses[0]
+    assert "IN_RISK_GROUP" not in clauses[0]
+
+
+def test_a_risk_filter_takes_a_list_like_every_other_filter():
+    _, params = graph_backend._risk_clause({"risk_theme": ["cybersecurity", "supply_chain"]})
+    assert params["risk_theme"] == ["cybersecurity", "supply_chain"]
+
+
+def test_an_empty_risk_list_is_refused_rather_than_dropped():
+    with pytest.raises(ValueError, match="empty list"):
+        graph_backend._risk_clause({"risk_group": []})
+
+
+def test_an_unknown_theme_is_the_callers_mistake_not_an_empty_corpus():
+    """#134's defect in a new place: absence reported when we mean 'unknown word'."""
+    graph_backend._RISK_VOCABULARY = {"risk_theme": {"cybersecurity"},
+                                      "risk_group": {"technology_data"}}
+    try:
+        with pytest.raises(ValueError, match="not in this graph's taxonomy"):
+            graph_backend._check_risk_values({"risk_theme": "cybersceurity"})
+        # And it says what would have worked.
+        with pytest.raises(ValueError, match="cybersecurity"):
+            graph_backend._check_risk_values({"risk_theme": "nonsense"})
+        graph_backend._check_risk_values({"risk_theme": "cybersecurity"})
+    finally:
+        graph_backend._RISK_VOCABULARY = None
+
+
+def test_close_drops_what_was_read_from_the_instance():
+    """A cache that survives a reconnect answers about the wrong graph."""
+    graph_backend._CALENDAR = {"stale": True}
+    graph_backend._RISK_VOCABULARY = {"risk_theme": {"stale"}, "risk_group": set()}
+    graph_backend.close()
+    assert graph_backend._CALENDAR is None
+    assert graph_backend._RISK_VOCABULARY is None
+
 def test_an_uppercase_keyword_operator_becomes_a_word():
     """Lucene reads NOT as syntax, so "Revenue NOT recognised" was a hard error.
 
