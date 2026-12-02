@@ -68,6 +68,29 @@ _STOPWORDS = {
     "using", "compute", "report", "annual", "and", "of", "for", "its", "their",
 }
 
+# Filters this path can actually serve, and where each lands:
+#
+#   ticker, cik             the entity being walked from, and the filer whose
+#                           Exhibit 21 the edge came out of
+#   form, accession_number,
+#   filing_date,
+#   reporting_period_end    the filing the edge's provenance names
+#   fiscal_year             as_of, which scopes the walk to one year's filings
+#
+# Anything else sends the question to the full-text index instead. That is not
+# a filter being dropped — the text arm applies all of them — it is this path
+# declining a question it cannot answer exactly. Falling through beats raising:
+# "which Apple subsidiaries are named in Item 1A" is a reasonable text search,
+# and refusing it outright would be worse than ranking it.
+_SERVED = frozenset({
+    "ticker", "cik", "form", "accession_number", "filing_date",
+    "reporting_period_end", "fiscal_year",
+})
+
+# Filing properties, so they can be checked against the row _filings returns.
+_FILING_KEYS = ("form", "accession_number", "filing_date",
+                "reporting_period_end", "ticker", "cik")
+
 _FILINGS_CYPHER = """
 MATCH (co:Company)-[:FILES]->(fl:Filing)
 WHERE fl.accession_number IN $accessions
@@ -106,18 +129,32 @@ def _candidates(query: str) -> list[str]:
     return sorted(out, key=len, reverse=True)
 
 
+def relations_for(query: str) -> list[str] | None:
+    """Which edge the question is about, or None if it is not about one.
+
+    Separate from the entity, because the two can come from different places:
+    the relation is always in the wording, but the entity may arrive as a
+    ticker filter instead.
+    """
+    if _SUBSIDIARY.search(query or ""):
+        return ["OWNS"]
+    if _SEGMENT.search(query or ""):
+        return ["HAS_SEGMENT"]
+    return None
+
+
 def parse(query: str) -> tuple[list[str], list[str]] | None:
     """Return (entity candidates, relation types), or None if not traversal.
 
     The candidates are returned unresolved on purpose. Deciding which one names
     a filer needs the graph, and this function is pure so it can be tested
     without one.
+
+    Question-only. `search` also accepts an entity that arrived as a filter, so
+    a None here does not mean the question cannot be walked.
     """
-    if _SUBSIDIARY.search(query or ""):
-        relations = ["OWNS"]
-    elif _SEGMENT.search(query or ""):
-        relations = ["HAS_SEGMENT"]
-    else:
+    relations = relations_for(query)
+    if relations is None:
         return None
     candidates = _candidates(query or "")
     return (candidates, relations) if candidates else None
@@ -237,14 +274,38 @@ def search(query: str, filters: dict, top_k: int, trace_id: str | None,
     "this is not a traversal question", `[]` is "it is, and the walk found
     nothing".
     """
-    parsed = parse(query)
-    if parsed is None:
+    relations = relations_for(query)
+    if relations is None:
         return None
-    candidates, relations = parsed
+    candidates = _candidates(query or "")
+
+    # A filter this path cannot apply must not be silently ignored. The text
+    # arm serves every graph filter, so handing the question back is both safe
+    # and more useful than refusing it.
+    if set(filters) - _SERVED:
+        return None
 
     as_of = filters.get("fiscal_year")
     if isinstance(as_of, (list, tuple)):
         as_of = as_of[0] if len(as_of) == 1 else None
+
+    # An explicit filer beats a name read out of the question. "Which
+    # subsidiaries are listed?" carries no company at all, and asking with
+    # ticker=AAPL should still work.
+    for key in ("ticker", "cik"):
+        value = filters.get(key)
+        if value is None:
+            continue
+        values = list(value) if isinstance(value, (list, tuple, set)) else [value]
+        if len(values) != 1:
+            # Two filers is two walks and one envelope cannot say which row
+            # came from which entity. The text arm handles it.
+            return None
+        candidates = [str(values[0])] + [c for c in candidates if c != values[0]]
+
+    if not candidates:
+        # The question names nobody and no filer was given.
+        return None
 
     for candidate in candidates:
         try:
@@ -264,6 +325,11 @@ def search(query: str, filters: dict, top_k: int, trace_id: str | None,
             for entry in found for edge in (entry.get("via") or [])
         }
         filings = _filings(session, [a for a in accessions if a])
+        # Apply the filing-level filters by removing filings that do not match.
+        # to_evidence already drops a neighbour whose filing it cannot find, so
+        # this reuses that path rather than adding a second one.
+        filings = {acc: row for acc, row in filings.items()
+                   if _filing_matches(row, filters)}
 
         # `neighbours` returns the resolved node, not a string. Render it to a
         # name here: the envelope's `text` is read by people, and a dict in it
@@ -271,6 +337,27 @@ def search(query: str, filters: dict, top_k: int, trace_id: str | None,
         rows = [to_evidence(_name_of(walked["entity"]), entry, filings, trace_id)
                 for entry in found]
         return [row for row in rows if row is not None][:top_k]
+
+
+def _filing_matches(filing: dict, filters: dict) -> bool:
+    """Does the filing an edge came from satisfy the filing-level filters?
+
+    Every filter takes a list as well as a scalar, the way the rest of the arm
+    has since #70 and #101. `cik` is compared zero-padded, because the graph
+    stores it unpadded and the contract hands it over as ten digits.
+    """
+    for key in _FILING_KEYS:
+        if key not in filters:
+            continue
+        wanted = filters[key]
+        values = list(wanted) if isinstance(wanted, (list, tuple, set)) else [wanted]
+        actual = filing.get(key)
+        if key == "cik":
+            actual = str(actual).zfill(10) if actual is not None else None
+            values = [str(v).zfill(10) for v in values]
+        if actual not in values:
+            return False
+    return True
 
 
 def _name_of(entity: object) -> str:

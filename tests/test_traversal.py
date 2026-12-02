@@ -48,8 +48,10 @@ class _Session:
             return _Rows(self.walk)
         # Mirrors the real resolver's whole-first-word prefix fallback, so
         # "Apple" finds "Apple Inc." here the way it does against the graph.
-        value = str(kw.get("value") or "")
-        if value and (self.resolves.lower().startswith(value.lower()) or value == "AAPL"):
+        # `resolve` lowercases before querying, so the fixture must compare
+        # that way too -- matching "AAPL" exactly made a ticker never resolve.
+        value = str(kw.get("value") or "").lower()
+        if value and (self.resolves.lower().startswith(value) or value == "aapl"):
             return _Rows([{"labels": [self.label], "props": self.props}])
         return _Rows([])
 
@@ -239,3 +241,76 @@ def test_an_ownership_sentence_says_subsidiary_because_the_agent_filters_on_it()
     text = traversal._sentence("Apple Inc.", "OWNS",
                                {"label": "Subsidiary", "name": "Braeburn Capital, Inc."})
     assert re.search(r"subsidiar|owns|acquired", text, re.I)
+
+
+# ---- filters: nothing accepted and dropped --------------------------------
+
+def test_a_filter_this_path_cannot_apply_sends_the_question_to_the_text_arm():
+    """Not a dropped filter: the text arm serves every graph filter.
+
+    Returning None is both safe and more useful than refusing -- "which Apple
+    subsidiaries are named in Item 1A" is a reasonable text search.
+    """
+    for unserved in ({"section": "part-i-item-1a"}, {"risk_theme": "cybersecurity"},
+                     {"fiscal_period": "Q3"}, {"risk_group": "operations"}):
+        out = traversal.search("Which Apple subsidiaries are listed?", unserved,
+                               10, None, _Session(walk=[]))
+        assert out is None, unserved
+
+
+def test_a_ticker_filter_is_honoured_rather_than_ignored():
+    """The bug this test exists for: ticker=MSFT returned Apple's subsidiaries."""
+    session = _Session(walk=[{
+        "relation_path": ["OWNS"], "edge_props": [{
+            "accession_number": ACC, "evidence": "Exhibit 21", "name_as_filed": "Sub 1",
+        }], "outgoing_first": [True], "labels": ["Subsidiary"],
+        "props": {"sub_id": "sub-1", "name": "Sub 1"}, "depth": 1,
+    }])
+    # The fixture's filing is Apple's. Asking for Microsoft must not return it.
+    assert traversal.search("Which Apple subsidiaries are listed?",
+                            {"ticker": "MSFT"}, 10, None, session) == []
+    # Asking for Apple does.
+    assert len(traversal.search("Which Apple subsidiaries are listed?",
+                                {"ticker": "AAPL"}, 10, None, session)) == 1
+
+
+def test_a_form_filter_is_honoured():
+    session = _Session(walk=[{
+        "relation_path": ["OWNS"], "edge_props": [{
+            "accession_number": ACC, "evidence": "Exhibit 21", "name_as_filed": "Sub 1",
+        }], "outgoing_first": [True], "labels": ["Subsidiary"],
+        "props": {"sub_id": "sub-1", "name": "Sub 1"}, "depth": 1,
+    }])
+    # Exhibit 21 rides on a 10-K, so a 10-Q filter must return nothing.
+    assert traversal.search("Which Apple subsidiaries are listed?",
+                            {"form": "10-Q"}, 10, None, session) == []
+
+
+def test_an_explicit_filer_beats_a_name_read_out_of_the_question():
+    """"Which subsidiaries are listed?" names nobody; ticker=AAPL still works."""
+    session = _Session(walk=[{
+        "relation_path": ["OWNS"], "edge_props": [{
+            "accession_number": ACC, "evidence": "Exhibit 21", "name_as_filed": "Sub 1",
+        }], "outgoing_first": [True], "labels": ["Subsidiary"],
+        "props": {"sub_id": "sub-1", "name": "Sub 1"}, "depth": 1,
+    }])
+    rows = traversal.search("Which subsidiaries are listed in Exhibit 21?",
+                            {"ticker": "AAPL"}, 10, None, session)
+    assert rows and rows[0]["ticker"] == "AAPL"
+
+
+def test_two_filers_go_to_the_text_arm():
+    """Two walks cannot share one envelope: no row says which entity it came from."""
+    assert traversal.search("Which subsidiaries are listed?",
+                            {"ticker": ["AAPL", "MSFT"]}, 10, None,
+                            _Session(walk=[])) is None
+
+
+def test_filing_filters_take_a_list_and_compare_cik_zero_padded():
+    filing = {"form": "10-K", "ticker": "AAPL", "cik": "320193",
+              "accession_number": ACC, "filing_date": "2026-11-01",
+              "reporting_period_end": "2026-09-28"}
+    assert traversal._filing_matches(filing, {"form": ["10-K", "10-Q"]})
+    assert not traversal._filing_matches(filing, {"form": ["10-Q"]})
+    # The graph stores cik unpadded; the contract hands over ten digits.
+    assert traversal._filing_matches(filing, {"cik": "0000320193"})
