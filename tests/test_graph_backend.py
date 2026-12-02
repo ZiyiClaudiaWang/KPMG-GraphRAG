@@ -224,16 +224,66 @@ def test_filter_not_supported_is_still_a_value_error():
 # ---- the query ------------------------------------------------------------
 
 def test_lucene_syntax_in_a_question_is_stripped_not_executed():
-    assert graph_backend._lucene_safe('revenue AND "cloud"~2') == "revenue OR AND OR cloud OR 2"
-    # The trailing '?' goes too: Lucene reads it as a single-character wildcard.
-    assert graph_backend._lucene_safe("What is Microsoft's revenue?") == (
-        "What OR is OR Microsoft's OR revenue"
-    )
+    """A question typed by a person is not Lucene. `AND` means the word.
+
+    The only Lucene syntax in the output is ours — the quotes and `^` of the
+    phrase clause. Everything that came from the question is a plain term.
+    """
+    built = graph_backend._lucene_safe('revenue AND "cloud"~2')
+    matching, _, phrase = built.partition(' OR "')
+
+    # `AND` is stripped of its syntax meaning, becomes the word "and", and is
+    # then dropped as a stop word — so the operator cannot reach Lucene by
+    # either route.
+    assert matching == "revenue OR cloud OR 2"
+    # It survives inside the phrase, where Lucene reads it literally.
+    assert phrase == 'revenue AND cloud 2"^4'
+    assert not set(matching) & (graph_backend._LUCENE_SPECIAL - set("'"))
 
 
 def test_a_query_of_only_punctuation_returns_nothing_rather_than_failing():
     assert graph_backend._lucene_safe("*?:") == ""
     assert graph_backend.search("*?:") == []
+
+
+def test_stop_words_are_dropped_from_the_matching_clause():
+    """`the` is indexed on nearly every claim, so OR-ing it asks for the corpus.
+
+    Measured for #124: "the company" matched 82,104 claims, 59.5% of the corpus.
+    """
+    built = graph_backend._lucene_safe("the company")
+    matching = built.split(' OR "')[0]
+    assert matching == "company"
+    assert "the OR" not in matching
+
+
+def test_the_whole_question_is_added_as_a_boosted_phrase():
+    """The phrase only promotes. It cannot exclude a row the OR clause found."""
+    built = graph_backend._lucene_safe("total revenue for the three months")
+    assert f'"total revenue for the three months"^{graph_backend.PHRASE_BOOST}' in built
+    # Stop words stay inside the phrase: "three months ended" needs them.
+    assert "for the" in built
+
+
+def test_a_question_of_only_stop_words_still_searches():
+    """Returning nothing would abstain with missing_fact and claim we lack it."""
+    built = graph_backend._lucene_safe("What is it?")
+    assert "What" in built and "is" in built and "it" in built
+
+
+def test_a_single_content_word_gets_no_phrase_clause():
+    """A one-word phrase is the same query twice."""
+    assert graph_backend._lucene_safe("revenue") == "revenue"
+
+
+def test_the_stop_list_keeps_words_this_corpus_needs():
+    """A standard English stop list would drop these, and they carry meaning here.
+
+    "general" is in Casey's General Stores, "may" and "will" are risk-factor
+    modality, and "no"/"not" invert a claim.
+    """
+    for word in ("general", "may", "will", "no", "not", "we", "our"):
+        assert word not in graph_backend._STOP_WORDS, word
 
 
 # ---- how many candidates the index is asked for ---------------------------
