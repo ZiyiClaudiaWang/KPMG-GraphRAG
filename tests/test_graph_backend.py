@@ -232,12 +232,12 @@ def test_lucene_syntax_in_a_question_is_stripped_not_executed():
     built = graph_backend._lucene_safe('revenue AND "cloud"~2')
     matching, _, phrase = built.partition(' OR "')
 
-    # `AND` is stripped of its syntax meaning, becomes the word "and", and is
-    # then dropped as a stop word — so the operator cannot reach Lucene by
-    # either route.
+    # `AND` is lower-cased to a word, then dropped as a stop word — so the
+    # operator cannot reach Lucene by either route.
     assert matching == "revenue OR cloud OR 2"
-    # It survives inside the phrase, where Lucene reads it literally.
-    assert phrase == 'revenue AND cloud 2"^4'
+    # It survives inside the phrase as a word. Lower-cased there too: a phrase
+    # is matched against what the analyzer stored, which is lower case.
+    assert phrase == 'revenue and cloud 2"^4'
     assert not set(matching) & (graph_backend._LUCENE_SPECIAL - set("'"))
 
 
@@ -451,3 +451,22 @@ def test_live_a_filter_that_matches_nothing_is_empty_not_an_error():
     differently and the Agent should only retry one of them."""
     retrieve.configure_graph_backend(graph_backend.search)
     assert retrieve.graph_search("revenue", filters={"ticker": "NOSUCHTICKER"}) == []
+
+
+def test_an_uppercase_keyword_operator_becomes_a_word():
+    """Lucene reads NOT as syntax, so "Revenue NOT recognised" was a hard error.
+
+    Measured against the live index before the fix: the query raised
+    ProcedureCallFailed. Lower-casing keeps the word -- `not` inverts a claim
+    and the stop list keeps it on purpose -- while removing the syntax.
+    """
+    built = graph_backend._lucene_safe("Revenue NOT recognised")
+    matching = built.split(' OR "')[0]
+    assert "NOT" not in matching
+    assert "not" in matching.split(" OR ")
+    # A question that is nothing but an operator must still be a query.
+    assert graph_backend._lucene_safe("NOT") == "not"
+
+
+def test_the_operator_list_covers_every_keyword_lucene_knows():
+    assert graph_backend._LUCENE_OPERATORS == {"AND", "OR", "NOT", "TO"}

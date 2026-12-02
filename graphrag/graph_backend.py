@@ -360,6 +360,25 @@ _STOP_WORDS = frozenset({
 # recall risk.
 PHRASE_BOOST = 4
 
+# Lucene's keyword operators, which it recognises only in upper case. Stripping
+# the punctuation forms is not enough: `NOT` survives as a word and is then
+# parsed as syntax, so "Revenue NOT recognised" becomes a malformed query and
+# the whole search raises.
+#
+# Lower-casing is the fix rather than dropping, because `not` inverts a claim
+# and the stop list keeps it on purpose. The index analyzer lower-cases what it
+# stores, so a lower-case term matches exactly what an upper-case one would
+# have, minus the syntax.
+#
+# `AND`, `OR` and `TO` are already stop words and never reach here. They are
+# listed anyway, so this does not quietly break if that list is edited.
+_LUCENE_OPERATORS = frozenset({"AND", "OR", "NOT", "TO"})
+
+
+def _as_term(token: str) -> str:
+    """A word, never an operator."""
+    return token.lower() if token in _LUCENE_OPERATORS else token
+
 
 def _lucene_safe(query: str) -> str:
     """Build the full-text query for a typed question.
@@ -378,7 +397,7 @@ def _lucene_safe(query: str) -> str:
     the syntax.
     """
     cleaned = "".join(" " if ch in _LUCENE_SPECIAL else ch for ch in query)
-    terms = [t for t in cleaned.split() if t]
+    terms = [_as_term(t) for t in cleaned.split() if t]
     if not terms:
         return ""
 
