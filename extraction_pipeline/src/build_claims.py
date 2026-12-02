@@ -214,6 +214,26 @@ def id_report(records: list[dict], examples: int = 20) -> dict:
     return report
 
 
+def write_match_status(records: list[dict]):
+    """checks/build_claims/entity_match_status.csv: segment / subsidiary / unknown mentions by
+    company, type and match_status (entities/annotation.py), and whether they link (MENTIONS).
+    This, not source_review's old flags, says which mentions reach the graph (review doc E2)."""
+    import csv
+    from .entities.annotation import LINKED
+    count = Counter((r["provenance"].get("cik"), m.get("entity_type"), m.get("match_status"))
+                    for r in records for m in r.get("entity_mentions") or [])
+    path = checks_dir(STEP) / "entity_match_status.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(["cik", "entity_type", "match_status", "linked", "mentions"])
+        for (cik, kind, status), n in sorted(count.items(), key=lambda x: (x[0][0] or "", -x[1])):
+            w.writerow([cik, kind, status, status in LINKED, n])
+    linked = sum(n for (_, _, st), n in count.items() if st in LINKED)
+    log(STEP, f"entity mentions: {linked} of {sum(count.values())} link to a Segment or Subsidiary -> {path}")
+    return path
+
+
 def risk_assignments() -> list[dict]:
     """Step 5's Item 1A rows with step 5b's themes put on them; empty when step 5 has not run."""
     from .risk import factors as risk_factors, themes as risk_themes
@@ -268,6 +288,7 @@ def run() -> None:
 
     report = id_report(records)
     write_jsonl(Paths.claims(), records)
+    status_path = write_match_status(records)
     review_path = checks_dir(STEP) / "company_mentions.csv"
     companies.write_review(review_path, company_review)
     reasons = Counter(r["reason"] for r in company_review)

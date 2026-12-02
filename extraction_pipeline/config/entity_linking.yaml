@@ -77,6 +77,14 @@ guard_context_after:
   - includes
   - also includes
 
+# Short names a filing defines for its own subsidiaries ("Medtronic Global Holdings S.C.A.
+# (Medtronic Luxco)"), added as aliases of the Exhibit 21 entry in step 6b. Reviewed 2 Dec 2026
+# (review doc E2). A short name only: an Exhibit 21 spelling goes in subsidiary_aliases.yaml.
+subsidiary_short_names:
+  MDT:
+    Medtronic Luxco: Medtronic Global Holdings S.C.A.
+    CIFSA: Covidien International Finance S.A.
+
 # XBRL members on the segment axis that are not a segment a sentence can name: totals,
 # "all other", a filer's single reportable segment (Casey's), and revenue categories that
 # NetApp tags on the same axis. Regexes on the member's local name ("AllOtherSegmentsMember").
@@ -142,4 +150,8 @@ dictionary_skip:
                         # are products (about 1,400 dictionary hits on 27 Nov); 8b's subsidiary mentions still link
 # Short names searched all the same (whole word, capital or digit first, and not right after
 # a capitalised word: "NBA 2K" is a game series).
-dictionary_short_names: [2K, AWS, MBU, SBU, EBU]   # Take-Two's 2K label (2K, Inc.); Amazon Web Services; Micron business units
+dictionary_short_names: [2K, AWS, MBU, SBU, EBU]
+# A catalog name right before one of these is part of a longer name, not the entity: "CIFSA Senior
+# Notes" are notes, "CIFSA Subsidiary Guarantors" other subsidiaries (review doc E2, 2 Dec 2026).
+# Not linked, by the dictionary pass or from a model mention.
+not_an_entity_before: [Senior Notes, Exchange Notes, Notes, Subsidiary Guarantors]   # Take-Two's 2K label (2K, Inc.); Amazon Web Services; Micron business units

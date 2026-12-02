@@ -354,7 +354,11 @@ Each module's docstring has the full rules; below is what each step does and wha
 **[6b] Entity catalog** ([`src/entities/catalog.py`](src/entities/catalog.py))
 - `entity_catalog.json`: the subsidiaries of 6a, the XBRL segment members of a fact store
   (`--facts`, `PIPELINE_FACT_STORE`, or `MSFT_FACT_DB_PATH` in `.env`), and the registrant's own names (never linked); settings in
-  [`config/entity_linking.yaml`](config/entity_linking.yaml).
+  [`config/entity_linking.yaml`](config/entity_linking.yaml); `subsidiary_short_names` adds a short
+  name the filing defines ("Medtronic Luxco", "CIFSA") as an alias of its Exhibit 21 entry. A model
+  mention with a trailing defined term ("… S.C.A. (Medtronic Luxco)") is matched on the name before it.
+  A name right before `not_an_entity_before` ("CIFSA Senior Notes", "CIFSA Subsidiary Guarantors")
+  names the notes or the group, so it is not linked (`match_status` `part_of_longer_name`).
 - Without a fact store the catalog has no segments.
 - `interim/heading_entities.jsonl` ([`entities/headings.py`](src/entities/headings.py)): catalog names
   found in headings (dictionary pass, no LLM). Step 9 gives every Claim under such a heading
@@ -425,6 +429,11 @@ Each module's docstring has the full rules; below is what each step does and wha
   Google platforms"), not the filer, not in the executive-officers section. Products ("Microsoft
   Azure") and subsidiaries or brands ("LinkedIn") are not linked. Every decision:
   `checks/build_claims/company_mentions.csv`.
+- Which segment / subsidiary mentions link (`MENTIONS`) is `match_status` from
+  [`entities/annotation.py`](src/entities/annotation.py): `checks/build_claims/entity_match_status.csv`
+  counts it per company, type and status. `source_review.py`'s old pilot flags
+  (`product_or_business_line_may_be_mislabelled_as_segment`, `named_subsidiary_requires_catalog_review`,
+  `uncertain_entity_type`) are no longer raised (review doc E2): its vocabulary knew only AAPL / MSFT.
 
 <a id="step-9b"></a>
 **[9b] Claim links** ([`src/claim_links.py`](src/claim_links.py); no LLM except embeddings)
