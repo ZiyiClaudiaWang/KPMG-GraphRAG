@@ -34,6 +34,8 @@ match_status, for a mention with a valid source:
   needs_type_evidence_review     a guarded segment name without "segment" in the sentence, or
                                  a named mention with no hit and no cue word
   needs_review                   no hit, model type unknown or kind uncertain
+  part_of_longer_name            every occurrence is followed by config not_an_entity_before
+                                 ("CIFSA Senior Notes"): the notes or group, not the entity
   needs_catalog / no_catalog_match   named, cue word present, but nothing to match against
 A name that is both a subsidiary and a segment (Nike's Converse) links to both.
 """
@@ -64,6 +66,7 @@ SUBSIDIARY_CUE = re.compile(r"\bsubsidiar(?:y|ies)\b|\bwholly[- ]owned\b", re.I)
 # Hyphens and dashes (Pd), the soft hyphen, and trademark signs read as a space.
 _DASHES = re.compile(r"[­‐-―−﹘﹣－®™©]")
 _LEAD = re.compile(r"^(?:the|our)\s+")
+_DEFINED_TERM = re.compile(r"\s*\([^()]*\)\s*$")      # a trailing defined term: "... (CIFSA)"
 _TRAIL = re.compile(r"(?:\s+(?:reportable|operating|business))?\s+segments?$")
 
 
@@ -94,6 +97,10 @@ def settings() -> dict:
             "skip": frozenset(match_key(t) for t in cfg.get("dictionary_skip") or []),
             "short_ok": frozenset(match_key(t) for t in cfg.get("dictionary_short_names") or []),
             "registrant_names": cfg.get("registrant_names") or {},
+            # a name followed by one of these is part of a longer name ("CIFSA Senior Notes")
+            "not_before": re.compile(r"^\s+(?:" + "|".join(re.escape(w) for w in
+                                     cfg.get("not_an_entity_before") or []) + r")\b", re.I)
+                          if cfg.get("not_an_entity_before") else None,
             "context_after": re.compile(r"^(?:['\u2019]s)?\s+(?:" + "|".join(
                 cfg.get("guard_context_after") or ["segments?"]) + r")\b", re.I)}
 
@@ -234,7 +241,15 @@ def _model_mention(mention, text, sc, accession, related, flags):
     if key and key in sc.registrant:
         m["match_status"] = "registrant_reference"
         return m
+    if key and _only_in_longer_names(wording, text):
+        m["match_status"] = "part_of_longer_name"     # every "CIFSA" here is "CIFSA Senior Notes"
+        return m
     hits = sc.by_key.get(key, [])
+    if not hits and _DEFINED_TERM.search(wording):
+        # "Medtronic Global Holdings S.C.A. (Medtronic Luxco)": the name before the defined term
+        bare = _DEFINED_TERM.sub("", wording)
+        if _named(bare):
+            hits = sc.by_key.get(match_key(bare), [])
     if hits:
         _link(m, hits, text, accession, related)
         return m
@@ -250,6 +265,16 @@ def _model_mention(mention, text, sc, accession, related, flags):
     else:
         m["match_status"] = "no_catalog_match"
     return m
+
+
+def _only_in_longer_names(wording: str, text: str) -> bool:
+    """True when the mention occurs in the sentence only right before a not_an_entity_before
+    word ("CIFSA Senior Notes", "CIFSA Subsidiary Guarantors"): it names those, not the entity."""
+    nb = settings()["not_before"]
+    if not nb:
+        return False
+    places = [h.end() for h in re.finditer(re.escape(wording), text)]
+    return bool(places) and all(nb.match(text[end:]) for end in places)
 
 
 def _named(wording: str) -> bool:
@@ -289,6 +314,8 @@ def dictionary_hits(text: str, sc: _Scope) -> list[tuple[int, int, str]]:
             # "NBA 2K" and "WWE 2K" are game series, not Take-Two's 2K label.
             if short and re.search(r"[A-Z][A-Za-z]*\s+$", text[:hit.start()]):
                 continue
+            if cfg["not_before"] and cfg["not_before"].match(text[hit.end():]):
+                continue                        # "CIFSA Senior Notes": the notes, not CIFSA
             if _named(hit.group()):
                 found.append((hit.start(), hit.end(), key))
     found.sort(key=lambda h: (-(h[1] - h[0]), h[0]))

@@ -172,17 +172,17 @@ def entity_review(unit, source, model_mentions, catalog):
             candidate_name = re.sub(r"\s+segment$", "", wording, flags=re.I)
             matches = [e for e in eligible if norm(e["name"]) == norm(candidate_name)]
             if not matches:
+                # Not a flag since 2 Dec 2026 (review doc E2): this vocabulary only knows the
+                # AAPL / MSFT pilot definition sentences, so every other company's segment hit it.
+                # Whether a mention links is entities/annotation.py's match_status.
                 row["review_status"] = "segment_type_not_supported_by_source_vocabulary"
-                flags.append("product_or_business_line_may_be_mislabelled_as_segment")
             else:
                 row["review_status"] = "consistent_with_source_defined_candidate"
                 row["candidate_entity_ids"] = [e["candidate_entity_id"] for e in matches]
         elif mention["entity_type"] == "unknown" or mention["reference_kind"] == "uncertain":
-            row["review_status"] = "unresolved_type_not_a_confirmed_segment_or_subsidiary"
-            flags.append("uncertain_entity_type")
+            row["review_status"] = "unresolved_type_not_a_confirmed_segment_or_subsidiary"   # no flag (E2)
         else:
-            row["review_status"] = "needs_review_no_confirmed_entity_match"
-            flags.append("named_subsidiary_requires_catalog_review")
+            row["review_status"] = "needs_review_no_confirmed_entity_match"   # no flag (E2): never matched
         checked.append(row)
     # Check the explicit source-defined names, even when the model returned [].
     missing = []
