@@ -203,11 +203,19 @@ def connect(uri: str | None = None, auth: tuple[str, str] | None = None,
 
 
 def close() -> None:
-    """Drop the driver. The next search opens a new one."""
-    global _driver
+    """Drop the driver and anything read from the instance it pointed at.
+
+    The caches go too. Both were read out of one graph, so keeping them across
+    a reconnect would answer questions about the new instance with the old
+    one's taxonomy and fiscal calendar — and a wrong answer that needs no query
+    is the hardest kind to notice.
+    """
+    global _driver, _CALENDAR, _RISK_VOCABULARY
     if _driver is not None:
         _driver.close()
         _driver = None
+    _CALENDAR = None
+    _RISK_VOCABULARY = None
 
 
 def ensure_index(driver=None) -> None:

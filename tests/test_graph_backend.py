@@ -454,3 +454,12 @@ def test_an_unknown_theme_is_the_callers_mistake_not_an_empty_corpus():
         graph_backend._check_risk_values({"risk_theme": "cybersecurity"})
     finally:
         graph_backend._RISK_VOCABULARY = None
+
+
+def test_close_drops_what_was_read_from_the_instance():
+    """A cache that survives a reconnect answers about the wrong graph."""
+    graph_backend._CALENDAR = {"stale": True}
+    graph_backend._RISK_VOCABULARY = {"risk_theme": {"stale"}, "risk_group": set()}
+    graph_backend.close()
+    assert graph_backend._CALENDAR is None
+    assert graph_backend._RISK_VOCABULARY is None
