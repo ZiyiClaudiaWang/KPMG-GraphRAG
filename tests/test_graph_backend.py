@@ -2,7 +2,9 @@
 
 Everything above `test_live_*` runs on a bare checkout. The live tests need a
 Neo4j holding a loaded extraction run and skip themselves when there is none,
-so a laptop without Docker still gets the rest.
+so a laptop without Docker still gets the rest. They connect with NEO4J_* from
+the shell, or else with extraction_pipeline/.env.internal (the internal
+instance; never .env, which may point at canonical).
 """
 
 from __future__ import annotations
@@ -10,6 +12,8 @@ from __future__ import annotations
 import datetime
 
 import os
+from pathlib import Path
+from unittest import mock
 
 import pytest
 
@@ -408,6 +412,33 @@ def test_a_match_set_under_the_cap_says_nothing(monkeypatch, caplog):
 
 # ---- against a real graph -------------------------------------------------
 
+INTERNAL_ENV = Path(__file__).resolve().parents[1] / "extraction_pipeline" / ".env.internal"
+
+
+def _live_env() -> dict[str, str]:
+    """Where the live tests connect: NEO4J_* from the shell if NEO4J_URI is set,
+    otherwise extraction_pipeline/.env.internal (the team's testing instance).
+
+    Never extraction_pipeline/.env: that file points at whichever instance the
+    last pipeline run targeted, canonical included.
+    """
+    if os.environ.get("NEO4J_URI"):
+        return {}
+    if not INTERNAL_ENV.exists():
+        return {}
+    env = {}
+    for line in INTERNAL_ENV.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, value = line.split("=", 1)
+            if key.strip().startswith("NEO4J_"):
+                env[key.strip()] = value.strip().strip('"').strip("'")
+    return env
+
+
+LIVE_ENV = _live_env()
+
+
 def _graph_available() -> bool:
     """A loaded extraction run, not just any database.
 
@@ -415,28 +446,39 @@ def _graph_available() -> bool:
     envelope needs. Finding toy data and running these against it would fail
     for the wrong reason.
     """
-    if not os.environ.get("NEO4J_URI"):
-        return False
-    try:
-        driver = graph_backend.connect()
-        with driver.session() as session:
-            return session.run(
-                "MATCH (:Company)-[:FILES]->(:Filing)-[:CONTAINS]->"
-                "(:Section)-[:SUPPORTS]->(c:Claim) RETURN count(c) AS n"
-            ).single()["n"] > 0
-    except Exception:
-        return False
-    finally:
-        graph_backend.close()
+    with mock.patch.dict(os.environ, LIVE_ENV):
+        if not os.environ.get("NEO4J_URI"):
+            return False
+        try:
+            driver = graph_backend.connect()
+            with driver.session() as session:
+                return session.run(
+                    "MATCH (:Company)-[:FILES]->(:Filing)-[:CONTAINS]->"
+                    "(:Section)-[:SUPPORTS]->(c:Claim) RETURN count(c) AS n"
+                ).single()["n"] > 0
+        except Exception:
+            return False
+        finally:
+            graph_backend.close()
 
 
 live = pytest.mark.skipif(
-    not _graph_available(), reason="needs a Neo4j holding a loaded extraction run"
+    not _graph_available(),
+    reason="needs a Neo4j holding a loaded extraction run "
+           "(NEO4J_URI, or extraction_pipeline/.env.internal)",
 )
 
 
+@pytest.fixture
+def live_graph():
+    """The live tests' NEO4J_* only for the test, so no other test sees them."""
+    with mock.patch.dict(os.environ, LIVE_ENV):
+        yield
+        graph_backend.close()
+
+
 @live
-def test_live_search_returns_contract_valid_evidence():
+def test_live_search_returns_contract_valid_evidence(live_graph):
     graph_backend.ensure_index()
     retrieve.configure_graph_backend(graph_backend.search)
     rows = retrieve.graph_search("competition", top_k=5, trace_id="live-1")
@@ -446,7 +488,7 @@ def test_live_search_returns_contract_valid_evidence():
 
 
 @live
-def test_live_a_filter_that_matches_nothing_is_empty_not_an_error():
+def test_live_a_filter_that_matches_nothing_is_empty_not_an_error(live_graph):
     """No evidence and no store are different answers. Eval scores them
     differently and the Agent should only retry one of them."""
     retrieve.configure_graph_backend(graph_backend.search)

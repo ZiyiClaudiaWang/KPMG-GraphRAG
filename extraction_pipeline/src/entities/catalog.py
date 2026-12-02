@@ -6,7 +6,8 @@ Input : data/output/subsidiary_catalog.json   step 6a (Exhibit 21), already scop
             the same .duckdb), or settings.yaml entity_catalog.fact_store; the two variables are
             read from the environment or extraction_pipeline/.env.
             Without one the catalog has no segments, and the log says so.
-        config/entity_linking.yaml              the registrant's own names
+        config/entity_linking.yaml              the registrant's own names; short names of
+                                                subsidiaries (subsidiary_short_names, as aliases)
 Output: data/entity_catalog.json                read by steps 7 (recorded only), 8 and 9
 
 Three kinds of entry (entity_annotation.validate_catalog format):
@@ -85,6 +86,24 @@ def registrant_entries() -> list[dict]:
                     "accessions": e["accessions"], "review_status": "reviewed",
                     "source": "config/entity_linking.yaml", "ticker": t})
     return out
+
+
+def add_short_names(subs: list[dict]) -> None:
+    """config/entity_linking.yaml subsidiary_short_names: each short name becomes an alias of the
+    Exhibit 21 entry it names (same company, same match key); a name found nowhere is logged."""
+    short = load_config("entity_linking").get("subsidiary_short_names") or {}
+    if not short:
+        return
+    cik = {f["ticker"].upper(): str(f["cik"]).zfill(10) for f in filings(include_on_hold=True)}
+    for ticker, names in short.items():
+        for alias, name in names.items():
+            hits = [e for e in subs if e["issuer_cik"] == cik.get(ticker.upper())
+                    and match_key(name) in {match_key(n) for n in [e["name"]] + e["aliases"]}]
+            if not hits:
+                log(STEP, f"subsidiary_short_names: {ticker} {name!r} is in no Exhibit 21 entry")
+            for e in hits:
+                if alias not in e["aliases"]:
+                    e["aliases"].append(alias)
 
 
 def fact_store_path(arg: str | None = None) -> Path | None:
@@ -168,6 +187,7 @@ def build(facts: str | None = None) -> list[dict]:
     else:
         log(STEP, "no fact store (--facts / PIPELINE_FACT_STORE / MSFT_FACT_DB_PATH / settings entity_catalog.fact_store): "
                   "no segments in the catalog")
+    add_short_names(subs)
     registrants = registrant_entries()
     own = {(r["issuer_cik"], k) for r in registrants for k in entry_keys(r)}
     clash = [e for e in subs + segments if any((e["issuer_cik"], k) in own for k in entry_keys(e))]
