@@ -25,7 +25,7 @@ Graph (names from the ontology):
   (RiskTheme)-[:IN_RISK_GROUP]->(RiskGroup)
   (Company)-[:OWNS]->(Subsidiary)
   (Company)-[:HAS_SEGMENT]->(Segment)
-  (Claim)-[:MENTIONS]->(Subsidiary | Segment | Company)
+  (Claim)-[:MENTIONS]->(Subsidiary | Segment | Company | Organization)
   (Claim)-[:SAME_TEXT | NEAR_TEXT | SIMILAR_TO]->(Claim)   step 9b, only layers switched on
 
 Claim links (step 9b, data/output/claim_links.jsonl): a layer is loaded only when
@@ -38,6 +38,12 @@ MENTIONS to a Company: another pipeline company the Claim names (step 9 company_
 entities/companies.py), with mention_text, role (step 8b's, as given), found_by ["model"] and
 company_mentions_version; loaded when load.mentions_company is true. A company with no Company
 node (on hold: INTC, CAH) gets no edge until it has one.
+
+MENTIONS to an Organization (step 9c, src/entities/organizations.py): another organization or
+government body the Claim names (Sony, the SEC), one node per entity the step's check found
+specific, with name, entity_type, aliases (every spelling), tickers and mentions; the edge has
+mention_text, role (step 8b's), entity_type, found_by ["model"] and organizations_version.
+Loaded when load.mentions_organization is true and data/interim/organizations.jsonl exists.
 
 Fiscal time (src/fiscal.py, the RAG team's fiscal_label()): Filing gets fiscal_year,
 fiscal_period, fiscal_year_end ('MMDD') and the filing's own dei_fiscal_year_focus /
@@ -100,6 +106,7 @@ import json
 import os
 
 from . import fiscal
+from .entities import organizations
 from .common import Paths, filings, load_env, log, read_jsonl, settings
 from .risk import taxonomy as risk_taxonomy
 from .entities.subsidiaries import read_rows as subsidiary_rows
@@ -214,6 +221,17 @@ MATCH (c:Claim {claim_id: r.claim_id, pipeline_scope: $scope})
 MATCH (g:Segment {segment_id: r.entity_id, pipeline_scope: $scope})
 MERGE (c)-[m:MENTIONS {pipeline_scope: $scope}]->(g)
 SET m += r.props""",
+    "organizations": """
+UNWIND $rows AS r
+MERGE (o:Organization {org_id: r.org_id, pipeline_scope: $scope})
+SET o.name = r.name, o.entity_type = r.entity_type, o.aliases = r.aliases, o.tickers = r.tickers,
+    o.mentions = r.mentions, o.organizations_version = r.version, o.extraction_status = 'needs_review'""",
+    "mentions_organization": """
+UNWIND $rows AS r
+MATCH (c:Claim {claim_id: r.claim_id, pipeline_scope: $scope})
+MATCH (o:Organization {org_id: r.entity_id, pipeline_scope: $scope})
+MERGE (c)-[m:MENTIONS {pipeline_scope: $scope}]->(o)
+SET m += r.props""",
     "mentions_company": """
 UNWIND $rows AS r
 MATCH (c:Claim {claim_id: r.claim_id, pipeline_scope: $scope})
@@ -245,13 +263,14 @@ CALL (n) { DETACH DELETE n } IN TRANSACTIONS OF 5000 ROWS"""
 # lookup scans every node of the label (about 100k Claims): the load would take hours. A composite
 # range index serves the equality on both properties (all Neo4j 5 editions, Aura Free included).
 INDEX_KEYS = {"Company": "cik", "Filing": "accession_number", "Section": "section_id", "Claim": "claim_id",
-              "RiskGroup": "group_id", "RiskTheme": "theme_id", "Subsidiary": "sub_id", "Segment": "segment_id"}
+              "RiskGroup": "group_id", "RiskTheme": "theme_id", "Subsidiary": "sub_id", "Segment": "segment_id",
+              "Organization": "org_id"}
 INDEX_QUERIES = [f"CREATE INDEX load_{label.lower()}_key IF NOT EXISTS FOR (n:{label}) ON (n.{key}, n.pipeline_scope)"
                  for label, key in INDEX_KEYS.items()]
 
 # AuraDB Free holds at most 200,000 nodes and 400,000 relationships (Neo4j, "AuraDB quotas and limits").
 AURA_FREE = {"nodes": 200_000, "relationships": 400_000}
-NODE_ROWS = ("companies", "filings", "sections", "risk_groups", "risk_themes", "claims")
+NODE_ROWS = ("companies", "filings", "sections", "risk_groups", "risk_themes", "claims", "organizations")
 
 
 def merge_occurrences(occurrences: list[dict], roles: dict[str, str]) -> list[dict]:
@@ -426,6 +445,35 @@ def mention_rows(occurrences: list[dict], labels: dict[str, dict] | None = None)
     return {k: list(v.values()) for k, v in out.items()}
 
 
+def organization_rows(occurrences: list[dict], labels: dict[str, dict]) -> tuple[list[dict], list[dict]]:
+    """Step 9c entities checked as specific (Organization nodes) and one MENTIONS edge per Claim and
+    entity it names, with the Claim's filing time (organizations.claim_mentions)."""
+    idx = organizations.index()
+    if not idx or not settings()["load"].get("mentions_organization", True):
+        return [], []
+    closed = organizations.closed_keys()
+    nodes = {e["org_id"]: {"org_id": e["org_id"], "name": e["name"], "entity_type": e["entity_type"],
+                           "aliases": e["names"], "tickers": e["tickers"], "mentions": e["mentions"],
+                           "version": e.get("version")} for e in idx.values()}
+    edges, seen = [], set()
+    for occ in occurrences:
+        found = organizations.claim_mentions(occ, idx, closed[occ["accession_number"]])
+        if not found:
+            continue
+        time = with_fiscal([{"accession_number": occ["accession_number"],
+                             "reporting_period_end": (occ.get("provenance") or {}).get("reporting_period_end")}],
+                           labels)[0]
+        for m in found:
+            if (occ["claim_id"], m["org_id"]) in seen:
+                continue
+            seen.add((occ["claim_id"], m["org_id"]))
+            edges.append({"claim_id": occ["claim_id"], "entity_id": m["org_id"], "props": {
+                "mention_text": m["mention_text"], "role": m["role"], "entity_type": m["entity_type"],
+                "found_by": ["model"], "organizations_version": organizations.VERSION,
+                "extraction_status": "needs_review", **{k: time.get(k) for k in COPIED}}})
+    return list(nodes.values()), edges
+
+
 def claim_link_rows(labels: dict[str, dict] | None = None) -> dict[str, list[dict]]:
     """Step 9b links of the layers switched on in load.claim_links.
 
@@ -502,13 +550,14 @@ def build_rows() -> dict[str, list[dict]]:
     if not settings()["load"].get("mentions_company", True):
         mentions["company"] = []
     links = claim_link_rows(labels)
+    orgs, org_mentions = organization_rows(occurrences, labels)
     return {**{f"claim_links_{layer}": rows for layer, rows in links.items()},"companies": list(companies.values()), "filings": list(filing_rows.values()),
             "sections": with_fiscal(list(sections.values()), labels), "risk_groups": groups, "risk_themes": themes,
             "claims": claim_rows,
             "subsidiaries": with_span(with_fiscal(subsidiaries, labels), "sub_id"),
             "segments": with_span(with_fiscal(segment_rows(), labels), "segment_id"),
             "mentions_subsidiary": mentions["subsidiary"], "mentions_segment": mentions["segment"],
-            "mentions_company": mentions["company"]}
+            "mentions_company": mentions["company"], "organizations": orgs, "mentions_organization": org_mentions}
 
 
 def write_preview(rows: dict[str, list[dict]], scope: str) -> None:
@@ -542,7 +591,7 @@ def expected_size(rows: dict[str, list[dict]]) -> tuple[int, int]:
     relationships = (len(rows["filings"]) + len(rows["sections"]) + len(rows["claims"]) + themes
                      + len(rows["risk_themes"]) + len(rows["subsidiaries"]) + len(rows["segments"])
                      + len(rows["mentions_subsidiary"]) + len(rows["mentions_segment"])
-                     + len(rows.get("mentions_company") or [])
+                     + len(rows.get("mentions_company") or []) + len(rows.get("mentions_organization") or [])
                      + sum(len(v) for k, v in rows.items() if k.startswith("claim_links_")))
     return nodes, relationships
 

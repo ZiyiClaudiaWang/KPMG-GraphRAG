@@ -151,6 +151,7 @@ class Paths:
     claims = staticmethod(lambda: data_dir() / "output" / "claims.jsonl")                  # step 9
     claim_id_report = staticmethod(lambda: data_dir() / "output" / "claim_id_report.json")  # step 9
     claim_links = staticmethod(lambda: data_dir() / "output" / "claim_links.jsonl")        # step 9b
+    organizations = staticmethod(lambda: data_dir() / "interim" / "organizations.jsonl")  # step 9c
     usage_claim_links = staticmethod(lambda: data_dir() / "output" / "usage_claim_links.jsonl")  # step 9b
     cypher = staticmethod(lambda: data_dir() / "output" / "load_preview.cypher")           # step 10
 
