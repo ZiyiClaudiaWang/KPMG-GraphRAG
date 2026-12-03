@@ -225,7 +225,9 @@ SET m += r.props""",
 UNWIND $rows AS r
 MERGE (o:Organization {org_id: r.org_id, pipeline_scope: $scope})
 SET o.name = r.name, o.entity_type = r.entity_type, o.aliases = r.aliases, o.tickers = r.tickers,
-    o.mentions = r.mentions, o.organizations_version = r.version, o.extraction_status = 'needs_review'""",
+    o.mentions = r.mentions, o.organizations_version = r.version, o.extraction_status = 'needs_review',
+    o.first_seen_fiscal_year = r.first_seen_fiscal_year, o.last_seen_fiscal_year = r.last_seen_fiscal_year,
+    o.first_seen_period_end = r.first_seen_period_end, o.last_seen_period_end = r.last_seen_period_end""",
     "mentions_organization": """
 UNWIND $rows AS r
 MATCH (c:Claim {claim_id: r.claim_id, pipeline_scope: $scope})
@@ -471,6 +473,11 @@ def organization_rows(occurrences: list[dict], labels: dict[str, dict]) -> tuple
                 "mention_text": m["mention_text"], "role": m["role"], "entity_type": m["entity_type"],
                 "found_by": ["model"], "organizations_version": organizations.VERSION,
                 "extraction_status": "needs_review", **{k: time.get(k) for k in COPIED}}})
+    span = {r["org_id"]: r for r in with_span([{"org_id": e["entity_id"], **e["props"]} for e in edges], "org_id")}
+    for org_id, node in nodes.items():               # first / last seen: the Claims that name it
+        r = span.get(org_id, {})
+        node.update({k: r.get(k) for k in ("first_seen_fiscal_year", "last_seen_fiscal_year",
+                                           "first_seen_period_end", "last_seen_period_end")})
     return list(nodes.values()), edges
 
 

@@ -104,6 +104,8 @@ class Run(unittest.TestCase):
             self.assertIn(("c2", sec["org_id"]), by_claim)
             self.assertEqual(len([e for e in edges if e["claim_id"] == "c3"]), 1)        # one edge per entity
             self.assertEqual(edges[0]["props"]["fiscal_year"], 2026)
+            node = next(n for n in nodes if n["org_id"] == sec["org_id"])
+            self.assertEqual((node["first_seen_fiscal_year"], node["last_seen_period_end"]), (2026, "2025-12-31"))
 
 
 if __name__ == "__main__":

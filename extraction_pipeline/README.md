@@ -40,7 +40,7 @@ flowchart LR
     CL -->|MENTIONS| SU
     CL -->|MENTIONS| SG
     CL -->|"MENTIONS<br/>(another pipeline company)"| CO
-    CL -->|"MENTIONS<br/>(step 9c)"| OR["Organization<br/>(Sony, SEC, FDA …)"]
+    CL -->|"MENTIONS<br/>(step 9c)"| ORG["Organization<br/>(Sony, SEC, FDA …)"]
     CL -.->|"SAME_TEXT / NEAR_TEXT<br/>SIMILAR_TO (cross-company only)"| CL
 ```
 
@@ -55,7 +55,7 @@ flowchart LR
     RT["<b>RiskTheme</b><br/>theme_id<br/>group_id<br/>definition<br/>ey_2016_category<br/>taxonomy_version"]
     RG["<b>RiskGroup</b><br/>group_id<br/>definition<br/>taxonomy_version"]
     SU["<b>Subsidiary</b><br/>sub_id<br/>name<br/>normalised_name<br/>entity_key<br/>parent_cik<br/>jurisdiction_raw<br/>country<br/>state_or_region<br/>first_seen_fiscal_year<br/>last_seen_fiscal_year<br/>first_seen_period_end<br/>last_seen_period_end<br/>extraction_status"]
-    OR["<b>Organization</b><br/>org_id<br/>name<br/>entity_type (organization / government)<br/>aliases<br/>tickers<br/>mentions<br/>organizations_version<br/>extraction_status"]
+    ORG["<b>Organization</b><br/>org_id<br/>name<br/>entity_type (organization / government)<br/>aliases<br/>tickers<br/>mentions<br/>first_seen_fiscal_year<br/>last_seen_fiscal_year<br/>first_seen_period_end<br/>last_seen_period_end<br/>organizations_version<br/>extraction_status"]
     SG["<b>Segment</b><br/>segment_id<br/>name<br/>aliases<br/>cik<br/>xbrl_members<br/>first_seen_fiscal_year<br/>last_seen_fiscal_year<br/>first_seen_period_end<br/>last_seen_period_end<br/>extraction_status"]
 
     CO -->|"<b>FILES</b>"| FI
@@ -68,7 +68,7 @@ flowchart LR
     CL -->|"<b>MENTIONS</b><br/>mention_text<br/>match_status<br/>found_by (dictionary / model / heading)<br/>heading_unit_id<br/>entity_annotation_version<br/>extraction_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"| SU
     CL -->|"<b>MENTIONS</b><br/>(same properties)"| SG
     CL -->|"<b>MENTIONS</b> (another company)<br/>mention_text<br/>role (step 8b)<br/>found_by (model)<br/>company_mentions_version<br/>extraction_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"| CO
-    CL -->|"<b>MENTIONS</b> (step 9c)<br/>mention_text<br/>role (step 8b)<br/>entity_type<br/>found_by (model)<br/>organizations_version<br/>extraction_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"| OR
+    CL -->|"<b>MENTIONS</b> (step 9c)<br/>mention_text<br/>role (step 8b)<br/>entity_type<br/>found_by (model)<br/>organizations_version<br/>extraction_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"| ORG
     CL -.->|"<b>SAME_TEXT / NEAR_TEXT / SIMILAR_TO</b><br/>layer<br/>same_company<br/>from_accession<br/>to_accession<br/>similarity (NEAR_TEXT)<br/>single_token<br/>changes<br/>score (SIMILAR_TO)<br/>from_ / to_ fiscal_year,<br/>fiscal_period, reporting_period_end"| CL
 ```
 
@@ -84,7 +84,8 @@ flowchart LR
   `dei_fiscal_period_focus`. Dates stay `YYYY-MM-DD` strings.
 - Claim links carry the time of both ends (`from_` = the later Claim, `to_` = the earlier one).
   Subsidiary and Segment nodes carry `first_seen_` / `last_seen_` fiscal year and period end: the
-  first and last filing of the corpus that lists them (not the entity's real start or end).
+  first and last filing of the corpus that lists them (not the entity's real start or end);
+  Organization nodes the same, from the filings of the Claims that name them.
   Edges whose end node already has the time (FILES, CONTAINS, SUPPORTS, HAS_RISK_THEME) do not
   copy it.
 - Not in the graph: `context_unit_ids` and `lead_unit_id` are SUPPORTS properties, not
@@ -475,7 +476,8 @@ Each module's docstring has the full rules; below is what each step does and wha
   "Moody's Investors Service").
 - After the pair merges, an entity whose parts were checked differently goes by mentions.
 - Step 10 loads an entity only when the check says specific (`check` in `entities.csv`), with
-  one `MENTIONS` edge per Claim that names it (role from step 8b).
+  one `MENTIONS` edge per Claim that names it (role from step 8b); first / last seen on the node
+  from those Claims' filings.
 - A default run only reads saved replies; `--steps organizations` sends.
 - Review: `checks/organizations/` (`entities.csv`, `pairs.csv` with each decision, `dropped.csv`).
 
@@ -568,7 +570,8 @@ uv run --with-requirements ../requirements-dev.txt python -m pytest ../tests -q 
 - The request hash covers only what reaches the model: changing the model, prompt, a sentence,
   its context or `section_path` sends new requests.
 - `--dry-run` shows the worst case and, for 7 and 8b, a typical cost.
-- 313-filing run: 5b $5.58 (gpt-5.4-mini), 7 $16.51 (gpt-4.1-mini), 8b $44.20 (gpt-5-mini, low).
+- 313-filing run: 5b $5.58 (gpt-5.4-mini), 7 $16.51 (gpt-4.1-mini), 8b $44.20 (gpt-5-mini, low),
+  9c $0.14 (gpt-4.1-mini).
 
 ## Review
 
