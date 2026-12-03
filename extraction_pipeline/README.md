@@ -454,7 +454,7 @@ Each module's docstring has the full rules; below is what each step does and wha
 - Review: `checks/claim_links/` (`summary.csv`, `scores.csv` to choose thresholds, `samples.csv`).
 
 <a id="step-9c"></a>
-**[9c] Organizations** (paid, small; [`src/entities/organizations.py`](src/entities/organizations.py), prompt [`organizations_v1`](prompts/organizations_v1.txt))
+**[9c] Organizations** (paid, small; [`src/entities/organizations.py`](src/entities/organizations.py), prompt [`organizations_v2`](prompts/organizations_v2.txt))
 - Entity resolution after extraction for names outside the closed catalog: step 8b's
   `organization` and `government` mentions (Sony, Kioxia, OpenAI, the SEC, the FDA). Each is
   written many ways ("SEC", "Securities and Exchange Commission", "U.S. Securities and Exchange
@@ -465,11 +465,15 @@ Each module's docstring has the full rules; below is what each step does and wha
   subsidiaries, segments) and the pipeline companies.
 - Merged by rule: a defined term in a Claim when it is the name's initials or a part of it
   (`Securities and Exchange Commission ("SEC")`), a "U.S." prefix ("U.S. FDA" / "FDA").
-- Checked by the LLM (batches of 40, gpt-4.1-mini, about $0.10 on the 313 filings): is each
-  entity one specific organization or government body ("OEMs", "SEC filings", "Corporate":
-  no), and are candidate pairs the same one (acronyms "DOJ" / "Department of Justice", the same
-  words "U.S. Treasury Department" / "U.S. Department of the Treasury", spelling variants
-  "Organisation" / "Organization", a one-word name inside a longer one of the same company).
+- Checked by the LLM (batches of 40, gpt-4.1-mini, under $0.20 on the 313 filings): is each
+  entity one specific organization or government body, read from its roles and up to three
+  sentences (companies bought or sold, joint ventures, labels, the government of a named
+  country: yes; "OEMs", "Medicare", "Microsoft Azure", "SEC filings", "Corporate": no), and
+  are candidate pairs the same one (acronyms "DOJ" / "Department of Justice", the same words
+  "U.S. Treasury Department" / "U.S. Department of the Treasury", spelling variants
+  "Organisation" / "Organization", a longer name starting with the shorter "Moody's" /
+  "Moody's Investors Service").
+- After the pair merges, an entity whose parts were checked differently goes by mentions.
 - Step 10 loads an entity only when the check says specific (`check` in `entities.csv`), with
   one `MENTIONS` edge per Claim that names it (role from step 8b).
 - A default run only reads saved replies; `--steps organizations` sends.

@@ -5,6 +5,7 @@ import json
 import os
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 from unittest.mock import patch
 
@@ -107,3 +108,17 @@ class Run(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCandidates(unittest.TestCase):
+    def test_acronym_skips_possessive_s(self):
+        self.assertEqual(org.acronym("standard and poor s"), "sp")
+        self.assertEqual(org.acronym("u s food and drug administration"), "usfda")
+
+    def test_longer_name_and_ampersand_acronym(self):
+        info = {"tickers": Counter({"MDT": 1})}
+        names = {k: info for k in ("moody s", "moody s investors service", "s and p", "standard and poor s")}
+        pairs = org.candidate_pairs(names, Counter())
+        self.assertIn(("moody s", "moody s investors service"), pairs)
+        self.assertIn(("s and p", "standard and poor s"), pairs)
+        self.assertNotIn(("moody s", "s and p"), pairs)

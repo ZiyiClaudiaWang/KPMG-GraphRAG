@@ -219,7 +219,7 @@ STEPS = [
      "llm": "paid, small: sends only when named",
      "results": lambda: [Paths.organizations()],
      "inputs": lambda: [Paths.claims(), Paths.entity_catalog(), SRC / "entities" / "organizations.py",
-                        PROMPTS_DIR / "organizations_v1.txt"],
+                        PROMPTS_DIR / "organizations_v2.txt"],
      "settings": ["organizations"],
      "checks": [(lambda: checks_dir("organizations") / "entities.csv",
                  "every entity: its spellings, companies, roles and the check (specific / not_an_entity / not_checked)"),

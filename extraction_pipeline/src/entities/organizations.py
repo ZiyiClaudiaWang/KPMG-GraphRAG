@@ -28,7 +28,7 @@ so this step merges the spellings into one entity, in four parts:
    company ("Change" / "Change Healthcare JV"), the same words ("U.S. Treasury Department" /
    "U.S. Department of the Treasury") or a spelling variant (difflib >= 0.9: "Organisation for
    Economic Co-operation" / "Organization for Economic Cooperation").
-4. LLM check (prompts/organizations_v1.txt, batches of `batch` items): is each entity one
+4. LLM check (prompts/organizations_v2.txt, batches of `batch` items): is each entity one
    specific organization or government body (false for "OEMs", "SEC filings", "Corporate"),
    and are the two names of each candidate pair the same one.
 
@@ -53,9 +53,10 @@ from ..common import PROMPTS_DIR, Paths, Progress, checks_dir, data_dir, log, re
 from ..llm import cost as llm_cost
 
 STEP = "organizations"
-VERSION = "organizations_v1"
-RUNNER_VERSION = "kelly_organizations_v1"
-PROMPT_VERSION = "organizations_v1"
+VERSION = "organizations_v2"
+RUNNER_VERSION = "kelly_organizations_v2"
+PROMPT_VERSION = "organizations_v2"
+EXAMPLES = 3  # sentences per entity sent to the check
 TYPES = ("organization", "government")
 NAMESPACE = uuid.UUID("6d1c5f0e-3f43-4b8e-9c59-2f6a3c1f0a11")
 
@@ -118,7 +119,10 @@ def mention_key(mention: dict, closed: set[str]) -> tuple[str | None, str]:
 
 
 def acronym(key: str, small: bool = False) -> str | None:
-    words = [w for w in key.split() if small or w not in SMALL]
+    toks = key.split()
+    # a possessive "s" ("standard and poor s") is no word; the "s" of "u s" is
+    words = [w for i, w in enumerate(toks) if (small or w not in SMALL)
+             and not (w == "s" and i and toks[i - 1] != "u")]
     return "".join(w[0] for w in words) if len(words) >= 2 else None
 
 
@@ -149,13 +153,15 @@ def collect(claims, closed: dict[str, set[str]], tickers: dict[str, str]) -> tup
                     dropped[(m["mention_text"], m["entity_type"], why)] += 1
                 continue
             e = names.setdefault(key, {"n": 0, "types": Counter(), "roles": Counter(), "tickers": Counter(),
-                                       "surface": Counter(), "example": None})
+                                       "surface": Counter(), "examples": []})
             e["n"] += 1
             e["types"][m["entity_type"]] += 1
             e["roles"][m.get("role") or "other"] += 1
             e["tickers"][tickers.get(acc) or "?"] += 1
             e["surface"][bare_name(m["mention_text"])] += 1
-            e["example"] = e["example"] or c["quote"][:240]
+            quote = c["quote"][:240]
+            if len(e["examples"]) < EXAMPLES and quote not in e["examples"]:
+                e["examples"].append(quote)
         if pool:
             for full, short in DEFINED.findall(c["quote"]):
                 a, b = match_key(full), match_key(short)
@@ -201,7 +207,8 @@ def candidate_pairs(names: dict, defined: Counter) -> dict[tuple, tuple]:
             add(" ".join(toks[1:]), k, "auto", "U.S. prefix")
     by_core = defaultdict(list)
     for k in keys:
-        for full in acr.get(k.replace(" ", ""), []):
+        short = {k.replace(" ", ""), "".join(w for w in k.split() if w not in SMALL)}   # "s and p" -> "sp"
+        for full in {f for a in short if len(a) >= 2 for f in acr.get(a, [])}:
             add(k, full, "ask", "acronym")
         by_core[core(k)].append(k)
         toks = k.split()
@@ -210,6 +217,12 @@ def candidate_pairs(names: dict, defined: Counter) -> dict[tuple, tuple]:
                 ot = other.split()
                 if other != k and k in ot and len(ot) <= 4 and set(names[k]["tickers"]) & set(names[other]["tickers"]):
                     add(k, other, "ask", "one-word name inside a longer one, same company")
+        if len(k) >= 4 and len(toks) <= 2 and not (set(toks) <= SMALL):
+            for other in keys[keys.index(k) + 1:]:
+                if not other.startswith(k + " "):
+                    break
+                if len(other.split()) <= len(toks) + 3:
+                    add(k, other, "ask", "longer name starting with it")
     for group in by_core.values():
         for i, a in enumerate(group):
             for b in group[i + 1:]:
@@ -256,7 +269,7 @@ def entities(names: dict, root: dict[str, str]) -> list[dict]:
                     "name": agg["surface"].most_common(1)[0][0], "entity_type": kind, "keys": sorted(members),
                     "names": [s for s, _ in agg["surface"].most_common()], "mentions": sum(names[k]["n"] for k in members),
                     "tickers": sorted(agg["tickers"]), "roles": dict(agg["roles"].most_common()),
-                    "example": names[canonical]["example"]})
+                    "examples": examples(names, members, canonical)})
     out.sort(key=lambda e: (-e["mentions"], e["canonical_key"]))
     return out
 
@@ -303,14 +316,25 @@ def answers(plan: dict, record: dict) -> dict[str, bool]:
     return {r["id"]: bool(r["answer"]) for r in parsed["results"] if r["id"] in wanted}
 
 
+def examples(names: dict, members: list[str], first: str) -> list[str]:
+    """Up to EXAMPLES sentences, the canonical name's first, then the other spellings' in turn."""
+    out = []
+    pools = [names[first]["examples"]] + [names[k]["examples"] for k in sorted(members) if k != first]
+    for i in range(EXAMPLES):
+        for pool in pools:
+            if i < len(pool) and pool[i] not in out and len(out) < EXAMPLES:
+                out.append(pool[i])
+    return out
+
+
 def entity_items(ents: list[dict]) -> list[dict]:
     return [{"id": e["canonical_key"], "name": e["name"], "other_names": e["names"][1:5],
-             "sentence": e["example"]} for e in ents]
+             "roles": list(e["roles"])[:3], "sentences": e["examples"]} for e in ents]
 
 
 def pair_items(pairs: dict, names: dict) -> list[dict]:
-    return [{"id": f"{a}||{b}", "a": {"name": names[a]["surface"].most_common(1)[0][0], "sentence": names[a]["example"]},
-             "b": {"name": names[b]["surface"].most_common(1)[0][0], "sentence": names[b]["example"]}}
+    return [{"id": f"{a}||{b}", "a": {"name": names[a]["surface"].most_common(1)[0][0], "sentence": names[a]["examples"][0]},
+             "b": {"name": names[b]["surface"].most_common(1)[0][0], "sentence": names[b]["examples"][0]}}
             for (a, b), (d, _) in sorted(pairs.items()) if d == "ask"]
 
 
@@ -387,15 +411,20 @@ def write(names, dropped, pairs, ent_plans, pair_plans, client) -> None:
     ents = entities(names, root)
     checked = {e["canonical_key"]: said.get(e["canonical_key"]) for e in entities(
         names, clusters(names, [p for p, (d, _) in pairs.items() if d == "auto"]))}
-    for e in ents:                                  # the check was asked on the rule-merged entities
-        verdicts = [checked.get(k) for k in e["keys"] if k in checked]
-        e["check"] = ("specific" if any(v is True for v in verdicts) and not any(v is False for v in verdicts)
-                      else "not_an_entity" if any(v is False for v in verdicts) else "not_checked")
+    sizes = {e["canonical_key"]: e["mentions"] for e in entities(
+        names, clusters(names, [p for p, (d, _) in pairs.items() if d == "auto"]))}
+    for e in ents:                                  # the check was asked on the rule-merged entities;
+        votes = Counter()                           # after the pair merges, mentions decide
+        for k in e["keys"]:
+            if k in checked:
+                votes[checked[k]] += sizes[k]
+        e["check"] = ("not_checked" if votes[None] or not votes else
+                      "specific" if votes[True] >= votes[False] else "not_an_entity")
         e["version"] = VERSION
     write_jsonl(Paths.organizations(), ents)
     folder = checks_dir(STEP)
-    write_csv(folder / "entities.csv", [{**{k: e[k] for k in ("org_id", "name", "entity_type", "check", "mentions",
-                                                               "example")},
+    write_csv(folder / "entities.csv", [{**{k: e[k] for k in ("org_id", "name", "entity_type", "check", "mentions")},
+                                         "example": e["examples"][0] if e["examples"] else "",
                                          "companies": len(e["tickers"]), "tickers": " ".join(e["tickers"]),
                                          "roles": "; ".join(f"{r} {n}" for r, n in list(e["roles"].items())[:4]),
                                          "names": " | ".join(e["names"][:8]), "merged_keys": len(e["keys"])}
