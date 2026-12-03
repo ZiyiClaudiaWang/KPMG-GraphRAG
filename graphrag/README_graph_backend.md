@@ -48,14 +48,20 @@ nothing at all, which reads as 'no evidence' rather than 'not indexed'.
 Served, because the graph stores them:
 
 `ticker`, `cik`, `form`, `accession_number`, `filing_date`,
-`reporting_period_end`, `section` (matched against `section_key`).
+`reporting_period_end`, `section` (matched against `section_key`),
+`risk_theme`, `risk_group`, and `fiscal_year` / `fiscal_period`.
+
+`fiscal_year` / `fiscal_period` match the Filing's own properties, loaded by the
+extraction pipeline with the label rule agreed with the RAG team (the year the
+fiscal year ends; `Q1`–`Q3` for a 10-Q). A year alone, or `FY`, is the whole
+year: the 10-K and that year's 10-Qs. A graph loaded without those properties
+falls back to a window around each filing's `reporting_period_end`.
 
 Refused by name, with a reason:
 
 | filter | why |
 | --- | --- |
-| `fiscal_year` | the graph stores `reporting_period_end`, and a fiscal year cannot be read off it for every filer |
-| `fiscal_period` | the graph stores the form, not the quarter |
+| `fiscal_period` without `fiscal_year` | a quarter on its own names no stretch of time |
 | `is_table` | Claims come from prose only, so the answer is the same for every row |
 | `max_hops` below 3 | fewer hops than the envelope needs |
 
