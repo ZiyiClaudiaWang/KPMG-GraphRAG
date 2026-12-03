@@ -327,3 +327,34 @@ class HeadingEntities(unittest.TestCase):
         rows = mention_rows([occ])
         self.assertEqual(rows["segment"][0]["props"]["found_by"], ["heading"])
         self.assertEqual(rows["segment"][0]["props"]["heading_unit_id"], "h2")
+
+
+class OrganizationMentions(unittest.TestCase):
+    """Step 8b types a subsidiary as organization (it cannot know Exhibit 21): matched too, kept
+    only on a catalog hit."""
+    TEXT = "LinkedIn revenue grew, and we compete with Sony in gaming."
+
+    def orgs(self, *names):
+        return [model(self.TEXT, n, kind="organization") | {"role": "other"} for n in names]
+
+    def test_an_organization_that_hits_the_catalog_is_the_model_finding_it(self):
+        got = annotate(self.TEXT, organization_mentions=self.orgs("LinkedIn", "Sony"))
+        [m] = got["entity_mentions"]                              # Sony: no hit, not kept
+        self.assertEqual((m["matched_entity_id"], m["found_by"], m["model_entity_type"]),
+                         ("linkedin", ["dictionary", "model"], "organization"))
+        self.assertEqual(got["related_subsidiary_ids"], ["linkedin"])
+
+    def test_it_links_where_the_dictionary_does_not_look(self):
+        got = annotate(self.TEXT, organization_mentions=self.orgs("LinkedIn"), dictionary=False)
+        [m] = got["entity_mentions"]
+        self.assertEqual((m["match_status"], m["found_by"]), ("matched_auto", ["model"]))
+
+    def test_one_record_when_the_model_also_gave_it_as_subsidiary(self):
+        got = annotate(self.TEXT, [model(self.TEXT, "LinkedIn", kind="subsidiary")],
+                       organization_mentions=self.orgs("LinkedIn"))
+        self.assertEqual([m["mention_text"] for m in got["entity_mentions"]], ["LinkedIn"])
+
+    def test_the_registrant_is_left_to_company_mentions(self):
+        text = "Microsoft Corporation reported results."
+        got = annotate(text, organization_mentions=[model(text, "Microsoft Corporation", kind="organization")])
+        self.assertEqual(got["entity_mentions"], [])

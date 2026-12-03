@@ -41,9 +41,12 @@ from .headings import HeadingPath
 #     "(HVAC)" abbreviation is not a word (PH Filtration and Instrumentation groups); a styled
 #     run-in whose full stop is in the plain run is a lead or run-in heading (MSFT 2024 "If our
 #     reputation or our brands are damaged, ... may be harmed" + ".": 61 more MSFT leads).
+# v17 (2 Dec 2026): step 3b passes over the next page's "Table of Contents" link between a lead
+#     and its text (WDC FY2023: 4 Item 1A leads, FY2025: 1; also 11 MD&A table footnotes);
+#     only lead_source / lead_unit_id change, no unit_id or section_path.
 # A code change that leaves every unit the same (such as splitting segment.py into this package)
 # keeps the version.
-SEGMENTATION_VERSION = "kelly_sentence_v16"
+SEGMENTATION_VERSION = "kelly_sentence_v17"
 
 
 def section_label(sec: dict) -> str:

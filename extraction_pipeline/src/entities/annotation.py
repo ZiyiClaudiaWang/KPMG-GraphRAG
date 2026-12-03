@@ -17,7 +17,10 @@ Matching (docs/claim-entity-linking.md, P1):
     (config/entity_linking.yaml guard_terms: "Europe", "Services").
   - The registrant's own name is never an entity (registrant_reference).
   - Catalog first: a dictionary pass finds every catalog name of the filing in the sentence;
-    then the model's mentions are matched and merged with it (annotate_mentions). The model's
+    then the model's mentions are matched and merged with it (annotate_mentions). Step 8b's
+    organization mentions are matched too: the model cannot know that "Zynga" is a subsidiary
+    (that is Exhibit 21's call), so it types it organization; such a mention is kept here only
+    when it hits the catalog (it stays in typed_mentions for company mentions either way). The model's
     own mentions (generic references, counterparties) are kept whatever the catalog says.
     Word boundaries are required, so "Lord" never matches inside "landlord", and a name must
     start with a capital or a digit, so "public cloud providers" is not NetApp's Public Cloud.
@@ -44,7 +47,8 @@ import re
 
 from .ex21.normalize import entity_key
 
-VERSION = "entity_mentions_v3"       # v3 (27 Nov 2026): dictionary hits inside an 8b product, geography, ... mention are not linked
+VERSION = "entity_mentions_v4"       # v3 (27 Nov 2026): dictionary hits inside an 8b product, geography, ... mention are not linked
+                                     # v4 (2 Dec 2026): 8b organization mentions are matched too (kept only on a catalog hit)
 SCHEMA = {
     "type": "array", "items": {
         "type": "object", "additionalProperties": False,
@@ -342,7 +346,8 @@ def _typed_spans(text: str, typed_mentions) -> list[tuple[int, int, str]]:
     return spans
 
 
-def annotate_mentions(text, mentions, *, issuer_cik, accession, catalog, dictionary=True, typed_mentions=None):
+def annotate_mentions(text, mentions, *, issuer_cik, accession, catalog, dictionary=True, typed_mentions=None,
+                      organization_mentions=None):
     """Catalog first, then the model's mentions.
 
     1. Dictionary pass: every catalog name of this filing found in the text (code only).
@@ -350,6 +355,9 @@ def annotate_mentions(text, mentions, *, issuer_cik, accession, catalog, diction
        dictionary already found replaces that dictionary mention (the model's type, kind and
        evidence are kept) and is marked found_by ["dictionary", "model"]. The rest stay as the
        model gave them, generic references and counterparties included (found_by ["model"]).
+       organization_mentions (step 8b's organization type) are matched the same way but kept
+       only when they hit the catalog and name an entity no earlier model mention names; the
+       others are dropped here (no needs_review rows for "Sony" or "customers").
     3. Dictionary hits no model mention covers are added (found_by ["dictionary"]). A hit inside
        a step 8b mention of a NOT_AN_ENTITY_TYPES type (typed_mentions) is kept but not linked
        (match_status typed_as_<type>).
@@ -368,10 +376,22 @@ def annotate_mentions(text, mentions, *, issuer_cik, accession, catalog, diction
             _link(m, rows, text, accession, scratch)
             m["model_entity_type"] = None
             found.append(m)
-    output = []
-    for mention in mentions:
-        m = _model_mention(mention, text, sc, accession, related, flags)
+    output, named = [], set()
+    orgs = [(o, True) for o in organization_mentions or [] if o.get("reference_kind", "named") != "generic"]
+    for mention, is_org in [(m, False) for m in mentions] + orgs:
+        if is_org:
+            scratch = {"segment": [], "subsidiary": []}
+            m = _model_mention(dict(mention, reference_kind=mention.get("reference_kind") or "named"),
+                               text, sc, accession, scratch, [])
+            ids = set(m["candidate_entity_ids"])
+            if not ids or ids & named or m["match_status"] in ("registrant_reference", "part_of_longer_name"):
+                continue
+            for kind, got in scratch.items():
+                related[kind] += [i for i in got if i not in related[kind]]
+        else:
+            m = _model_mention(mention, text, sc, accession, related, flags)
         ids = set(m["candidate_entity_ids"])
+        named |= ids
         also = [d for d in found if ids and ids & set(d["candidate_entity_ids"])]
         m["found_by"] = ["dictionary", "model"] if also else ["model"]
         for d in also:
