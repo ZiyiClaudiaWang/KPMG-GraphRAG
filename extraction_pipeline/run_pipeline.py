@@ -71,6 +71,8 @@ def main() -> None:
     parser.add_argument("--from-db", metavar="FOLDER", help="fetch: export from the database via this folder")
     parser.add_argument("--semantic", action="store_true",
                         help="claim_links: also build the semantic layer (embeddings are cached: pays only for new Claims)")
+    parser.add_argument("--force-links", action="store_true",
+                        help="claim_links: build again even if no Claim id, quote or filing changed")
     args = parser.parse_args()
 
     steps = [s for s in STEPS if s not in OPT_IN]
@@ -101,7 +103,8 @@ def main() -> None:
         "extract": lambda: extract.run(dry_run=args.dry_run, limit=args.limit, workers=args.workers),
         "risk_factors": risk_factors.run,
         "build_claims": build_claims.run,
-        "claim_links": lambda: claim_links.run(semantic=args.semantic or None, dry_run=args.dry_run),
+        "claim_links": lambda: claim_links.run(semantic=args.semantic or None, dry_run=args.dry_run,
+                                               force=args.force_links),
         "load": lambda: load.run(dry_run=args.dry_run),
     }
     chosen = [s for s in STEPS if s in steps]

@@ -364,7 +364,9 @@ Each module's docstring has the full rules; below is what each step does and wha
 - Aliases only for names of the entity itself: `subsidiary_short_names` ("Medtronic Luxco",
   "CIFSA"); a name inside a notes or guarantor-group name ("CIFSA Senior Notes") is not linked
   (`not_an_entity_before`, `match_status: part_of_longer_name`).
-- Segments only from XBRL, plus reviewed names in `segment_names` (GOOGL's Other Bets). NIKE's
+- Segments only from XBRL, plus reviewed names in `segment_names` (GOOGL's Other Bets). Members
+  that name one segment become one entry: MDT's 11 members are its 4 segments (the FY2021 10-K
+  renamed each Group a Portfolio; later filings tag shorter names). NIKE's
   geographic segments are not on the XBRL axis ([E15](#remaining-issues)).
 - `dictionary_skip`: names that are mostly products ("Google").
 - `interim/heading_entities.jsonl` ([`entities/headings.py`](src/entities/headings.py)): catalog
@@ -413,7 +415,8 @@ Each module's docstring has the full rules; below is what each step does and wha
   `source_fragments`, not `quote`. `claim_id_report.json`: ids added, gone or with a changed quote.
 - Segment / subsidiary mentions link by `match_status`
   ([`entities/annotation.py`](src/entities/annotation.py)); counts in
-  `checks/build_claims/entity_match_status.csv`.
+  `checks/build_claims/entity_match_status.csv`. Step 8b's `organization` mentions are matched
+  too (the model cannot know that "Zynga" is a subsidiary) and kept only on a catalog hit.
 - Company mentions ([`entities/companies.py`](src/entities/companies.py)): self references
   ("the Company", "we"; not "US") are dropped; an `organization` mention links to another
   pipeline company only when it is that company's whole name (not the filer, not the
@@ -431,6 +434,12 @@ Each module's docstring has the full rules; below is what each step does and wha
   between two companies only. Loaded: `SAME_TEXT`, `NEAR_TEXT`, `SIMILAR_TO` cross-company.
 - **Run it with `--semantic`**: without it, `claim_links.jsonl` has no `SIMILAR_TO` links and
   step 10 loads none. Embeddings are cached, so only new Claims are paid.
+- **Kept when nothing changed:** the links depend only on each Claim's id, quote, company,
+  filing and period. When these and the settings are as in the last build
+  (`interim/claim_links_state.json`), the step keeps the files and ends in seconds; a rebuild of
+  step 9 for risk themes, entity links or fiscal labels does not change them. `--force-links`
+  builds again. A full build takes about 10 minutes (the `NEAR_TEXT` comparisons and the
+  similarity matrix of 138k Claims).
 - Review: `checks/claim_links/` (`summary.csv`, `scores.csv` to choose thresholds, `samples.csv`).
 
 <a id="step-10"></a>
@@ -572,7 +581,14 @@ Ids are the review doc's (E, F).
 
 1. **E11** nodes from 8b mentions and metrics (→ XBRL facts), MSFT glossary definitions, WMT
    Exhibit 21 business column, Claim embeddings.
-2. **E12** segment history: a reviewed predecessor edge across renamed segments.
+2. **E12** segment history across reorganisations (decided 2 Dec: not built now). One segment
+   with several XBRL names is merged (MDT). Real reorganisations stay separate nodes with no edge:
+   WMT Sam's Club → Sam's Club U.S. (FY2025, no statement found), MCK U.S. Pharmaceutical and
+   Specialty Solutions → U.S. Pharmaceutical (FY2021, RxCrossroads moved to RxTS), European
+   Pharmaceutical Solutions → International (FY2022), U.S. Pharmaceutical / International →
+   North American Pharmaceutical, Oncology & Multispecialty (FY2026), MU's four business units
+   (FY2025 Q4), MSFT's three segments → Agents and Infra, Devices and Consumer (FY2027 Q1). A
+   `PREDECESSOR_OF` edge would need each mapping checked against the segment note.
 3. **E13** other companies' products ("Microsoft Azure", ~280): needs Product nodes.
 4. **E14** other companies' subsidiaries and brands ("LinkedIn"): link only when that year's
    `OWNS` lists them.

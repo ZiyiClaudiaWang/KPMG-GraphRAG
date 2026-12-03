@@ -172,7 +172,9 @@ def candidate(unit: dict, label: dict, units: dict[str, dict], source: dict, cle
     record.update(entity_annotation.annotate_mentions(unit["text"], catalog_mentions,
                                                       issuer_cik=source["cik"],
                                                       accession=source["accession_number"], catalog=catalog,
-                                                      typed_mentions=typed_mentions))
+                                                      typed_mentions=typed_mentions,
+                                                      organization_mentions=[m for m in typed_mentions
+                                                                             if m.get("entity_type") == "organization"]))
     reviewed = source_review.entity_review(unit, source, catalog_mentions, vocabulary)
     # related_*_ids keep only matched / matched_auto links (entities/annotation.py, #91 P1);
     # anything weaker stays a candidate on the mention. Step 10 does not load them yet (#91 P3).

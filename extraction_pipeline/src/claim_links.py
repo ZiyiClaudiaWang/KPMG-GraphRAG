@@ -32,12 +32,20 @@ Without the LLM except for the embeddings; nothing else reads these files.
   python -m src.claim_links              exact and edit layers (and semantic if compute: true)
   python -m src.claim_links --semantic   also the semantic layer (paid)
   python -m src.claim_links --dry-run    semantic: count texts and estimate cost, no API calls
+  python -m src.claim_links --force      build again even if nothing it depends on changed
+
+Kept when nothing changed: data/interim/claim_links_state.json holds a fingerprint of what the
+links depend on (claim ids, quotes, companies, filings, periods, the settings, VERSION). A run
+with the same fingerprint, and the semantic layer already built if it is wanted, keeps the
+files as they are (seconds instead of minutes): step 9 rewrites claims.jsonl after every change
+to risk themes, entity links or fiscal labels, none of which changes a link.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import random
 import re
@@ -254,23 +262,48 @@ class Embeddings:
         return m / np.maximum(np.linalg.norm(m, axis=1, keepdims=True), 1e-12)
 
 
+BLOCK = 512                                    # rows of the similarity matrix held at once
+
+
+def filing_ranges(es: list[dict]) -> list[tuple[int, int]]:
+    """Per entry, the [lo, hi) range of the entries of its own filing. entries() sorts by period,
+    then accession, so a filing's entries are contiguous."""
+    out, lo = [], 0
+    for k in range(1, len(es) + 1):
+        if k == len(es) or es[k]["accession"] != es[lo]["accession"]:
+            out += [(lo, k)] * (k - lo)
+            lo = k
+    return out
+
+
 def semantic_links(es: list[dict], cfg: dict, taken: set[tuple], emb: Embeddings) -> tuple[list[dict], Counter]:
-    """SIMILAR_TO: the top_k nearest Claims of each Claim in other filings, cosine >= min_score."""
+    """SIMILAR_TO: the top_k nearest Claims of each Claim in other filings, cosine >= min_score.
+
+    Blocks of BLOCK rows: one matrix product, the own filing's columns masked as a slice, and
+    the top_k of every row of the block in one argpartition (the same pairs as row by row)."""
     import numpy as np
     es = [e for e in es if e["quote"]]
     if len(es) < 2:
         return [], Counter()
     m = emb.matrix([e["quote"] for e in es])
-    accession = np.array([e["accession"] for e in es])
+    ranges = filing_ranges(es)
+    if len({e["accession"] for e in es}) != len(set(ranges)):
+        raise ValueError("entries of one filing are not contiguous: sort them as entries() does")
     scores, out, done = Counter(), [], set()
     k = cfg["top_k"]
-    for start in range(0, len(es), 1024):
-        sims = m[start:start + 1024] @ m.T
+    kth = min(k, len(es) - 1)
+    for start in range(0, len(es), BLOCK):
+        sims = m[start:start + BLOCK] @ m.T
+        r = 0
+        while r < sims.shape[0]:                                    # same filing: never
+            lo, hi = ranges[start + r]
+            end = min(hi - start, sims.shape[0])
+            sims[r:end, lo:hi] = -1
+            r = end
+        tops = np.argpartition(-sims, kth, axis=1)[:, :k]
         for r in range(sims.shape[0]):
             i = start + r
-            row = sims[r]
-            row[accession == accession[i]] = -1                      # same filing: never
-            top = np.argpartition(-row, min(k, len(row) - 1))[:k]
+            row, top = sims[r], tops[r]
             for j in top[np.argsort(-row[top])]:
                 s = float(row[j])
                 if s < cfg["report_min"]:
@@ -325,18 +358,60 @@ def write_checks(links: list[dict], scores: Counter, es: list[dict]) -> None:
 
 # ---------- run ----------
 
-def run(semantic: bool | None = None, dry_run: bool = False, client=None) -> None:
+VERSION = "claim_links_v2"      # bump when a change to this file changes the links
+
+
+def state_path():
+    return data_dir() / "interim" / "claim_links_state.json"
+
+
+def fingerprint(es: list[dict], cfg: dict) -> str:
+    """What the links depend on: each Claim's id, quote, company, filing and period, the
+    settings, and VERSION. Step 9 rewrites claims.jsonl for many reasons (risk themes, entity
+    links, fiscal labels) that leave all of these unchanged."""
+    h = hashlib.sha256(VERSION.encode())
+    h.update(json.dumps({"edit": cfg["edit"], "semantic": {k: v for k, v in cfg["semantic"].items()
+                                                          if k not in ("compute", "budget_usd", "base_url")}},
+                        sort_keys=True).encode())
+    for e in es:
+        h.update("\x1f".join((e["claim_id"], e["quote"], e["cik"], e["accession"], e["period"])).encode())
+        h.update(b"\x1e")
+    return h.hexdigest()
+
+
+def reuse(es: list[dict], cfg: dict, want: bool, force: bool) -> bool:
+    """True when claim_links.jsonl was built from the same Claims and settings, with the
+    semantic layer if it is wanted now: the files are kept (touched, so the review report sees
+    the step as run) and nothing is computed again."""
+    path = state_path()
+    if force or not path.exists() or not Paths.claim_links().exists():
+        return False
+    state = json.loads(path.read_text(encoding="utf-8"))
+    if state.get("fingerprint") != fingerprint(es, cfg) or (want and not state.get("semantic")):
+        return False
+    for p in [Paths.claim_links()] + sorted(checks_dir(STEP).glob("*.csv")):
+        p.touch()
+    log(STEP, f"{len(es)} Claims: ids, quotes, filings and settings unchanged since "
+              f"{state.get('time', '?')}: kept claim_links.jsonl ({state.get('links', '?')} links"
+              f"{', semantic layer included' if state.get('semantic') else ''}); --force builds it again")
+    return True
+
+
+def run(semantic: bool | None = None, dry_run: bool = False, client=None, force: bool = False) -> None:
     cfg = settings()["claim_links"]
     if not Paths.claims().exists():
         log(STEP, f"no {Paths.claims()}: run step 9 first")
         return
     es = entries(read_jsonl(Paths.claims()))
+    want = bool(cfg["semantic"].get("compute") if semantic is None else semantic)
+    if not dry_run and reuse(es, cfg, want, force):
+        return
     links = exact_links(es)
     found, scores = edit_pairs(es, cfg["edit"])
     links += found
     log(STEP, f"{len(es)} Claims: {sum(l['layer'] == 'exact' for l in links)} SAME_TEXT, "
               f"{len(found)} NEAR_TEXT links")
-    want = cfg["semantic"].get("compute") if semantic is None else semantic
+    built_semantic = False
     if want:
         scfg = semantic_cfg()
         emb = Embeddings(scfg, client)
@@ -351,9 +426,16 @@ def run(semantic: bool | None = None, dry_run: bool = False, client=None) -> Non
             more, s = semantic_links(es, scfg, taken, emb)
             links += more
             scores += s
+            built_semantic = True
             log(STEP, f"semantic: {len(more)} SIMILAR_TO links (top {scfg['top_k']}, score >= {scfg['min_score']})")
     write_jsonl(Paths.claim_links(), links)
     write_checks(links, scores, es)
+    if not dry_run:
+        state_path().parent.mkdir(parents=True, exist_ok=True)
+        state_path().write_text(json.dumps({"fingerprint": fingerprint(es, cfg), "semantic": built_semantic,
+                                            "links": len(links), "version": VERSION,
+                                            "time": datetime.now(timezone.utc).isoformat(timespec="seconds")},
+                                           indent=2), encoding="utf-8")
     on = [k if v is True else f"{k} ({v})" for k, v in (settings()["load"].get("claim_links") or {}).items() if v]
     log(STEP, f"-> {Paths.claim_links()}; step 10 loads: {', '.join(on) or 'none (load.claim_links all false)'}")
 
@@ -362,5 +444,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--semantic", action="store_true", help="also build the semantic layer (paid)")
     parser.add_argument("--dry-run", action="store_true", help="semantic: estimate only, no API calls")
+    parser.add_argument("--force", action="store_true", help="build again even if the Claims are unchanged")
     args = parser.parse_args()
-    run(semantic=True if args.semantic else None, dry_run=args.dry_run)
+    run(semantic=True if args.semantic else None, dry_run=args.dry_run, force=args.force)
