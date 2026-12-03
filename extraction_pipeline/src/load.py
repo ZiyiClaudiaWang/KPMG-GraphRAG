@@ -41,9 +41,14 @@ node (on hold: INTC, CAH) gets no edge until it has one.
 
 Fiscal time (src/fiscal.py, the RAG team's fiscal_label()): Filing gets fiscal_year,
 fiscal_period, fiscal_year_end ('MMDD') and the filing's own dei_fiscal_year_focus /
-dei_fiscal_period_focus; Claim, OWNS, HAS_SEGMENT and every MENTIONS get reporting_period_end,
-fiscal_year and fiscal_period of their filing (on MENTIONS: the filing of the Claim, so a
-query can filter the edge by time without going through the Claim). Dates (filing_date, reporting_period_end) stay 'YYYY-MM-DD' strings.
+dei_fiscal_period_focus; Section, Claim, OWNS, HAS_SEGMENT and every MENTIONS get
+reporting_period_end, fiscal_year and fiscal_period of their filing (on MENTIONS: the filing of
+the Claim, so a query can filter the edge by time without going through the Claim). A Claim link
+(SAME_TEXT, NEAR_TEXT, SIMILAR_TO) gets both ends' time: from_fiscal_year ... (the later Claim),
+to_fiscal_year ... (the earlier one). Subsidiary and Segment nodes get first_seen_ / last_seen_
+fiscal_year and period_end: the first and last filing of this load that lists them (within the
+corpus, not the entity's real start or end). Edges whose end node already has the time
+(FILES, CONTAINS, SUPPORTS, HAS_RISK_THEME) do not copy it. Dates (filing_date, reporting_period_end) stay 'YYYY-MM-DD' strings.
 
 Segment nodes come from the XBRL segment members in data/entity_catalog.json (step 6b), keyed
 by segment_id (uuid5 of cik + normalised name). Like OWNS, HAS_SEGMENT is one edge per filing
@@ -122,7 +127,8 @@ UNWIND $rows AS r
 MERGE (s:Section {section_id: r.section_id, pipeline_scope: $scope})
 SET s.section_key = r.section_key, s.section_type = r.section_type, s.title = r.title,
     s.part = r.part, s.item = r.item, s.accession_number = r.accession_number,
-    s.xpath = r.xpath, s.processing_set_id = r.processing_set_id
+    s.xpath = r.xpath, s.processing_set_id = r.processing_set_id,
+    s.reporting_period_end = r.reporting_period_end, s.fiscal_year = r.fiscal_year, s.fiscal_period = r.fiscal_period
 WITH s, r
 MATCH (f:Filing {accession_number: r.accession_number, pipeline_scope: $scope})
 MERGE (f)-[x:CONTAINS {pipeline_scope: $scope}]->(s)""",
@@ -167,7 +173,9 @@ UNWIND $rows AS r
 MERGE (s:Subsidiary {sub_id: r.sub_id, pipeline_scope: $scope})
 SET s.name = r.name, s.normalised_name = r.normalised_name, s.entity_key = r.entity_key,
     s.parent_cik = r.parent_cik, s.jurisdiction_raw = r.jurisdiction_raw, s.country = r.country,
-    s.state_or_region = r.state_or_region, s.extraction_status = 'needs_review'
+    s.state_or_region = r.state_or_region, s.extraction_status = 'needs_review',
+    s.first_seen_fiscal_year = r.first_seen_fiscal_year, s.last_seen_fiscal_year = r.last_seen_fiscal_year,
+    s.first_seen_period_end = r.first_seen_period_end, s.last_seen_period_end = r.last_seen_period_end
 WITH s, r
 MERGE (c:Company {cik: r.parent_cik, pipeline_scope: $scope})
 SET c.ticker = r.parent_ticker
@@ -184,7 +192,9 @@ SET o.reporting_period_end = r.reporting_period_end, o.name_as_filed = r.name,
 UNWIND $rows AS r
 MERGE (g:Segment {segment_id: r.segment_id, pipeline_scope: $scope})
 SET g.name = r.name, g.aliases = r.aliases, g.cik = r.cik, g.xbrl_members = r.members,
-    g.extraction_status = 'needs_review'
+    g.extraction_status = 'needs_review',
+    g.first_seen_fiscal_year = r.first_seen_fiscal_year, g.last_seen_fiscal_year = r.last_seen_fiscal_year,
+    g.first_seen_period_end = r.first_seen_period_end, g.last_seen_period_end = r.last_seen_period_end
 WITH g, r
 MERGE (c:Company {cik: r.cik, pipeline_scope: $scope})
 MERGE (c)-[h:HAS_SEGMENT {accession_number: r.accession_number, pipeline_scope: $scope}]->(g)
@@ -331,6 +341,29 @@ def with_fiscal(rows: list[dict], labels: dict[str, dict]) -> list[dict]:
     return out
 
 
+def with_span(rows: list[dict], key: str) -> list[dict]:
+    """Each row with the first and last fiscal year and period end of all rows of its node (key:
+    sub_id or segment_id): the filings of this load that list the entity (OWNS: each 10-K; HAS_SEGMENT:
+    each filing reporting it). Within the corpus only, not the entity's real start or end."""
+    span: dict[str, list] = {}
+    for r in rows:
+        if r.get("fiscal_year") is None:
+            continue
+        s = span.setdefault(r[key], [r["fiscal_year"], r["fiscal_year"], r.get("reporting_period_end"),
+                                     r.get("reporting_period_end")])
+        s[0], s[1] = min(s[0], r["fiscal_year"]), max(s[1], r["fiscal_year"])
+        end = r.get("reporting_period_end")
+        if end:
+            s[2] = min(x for x in (s[2], end) if x)
+            s[3] = max(x for x in (s[3], end) if x)
+    out = []
+    for r in rows:
+        first, last, first_end, last_end = span.get(r[key], [None] * 4)
+        out.append({**r, "first_seen_fiscal_year": first, "last_seen_fiscal_year": last,
+                    "first_seen_period_end": first_end, "last_seen_period_end": last_end})
+    return out
+
+
 def segment_rows() -> list[dict]:
     """One row per segment and filing that reports it (HAS_SEGMENT is keyed by accession)."""
     path = Paths.entity_catalog()
@@ -393,13 +426,18 @@ def mention_rows(occurrences: list[dict], labels: dict[str, dict] | None = None)
     return {k: list(v.values()) for k, v in out.items()}
 
 
-def claim_link_rows() -> dict[str, list[dict]]:
+def claim_link_rows(labels: dict[str, dict] | None = None) -> dict[str, list[dict]]:
     """Step 9b links of the layers switched on in load.claim_links.
 
     A layer's setting is true (all its links), false (none) or "cross_company"
     (only links whose two Claims belong to different companies). Read the
     setting rather than assuming what is loaded.
+
+    Each edge gets the time of both ends (from_ = the later Claim, to_ = the earlier one):
+    reporting_period_end, fiscal_year, fiscal_period of their filings (labels = fiscal.labels()),
+    so "how did this sentence change from FY2022 to FY2024" filters the edge alone.
     """
+    labels = labels or {}
     on = settings()["load"].get("claim_links") or {}
     out: dict[str, list[dict]] = {layer: [] for layer in ("exact", "edit", "semantic")}
     if not any(on.values()) or not Paths.claim_links().exists():
@@ -412,6 +450,9 @@ def claim_link_rows() -> dict[str, list[dict]]:
             props = {k: v for k, v in l.items() if k not in ("from_claim_id", "to_claim_id", "relationship")}
             if "changes" in props:
                 props["changes"] = json.dumps(props["changes"], ensure_ascii=False)   # Neo4j: no maps in lists
+            for end in ("from", "to"):
+                label = labels.get(l[f"{end}_accession"]) or {}
+                props.update({f"{end}_{k}": label.get(k) for k in COPIED})
             out[l["layer"]].append({"from_claim_id": l["from_claim_id"], "to_claim_id": l["to_claim_id"],
                                     "props": props})
     return out
@@ -460,11 +501,12 @@ def build_rows() -> dict[str, list[dict]]:
     mentions = mention_rows(occurrences, labels)
     if not settings()["load"].get("mentions_company", True):
         mentions["company"] = []
-    links = claim_link_rows()
+    links = claim_link_rows(labels)
     return {**{f"claim_links_{layer}": rows for layer, rows in links.items()},"companies": list(companies.values()), "filings": list(filing_rows.values()),
-            "sections": list(sections.values()), "risk_groups": groups, "risk_themes": themes,
+            "sections": with_fiscal(list(sections.values()), labels), "risk_groups": groups, "risk_themes": themes,
             "claims": claim_rows,
-            "subsidiaries": with_fiscal(subsidiaries, labels), "segments": with_fiscal(segment_rows(), labels),
+            "subsidiaries": with_span(with_fiscal(subsidiaries, labels), "sub_id"),
+            "segments": with_span(with_fiscal(segment_rows(), labels), "segment_id"),
             "mentions_subsidiary": mentions["subsidiary"], "mentions_segment": mentions["segment"],
             "mentions_company": mentions["company"]}
 

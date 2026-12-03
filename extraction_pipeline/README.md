@@ -49,12 +49,12 @@ flowchart LR
 flowchart LR
     CO["<b>Company</b><br/>cik<br/>name<br/>ticker"]
     FI["<b>Filing</b><br/>accession_number<br/>cik<br/>form<br/>filing_date<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period<br/>fiscal_year_end<br/>dei_fiscal_year_focus<br/>dei_fiscal_period_focus"]
-    SE["<b>Section</b><br/>section_id<br/>accession_number<br/>section_key<br/>section_type<br/>title<br/>part<br/>item<br/>xpath<br/>processing_set_id"]
+    SE["<b>Section</b><br/>section_id<br/>accession_number<br/>section_key<br/>section_type<br/>title<br/>part<br/>item<br/>xpath<br/>processing_set_id<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"]
     CL["<b>Claim</b><br/>claim_id (= unit_id)<br/>quote<br/>claim_type<br/>multi_fragment<br/>accession_number<br/>section_id<br/>extraction_status<br/>context<br/>annotation_note<br/>subject_scope<br/>is_boilerplate<br/>time_reference<br/>event_type<br/>affected_object<br/>metrics_json<br/>typed_mentions_json<br/>is_lead_sentence<br/>risk_summary<br/>risk_factor_id<br/>risk_category_text<br/>risk_category_unit_id<br/>heading_risk_group<br/>risk_theme_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"]
     RT["<b>RiskTheme</b><br/>theme_id<br/>group_id<br/>definition<br/>ey_2016_category<br/>taxonomy_version"]
     RG["<b>RiskGroup</b><br/>group_id<br/>definition<br/>taxonomy_version"]
-    SU["<b>Subsidiary</b><br/>sub_id<br/>name<br/>normalised_name<br/>entity_key<br/>parent_cik<br/>jurisdiction_raw<br/>country<br/>state_or_region<br/>extraction_status"]
-    SG["<b>Segment</b><br/>segment_id<br/>name<br/>aliases<br/>cik<br/>xbrl_members<br/>extraction_status"]
+    SU["<b>Subsidiary</b><br/>sub_id<br/>name<br/>normalised_name<br/>entity_key<br/>parent_cik<br/>jurisdiction_raw<br/>country<br/>state_or_region<br/>first_seen_fiscal_year<br/>last_seen_fiscal_year<br/>first_seen_period_end<br/>last_seen_period_end<br/>extraction_status"]
+    SG["<b>Segment</b><br/>segment_id<br/>name<br/>aliases<br/>cik<br/>xbrl_members<br/>first_seen_fiscal_year<br/>last_seen_fiscal_year<br/>first_seen_period_end<br/>last_seen_period_end<br/>extraction_status"]
 
     CO -->|"<b>FILES</b>"| FI
     FI -->|"<b>CONTAINS</b>"| SE
@@ -66,7 +66,7 @@ flowchart LR
     CL -->|"<b>MENTIONS</b><br/>mention_text<br/>match_status<br/>found_by (dictionary / model / heading)<br/>heading_unit_id<br/>entity_annotation_version<br/>extraction_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"| SU
     CL -->|"<b>MENTIONS</b><br/>(same properties)"| SG
     CL -->|"<b>MENTIONS</b> (another company)<br/>mention_text<br/>role (step 8b)<br/>found_by (model)<br/>company_mentions_version<br/>extraction_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"| CO
-    CL -.->|"<b>SAME_TEXT / NEAR_TEXT / SIMILAR_TO</b><br/>layer<br/>same_company<br/>from_accession<br/>to_accession<br/>similarity (NEAR_TEXT)<br/>single_token<br/>changes<br/>score (SIMILAR_TO)"| CL
+    CL -.->|"<b>SAME_TEXT / NEAR_TEXT / SIMILAR_TO</b><br/>layer<br/>same_company<br/>from_accession<br/>to_accession<br/>similarity (NEAR_TEXT)<br/>single_token<br/>changes<br/>score (SIMILAR_TO)<br/>from_ / to_ fiscal_year,<br/>fiscal_period, reporting_period_end"| CL
 ```
 
 - One Claim node per `claim_id` (= `unit_id`: one statement at one place). Claims and entity
@@ -76,9 +76,14 @@ flowchart LR
   in full, `SIMILAR_TO` only between two companies (2,828 links at 0.85).
 - Fiscal time: `fiscal_year` / `fiscal_period` from the RAG team's `fiscal_label()`
   ([`fiscal.py`](src/fiscal.py); fiscal year = the calendar year it ends), with
-  `reporting_period_end`, on Filing and copied to Claim, OWNS, HAS_SEGMENT and every MENTIONS (no
-  hop to Filing needed). Filing also keeps the cover page's `dei_fiscal_year_focus` /
+  `reporting_period_end`, on Filing and copied to Section, Claim, OWNS, HAS_SEGMENT and every
+  MENTIONS (no hop to Filing needed). Filing also keeps the cover page's `dei_fiscal_year_focus` /
   `dei_fiscal_period_focus`. Dates stay `YYYY-MM-DD` strings.
+- Claim links carry the time of both ends (`from_` = the later Claim, `to_` = the earlier one).
+  Subsidiary and Segment nodes carry `first_seen_` / `last_seen_` fiscal year and period end: the
+  first and last filing of the corpus that lists them (not the entity's real start or end).
+  Edges whose end node already has the time (FILES, CONTAINS, SUPPORTS, HAS_RISK_THEME) do not
+  copy it.
 - Not in the graph: `context_unit_ids` and `lead_unit_id` are SUPPORTS properties, not
   Claim→Claim edges; `Subsidiary -[:CONSOLIDATED_INTO]-> Segment` (decision 2.8) is not built
   ([E8](#remaining-issues)).
@@ -576,6 +581,9 @@ Ids are the review doc's (E, F).
 5. **Old Claims after a rebuild** (step 10): wipe the scope before loading (the report warns on
    `ids_gone`); to do: delete this scope's Claims that are not in `claims.jsonl`.
 6. **E9** the review report as a dashboard page.
+7. **E16** segment / subsidiary names that step 8b types as a product are not linked (~790
+   Claims: "NIKE Brand", "Hybrid Cloud", "AWS", "LinkedIn"); a list of names to link anyway does
+   not separate the product from the segment, so it is left as is.
 
 ### 3. New content (later)
 
@@ -594,6 +602,11 @@ Ids are the review doc's (E, F).
    `OWNS` lists them.
 5. **E15** NKE geographic segments (~200 mentions) are not on the XBRL axis; adding segments by
    hand is a separate decision.
+6. **E17 Structured content time.** `time_reference` (step 7) is the period a Claim is about, as
+   written ("for the nine months ended December 31, 2024", "in fiscal 2026", "in the future"; 26%
+   of Claims). Parsing it into a period start / end and past / current / future would let a query
+   filter by the time a sentence talks about, not the filing it is in. Left for the use cases that
+   need it (decided 2 Dec).
 
 ### Note: rules that fit only this data
 
