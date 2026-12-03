@@ -91,6 +91,42 @@ def _normalize_backend_outcome(raw: object, backend_name: str) -> tuple[str, str
     return status, reason, rows
 
 
+# Set by `configure_scope()`. None means the gate is off and every question
+# reaches an arm, which is the behaviour every caller had before it existed.
+_census: dict | None = None
+_scope_log: list = []
+
+
+def configure_scope(census: dict | None) -> None:
+    """Turn the scope gate on with a corpus census, or off with None.
+
+    Injected rather than read here, for the reason `corpus.configure_reader`
+    exists: a module that fetches its own census cannot be tested without the
+    store it fetches from, and cannot be pointed at a different corpus.
+    """
+    global _census
+    if census is not None and not isinstance(census, dict):
+        raise TypeError("census must be a dict from corpus.corpus(), or None")
+    _census = census
+
+
+def _scope_decision(query: str, filters: dict, backend_name: str):
+    """A decision to return instead of searching, or None to carry on."""
+    if _census is None:
+        return None
+    from . import scope  # imported here so retrieve has no import-time cost
+    verdict = scope.precheck(query, filters, _census)
+    if verdict is None:
+        return None
+    status, reason, results = scope.decision(verdict)
+    # One line per refusal. A gate that cannot be audited after the fact is a
+    # gate nobody can argue with when it refuses something real.
+    _scope_log.append({"arm": backend_name, "query": query,
+                       "status": status, "reason": reason,
+                       "note": verdict.get("_note")})
+    return status, reason, results
+
+
 def _run(
     *,
     backend: Backend | None,
@@ -110,6 +146,17 @@ def _run(
         raise contract.RetrievalUnavailableError(
             f"{backend_name} retrieval backend is not configured"
         )
+
+    # Decline before searching, when the corpus census already says the answer
+    # cannot be here. Above the backend rather than inside each arm, so the two
+    # arms cannot disagree about what is in scope -- they load from different
+    # sources and would drift.
+    #
+    # Off unless a census has been supplied. A gate that silently guesses at
+    # scope is worse than no gate.
+    gate = _scope_decision(clean_query, clean_filters, backend_name)
+    if gate is not None:
+        return gate
 
     try:
         raw = backend(clean_query, clean_filters, clean_top_k, clean_trace_id)
