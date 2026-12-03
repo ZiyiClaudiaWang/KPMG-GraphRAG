@@ -8,7 +8,7 @@
   [2.4](../docs/ontology-reconciliation.md#24-riskfactor--its-own-node-or-a-label-on-a-section)).
 - Code does everything that must be exact and repeatable; the LLM only judges meaning.
 - Every run ends with one [review report](#review) of all steps.
-- Last updated 2 Dec 2026 by Kelly Zhou (segmentation `kelly_sentence_v16`, graph scope
+- Last updated 2 Dec 2026 by Kelly Zhou (segmentation `kelly_sentence_v17`, graph scope
   `kelly-extraction-pilot-v2`: 313 filings, 14 companies).
 
 ## Contents
@@ -291,6 +291,8 @@ Each module's docstring has the full rules; below is what each step does and wha
 - Gives a level only to headings step 4 found; it cannot add one.
 - Also writes lead sentences (bold / italic / underlined sentence followed by plain text) and
   HTML table rows (`data`, `layout`, `definition`), which step 4 reads.
+- Page furniture between a lead and its text (a page number, the next page's "Table of Contents"
+  link) is passed over.
 - Flags for review only: `risk_sentence` (level -1: a 10+ word Item 1A heading), `before_table`.
 - Review: `checks/headings/` (`heading_summary.csv`, `heading_review.csv` with `open_in_edgar`
   links, `heading_html_diff.csv`).
@@ -322,7 +324,11 @@ Each module's docstring has the full rules; below is what each step does and wha
   level.
 - **Members:** the lead, the units step 7 labels, list intros and sub-headings. Other
   `not_a_claim` units are left out (`risk_theme_status: not_a_claim`) but do not end the factor.
-- Units under no lead get no risk factor and no theme.
+- **Introduction:** in an Item 1A with level-1 headings, a lead above the first one introduces
+  the section (TTWO "Our business is subject to many risks and uncertainties …", PH, NTAP) and is
+  no risk factor. An Item 1A with no level-1 heading (most 10-Qs) keeps every lead.
+- Units under no lead get no risk factor and no theme (`no_risk_factor`: mostly introduction
+  sentences).
 - Review: `checks/risk_factors/category_checks.csv`; a new company's categories show up as
   `unmapped` ([#125][pr-125]).
 
@@ -550,11 +556,12 @@ Ids are the review doc's (E, F).
 
 ### 2. Improvements
 
-1. **E5 Item 1A intros as leads** (16 risk factors `unknown`): exclude them in step 5, mark broad
-   headings in `risk_category_map.csv`, rerun 5b for those factors only.
+1. **E5 broad headings:** mark broad headings in `risk_category_map.csv` (the introduction leads
+   are no risk factor since v17).
 2. **E6 `hedged_risk` vs `forward_looking`** (step 7): a rule plus overrides, no rerun.
-3. **E10 Headings:** `before_table` (NKE, NTAP, WMT), `step4_plain` (67), level -1 (459 flagged),
-   CASY / GOOGL headings, levels across years.
+3. **E10 Headings and leads:** `before_table` (NKE, NTAP, WMT), `step4_plain` (67), level -1 (459
+   flagged), CASY / GOOGL headings, levels across years; italic table footnotes in MD&A read as
+   leads (~90: NKE "(1) Total NIKE Brand EBIT …", MU "Percentages of total revenue …").
 4. **Id changes counted late:** `claim_id_report.json` comes in step 9, after paying for step 7;
    the same report in step 4 would show it before.
 5. **Old Claims after a rebuild** (step 10): wipe the scope before loading (the report warns on
@@ -606,7 +613,7 @@ One line per unit; "Data team" fields come from the export.
 | `rule_heading`, `lead_source`, `lead_unit_id` | Rule-proposed lead; lead source (`html`, `html_runin`, `rule`); the lead above |
 | `risk_summary` | Inside the risk factor summary of Item 1A |
 | `processing_set_id`, `source_locator` | Data team parse version; XPath of the section |
-| `segmentation_version` | The splitting rules (`kelly_sentence_v16`) |
+| `segmentation_version` | The splitting rules (`kelly_sentence_v17`) |
 
 ### Risk files (steps 5 and 5b)
 

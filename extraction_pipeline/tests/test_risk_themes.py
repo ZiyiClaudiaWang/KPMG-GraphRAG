@@ -21,16 +21,35 @@ def factor(acc, body):
 
 class TestRiskFactors(unittest.TestCase):
     def test_lead_and_units_under_it(self):
-        units = (factor("A1", ["Rivals cut prices.", "See Note 5."])
+        units = ([unit(0, "A1", "Business Risks", role="heading", heading_level=1, prefilter="heading")]
+                 + factor("A1", ["Rivals cut prices.", "See Note 5."])
                  + [unit(8, "A1", "Legal Risks", role="heading", heading_level=1, prefilter="heading"),
                     unit(9, "A1", "Under no lead."), unit(10, "A1", "Summary.", risk_summary=True,
                                                           lead_source="html")])
-        units[2]["prefilter"] = "cross_reference"
+        units[3]["prefilter"] = "cross_reference"
         [rf] = risk_factors.risk_factors(units)
         self.assertEqual(rf["risk_factor_id"], "A1-u1")
         self.assertEqual([u["unit_id"] for u in rf["units"]], ["A1-u1", "A1-u2"])   # not the cross reference
         self.assertEqual([u["text"] for u in risk_themes.shown(rf, 80)],          # no cross reference
                          ["Competition could harm our results.", "Rivals cut prices."])
+
+    def test_lead_above_the_first_category_is_the_introduction(self):
+        """A lead above the first level-1 heading introduces Item 1A (TTWO, PH, NTAP): no risk
+        factor, its units get none. Without any level-1 heading (a 10-Q) every lead stays."""
+        intro = [unit(1, "A1", "Our business is subject to many risks.", lead_source="html"),
+                 unit(2, "A1", "These risks are not presented in order of importance.", lead="A1-u1"),
+                 unit(3, "A1", "Business Risks", role="heading", heading_level=1, prefilter="heading"),
+                 unit(4, "A1", "Competition could harm our results.", lead_source="html"),
+                 unit(5, "A1", "Rivals cut prices.", lead="A1-u4")]
+        self.assertEqual(risk_factors.intro_leads(intro), {"A1-u1"})
+        [rf] = risk_factors.risk_factors(intro)
+        self.assertEqual([u["unit_id"] for u in rf["units"]], ["A1-u4", "A1-u5"])
+        _, assignments = risk_factors.assign(intro, {})
+        self.assertEqual({a["unit_id"] for a in assignments if a["risk_factor_id"] is None}, {"A1-u1", "A1-u2"})
+
+        ten_q = factor("Q1", ["Rivals cut prices."]) + factor("Q2", ["Costs rise."])
+        self.assertEqual(risk_factors.intro_leads(ten_q), set())
+        self.assertEqual(len(risk_factors.risk_factors(ten_q)), 2)
 
     def test_members_list_intros_and_sub_headings_not_other_not_a_claim(self):
         """Members: the lead, units step 7 labels, list intros, sub-headings. Tables, definitions,
@@ -138,7 +157,8 @@ class TestApply(unittest.TestCase):
     """Step 5b's answers on step 5's units (what step 9 puts on the Claims)."""
 
     def setUp(self):
-        units = factor("A1", ["Rivals cut prices.", "Costs rise."]) + [
+        units = [unit(0, "A1", "Business Risks", role="heading", heading_level=1, prefilter="heading")] + factor(
+            "A1", ["Rivals cut prices.", "Costs rise."]) + [
             unit(8, "A1", "Legal Risks", role="heading", heading_level=1, prefilter="heading"),
             unit(9, "A1", "Under no lead.")]
         _, self.assignments = risk_factors.assign(units, {})
