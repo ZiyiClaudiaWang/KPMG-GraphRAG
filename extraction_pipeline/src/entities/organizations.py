@@ -297,7 +297,11 @@ def plans(task: str, items: list[dict], cfg: dict) -> list[dict]:
                    "messages": [{"role": "system", "content": system},
                                 {"role": "user", "content": canonical({"task": task, "items": chunk})}],
                    "response_format": {"type": "json_schema", "json_schema": schema()}, "store": False}
-        llm_cost.model_params(request, cfg, answer_tokens=int(cfg.get("answer_tokens_per_item", 15)) * len(chunk) + 50)
+        if task == "pairs":     # the reply repeats each "a||b" id: count its length, not a flat rate
+            answer = sum(len(x["id"]) // 3 + 12 for x in chunk) + 50
+        else:
+            answer = int(cfg.get("answer_tokens_per_item", 15)) * len(chunk) + 50
+        llm_cost.model_params(request, cfg, answer_tokens=answer)
         batch = {"batch_id": f"{task}|{start}", "ids": [x["id"] for x in chunk]}
         key = {"runner_version": RUNNER_VERSION, "request": request}
         out.append({"batch": batch, "request": request, "request_hash": digest(canonical(key)),
