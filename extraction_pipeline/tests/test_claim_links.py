@@ -118,9 +118,13 @@ class Load(unittest.TestCase):
                 s["load"] = dict(s["load"], claim_links={"exact": True, "edit": False, "semantic": False})
                 return s
             with patch.object(load, "settings", on):
-                rows = load.claim_link_rows()
+                rows = load.claim_link_rows({"A-22": {"fiscal_year": 2022, "fiscal_period": "FY",
+                                                      "reporting_period_end": "2022-12-31"}})
             self.assertEqual(len(rows["exact"]), 3)
             self.assertIn("same_company", rows["exact"][0]["props"])
+            a22 = next(r["props"] for r in rows["exact"] if r["from_claim_id"] == "a22")
+            self.assertEqual((a22["from_fiscal_year"], a22["from_fiscal_period"], a22["to_fiscal_year"]),
+                             (2022, "FY", None))                         # both ends; A-21 has no label here
 
             def cross():
                 s = dict(real())

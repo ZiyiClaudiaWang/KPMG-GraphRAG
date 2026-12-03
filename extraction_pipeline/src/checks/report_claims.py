@@ -1,4 +1,4 @@
-"""The review report's numbers for steps 7-10 (label to load), read from their files only.
+"""The review report's numbers for steps 7-10 (label to load, 9c included), read from their files only.
 
 report.py lists the steps (STEPS) and writes the report; this module counts what steps 7-10
 wrote, with the same (metrics, notes, lines) shape as the numbers of steps 1-6. Nothing here is
@@ -227,6 +227,33 @@ def claim_links_numbers(claim_ids: set[str]) -> tuple[dict, list, list]:
     return m, notes, lines
 
 
+# ---------------------------------------------------------------- 9c organizations ----
+
+def organizations_numbers() -> tuple[dict, list, list]:
+    if not Paths.organizations().exists():
+        return {}, [], []
+    ents = list(read_jsonl(Paths.organizations()))
+    check = Counter(e.get("check") for e in ents)
+    specific = [e for e in ents if e.get("check") == "specific"]
+    m = {"entities": len(ents), **{f"check_{k}": check[k] for k in ("specific", "not_an_entity", "not_checked")},
+         "specific_in_several_companies": sum(len(e["tickers"]) > 1 for e in specific),
+         "specific_mentions": sum(e["mentions"] for e in specific),
+         "merged_names": sum(len(e["keys"]) - 1 for e in ents)}
+    pairs = checks_dir("organizations") / "pairs.csv"
+    if pairs.exists():
+        with open(pairs, encoding="utf-8-sig", newline="") as f:
+            m.update({f"pairs_{k}": v for k, v in sorted(Counter(r["decision"] for r in csv.DictReader(f)).items())})
+    cost = ledger_cost(Paths.step_usage("organizations"))
+    if cost is not None:
+        m["cost_usd"] = cost
+    top = sorted(specific, key=lambda e: -len(e["tickers"]))[:10]
+    lines = ["**Specific entities named by the most companies**", "",
+             md_table(["entity", "type", "companies", "mentions", "spellings"],
+                      [[e["name"], e["entity_type"], len(e["tickers"]), e["mentions"], " / ".join(e["names"][:4])]
+                       for e in top]), ""] if top else []
+    return m, [], lines
+
+
 # ---------------------------------------------------------------- 10 load ----
 
 def load_numbers() -> tuple[dict, list, list]:
@@ -260,4 +287,5 @@ def numbers(units: list[dict]) -> dict:
     claims = read_claims()
     return {"label": label_numbers(units), "validate": validate_numbers(reviewed, expected),
             "extract": extract_numbers(expected), "build_claims": build_claims_numbers(claims, expected),
-            "claim_links": claim_links_numbers({c["claim_id"] for c in claims}), "load": load_numbers()}
+            "claim_links": claim_links_numbers({c["claim_id"] for c in claims}),
+            "organizations": organizations_numbers(), "load": load_numbers()}

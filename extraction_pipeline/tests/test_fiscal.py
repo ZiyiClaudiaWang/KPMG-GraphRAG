@@ -107,6 +107,17 @@ class LoadRows(unittest.TestCase):
             {"accession_number": "C", "reporting_period_end": "2024-06-30", "fiscal_year": None,
              "fiscal_period": None}])
 
+    def test_first_and_last_seen_per_entity(self):
+        from src import load
+        rows = load.with_span([
+            {"segment_id": "s", "fiscal_year": 2023, "reporting_period_end": "2023-06-30"},
+            {"segment_id": "s", "fiscal_year": 2021, "reporting_period_end": "2021-06-30"},
+            {"segment_id": "s", "fiscal_year": None, "reporting_period_end": None},
+            {"segment_id": "t", "fiscal_year": None, "reporting_period_end": None}], "segment_id")
+        self.assertEqual({(r["segment_id"], r["first_seen_fiscal_year"], r["last_seen_fiscal_year"],
+                           r["first_seen_period_end"], r["last_seen_period_end"]) for r in rows},
+                         {("s", 2021, 2023, "2021-06-30", "2023-06-30"), ("t", None, None, None, None)})
+
     def test_queries_set_the_properties_and_keep_dates_as_strings(self):
         from src import load
         q = load.QUERIES
@@ -118,6 +129,9 @@ class LoadRows(unittest.TestCase):
         self.assertIn("h.reporting_period_end = r.reporting_period_end", q["segments"])
         self.assertIn("o.fiscal_period = r.fiscal_period", q["subsidiaries"])
         self.assertIn("h.fiscal_year = r.fiscal_year", q["segments"])
+        self.assertIn("s.fiscal_year = r.fiscal_year", q["sections"])
+        self.assertIn("g.first_seen_fiscal_year = r.first_seen_fiscal_year", q["segments"])
+        self.assertIn("s.last_seen_fiscal_year = r.last_seen_fiscal_year", q["subsidiaries"])
         self.assertNotIn("date(", "".join(q.values()))
 
 

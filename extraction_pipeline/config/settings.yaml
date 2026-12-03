@@ -128,6 +128,14 @@ prices:
   gpt-5.4:      {input: 2.50, cached_input: 0.25,  output: 15.00, regional_uplift: true}
   gpt-5.5:      {input: 5.00, cached_input: 0.50,  output: 30.00, regional_uplift: true}
 
+organizations:                       # step 9c: other organizations / government bodies (src/entities/organizations.py)
+  model: gpt-4.1-mini                # checks each entity and each candidate pair; batches of `batch` items
+  batch: 40
+  answer_tokens_per_item: 15
+  concurrency: 4
+  rate_limit_retries: 6
+  budget_usd: 2.0                    # this step only (output/usage_organizations.jsonl)
+
 claim_links:                         # step 9b: Claims with the same or similar text (src/claim_links.py)
   edit:                              # NEAR_TEXT (Claudia's #111): difflib on tokens
     min_similarity: 0.90             # a link at this token similarity or more (or one token changed)
@@ -149,6 +157,7 @@ load:
   claim_links: {exact: true, edit: true, semantic: cross_company}   # step 9b layers loaded into Neo4j:
                                      # true, false, or cross_company (only links between two companies)
   mentions_company: true             # (Claim)-[:MENTIONS]->(Company): another pipeline company the Claim names (step 9)
+  mentions_organization: true        # (Claim)-[:MENTIONS]->(Organization): step 9c entities checked as specific
 
 report:                              # python -m src.checks.report (checks of every step, README "Review"); read by no step
   big_change_pct: 5                  # warn when one of these moves more than this % from the last report
@@ -213,6 +222,7 @@ report:                              # python -m src.checks.report (checks of ev
     build_claims.risk_not_classified: {max: 0, level: warn, why: "Item 1A Claims in a risk factor with no step 5b answer"}
     claim_links.dangling_links: {max: 0, level: error, why: "links to a Claim not in claims.jsonl: step 9 ran after 9b; run 9b again"}
     claim_links.layers_on_without_links: {max: 0, level: error, why: "load.claim_links switches on a layer with no links in claim_links.jsonl (9b ran without --semantic?)"}
+    organizations.check_not_checked: {max: 0, level: warn, why: "entities the LLM check has not answered: not loaded (run --steps organizations)"}
     load.filings_without_fiscal_label: {max: 0, level: error, why: "filings whose Claims and edges would load with no fiscal_year / fiscal_period"}
     load.fiscal_differs_from_dei: {max: 4, level: info, why: "fiscal label differs from the cover page's DEI (4 known on 30 Nov: NTAP, TTWO, where DEI is early)"}
     load.preview_older_than_claims: {max: 0, level: info, why: "the last dry run is older than claims.jsonl: its counts are not what a load writes now"}

@@ -25,7 +25,9 @@ Steps, in order (the number is the README's):
   9   build_claims   claims.jsonl
   9b  claim_links    claim_links.jsonl: Claims with the same or similar text in other filings
                      (no LLM; the semantic layer is paid: --semantic or claim_links.semantic.compute)
-  10  load           Neo4j (Claims, risk themes, subsidiaries, segments, mentions, Claim links)
+  9c  organizations  organizations.jsonl: other organizations / government bodies named in Claims,
+                     one entity per name and spelling (paid, small: sends only when named)
+  10  load           Neo4j (Claims, risk themes, subsidiaries, segments, organizations, mentions, Claim links)
 
   python run_pipeline.py --steps subsidiaries,load --dry-run   subsidiaries only, no database
 
@@ -39,6 +41,7 @@ Paid steps besides label:
   risk_themes  in a default run it only reads the saved replies; it sends when named:
                python run_pipeline.py --steps risk_themes --dry-run      (requests and cost only)
                python run_pipeline.py --steps risk_themes --limit 3      (then without --limit)
+  organizations  the same: python run_pipeline.py --steps organizations --dry-run, then without
 """
 
 from __future__ import annotations
@@ -50,14 +53,14 @@ import time
 from src import (build_claims, claim_links, clean, extract, fetch, filter_sections, headings, label, load,
                  page_breaks, segment, validate)
 from src.checks import report, unit_repeats
-from src.entities import catalog as entity_catalog, subsidiaries
+from src.entities import catalog as entity_catalog, organizations, subsidiaries
 from src.risk import factors as risk_factors, themes as risk_themes
 
 STEPS = ["fetch", "page_breaks", "clean", "filter", "headings", "segment", "risk_factors", "risk_themes",
          "subsidiaries", "entity_catalog", "label", "validate", "extract", "build_claims",
-         "claim_links", "load"]
+         "claim_links", "organizations", "load"]
 OPT_IN = {"page_breaks"}                  # paid; only when named in --steps
-SEND_WHEN_NAMED = {"risk_themes"}         # paid; in a default run it reads saved replies only
+SEND_WHEN_NAMED = {"risk_themes", "organizations"}   # paid; in a default run they read saved replies only
 
 
 def main() -> None:
@@ -76,13 +79,13 @@ def main() -> None:
     args = parser.parse_args()
 
     steps = [s for s in STEPS if s not in OPT_IN]
-    named = False                          # risk_themes was named in --steps: it may send
+    named: set = set()                     # paid steps named in --steps: they may send
     if args.steps:
         steps = [s.strip() for s in args.steps.split(",")]
         unknown = [s for s in steps if s not in STEPS]
         if unknown:
             sys.exit(f"Unknown steps: {', '.join(unknown)}. Choose from: {', '.join(STEPS)}")
-        named = bool(SEND_WHEN_NAMED & set(steps))
+        named = SEND_WHEN_NAMED & set(steps)
     elif args.until:
         steps = [s for s in STEPS[:STEPS.index(args.until) + 1] if s not in OPT_IN]
 
@@ -96,7 +99,7 @@ def main() -> None:
         "headings": headings.run,
         "segment": segment.run,
         "risk_themes": lambda: risk_themes.run(dry_run=args.dry_run, limit=args.limit, workers=args.workers,
-                                               send=named),
+                                               send="risk_themes" in named),
         "label": lambda: label.run(dry_run=args.dry_run, filing=args.filing, limit=args.limit,
                                    workers=args.workers),
         "validate": validate.run,
@@ -105,6 +108,8 @@ def main() -> None:
         "build_claims": build_claims.run,
         "claim_links": lambda: claim_links.run(semantic=args.semantic or None, dry_run=args.dry_run,
                                                force=args.force_links),
+        "organizations": lambda: organizations.run(dry_run=args.dry_run, limit=args.limit, workers=args.workers,
+                                                   send="organizations" in named),
         "load": lambda: load.run(dry_run=args.dry_run),
     }
     chosen = [s for s in STEPS if s in steps]

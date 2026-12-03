@@ -40,6 +40,7 @@ flowchart LR
     CL -->|MENTIONS| SU
     CL -->|MENTIONS| SG
     CL -->|"MENTIONS<br/>(another pipeline company)"| CO
+    CL -->|"MENTIONS<br/>(step 9c)"| ORG["Organization<br/>(Sony, SEC, FDA …)"]
     CL -.->|"SAME_TEXT / NEAR_TEXT<br/>SIMILAR_TO (cross-company only)"| CL
 ```
 
@@ -49,12 +50,13 @@ flowchart LR
 flowchart LR
     CO["<b>Company</b><br/>cik<br/>name<br/>ticker"]
     FI["<b>Filing</b><br/>accession_number<br/>cik<br/>form<br/>filing_date<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period<br/>fiscal_year_end<br/>dei_fiscal_year_focus<br/>dei_fiscal_period_focus"]
-    SE["<b>Section</b><br/>section_id<br/>accession_number<br/>section_key<br/>section_type<br/>title<br/>part<br/>item<br/>xpath<br/>processing_set_id"]
+    SE["<b>Section</b><br/>section_id<br/>accession_number<br/>section_key<br/>section_type<br/>title<br/>part<br/>item<br/>xpath<br/>processing_set_id<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"]
     CL["<b>Claim</b><br/>claim_id (= unit_id)<br/>quote<br/>claim_type<br/>multi_fragment<br/>accession_number<br/>section_id<br/>extraction_status<br/>context<br/>annotation_note<br/>subject_scope<br/>is_boilerplate<br/>time_reference<br/>event_type<br/>affected_object<br/>metrics_json<br/>typed_mentions_json<br/>is_lead_sentence<br/>risk_summary<br/>risk_factor_id<br/>risk_category_text<br/>risk_category_unit_id<br/>heading_risk_group<br/>risk_theme_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"]
     RT["<b>RiskTheme</b><br/>theme_id<br/>group_id<br/>definition<br/>ey_2016_category<br/>taxonomy_version"]
     RG["<b>RiskGroup</b><br/>group_id<br/>definition<br/>taxonomy_version"]
-    SU["<b>Subsidiary</b><br/>sub_id<br/>name<br/>normalised_name<br/>entity_key<br/>parent_cik<br/>jurisdiction_raw<br/>country<br/>state_or_region<br/>extraction_status"]
-    SG["<b>Segment</b><br/>segment_id<br/>name<br/>aliases<br/>cik<br/>xbrl_members<br/>extraction_status"]
+    SU["<b>Subsidiary</b><br/>sub_id<br/>name<br/>normalised_name<br/>entity_key<br/>parent_cik<br/>jurisdiction_raw<br/>country<br/>state_or_region<br/>first_seen_fiscal_year<br/>last_seen_fiscal_year<br/>first_seen_period_end<br/>last_seen_period_end<br/>extraction_status"]
+    ORG["<b>Organization</b><br/>org_id<br/>name<br/>entity_type (organization / government)<br/>aliases<br/>tickers<br/>mentions<br/>first_seen_fiscal_year<br/>last_seen_fiscal_year<br/>first_seen_period_end<br/>last_seen_period_end<br/>organizations_version<br/>extraction_status"]
+    SG["<b>Segment</b><br/>segment_id<br/>name<br/>aliases<br/>cik<br/>xbrl_members<br/>first_seen_fiscal_year<br/>last_seen_fiscal_year<br/>first_seen_period_end<br/>last_seen_period_end<br/>extraction_status"]
 
     CO -->|"<b>FILES</b>"| FI
     FI -->|"<b>CONTAINS</b>"| SE
@@ -66,7 +68,8 @@ flowchart LR
     CL -->|"<b>MENTIONS</b><br/>mention_text<br/>match_status<br/>found_by (dictionary / model / heading)<br/>heading_unit_id<br/>entity_annotation_version<br/>extraction_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"| SU
     CL -->|"<b>MENTIONS</b><br/>(same properties)"| SG
     CL -->|"<b>MENTIONS</b> (another company)<br/>mention_text<br/>role (step 8b)<br/>found_by (model)<br/>company_mentions_version<br/>extraction_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"| CO
-    CL -.->|"<b>SAME_TEXT / NEAR_TEXT / SIMILAR_TO</b><br/>layer<br/>same_company<br/>from_accession<br/>to_accession<br/>similarity (NEAR_TEXT)<br/>single_token<br/>changes<br/>score (SIMILAR_TO)"| CL
+    CL -->|"<b>MENTIONS</b> (step 9c)<br/>mention_text<br/>role (step 8b)<br/>entity_type<br/>found_by (model)<br/>organizations_version<br/>extraction_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"| ORG
+    CL -.->|"<b>SAME_TEXT / NEAR_TEXT / SIMILAR_TO</b><br/>layer<br/>same_company<br/>from_accession<br/>to_accession<br/>similarity (NEAR_TEXT)<br/>single_token<br/>changes<br/>score (SIMILAR_TO)<br/>from_ / to_ fiscal_year,<br/>fiscal_period, reporting_period_end"| CL
 ```
 
 - One Claim node per `claim_id` (= `unit_id`: one statement at one place). Claims and entity
@@ -76,9 +79,15 @@ flowchart LR
   in full, `SIMILAR_TO` only between two companies (2,828 links at 0.85).
 - Fiscal time: `fiscal_year` / `fiscal_period` from the RAG team's `fiscal_label()`
   ([`fiscal.py`](src/fiscal.py); fiscal year = the calendar year it ends), with
-  `reporting_period_end`, on Filing and copied to Claim, OWNS, HAS_SEGMENT and every MENTIONS (no
-  hop to Filing needed). Filing also keeps the cover page's `dei_fiscal_year_focus` /
+  `reporting_period_end`, on Filing and copied to Section, Claim, OWNS, HAS_SEGMENT and every
+  MENTIONS (no hop to Filing needed). Filing also keeps the cover page's `dei_fiscal_year_focus` /
   `dei_fiscal_period_focus`. Dates stay `YYYY-MM-DD` strings.
+- Claim links carry the time of both ends (`from_` = the later Claim, `to_` = the earlier one).
+  Subsidiary and Segment nodes carry `first_seen_` / `last_seen_` fiscal year and period end: the
+  first and last filing of the corpus that lists them (not the entity's real start or end);
+  Organization nodes the same, from the filings of the Claims that name them.
+  Edges whose end node already has the time (FILES, CONTAINS, SUPPORTS, HAS_RISK_THEME) do not
+  copy it.
 - Not in the graph: `context_unit_ids` and `lead_unit_id` are SUPPORTS properties, not
   Claim→Claim edges; `Subsidiary -[:CONSOLIDATED_INTO]-> Segment` (decision 2.8) is not built
   ([E8](#remaining-issues)).
@@ -123,13 +132,15 @@ flowchart TD
     RT --> CLM
     CAT --> CLM
     CLM -->|"9b Claim links"| LNK["Same / similar Claims"]
+    CLM -->|"9c Organizations (LLM check)"| ORG["Other organizations,<br/>one entity per spelling"]
+    ORG --> NEO
     CLM -->|"10 Load"| NEO[("Neo4j")]
     LNK -->|"layers switched on"| NEO
     SUB --> NEO
     CLM -.-> REV["Review report<br/>(every step)"]
 ```
 
-- Paid steps: 2b, 5b, 7, 8b, and the semantic layer of 9b. The others need no API key.
+- Paid steps: 2b, 5b, 7, 8b, 9c, and the semantic layer of 9b. The others need no API key.
 - Every run ends with the [review report](#review) of all steps.
 
 ## Steps
@@ -151,6 +162,7 @@ flowchart TD
 | [8b](#step-8b) | Extract (`extract`) | [`extract.py`](src/extract.py) | `output/extractions.jsonl` | paid |
 | [9](#step-9) | Build Claims (`build_claims`) | [`build_claims.py`](src/build_claims.py), [`entities/annotation.py`](src/entities/annotation.py), [`entities/companies.py`](src/entities/companies.py) | `output/claims.jsonl` | no |
 | [9b](#step-9b) | Claim links (`claim_links`) | [`claim_links.py`](src/claim_links.py) | `output/claim_links.jsonl` | semantic layer only: paid |
+| [9c](#step-9c) | Organizations (`organizations`) | [`entities/organizations.py`](src/entities/organizations.py) | `interim/organizations.jsonl` | paid, small; sends only when named |
 | [10](#step-10) | Load (`load`) | [`load.py`](src/load.py), [`fiscal.py`](src/fiscal.py) | Neo4j | no |
 
 - Run order follows the table; a letter runs after its number (3b after 3), except 2b: it runs
@@ -442,11 +454,39 @@ Each module's docstring has the full rules; below is what each step does and wha
   similarity matrix of 138k Claims).
 - Review: `checks/claim_links/` (`summary.csv`, `scores.csv` to choose thresholds, `samples.csv`).
 
+<a id="step-9c"></a>
+**[9c] Organizations** (paid, small; [`src/entities/organizations.py`](src/entities/organizations.py), prompt [`organizations_v2`](prompts/organizations_v2.txt))
+- Entity resolution after extraction for names outside the closed catalog: step 8b's
+  `organization` and `government` mentions (Sony, Kioxia, OpenAI, the SEC, the FDA). Each is
+  written many ways ("SEC", "Securities and Exchange Commission", "U.S. Securities and Exchange
+  Commission (SEC)"); one entity per organization.
+- Left out (`dropped.csv`): lower-case names ("customers"), generic openers ("our suppliers"),
+  a stop list ("Board of Directors", "the Commission"), financing terms ("2022 Credit
+  Agreement"), and every name step 9 covers: the filing's own catalog (registrant,
+  subsidiaries, segments) and the pipeline companies.
+- Merged by rule: a defined term in a Claim when it is the name's initials or a part of it
+  (`Securities and Exchange Commission ("SEC")`), a "U.S." prefix ("U.S. FDA" / "FDA").
+- Checked by the LLM (batches of 40, gpt-4.1-mini, under $0.20 on the 313 filings): is each
+  entity one specific organization or government body, read from its roles and up to three
+  sentences (companies bought or sold, joint ventures, labels, the government of a named
+  country: yes; "OEMs", "Medicare", "Microsoft Azure", "SEC filings", "Corporate": no), and
+  are candidate pairs the same one (acronyms "DOJ" / "Department of Justice", the same words
+  "U.S. Treasury Department" / "U.S. Department of the Treasury", spelling variants
+  "Organisation" / "Organization", a longer name starting with the shorter "Moody's" /
+  "Moody's Investors Service").
+- After the pair merges, an entity whose parts were checked differently goes by mentions.
+- Step 10 loads an entity only when the check says specific (`check` in `entities.csv`), with
+  one `MENTIONS` edge per Claim that names it (role from step 8b); first / last seen on the node
+  from those Claims' filings.
+- A default run only reads saved replies; `--steps organizations` sends.
+- Review: `checks/organizations/` (`entities.csv`, `pairs.csv` with each decision, `dropped.csv`).
+
 <a id="step-10"></a>
 **[10] Load** ([`src/load.py`](src/load.py))
 - One Claim node per `claim_id`; all `RiskTheme` / `RiskGroup` nodes; `Subsidiary` + `OWNS` per
-  10-K; `Segment` + `HAS_SEGMENT` per filing; `MENTIONS` to Subsidiary, Segment and Company
-  (`load.mentions_company`); the Claim links switched on.
+  10-K; `Segment` + `HAS_SEGMENT` per filing; `Organization` (step 9c, `check: specific`);
+  `MENTIONS` to Subsidiary, Segment, Company (`load.mentions_company`) and Organization
+  (`load.mentions_organization`); the Claim links switched on.
 - Only adds and updates (Cypher [`MERGE`][neo4j-merge]); every node and edge has `pipeline_scope`.
   Ids that changed stay in the graph: `python -m src.load --wipe` before a reload.
 - Creates one composite index per node key first.
@@ -497,6 +537,7 @@ python run_pipeline.py --steps label --dry-run       # 7 cost; then --limit 20, 
 python run_pipeline.py --steps validate              # 8; then fill config/label_overrides.csv
 python run_pipeline.py --steps validate,extract --dry-run   # 8b cost, after the overrides; then without
 python run_pipeline.py --steps build_claims,claim_links --semantic   # 9, 9b
+python run_pipeline.py --steps organizations --dry-run   # 9c cost; then without
 python run_pipeline.py --steps load --dry-run        # 10: load_preview.cypher; then without
 ```
 
@@ -523,13 +564,14 @@ uv run --with-requirements ../requirements-dev.txt python -m pytest ../tests -q 
 ## Cost tracking
 
 - Each paid step has its own `budget_usd` and ledger (`output/usage.jsonl` for 7,
-  `output/usage_<step>.jsonl` for 2b, 5b, 8b and 9b) and stops before a request could pass it.
+  `output/usage_<step>.jsonl` for 2b, 5b, 8b, 9b and 9c) and stops before a request could pass it.
 - Prices: the `prices:` table of `config/settings.yaml` ([OpenAI API pricing][openai-pricing]);
   `regional_uplift` models cost more on a regional endpoint ([data residency][openai-data]).
 - The request hash covers only what reaches the model: changing the model, prompt, a sentence,
   its context or `section_path` sends new requests.
 - `--dry-run` shows the worst case and, for 7 and 8b, a typical cost.
-- 313-filing run: 5b $5.58 (gpt-5.4-mini), 7 $16.51 (gpt-4.1-mini), 8b $44.20 (gpt-5-mini, low).
+- 313-filing run: 5b $5.58 (gpt-5.4-mini), 7 $16.51 (gpt-4.1-mini), 8b $44.20 (gpt-5-mini, low),
+  9c $0.14 (gpt-4.1-mini).
 
 ## Review
 
@@ -576,6 +618,9 @@ Ids are the review doc's (E, F).
 5. **Old Claims after a rebuild** (step 10): wipe the scope before loading (the report warns on
    `ids_gone`); to do: delete this scope's Claims that are not in `claims.jsonl`.
 6. **E9** the review report as a dashboard page.
+7. **E16** segment / subsidiary names that step 8b types as a product are not linked (~790
+   Claims: "NIKE Brand", "Hybrid Cloud", "AWS", "LinkedIn"); a list of names to link anyway does
+   not separate the product from the segment, so it is left as is.
 
 ### 3. New content (later)
 
@@ -589,11 +634,19 @@ Ids are the review doc's (E, F).
    North American Pharmaceutical, Oncology & Multispecialty (FY2026), MU's four business units
    (FY2025 Q4), MSFT's three segments → Agents and Infra, Devices and Consumer (FY2027 Q1). A
    `PREDECESSOR_OF` edge would need each mapping checked against the segment note.
-3. **E13** other companies' products ("Microsoft Azure", ~280): needs Product nodes.
+3. **E13** other step 8b types as entities, the way step 9c does organizations: products
+   (47,777 named mentions, mostly within one company; "Microsoft Azure"), regulations (13,857,
+   half of them topics such as "privacy"), geography (12,967: map to a list of countries and
+   regions rather than merge). Mind AuraDB Free's 400,000 relationships.
 4. **E14** other companies' subsidiaries and brands ("LinkedIn"): link only when that year's
    `OWNS` lists them.
 5. **E15** NKE geographic segments (~200 mentions) are not on the XBRL axis; adding segments by
    hand is a separate decision.
+6. **E17 Structured content time.** `time_reference` (step 7) is the period a Claim is about, as
+   written ("for the nine months ended December 31, 2024", "in fiscal 2026", "in the future"; 26%
+   of Claims). Parsing it into a period start / end and past / current / future would let a query
+   filter by the time a sentence talks about, not the filing it is in. Left for the use cases that
+   need it (decided 2 Dec).
 
 ### Note: rules that fit only this data
 

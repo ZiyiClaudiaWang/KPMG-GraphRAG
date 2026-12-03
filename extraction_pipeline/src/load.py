@@ -25,7 +25,7 @@ Graph (names from the ontology):
   (RiskTheme)-[:IN_RISK_GROUP]->(RiskGroup)
   (Company)-[:OWNS]->(Subsidiary)
   (Company)-[:HAS_SEGMENT]->(Segment)
-  (Claim)-[:MENTIONS]->(Subsidiary | Segment | Company)
+  (Claim)-[:MENTIONS]->(Subsidiary | Segment | Company | Organization)
   (Claim)-[:SAME_TEXT | NEAR_TEXT | SIMILAR_TO]->(Claim)   step 9b, only layers switched on
 
 Claim links (step 9b, data/output/claim_links.jsonl): a layer is loaded only when
@@ -39,11 +39,22 @@ entities/companies.py), with mention_text, role (step 8b's, as given), found_by 
 company_mentions_version; loaded when load.mentions_company is true. A company with no Company
 node (on hold: INTC, CAH) gets no edge until it has one.
 
+MENTIONS to an Organization (step 9c, src/entities/organizations.py): another organization or
+government body the Claim names (Sony, the SEC), one node per entity the step's check found
+specific, with name, entity_type, aliases (every spelling), tickers and mentions; the edge has
+mention_text, role (step 8b's), entity_type, found_by ["model"] and organizations_version.
+Loaded when load.mentions_organization is true and data/interim/organizations.jsonl exists.
+
 Fiscal time (src/fiscal.py, the RAG team's fiscal_label()): Filing gets fiscal_year,
 fiscal_period, fiscal_year_end ('MMDD') and the filing's own dei_fiscal_year_focus /
-dei_fiscal_period_focus; Claim, OWNS, HAS_SEGMENT and every MENTIONS get reporting_period_end,
-fiscal_year and fiscal_period of their filing (on MENTIONS: the filing of the Claim, so a
-query can filter the edge by time without going through the Claim). Dates (filing_date, reporting_period_end) stay 'YYYY-MM-DD' strings.
+dei_fiscal_period_focus; Section, Claim, OWNS, HAS_SEGMENT and every MENTIONS get
+reporting_period_end, fiscal_year and fiscal_period of their filing (on MENTIONS: the filing of
+the Claim, so a query can filter the edge by time without going through the Claim). A Claim link
+(SAME_TEXT, NEAR_TEXT, SIMILAR_TO) gets both ends' time: from_fiscal_year ... (the later Claim),
+to_fiscal_year ... (the earlier one). Subsidiary and Segment nodes get first_seen_ / last_seen_
+fiscal_year and period_end: the first and last filing of this load that lists them (within the
+corpus, not the entity's real start or end). Edges whose end node already has the time
+(FILES, CONTAINS, SUPPORTS, HAS_RISK_THEME) do not copy it. Dates (filing_date, reporting_period_end) stay 'YYYY-MM-DD' strings.
 
 Segment nodes come from the XBRL segment members in data/entity_catalog.json (step 6b), keyed
 by segment_id (uuid5 of cik + normalised name). Like OWNS, HAS_SEGMENT is one edge per filing
@@ -95,6 +106,7 @@ import json
 import os
 
 from . import fiscal
+from .entities import organizations
 from .common import Paths, filings, load_env, log, read_jsonl, settings
 from .risk import taxonomy as risk_taxonomy
 from .entities.subsidiaries import read_rows as subsidiary_rows
@@ -122,7 +134,8 @@ UNWIND $rows AS r
 MERGE (s:Section {section_id: r.section_id, pipeline_scope: $scope})
 SET s.section_key = r.section_key, s.section_type = r.section_type, s.title = r.title,
     s.part = r.part, s.item = r.item, s.accession_number = r.accession_number,
-    s.xpath = r.xpath, s.processing_set_id = r.processing_set_id
+    s.xpath = r.xpath, s.processing_set_id = r.processing_set_id,
+    s.reporting_period_end = r.reporting_period_end, s.fiscal_year = r.fiscal_year, s.fiscal_period = r.fiscal_period
 WITH s, r
 MATCH (f:Filing {accession_number: r.accession_number, pipeline_scope: $scope})
 MERGE (f)-[x:CONTAINS {pipeline_scope: $scope}]->(s)""",
@@ -167,7 +180,9 @@ UNWIND $rows AS r
 MERGE (s:Subsidiary {sub_id: r.sub_id, pipeline_scope: $scope})
 SET s.name = r.name, s.normalised_name = r.normalised_name, s.entity_key = r.entity_key,
     s.parent_cik = r.parent_cik, s.jurisdiction_raw = r.jurisdiction_raw, s.country = r.country,
-    s.state_or_region = r.state_or_region, s.extraction_status = 'needs_review'
+    s.state_or_region = r.state_or_region, s.extraction_status = 'needs_review',
+    s.first_seen_fiscal_year = r.first_seen_fiscal_year, s.last_seen_fiscal_year = r.last_seen_fiscal_year,
+    s.first_seen_period_end = r.first_seen_period_end, s.last_seen_period_end = r.last_seen_period_end
 WITH s, r
 MERGE (c:Company {cik: r.parent_cik, pipeline_scope: $scope})
 SET c.ticker = r.parent_ticker
@@ -184,7 +199,9 @@ SET o.reporting_period_end = r.reporting_period_end, o.name_as_filed = r.name,
 UNWIND $rows AS r
 MERGE (g:Segment {segment_id: r.segment_id, pipeline_scope: $scope})
 SET g.name = r.name, g.aliases = r.aliases, g.cik = r.cik, g.xbrl_members = r.members,
-    g.extraction_status = 'needs_review'
+    g.extraction_status = 'needs_review',
+    g.first_seen_fiscal_year = r.first_seen_fiscal_year, g.last_seen_fiscal_year = r.last_seen_fiscal_year,
+    g.first_seen_period_end = r.first_seen_period_end, g.last_seen_period_end = r.last_seen_period_end
 WITH g, r
 MERGE (c:Company {cik: r.cik, pipeline_scope: $scope})
 MERGE (c)-[h:HAS_SEGMENT {accession_number: r.accession_number, pipeline_scope: $scope}]->(g)
@@ -203,6 +220,19 @@ UNWIND $rows AS r
 MATCH (c:Claim {claim_id: r.claim_id, pipeline_scope: $scope})
 MATCH (g:Segment {segment_id: r.entity_id, pipeline_scope: $scope})
 MERGE (c)-[m:MENTIONS {pipeline_scope: $scope}]->(g)
+SET m += r.props""",
+    "organizations": """
+UNWIND $rows AS r
+MERGE (o:Organization {org_id: r.org_id, pipeline_scope: $scope})
+SET o.name = r.name, o.entity_type = r.entity_type, o.aliases = r.aliases, o.tickers = r.tickers,
+    o.mentions = r.mentions, o.organizations_version = r.version, o.extraction_status = 'needs_review',
+    o.first_seen_fiscal_year = r.first_seen_fiscal_year, o.last_seen_fiscal_year = r.last_seen_fiscal_year,
+    o.first_seen_period_end = r.first_seen_period_end, o.last_seen_period_end = r.last_seen_period_end""",
+    "mentions_organization": """
+UNWIND $rows AS r
+MATCH (c:Claim {claim_id: r.claim_id, pipeline_scope: $scope})
+MATCH (o:Organization {org_id: r.entity_id, pipeline_scope: $scope})
+MERGE (c)-[m:MENTIONS {pipeline_scope: $scope}]->(o)
 SET m += r.props""",
     "mentions_company": """
 UNWIND $rows AS r
@@ -235,13 +265,14 @@ CALL (n) { DETACH DELETE n } IN TRANSACTIONS OF 5000 ROWS"""
 # lookup scans every node of the label (about 100k Claims): the load would take hours. A composite
 # range index serves the equality on both properties (all Neo4j 5 editions, Aura Free included).
 INDEX_KEYS = {"Company": "cik", "Filing": "accession_number", "Section": "section_id", "Claim": "claim_id",
-              "RiskGroup": "group_id", "RiskTheme": "theme_id", "Subsidiary": "sub_id", "Segment": "segment_id"}
+              "RiskGroup": "group_id", "RiskTheme": "theme_id", "Subsidiary": "sub_id", "Segment": "segment_id",
+              "Organization": "org_id"}
 INDEX_QUERIES = [f"CREATE INDEX load_{label.lower()}_key IF NOT EXISTS FOR (n:{label}) ON (n.{key}, n.pipeline_scope)"
                  for label, key in INDEX_KEYS.items()]
 
 # AuraDB Free holds at most 200,000 nodes and 400,000 relationships (Neo4j, "AuraDB quotas and limits").
 AURA_FREE = {"nodes": 200_000, "relationships": 400_000}
-NODE_ROWS = ("companies", "filings", "sections", "risk_groups", "risk_themes", "claims")
+NODE_ROWS = ("companies", "filings", "sections", "risk_groups", "risk_themes", "claims", "organizations")
 
 
 def merge_occurrences(occurrences: list[dict], roles: dict[str, str]) -> list[dict]:
@@ -331,6 +362,29 @@ def with_fiscal(rows: list[dict], labels: dict[str, dict]) -> list[dict]:
     return out
 
 
+def with_span(rows: list[dict], key: str) -> list[dict]:
+    """Each row with the first and last fiscal year and period end of all rows of its node (key:
+    sub_id or segment_id): the filings of this load that list the entity (OWNS: each 10-K; HAS_SEGMENT:
+    each filing reporting it). Within the corpus only, not the entity's real start or end."""
+    span: dict[str, list] = {}
+    for r in rows:
+        if r.get("fiscal_year") is None:
+            continue
+        s = span.setdefault(r[key], [r["fiscal_year"], r["fiscal_year"], r.get("reporting_period_end"),
+                                     r.get("reporting_period_end")])
+        s[0], s[1] = min(s[0], r["fiscal_year"]), max(s[1], r["fiscal_year"])
+        end = r.get("reporting_period_end")
+        if end:
+            s[2] = min(x for x in (s[2], end) if x)
+            s[3] = max(x for x in (s[3], end) if x)
+    out = []
+    for r in rows:
+        first, last, first_end, last_end = span.get(r[key], [None] * 4)
+        out.append({**r, "first_seen_fiscal_year": first, "last_seen_fiscal_year": last,
+                    "first_seen_period_end": first_end, "last_seen_period_end": last_end})
+    return out
+
+
 def segment_rows() -> list[dict]:
     """One row per segment and filing that reports it (HAS_SEGMENT is keyed by accession)."""
     path = Paths.entity_catalog()
@@ -393,13 +447,52 @@ def mention_rows(occurrences: list[dict], labels: dict[str, dict] | None = None)
     return {k: list(v.values()) for k, v in out.items()}
 
 
-def claim_link_rows() -> dict[str, list[dict]]:
+def organization_rows(occurrences: list[dict], labels: dict[str, dict]) -> tuple[list[dict], list[dict]]:
+    """Step 9c entities checked as specific (Organization nodes) and one MENTIONS edge per Claim and
+    entity it names, with the Claim's filing time (organizations.claim_mentions)."""
+    idx = organizations.index()
+    if not idx or not settings()["load"].get("mentions_organization", True):
+        return [], []
+    closed = organizations.closed_keys()
+    nodes = {e["org_id"]: {"org_id": e["org_id"], "name": e["name"], "entity_type": e["entity_type"],
+                           "aliases": e["names"], "tickers": e["tickers"], "mentions": e["mentions"],
+                           "version": e.get("version")} for e in idx.values()}
+    edges, seen = [], set()
+    for occ in occurrences:
+        found = organizations.claim_mentions(occ, idx, closed[occ["accession_number"]])
+        if not found:
+            continue
+        time = with_fiscal([{"accession_number": occ["accession_number"],
+                             "reporting_period_end": (occ.get("provenance") or {}).get("reporting_period_end")}],
+                           labels)[0]
+        for m in found:
+            if (occ["claim_id"], m["org_id"]) in seen:
+                continue
+            seen.add((occ["claim_id"], m["org_id"]))
+            edges.append({"claim_id": occ["claim_id"], "entity_id": m["org_id"], "props": {
+                "mention_text": m["mention_text"], "role": m["role"], "entity_type": m["entity_type"],
+                "found_by": ["model"], "organizations_version": organizations.VERSION,
+                "extraction_status": "needs_review", **{k: time.get(k) for k in COPIED}}})
+    span = {r["org_id"]: r for r in with_span([{"org_id": e["entity_id"], **e["props"]} for e in edges], "org_id")}
+    for org_id, node in nodes.items():               # first / last seen: the Claims that name it
+        r = span.get(org_id, {})
+        node.update({k: r.get(k) for k in ("first_seen_fiscal_year", "last_seen_fiscal_year",
+                                           "first_seen_period_end", "last_seen_period_end")})
+    return list(nodes.values()), edges
+
+
+def claim_link_rows(labels: dict[str, dict] | None = None) -> dict[str, list[dict]]:
     """Step 9b links of the layers switched on in load.claim_links.
 
     A layer's setting is true (all its links), false (none) or "cross_company"
     (only links whose two Claims belong to different companies). Read the
     setting rather than assuming what is loaded.
+
+    Each edge gets the time of both ends (from_ = the later Claim, to_ = the earlier one):
+    reporting_period_end, fiscal_year, fiscal_period of their filings (labels = fiscal.labels()),
+    so "how did this sentence change from FY2022 to FY2024" filters the edge alone.
     """
+    labels = labels or {}
     on = settings()["load"].get("claim_links") or {}
     out: dict[str, list[dict]] = {layer: [] for layer in ("exact", "edit", "semantic")}
     if not any(on.values()) or not Paths.claim_links().exists():
@@ -412,6 +505,9 @@ def claim_link_rows() -> dict[str, list[dict]]:
             props = {k: v for k, v in l.items() if k not in ("from_claim_id", "to_claim_id", "relationship")}
             if "changes" in props:
                 props["changes"] = json.dumps(props["changes"], ensure_ascii=False)   # Neo4j: no maps in lists
+            for end in ("from", "to"):
+                label = labels.get(l[f"{end}_accession"]) or {}
+                props.update({f"{end}_{k}": label.get(k) for k in COPIED})
             out[l["layer"]].append({"from_claim_id": l["from_claim_id"], "to_claim_id": l["to_claim_id"],
                                     "props": props})
     return out
@@ -460,13 +556,15 @@ def build_rows() -> dict[str, list[dict]]:
     mentions = mention_rows(occurrences, labels)
     if not settings()["load"].get("mentions_company", True):
         mentions["company"] = []
-    links = claim_link_rows()
+    links = claim_link_rows(labels)
+    orgs, org_mentions = organization_rows(occurrences, labels)
     return {**{f"claim_links_{layer}": rows for layer, rows in links.items()},"companies": list(companies.values()), "filings": list(filing_rows.values()),
-            "sections": list(sections.values()), "risk_groups": groups, "risk_themes": themes,
+            "sections": with_fiscal(list(sections.values()), labels), "risk_groups": groups, "risk_themes": themes,
             "claims": claim_rows,
-            "subsidiaries": with_fiscal(subsidiaries, labels), "segments": with_fiscal(segment_rows(), labels),
+            "subsidiaries": with_span(with_fiscal(subsidiaries, labels), "sub_id"),
+            "segments": with_span(with_fiscal(segment_rows(), labels), "segment_id"),
             "mentions_subsidiary": mentions["subsidiary"], "mentions_segment": mentions["segment"],
-            "mentions_company": mentions["company"]}
+            "mentions_company": mentions["company"], "organizations": orgs, "mentions_organization": org_mentions}
 
 
 def write_preview(rows: dict[str, list[dict]], scope: str) -> None:
@@ -500,7 +598,7 @@ def expected_size(rows: dict[str, list[dict]]) -> tuple[int, int]:
     relationships = (len(rows["filings"]) + len(rows["sections"]) + len(rows["claims"]) + themes
                      + len(rows["risk_themes"]) + len(rows["subsidiaries"]) + len(rows["segments"])
                      + len(rows["mentions_subsidiary"]) + len(rows["mentions_segment"])
-                     + len(rows.get("mentions_company") or [])
+                     + len(rows.get("mentions_company") or []) + len(rows.get("mentions_organization") or [])
                      + sum(len(v) for k, v in rows.items() if k.startswith("claim_links_")))
     return nodes, relationships
 
