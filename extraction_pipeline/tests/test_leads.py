@@ -20,6 +20,8 @@ LINES = [
     (f'<p style="{BOLD}">We are subject to counterparty default risks.</p>',
      "We are subject to counterparty default risks."),
     ("<p>12</p>", "12"),               # a page number between a lead and its text
+    # and the next page's underlined link back to the contents (WDC 2023): passed over too
+    ('<p><a style="text-decoration:underline" href="#toc">Table of Contents</a></p>', "Table of Contents"),
     ("<p>We have numerous arrangements with banks. They may fail to pay.</p>",
      "We have numerous arrangements with banks. They may fail to pay."),
     ("<p>Such failures could hurt our results of operations.</p>",

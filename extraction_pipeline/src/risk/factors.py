@@ -12,6 +12,11 @@ Names (every id here is a unit_id):
                  the next lead or heading at its level, sub-headings below the lead included
                  (risk_factors(); wider than step 4's lead_unit_id). risk_factor_id = the lead's
                  unit_id. Step 5b gives each risk factor its themes.
+  introduction   a lead above the first level-1 heading of an Item 1A that has one (TTWO "Our
+                 business is subject to many risks and uncertainties ...", PH, NTAP) introduces
+                 the section: no risk factor, so its units get none (risk_theme_status
+                 no_risk_factor), like the plain introduction sentences of other filings.
+                 An Item 1A with no level-1 heading (most 10-Qs) keeps every lead.
   risk category  the filing's own level-1 heading in Item 1A ("Business Risks").
                  risk_category_unit_id = that heading's unit_id.
 
@@ -62,8 +67,12 @@ def risk_factors(units: list[dict]) -> list[dict]:
     26 Nov: the sentences under a sub-topic need no link to the lead). risk_factor_id is only
     the risk factor's id, used for its themes.
 
+    A lead above the first level-1 heading of a section that has one is the section's
+    introduction (intro_leads), not a risk factor.
+
     units: the entry's units, the lead first (unit_ids of every unit that takes its themes).
     """
+    intro = intro_leads(units)
     out, current, section, heading_level = [], None, None, 0
     for u in units:
         if u["section_type"] != "risk_factors":
@@ -84,6 +93,9 @@ def risk_factors(units: list[dict]) -> list[dict]:
             continue
         if u["role"] not in UNIT_ROLES:
             continue
+        if u["unit_id"] in intro:
+            current = None
+            continue
         if u.get("lead_source"):
             level = current["level"] if current is not None else max(heading_level, 1)
             current = {"risk_factor_id": u["unit_id"], "accession_number": u["accession_number"],
@@ -92,6 +104,26 @@ def risk_factors(units: list[dict]) -> list[dict]:
             out.append(current)
         elif current is not None and u.get("prefilter") in MEMBER_PREFILTERS:
             current["units"].append(u)
+    return out
+
+
+def intro_leads(units: list[dict]) -> set[str]:
+    """unit_ids of the Item 1A leads above the first level-1 heading (a risk category or the risk
+    factor summary) of their section, in sections that have such a heading: the section's
+    introduction ("These risks are not presented in order of importance ..."), not a risk."""
+    out, pending, section, seen_category = set(), [], None, False
+    for u in units:
+        if u["section_type"] != "risk_factors":
+            continue
+        if (u["accession_number"], u["section_key"]) != section:
+            section, pending, seen_category = (u["accession_number"], u["section_key"]), [], False
+        if seen_category:
+            continue
+        if is_category_unit(u):
+            out.update(pending)
+            seen_category = True
+        elif u["role"] in UNIT_ROLES and u.get("lead_source") and not u.get("risk_summary"):
+            pending.append(u["unit_id"])
     return out
 
 

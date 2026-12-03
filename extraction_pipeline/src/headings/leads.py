@@ -76,11 +76,12 @@ def is_title_line(text: str, min_words: int, max_words: int) -> bool:
 
 
 def neighbour(blocks: list[Block], block: Block, step: int) -> Block | None:
-    """The block before (step -1) or after (step 1), passing over blocks without a letter (a
-    page number, "*") that sit between a lead and its text."""
+    """The block before (step -1) or after (step 1), passing over the page furniture that can sit
+    between a lead and its text: blocks without a letter (a page number, "*") and blocks that are
+    only an internal link (the next page's underlined "Table of Contents", WDC 2023)."""
     k = block.idx + step
     while 0 <= k < len(blocks):
-        if HAS_LETTER.search(blocks[k].text):
+        if HAS_LETTER.search(blocks[k].text) and not blocks[k].is_link:
             return blocks[k]
         k += step
     return None
