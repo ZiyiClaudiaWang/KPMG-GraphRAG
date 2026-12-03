@@ -253,6 +253,25 @@ class CatalogStep(unittest.TestCase):
                                 catalog=segs)
         self.assertEqual(out["related_segment_ids"], [segs[0]["entity_id"]])
 
+    def test_medtronic_member_names_are_one_segment_each(self):
+        """MDT tags one segment with several members across the years (Group -> Portfolio in
+        FY2021, then shorter names): one entry per segment, every older name an alias."""
+        from src.entities import catalog as entity_catalog
+        mdt, acc = "0001613103", "0001613103-26-000001"
+        (self.tmp / "filings.yaml").write_text(
+            "filings:\n"
+            f"  - {{ticker: MDT, cik: \"{mdt}\", form: 10-K, reporting_period_end: \"2026-04-24\", accession: \"{acc}\"}}\n")
+        dims = lambda m: json.dumps([{"axis": entity_catalog.SEGMENT_AXIS, "member": m}])
+        members = ("CardiacAndVascularGroupMember", "CardiovascularPortfolioMember", "CardiovascularMember",
+                   "DiabetesGroupMember", "DiabetesOperatingUnitMember")
+        store = self.store([(mdt, acc, dims(f"mdt:{m}")) for m in members])
+        segs = sorted(e["name"] for e in entity_catalog.build(str(store)) if e["entity_type"] == "segment")
+        self.assertEqual(segs, ["Cardiovascular Portfolio", "Diabetes Operating Unit"])
+        cat = [e for e in entity_catalog.build(str(store)) if e["entity_type"] == "segment"]
+        out = annotate_mentions("The Cardiac and Vascular Group's net sales declined.", [], issuer_cik=mdt,
+                                accession=acc, catalog=cat)
+        self.assertEqual(len(out["related_segment_ids"]), 1)
+
     def test_single_segment_companies_are_listed(self):
         from src.common import load_config
         self.assertEqual(set(load_config("entity_linking")["single_segment_companies"]), {"CASY", "TTWO"})

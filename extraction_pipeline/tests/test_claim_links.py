@@ -145,3 +145,68 @@ class ShippedDefault(unittest.TestCase):
         from src import load
         on = load.settings()["load"]["claim_links"]
         self.assertEqual(on, {"exact": True, "edit": True, "semantic": "cross_company"})
+
+
+class Speed(unittest.TestCase):
+    """The block-wise semantic layer gives the same links as row by row; unchanged Claims reuse
+    the last build."""
+
+    def test_blocks_give_the_pairs_of_row_by_row(self):
+        import numpy as np
+        rng = np.random.default_rng(0)
+        es = cl.entries([claim(f"c{i}", f"text {i}", A if i % 3 else B, f"F-{i // 7}", f"2021-{1 + i // 70:02d}-01")
+                         for i in range(300)])
+        vec = {e["quote"]: rng.normal(size=8).astype(np.float32) for e in es}
+
+        class Emb:
+            def matrix(self, texts):
+                m = np.stack([vec[t] for t in texts])
+                return m / np.linalg.norm(m, axis=1, keepdims=True)
+
+        cfg = {"top_k": 5, "min_score": 0.6, "report_min": 0.3, "model": "fake"}
+
+        def row_by_row():                       # the version before 2 Dec 2026
+            m = Emb().matrix([e["quote"] for e in es])
+            acc = np.array([e["accession"] for e in es])
+            got, done = [], set()
+            for i in range(len(es)):
+                row = m[i] @ m.T
+                row[acc == acc[i]] = -1
+                top = np.argpartition(-row, 5)[:5]
+                for j in top[np.argsort(-row[top])]:
+                    later, earlier = (es[i], es[j]) if es[i]["order"] > es[j]["order"] else (es[j], es[i])
+                    pair = (later["claim_id"], earlier["claim_id"])
+                    if float(row[j]) < cfg["report_min"] or pair in done:
+                        continue
+                    done.add(pair)
+                    if float(row[j]) >= cfg["min_score"]:
+                        got.append(pair)
+            return got
+
+        with patch.object(cl, "BLOCK", 64):
+            links, _ = cl.semantic_links(es, cfg, set(), Emb())
+        self.assertEqual([(l["from_claim_id"], l["to_claim_id"]) for l in links], row_by_row())
+        self.assertTrue(links)
+
+    def test_unchanged_claims_keep_the_links(self):
+        from src.common import Paths, write_jsonl
+        cfg = {"edit": {"min_similarity": 0.9, "report_min": 0.8, "min_tokens": 6, "max_bucket": 500},
+               "semantic": {"compute": False, "model": "fake", "top_k": 5}}
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"PIPELINE_DATA_DIR": tmp}), \
+                patch.object(cl, "settings", lambda: {"claim_links": cfg, "load": {}}):
+            write_jsonl(Paths.claims(), claims())
+            cl.run()
+            first = Paths.claim_links().read_text()
+            with patch.object(cl, "exact_links", side_effect=AssertionError("built again")):
+                cl.run()                                                 # same Claims: kept
+            self.assertEqual(Paths.claim_links().read_text(), first)
+            changed = claims()
+            changed[-1]["quote"] = "Revenue fell 5% in the year."
+            write_jsonl(Paths.claims(), changed)
+            with patch.object(cl, "exact_links", side_effect=AssertionError("built again")):
+                with self.assertRaises(AssertionError):
+                    cl.run()                                             # a quote changed: built again
+            write_jsonl(Paths.claims(), claims())
+            with patch.object(cl, "exact_links", side_effect=AssertionError("built again")):
+                with self.assertRaises(AssertionError):
+                    cl.run(semantic=True, dry_run=False)                 # semantic wanted, not built yet

@@ -124,6 +124,23 @@ segment_names:
     RxTsSegmentMember: {name: Prescription Technology Solutions, aliases: [RxTS]}
     MedicalSurgicalSolutionsSegmentMember: Medical-Surgical Solutions
     OncologyAndMultispecialtySegmentMember: Oncology & Multispecialty
+  MDT:   # one segment, several XBRL member names (reviewed 2 Dec 2026). The FY2021 10-K: "The new
+         # operating model moved from a Group structure to a Portfolio structure: Cardiovascular
+         # Portfolio (formerly Cardiac and Vascular Group), Neuroscience Portfolio (formerly
+         # Restorative Therapies Group), Medical Surgical Portfolio (formerly Minimally Invasive
+         # Therapies Group)"; the text says "... Portfolio" / "Diabetes Operating Unit" from then on,
+         # while later filings tag CardiovascularMember, NeuroscienceGroupMember, DiabetesGroupMember.
+    CardiacAndVascularGroupMember: {name: Cardiovascular Portfolio, aliases: [Cardiovascular, Cardiac and Vascular Group]}
+    CardiovascularPortfolioMember: {name: Cardiovascular Portfolio, aliases: [Cardiovascular, Cardiac and Vascular Group]}
+    CardiovascularMember: {name: Cardiovascular Portfolio, aliases: [Cardiovascular, Cardiac and Vascular Group]}
+    MinimallyInvasiveTherapiesGroupMember: {name: Medical Surgical Portfolio, aliases: [Medical Surgical, Minimally Invasive Therapies Group]}
+    MedicalSurgicalPortfolioMember: {name: Medical Surgical Portfolio, aliases: [Medical Surgical, Minimally Invasive Therapies Group]}
+    MedicalSurgicalMember: {name: Medical Surgical Portfolio, aliases: [Medical Surgical, Minimally Invasive Therapies Group]}
+    RestorativeTherapiesGroupMember: {name: Neuroscience Portfolio, aliases: [Neuroscience, Restorative Therapies Group]}
+    NeurosciencePortfolioMember: {name: Neuroscience Portfolio, aliases: [Neuroscience, Restorative Therapies Group]}
+    NeuroscienceGroupMember: {name: Neuroscience Portfolio, aliases: [Neuroscience, Restorative Therapies Group]}
+    DiabetesGroupMember: {name: Diabetes Operating Unit, aliases: [Diabetes Group]}
+    DiabetesOperatingUnitMember: {name: Diabetes Operating Unit, aliases: [Diabetes Group]}
   MU:                                              # the text uses both the acronym and the full name
     CNBUMember: {name: CNBU, aliases: [Compute and Networking Business Unit]}
     MBUMember: {name: MBU, aliases: [Mobile Business Unit]}
