@@ -130,7 +130,35 @@ def configure_from_env() -> dict[str, str]:
     status["graph"] = _register_graph()
     status["structured"] = _register_structured()
     status["cypher"] = _register_cypher()
+    status["scope"] = _register_scope()
     return dict(status)
+
+
+def _register_scope() -> str:
+    """Give the scope gate a corpus census, or say why it stays off.
+
+    Read once here rather than per call: it is one census query, and a gate
+    that reconnects on every question would be slower than the search it is
+    meant to skip.
+
+    Off unless a census can be read. A gate guessing at what the corpus holds
+    would refuse real questions, which is the failure this whole thing exists
+    to avoid.
+    """
+    if os.environ.get("SCOPE_GATE_DISABLED") == "1":
+        retrieve.configure_scope(None)
+        return "skipped: SCOPE_GATE_DISABLED is set to 1"
+    try:
+        from . import corpus
+        census = corpus.corpus("graph")
+    except Exception as exc:
+        retrieve.configure_scope(None)
+        return f"skipped: no corpus census ({type(exc).__name__})"
+    if not (census.get("filers") or []):
+        retrieve.configure_scope(None)
+        return "skipped: the census names no filers"
+    retrieve.configure_scope(census)
+    return f"registered: {len(census['filers'])} filers"
 
 
 configure_from_env()
