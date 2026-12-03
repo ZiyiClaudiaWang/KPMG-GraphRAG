@@ -175,7 +175,8 @@ STEPS = [
                                          "(`MENTIONS {found_by: heading}`)")]},
     {"id": "label", "num": "7", "label": "Label", "code": ["label/"], "llm": "paid",
      "results": lambda: [Paths.labels()],
-     "inputs": lambda: [Paths.sentences(), SRC / "label", PROMPTS_DIR],
+     "inputs": lambda: [Paths.sentences(), SRC / "label",
+                        *sorted(PROMPTS_DIR.glob("label_*.txt")), *sorted(PROMPTS_DIR.glob("repair_*.txt"))],
      "settings": ["label"],
      "checks": [(lambda: checks_dir("validate") / "not_a_claim.csv",
                  "every unit the model labelled `not_a_claim` (written by step 8): to release one, add it to "
