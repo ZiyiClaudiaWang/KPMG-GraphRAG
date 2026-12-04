@@ -55,166 +55,156 @@ field. Scores are raw and comparable only within one call — **never between to
 
 ## The pipeline
 
-The diagram is the October design. Since then the yellow graph box has been filled
-twice over, and the structured backend has a different name:
-
-- **Graph arm** — `graphrag/graph_backend.py`, one fixed Cypher query over a full-text
-  index on `Claim.quote`. A question shaped like a traversal ("which subsidiaries does X
-  own") is walked over `OWNS` / `HAS_SEGMENT` / `MENTIONS` / `HAS_RISK_THEME` by
-  `graphrag/traversal.py` instead, and comes back in the same envelope.
-- **Cypher arm** — `graphrag/cypher_backend.py` (`cypher_search`), a model-written MATCH
-  fragment behind a guard. Off unless `CYPHER_ARM_ENABLED=1`, and no generator ships with
-  it, so it stays unavailable until a caller supplies one.
-- **Structured arm** — `structured/structured_query_v1.py` over the DuckDB fact store
-  (not `duckdb_backend`).
-- **Agent side** — the Agent team imports `graphrag.backends` in process. The same arms
-  are also published over MCP by `graphrag/mcp_server.py`
-  ([`docs/mcp-endpoint.md`](docs/mcp-endpoint.md)).
-- **Scope gate** — `graphrag/scope.py` declines out-of-scope filers and future periods
-  before any arm searches, with `status` / `reason` in the `retrieve.search()` envelope.
-
 ```mermaid
 flowchart TB
-  subgraph ingest["Ingest — once per filing"]
-    H["10-K inline XBRL<br>HTML from EDGAR"] --> FL["fact_loader_v1.py<br>parse · scale · sign · dedupe"]
-    FL --> DB[("DuckDB<br>financial_facts_v1")]
-    FL -.-> RV[("facts_review_v1<br>contradictions, not guessed")]
-    SRC["Filing sections<br>Data team RDS"] --> EX["LLM extraction<br>+ entity resolution"]
-    EX --> NEO[("Neo4j<br>nodes + edges + provenance")]
+  subgraph sources["Sources"]
+    RDS[("Data team<br>AWS RDS Postgres<br>filing sections, XBRL facts")]
+    EDGAR["SEC EDGAR<br>filing HTML, Exhibit 21"]
   end
 
-  subgraph tools["Retrieval — graphrag/retrieve.py"]
-    GS["graph_search()"] --> RUN["_run()<br>validate · call · trace · sort · rank · validate"]
-    SS["structured_search()"] --> RUN
-    RUN --> GB{"registered<br>backend?"}
-    GB -->|"no"| ERR["RetrievalUnavailableError"]
-    GB -->|"graph"| CY["Cypher retriever<br>E1 — not written"]
-    GB -->|"structured"| DQ["duckdb_backend<br>Ashley, PR #27"]
+  subgraph build["Build — once per corpus"]
+    EP["extraction_pipeline/<br>steps 1–10: headings, risk themes,<br>entities, LLM labels, Claim links"]
+    FL["structured/<br>fact_loader_data_api.py · fact_loader_v1.py"]
+    NEO[("Neo4j<br>Claims, entities, risk themes,<br>provenance, fiscal time")]
+    DB[("DuckDB<br>fact store")]
+    EP --> NEO
+    FL --> DB
   end
 
-  CY --> NEO
-  DQ --> DB
+  RDS --> EP
+  EDGAR --> EP
+  RDS --> FL
+  EDGAR --> FL
+  DB -.->|"segments (step 6b)"| EP
 
-  subgraph agent["Agent — kpmg-agentic-backbone"]
-    AT["graph_tool.py / structured_tool.py<br>not written — mirrors rag_tool.py"]
-    AT --> COMP["compose one answer<br>from three evidence lists"]
+  subgraph ret["Retrieval — graphrag/"]
+    RT["retrieve.py<br>validate · scope gate · dispatch · rank · validate"]
+    GA["graph_backend.py<br>full-text search + traversal"]
+    CA["cypher_backend.py<br>generated Cypher, off by default"]
+    SA["structured_query_v1.py"]
+    MCP["mcp_server.py"]
+    RT --> GA
+    RT --> CA
+    RT --> SA
+    MCP --> RT
   end
 
-  GS -.->|"list of evidence dicts"| AT
-  SS -.->|"list of evidence dicts"| AT
-  RAG["RAG retrieve()"] -.-> AT
-  COMP --> UI["UI renders<br>answer + citations"]
+  GA --> NEO
+  CA --> NEO
+  SA --> DB
 
-  style CY fill:#FFF2CC,stroke:#D6B656,color:#000000
-  style AT fill:#FFF2CC,stroke:#D6B656,color:#000000
-  style ERR fill:#F8CECC,stroke:#B85450,color:#000000
+  AG["Agent team<br>kpmg-agentic-backbone"] -->|"import graphrag.backends"| RT
+  AG -.->|"or MCP"| MCP
+  AG --> RAG["RAG retrieve()"]
+  AG --> ANS["answer + citations"]
 ```
 
-**The two public tools retrieve nothing themselves.** They validate the caller's input,
-dispatch to whatever backend is registered, then stamp the trace, sort, rank and check the
-envelope. Swapping the backend keeps every one of those guarantees, which is what makes
-comparing five retriever arms a loop rather than five rewrites.
-
-**Nothing registered means retrieval is unavailable, and that is not no evidence.** A
-backend that raises is re-raised as unavailable, never flattened into an empty list, so a
-broken database cannot read as a missing fact.
+- **Build.** `extraction_pipeline/` turns the Data team's filing sections into Claims and
+  links them to entities and risk themes, then loads Neo4j. The `structured/` loaders build
+  the DuckDB fact store from the Data team's Postgres or from EDGAR. How to run and review the
+  pipeline: [`extraction_pipeline/README.md`](extraction_pipeline/README.md).
+- **Retrieval.** Importing `graphrag.backends` registers every arm the environment describes.
+  `graph_search` answers from the full-text index on Claim quotes, or walks `OWNS`,
+  `HAS_SEGMENT`, `MENTIONS` and `HAS_RISK_THEME` when the question is about relationships.
+  `structured_search` answers from the fact store. `cypher_search` is off unless
+  `CYPHER_ARM_ENABLED=1` and a query generator is supplied. Details:
+  [`graphrag/README.md`](graphrag/README.md).
+- **The tools retrieve nothing themselves.** `retrieve.py` validates the input, declines
+  out-of-scope filers and future periods, dispatches to the registered backend, then stamps
+  the trace, sorts, ranks and checks the envelope. Any backend gets the same guarantees.
+- **Unavailable is not empty.** With no backend registered, or a backend that fails, a tool
+  raises `RetrievalUnavailableError` instead of returning `[]`, so a broken database never
+  reads as a missing fact.
 
 ## The ontology
 
-Node types agreed 17 Oct (decisions 2.1–2.8); `RiskFactor` was replaced by `RiskTheme`
-and `RiskGroup` on 26 Nov. A node needs a question it unlocks or it does not earn its
-place. This is what the v2 graph (313 filings) holds — every node, edge and property is
-in the [extraction pipeline README](extraction_pipeline/README.md#the-graph-what-step-10-loads).
+The graph on the canonical instance: 313 filings, 14 companies. Every property of every node
+and edge is in the
+[extraction pipeline README](extraction_pipeline/README.md#the-graph-what-step-10-loads).
 
 ```mermaid
-erDiagram
-  Company    ||--o{ Filing : FILES
-  Company    ||--o{ Subsidiary : OWNS
-  Company    ||--o{ Segment : HAS_SEGMENT
-  Filing     ||--o{ Section : CONTAINS
-  Section    ||--o{ Claim : SUPPORTS
-  Claim      }o--o{ RiskTheme : HAS_RISK_THEME
-  RiskTheme  }o--|| RiskGroup : IN_RISK_GROUP
-  Claim      }o--o{ Subsidiary : MENTIONS
-  Claim      }o--o{ Segment : MENTIONS
-  Claim      }o--o{ Company : MENTIONS
-  Claim      }o--o{ Claim : "SAME_TEXT / NEAR_TEXT / SIMILAR_TO"
+flowchart LR
+  CO[Company] -->|FILES| FI[Filing]
+  FI -->|CONTAINS| SE[Section]
+  SE -->|SUPPORTS| CL[Claim]
+  CL -->|HAS_RISK_THEME| RT["RiskTheme (32)"]
+  RT -->|IN_RISK_GROUP| RG["RiskGroup (7)"]
+  CO -->|OWNS| SU[Subsidiary]
+  CO -->|HAS_SEGMENT| SG[Segment]
+  CL -->|MENTIONS| SU
+  CL -->|MENTIONS| SG
+  CL -->|"MENTIONS<br>(another pipeline company)"| CO
+  CL -->|MENTIONS| ORG["Organization<br>(Sony, SEC, FDA …)"]
+  CL -.->|"SAME_TEXT / NEAR_TEXT<br>SIMILAR_TO (cross-company only)"| CL
 ```
 
-Not drawn: `Claim -MENTIONS-> Organization` (step 9c — specific organizations and
-government bodies such as Sony, the SEC or the FDA, loaded when the check says
-`specific`). Organization, Subsidiary and Segment carry first / last seen fiscal labels.
-`Claim -MENTIONS-> Company` is another pipeline company the Claim names (its whole name);
-`SIMILAR_TO` (embeddings) is loaded only between two companies. Every MENTIONS, OWNS and
-HAS_SEGMENT carries the filing's `fiscal_year`, `fiscal_period` and `reporting_period_end`.
+- **Claim** is one statement at one place in a filing, with its quote and provenance. Risk
+  factors and headings are Claim properties, not nodes. Every Claim is `needs_review`.
+- **RiskTheme / RiskGroup** — a two-level risk taxonomy (7 groups, 32 themes); a Claim links
+  to one primary theme and up to two secondary ones, with the rank on the edge.
+- **Subsidiary** from Exhibit 21, **Segment** from the XBRL segment axis, **Company** for the
+  pipeline's filers, **Organization** for other named organizations and government bodies.
+  A Claim `MENTIONS` any of them; Company only by its whole name.
+- **Claim links** connect Claims across filings: `SAME_TEXT` (identical), `NEAR_TEXT`
+  (near-identical), `SIMILAR_TO` (embeddings, ≥ 0.85, only between two companies).
+- **Fiscal time** — `fiscal_year`, `fiscal_period` and `reporting_period_end` (the year the
+  fiscal year ends, the RAG team's rule) are on Filing, Section, Claim, OWNS, HAS_SEGMENT and
+  every MENTIONS; Claim links carry both ends; Subsidiary, Segment and Organization carry the
+  first and last filing that lists them.
 
-**Agreed, not loaded yet:** `Fact` with `(Filing)-[:REPORTS]->(Fact)` and
-`(Segment)-[:SCOPES]->(Fact)` (facts live in the DuckDB fact store for now),
-`(Filing)-[:AMENDS]->(Filing)`, `(Section)-[:CONTAINS]->(Section)` and
-`(Subsidiary)-[:CONSOLIDATED_INTO]->(Segment)` (not built in this project: it needs reading
-across sections, not one sentence).
+**Numbers never live in the graph.** Values, units, periods and `basis` are in the DuckDB fact
+store, joined to filings by accession. Period arithmetic is awkward in a traversal language,
+exact-match numeric scoring is far easier against a table, and a 10-K/A restatement would
+otherwise collide with the original on an identical key. Supersession is judged per fact —
+same concept, same period — not per filing.
 
-**Still open:** `Document`, `Table` and `Cell`. All three came from reading the Data
-team's schema rather than from a question, and each needs one named or it is cut.
-
-**Numbers never live in the graph.** The graph holds `(Filing)-[:REPORTS]->(Fact)`
-pointers; values, units, periods and `basis` live in a typed fact table. Period
-arithmetic is awkward in a traversal language, exact-match numeric scoring is far easier
-against a table, and a 10-K/A restatement would otherwise collide with the original on an
-identical key.
-
-**Supersession is judged at fact grain, not filing grain.** `AMENDS` is filing-level
-because the source field is. Judge staleness there and every fact in the original goes
-stale, including periods the amendment never touched. A number is superseded only when
-the amendment replaces that same concept for that same period.
+**Not in the graph:** `Fact` nodes and `(Filing)-[:AMENDS]->(Filing)` (facts stay in the
+fact store); `(Subsidiary)-[:CONSOLIDATED_INTO]->(Segment)`, which needs reading across
+sections rather than one sentence. `Document`, `Table` and `Cell` are undecided.
 
 ## Repo map
 
 | Path | What |
 | --- | --- |
-| [`docs/`](docs/) | **The contracts.** Canonical. [`schema-ids-operations.md`](docs/schema-ids-operations.md) is what to build against |
+| [`docs/`](docs/) | **The contracts.** Canonical. [`docs/README.md`](docs/README.md) says what each one is and who agreed it |
 | [`docs/sprints/`](docs/sprints/) | One file per week — owners, done conditions, decisions the week is waiting on |
-| [`graphrag/`](graphrag/) | The retrieval package. Its [README](graphrag/README.md) maps every module: the contract, the public tools, the three arms, traversal, the scope gate and the MCP server |
-| [`structured/`](structured/) | The XBRL fact arm — the loaders that build the DuckDB store, and the query and concept matching over it |
-| [`extraction_pipeline/`](extraction_pipeline/) | The extraction pipeline that builds the graph from filing text; its [README](extraction_pipeline/README.md) has the steps, the graph and how to review a run |
-| [`tools/`](tools/) | CLIs around the arms — build the fact store, read Data's database, score entity resolution, measure retrieval, build the corpus report, and the Streamlit dashboard |
-| [`tests/`](tests/) | 496 tests on `main` (4 Dec; `extraction_pipeline/tests/` is a separate suite). Say which suite a number refers to: the contract suite alone is 65, and the two get mistaken for each other |
-| [`runs/`](runs/) | Frozen results of agreed `extraction_pipeline/` runs, one folder per run, never edited after commit. |
-| [`mock/`](mock/) | INT-0 mocks for both tools. Standalone, standard library only |
-| [`toy_graph/`](toy_graph/) | A small Neo4j graph used to test the schema against a question needing several hops. It found two gaps; both are closed |
-| [`extraction_prototype/`](extraction_prototype/) | Saved runs of LLM extraction over real filings, with validators that re-check them offline |
+| [`extraction_pipeline/`](extraction_pipeline/) | Builds the graph from filing text. Its [README](extraction_pipeline/README.md) has the steps, the graph and how to review a run |
+| [`runs/`](runs/) | Frozen inputs and LLM replies of agreed pipeline runs, one folder per run, never edited after commit |
+| [`structured/`](structured/) | The fact store: loaders that build the DuckDB store, and the query and concept matching over it |
+| [`graphrag/`](graphrag/) | Retrieval. Its [README](graphrag/README.md) maps the contract, the public tools, the arms, the scope gate and the MCP server |
+| [`mock/`](mock/) | Mocks of both tools. Standalone, standard library only |
+| [`tools/`](tools/) | CLIs around the arms — build the fact store, read Data's database, measure retrieval, score entity resolution, the corpus report, and the Streamlit dashboard |
+| [`tests/`](tests/) | 496 tests (4 Dec), the contract suite among them (65). `extraction_pipeline/tests/` is a separate suite (388) |
+| [`toy_graph/`](toy_graph/), [`extraction_prototype/`](extraction_prototype/) | Earlier work, kept as a record: the small graph that tested the schema against multi-hop questions, and the first LLM extraction runs with offline validators |
 
 ## Quick start
 
 ```bash
-# Root tests — no credentials, no network (the live graph tests read .env.internal, skip without it)
+# Root tests: contract, retrieval, fact store (no credentials; live-graph tests skip)
 uv run --with-requirements requirements-dev.txt python -m pytest tests -q
 
-# The extraction pipeline's own tests
-cd extraction_pipeline && uv run python -m pytest tests -q && cd ..
+# Extraction pipeline tests (no API key, database or network)
+cd extraction_pipeline && uv run --with-requirements requirements.txt python -m pytest tests -q && cd ..
 
-# Rebuild the toy graph and reproduce both schema findings
-cd toy_graph && python3 toy_graph.py && python3 check_findings.py
+# Which retrieval arms register with the current environment, and why the others do not
+uv run --with-requirements requirements-dev.txt python -c "from graphrag import backends; print(backends.status)"
 
-# Re-check the saved extraction runs without an API key or a database
-python3 extraction_prototype/validate_saved_pilot.py
-python3 extraction_prototype/multi_filing/validate_saved_results.py
+# The MCP server on mocks, no credentials
+uv run --with-requirements requirements-dev.txt python -m graphrag.mcp_server --mock
 ```
 
-The saved JSON under `extraction_prototype/` is run output rather than source, and it is
-committed deliberately: it is what lets anyone verify a result without credentials. The
-latest run is `multi_filing/gap_recovery/` — 87 candidate Claims, 96 nodes, 93
-relationships, all 87 source paths verified. Earlier generations are kept as a record.
-All Claims remain `needs_review`; source checks confirm provenance, not meaning.
+- Run the pipeline: [`extraction_pipeline/README.md#run`](extraction_pipeline/README.md#run).
+- Rebuild a graph from a frozen run without paying for the LLM: [`runs/README.md`](runs/README.md).
+- Connect the arms to the live graph and the fact store: [`graphrag/README.md`](graphrag/README.md#turning-them-on).
 
 ## Other teams
 
 | Team | Repo | Note |
 | --- | --- | --- |
-| Data | `michaelliruoxi/data_engineering_kpmg` | AWS RDS Postgres. Read [`docs/data-team-state.md`](docs/data-team-state.md) before asking them for anything — most of our contract was already built |
-| RAG | `Rachel-xs/KPMG_RAG` | Contract and working retriever are on branch `contract-v0`, not `main` |
-| Agents | `yz5405/kpmg-agentic-backbone` | What changes for them is in [`docs/agent-notes.md`](docs/agent-notes.md) |
+| Data | `michaelliruoxi/data_engineering_kpmg` | Filings, sections and XBRL facts in AWS RDS Postgres. Read [`docs/data-team-state.md`](docs/data-team-state.md) first |
+| RAG | `Rachel-xs/KPMG_RAG` | Hybrid BM25 + dense retrieval. Final tag `freeze-1130`; contract v1.3 in `docs/retrieval_api.md` §21, on `main` |
+| Agents | `yz5405/kpmg-agentic-backbone` | Routes each question to RAG or to our arms (`agent/tools/graphrag_tool.py` imports `graphrag.backends`). What changes for them: [`docs/agent-notes.md`](docs/agent-notes.md) |
+| Evaluation | [`thomassong0604-oss/kpmg-eval`](https://github.com/thomassong0604-oss/kpmg-eval) | Gold Set v2.2: [`Week 8/GOLD_SET_V2.md`](https://github.com/thomassong0604-oss/kpmg-eval/blob/main/Week%208/GOLD_SET_V2.md), questions in `Week 8/data/benchmark_v2_2.jsonl`. Final tag `final-2026-11-30` |
+| UI | [`rz2833/Data-Practicum-Business-and-UI`](https://github.com/rz2833/Data-Practicum-Business-and-UI) | Financial Explorer. Interface: [`financial-explorer-source-v4.ipynb`](https://github.com/rz2833/Data-Practicum-Business-and-UI/blob/main/financial-explorer-source-v4.ipynb) |
 
-We adopted the RAG team's field names rather than defending our own — their contract
-shipped first, with tests and three other consumers. We ask for two additive fields,
-`section_id` and `quote`, and nothing else.
+Our evidence uses the RAG team's field names, so the Agent gets one shape from every tool.
