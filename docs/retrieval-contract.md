@@ -39,12 +39,13 @@ The canonical graph preserves one Claim ID and citation per source occurrence. S
 |---|---|---:|---:|
 | `SAME_TEXT` | Equal quote after whitespace normalization | 79,069 | 16 |
 | `NEAR_TEXT` | One token edit or token similarity of at least 0.90 | 31,835 | 488 |
+| `SIMILAR_TO` | Embedding cosine of at least 0.85, top 5 per Claim | not loaded | 2,828 |
 
 Counts are directed edges in the 29 November census of 313 filings from 14 issuers. Exact repeats form chains within an issuer. For near matches, the builder keeps the best qualifying match in each earlier issuer’s latest qualifying filing. An absent direct edge alone therefore cannot establish that a disclosure is new.
 
-For a year-over-year comparison, check the issuer, section and reporting windows, compare the two quotes, and cite each filing by its own Claim ID. These edges primarily support within-company comparisons. The census provides little cross-company connectivity for community detection. The embedding pass produced 320,355 `SIMILAR_TO` candidates, including 2,828 across issuers. The freeze load omitted this layer. A future cross-company load would require a cross-company filter and a stricter similarity threshold validated on reviewed pairs.
+For a year-over-year comparison, check the issuer, section and reporting windows, compare the two quotes, and cite each filing by its own Claim ID. `SAME_TEXT` and `NEAR_TEXT` primarily support within-company comparisons and give little cross-company connectivity. `SIMILAR_TO` covers the other side: the embedding pass produced 320,355 candidates, and only the 2,828 between different issuers are loaded. Use them to find comparable disclosures at other companies, not as evidence that two quotes say the same thing.
 
-`graph_search` searches claim text. The `neighbours()` relation allow-list excludes both text-link types to bound expansion. Consumers can use the Step 9b export for pair-level inspection.
+`graph_search` searches claim text. The `neighbours()` relation allow-list excludes all three Claim-to-Claim types to bound expansion. Consumers can use the Step 9b export for pair-level inspection.
 
 [Link construction](../extraction_pipeline/src/claim_links.py) · [Canonical census](https://github.com/ZiyiClaudiaWang/KPMG-GraphRAG/issues/139) · [Traversal limits](https://github.com/ZiyiClaudiaWang/KPMG-GraphRAG/pull/148)
 
