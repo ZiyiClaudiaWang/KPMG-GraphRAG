@@ -2,8 +2,9 @@
 
 The graph arm of the Columbia/KPMG SEC-filings project. We own the path from parsed
 filing text to answers that need **relationships across filings** — the schema, the
-graph, and two retrieval tools that sit beside the RAG team's `retrieve()`:
-`graph_search` and `structured_search`.
+graph, and the retrieval tools that sit beside the RAG team's `retrieve()`:
+`graph_search` and `structured_search`, plus `graph_neighbours` for following named
+relationships. How to configure and call them is in [`graphrag/README.md`](graphrag/README.md).
 
 **[Live project doc](https://docs.google.com/document/d/1oHCqDc29aqyNmlk_cPwBgwo1Ogmz6PrLpV6jcVyPAVs/edit?tab=t.0)**
 
@@ -52,9 +53,25 @@ flowchart LR
 Retrieval returns evidence; the Agent composes. Our tools never return an `answers`
 field. Scores are raw and comparable only within one call — **never between tools**.
 
-## The pipeline, and what is still empty
+## The pipeline
 
-Yellow is not written yet. Both missing boxes are small, and only one is ours.
+The diagram is the October design. Since then the yellow graph box has been filled
+twice over, and the structured backend has a different name:
+
+- **Graph arm** — `graphrag/graph_backend.py`, one fixed Cypher query over a full-text
+  index on `Claim.quote`. A question shaped like a traversal ("which subsidiaries does X
+  own") is walked over `OWNS` / `HAS_SEGMENT` / `MENTIONS` / `HAS_RISK_THEME` by
+  `graphrag/traversal.py` instead, and comes back in the same envelope.
+- **Cypher arm** — `graphrag/cypher_backend.py` (`cypher_search`), a model-written MATCH
+  fragment behind a guard. Off unless `CYPHER_ARM_ENABLED=1`, and no generator ships with
+  it, so it stays unavailable until a caller supplies one.
+- **Structured arm** — `structured/structured_query_v1.py` over the DuckDB fact store
+  (not `duckdb_backend`).
+- **Agent side** — the Agent team imports `graphrag.backends` in process. The same arms
+  are also published over MCP by `graphrag/mcp_server.py`
+  ([`docs/mcp-endpoint.md`](docs/mcp-endpoint.md)).
+- **Scope gate** — `graphrag/scope.py` declines out-of-scope filers and future periods
+  before any arm searches, with `status` / `reason` in the `retrieve.search()` envelope.
 
 ```mermaid
 flowchart TB
@@ -124,6 +141,9 @@ erDiagram
   Claim      }o--o{ Claim : "SAME_TEXT / NEAR_TEXT / SIMILAR_TO"
 ```
 
+Not drawn: `Claim -MENTIONS-> Organization` (step 9c — specific organizations and
+government bodies such as Sony, the SEC or the FDA, loaded when the check says
+`specific`). Organization, Subsidiary and Segment carry first / last seen fiscal labels.
 `Claim -MENTIONS-> Company` is another pipeline company the Claim names (its whole name);
 `SIMILAR_TO` (embeddings) is loaded only between two companies. Every MENTIONS, OWNS and
 HAS_SEGMENT carries the filing's `fiscal_year`, `fiscal_period` and `reporting_period_end`.
@@ -154,11 +174,11 @@ the amendment replaces that same concept for that same period.
 | --- | --- |
 | [`docs/`](docs/) | **The contracts.** Canonical. [`schema-ids-operations.md`](docs/schema-ids-operations.md) is what to build against |
 | [`docs/sprints/`](docs/sprints/) | One file per week — owners, done conditions, decisions the week is waiting on |
-| [`graphrag/`](graphrag/) | The package. `contract.py` is the evidence shape and validation, mirroring the RAG team's `rag/contract.py`; `retrieve.py` is the public tools; `backends.py` registers the real arms from the environment |
+| [`graphrag/`](graphrag/) | The retrieval package. Its [README](graphrag/README.md) maps every module: the contract, the public tools, the three arms, traversal, the scope gate and the MCP server |
 | [`structured/`](structured/) | The XBRL fact arm — the loaders that build the DuckDB store, and the query and concept matching over it |
 | [`extraction_pipeline/`](extraction_pipeline/) | The extraction pipeline that builds the graph from filing text; its [README](extraction_pipeline/README.md) has the steps, the graph and how to review a run |
-| [`tools/`](tools/) | CLIs around the arms — build the fact store, read Data's database, score entity resolution, build the corpus report |
-| [`tests/`](tests/) | 399 tests on `main` (2 Dec; `extraction_pipeline/tests/` is a separate suite). Say which suite a number refers to: the contract suite alone is 63, and the two get mistaken for each other |
+| [`tools/`](tools/) | CLIs around the arms — build the fact store, read Data's database, score entity resolution, measure retrieval, build the corpus report, and the Streamlit dashboard |
+| [`tests/`](tests/) | 496 tests on `main` (4 Dec; `extraction_pipeline/tests/` is a separate suite). Say which suite a number refers to: the contract suite alone is 65, and the two get mistaken for each other |
 | [`runs/`](runs/) | Frozen results of agreed `extraction_pipeline/` runs, one folder per run, never edited after commit. |
 | [`mock/`](mock/) | INT-0 mocks for both tools. Standalone, standard library only |
 | [`toy_graph/`](toy_graph/) | A small Neo4j graph used to test the schema against a question needing several hops. It found two gaps; both are closed |
