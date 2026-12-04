@@ -127,3 +127,4 @@ def test_one_import_reaches_every_published_capability():
     for name in ("graph_search", "structured_search", "neighbours",
                  "search", "corpus", "filters"):
         assert callable(getattr(b, name)), name
+        assert name in b.__all__, name

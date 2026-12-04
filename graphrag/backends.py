@@ -59,12 +59,16 @@ from .vocabulary import filters  # noqa: F401  (re-exported)
 
 __all__ = [
     "configure_from_env",
+    # The rest of the MCP server's published surface, re-exported above.
+    "corpus",
     "cypher_search",
+    "filters",
     "graph_search",
     # Re-exported like the search entry points so a caller imports one module.
     # It opens the graph driver itself from the same NEO4J_* variables, so it
     # needs no registration of its own.
     "neighbours",
+    "search",
     "structured_search",
     "status",
 ]
