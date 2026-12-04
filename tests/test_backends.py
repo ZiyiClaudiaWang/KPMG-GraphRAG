@@ -114,3 +114,17 @@ def test_search_entry_points_are_re_exported():
     """The switch off the mock is one import, so both names live here."""
     assert backends.graph_search is retrieve.graph_search
     assert backends.structured_search is retrieve.structured_search
+
+
+def test_one_import_reaches_every_published_capability():
+    """Everything the MCP server publishes is importable from one module.
+
+    The Agent team imports two of these six and hand-maintains a ticker list
+    rather than calling `corpus`. That was never a capability gap -- it was
+    four import lines nobody wrote, spread over three modules.
+    """
+    from graphrag import backends as b
+    for name in ("graph_search", "structured_search", "neighbours",
+                 "search", "corpus", "filters"):
+        assert callable(getattr(b, name)), name
+        assert name in b.__all__, name

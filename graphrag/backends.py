@@ -45,14 +45,30 @@ from . import retrieve
 from .neighbours import neighbours  # noqa: F401  (re-exported)
 from .retrieve import cypher_search, graph_search, structured_search  # noqa: F401  (re-exported)
 
+# One front door. Everything the MCP server publishes is importable, and this
+# module is where a caller already looks for it -- `search` is the decision
+# envelope the list APIs above throw away, `corpus` answers "what do you hold",
+# and `filters` answers "what will you do with this key".
+#
+# Re-exported rather than left in three modules because the Agent team imports
+# two of these six and hand-maintains a ticker list instead of calling
+# `corpus`. That is not a capability gap; it is four import lines nobody wrote.
+from .corpus import corpus  # noqa: F401  (re-exported)
+from .retrieve import search  # noqa: F401  (re-exported)
+from .vocabulary import filters  # noqa: F401  (re-exported)
+
 __all__ = [
     "configure_from_env",
+    # The rest of the MCP server's published surface, re-exported above.
+    "corpus",
     "cypher_search",
+    "filters",
     "graph_search",
     # Re-exported like the search entry points so a caller imports one module.
     # It opens the graph driver itself from the same NEO4J_* variables, so it
     # needs no registration of its own.
     "neighbours",
+    "search",
     "structured_search",
     "status",
 ]
