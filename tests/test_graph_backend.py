@@ -153,9 +153,39 @@ def test_refusing_a_filter_says_why():
         graph_backend._check_filters({"is_table": True})
 
 
+def test_the_fiscal_filters_read_the_filing_labels(monkeypatch):
+    """The Filing's own fiscal_year / fiscal_period, as the pipeline loaded them."""
+    monkeypatch.setattr(graph_backend, "_has_fiscal_labels", lambda driver=None: True)
+    where, params = graph_backend._where_clause(
+        {"ticker": "AAPL", "fiscal_year": "2025", "fiscal_period": "q2"})
+    assert "fl.fiscal_year IN $fiscal_year" in where
+    assert "fl.fiscal_period IN $fiscal_period" in where
+    assert "reporting_period_end" not in where
+    assert params["fiscal_year"] == [2025]
+    assert params["fiscal_period"] == ["Q2"]
+
+
+def test_a_fiscal_year_alone_or_fy_is_the_whole_year(monkeypatch):
+    """The 10-K and that year's 10-Qs, as the window always read it; and a year
+    whose 10-K is not filed yet still reaches its 10-Qs (AAPL FY2026)."""
+    monkeypatch.setattr(graph_backend, "_has_fiscal_labels", lambda driver=None: True)
+    for filters in ({"fiscal_year": 2026}, {"fiscal_year": [2026], "fiscal_period": ["FY", "Q3"]}):
+        where, params = graph_backend._where_clause(filters)
+        assert "fiscal_period" not in where
+        assert params == {"fiscal_year": [2026]}
+
+
+def test_a_quarter_without_a_year_is_refused_with_labels(monkeypatch):
+    monkeypatch.setattr(graph_backend, "_has_fiscal_labels", lambda driver=None: True)
+    with pytest.raises(contract.FilterNotSupportedError, match="needs fiscal_year"):
+        graph_backend._where_clause({"fiscal_period": "Q3"})
+
+
 def test_the_fiscal_filters_reach_the_query(monkeypatch):
     """These were accepted and dropped, so a question about FY2026 returned
-    filings from any year. 129 of Eval's 155 questions carry one of them."""
+    filings from any year. 129 of Eval's 155 questions carry one of them.
+    Now the fallback, for a graph loaded without fiscal labels."""
+    monkeypatch.setattr(graph_backend, "_has_fiscal_labels", lambda driver=None: False)
     monkeypatch.setattr(graph_backend, "_calendar", lambda driver=None: {
         "MSFT": {"Q3 2026": (datetime.date(2026, 1, 1), datetime.date(2026, 3, 31))}})
 
@@ -168,6 +198,7 @@ def test_the_fiscal_filters_reach_the_query(monkeypatch):
 
 def test_a_period_no_filing_covers_matches_nothing(monkeypatch):
     """Dropping the filter would return every year and call it FY2019."""
+    monkeypatch.setattr(graph_backend, "_has_fiscal_labels", lambda driver=None: False)
     monkeypatch.setattr(graph_backend, "_calendar", lambda driver=None: {"MSFT": {}})
     where, params = graph_backend._where_clause({"ticker": "MSFT", "fiscal_year": 2019})
     assert "false" in where

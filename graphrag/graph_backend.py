@@ -115,6 +115,18 @@ _FILTER_TO_PROPERTY = {
 # structured/fiscal.py.
 _IGNORED_FILTERS: set[str] = set()
 
+# fiscal_year and fiscal_period are read from the Filing's own properties, which
+# the extraction pipeline loads with the label rule agreed with the RAG team
+# (extraction_pipeline/src/fiscal.py: the year the fiscal year ends; Q1-Q3 for a
+# 10-Q, FY for a 10-K). The window below is the fallback for a graph loaded
+# before those properties existed.
+#
+# Why not the window everywhere: a 52-week year is exactly 364 days, so the
+# window's first day is the previous year's last day and the previous 10-K
+# matched too (AAPL FY2025 returned the FY2024 10-K; MDT and NTAP the same).
+# And a year whose 10-K is not filed yet had no window at all, so its 10-Qs
+# could not be asked for (AAPL FY2026).
+#
 # This graph holds a 10-K and one or two 10-Qs per filer, so a year's start
 # cannot be read from the previous year's end the way the fact store does it.
 # A year is taken as the 364 days before its 10-K, and a quarter as the 90
@@ -136,6 +148,7 @@ _RISK_FILTERS = set(contract.RISK_FILTERS)
 _YEAR_SPAN = 364
 _QUARTER_SPAN = 90
 _CALENDAR = None
+_FISCAL_LABELS = None
 
 # Claim -> Section -> Filing -> Company, and every search walks all three.
 TRAVERSAL_HOPS = 3
@@ -210,11 +223,12 @@ def close() -> None:
     one's taxonomy and fiscal calendar — and a wrong answer that needs no query
     is the hardest kind to notice.
     """
-    global _driver, _CALENDAR, _RISK_VOCABULARY
+    global _driver, _CALENDAR, _FISCAL_LABELS, _RISK_VOCABULARY
     if _driver is not None:
         _driver.close()
         _driver = None
     _CALENDAR = None
+    _FISCAL_LABELS = None
     _RISK_VOCABULARY = None
 
 
@@ -268,7 +282,52 @@ def _calendar(driver=None) -> dict:
     return _CALENDAR
 
 
+def _has_fiscal_labels(driver=None) -> bool:
+    """Whether this graph's filings carry fiscal_year, read once."""
+    global _FISCAL_LABELS
+    if _FISCAL_LABELS is None:
+        driver = driver or connect()
+        with driver.session(database=_database) as session:
+            _FISCAL_LABELS = bool(session.run(
+                "MATCH (fl:Filing) WHERE fl.fiscal_year IS NOT NULL "
+                "RETURN count(fl) > 0 AS has"
+            ).single()["has"])
+    return _FISCAL_LABELS
+
+
 def _fiscal_clause(filters: dict) -> tuple[str, dict]:
+    """Match filings by their fiscal_year / fiscal_period properties.
+
+    FY, or no period, is the whole year: the 10-K and that year's 10-Qs, the
+    way the window below has always read it. Falls back to the window when the
+    graph's filings carry no labels.
+    """
+    if "fiscal_year" not in filters:
+        raise FilterNotSupportedError(
+            "fiscal_period needs fiscal_year: a quarter on its own names no "
+            "stretch of time"
+        )
+    if not _has_fiscal_labels():
+        return _window_clause(filters)
+
+    wanted = filters["fiscal_year"]
+    years = list(wanted) if isinstance(wanted, (list, tuple, set)) else [wanted]
+    try:
+        years = [int(str(y)[:4]) for y in years]
+    except (TypeError, ValueError):
+        raise ValueError(f"fiscal_year must be a year, not {wanted!r}")
+    if not years:
+        raise ValueError("fiscal_year is an empty list; give at least one year or drop the filter")
+    params = {"fiscal_year": years}
+    clause = "fl.fiscal_year IN $fiscal_year"
+    periods = fiscal.normalize_periods(filters.get("fiscal_period"))
+    if None not in periods and "FY" not in periods:
+        clause += " AND fl.fiscal_period IN $fiscal_period"
+        params["fiscal_period"] = periods
+    return "(" + clause + ")", params
+
+
+def _window_clause(filters: dict) -> tuple[str, dict]:
     """Match filings whose own period end falls inside the label asked for.
 
     One window per filer, because FY2026 is a different stretch of time for
