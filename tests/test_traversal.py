@@ -38,6 +38,7 @@ class _Session:
         self.filings = filings if filings is not None else [{
             "accession_number": ACC, "form": "10-K", "filing_date": "2026-11-01",
             "reporting_period_end": "2026-09-28", "cik": "320193",
+            "fiscal_year": 2026, "fiscal_period": "FY",
             "company_name": "Apple Inc.", "ticker": "AAPL",
         }]
 
@@ -128,6 +129,18 @@ def test_the_row_says_it_came_from_a_traversal_not_the_index():
     row = traversal.to_evidence("Apple Inc.", _neighbour(), filings, None)
     assert row["metadata"]["retrieval_method"] == contract.NEIGHBOURS_METHOD
     assert row["metadata"]["retrieval_method"] != contract.RETRIEVAL_METHODS["graph"]
+
+
+def test_a_walked_row_says_which_year_it_speaks_for():
+    """Exhibit 21 is filed annually and filers add and drop subsidiaries, so
+    the year is part of the answer rather than a detail about it. A text row
+    carries the labels now; a traversal row has to carry them the same way or
+    a caller cannot compare the two."""
+    session = _Session()
+    filings = traversal._filings(session, [ACC])
+    row = traversal.to_evidence("Apple Inc.", _neighbour(), filings, None)
+    assert row["metadata"]["fiscal_year"] == 2026
+    assert row["metadata"]["fiscal_period"] == "FY"
 
 
 def test_the_cited_section_is_the_exhibit_and_says_it_is_minted():
