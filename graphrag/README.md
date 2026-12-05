@@ -42,31 +42,34 @@ One call, from caller to evidence:
 
 ```mermaid
 flowchart TD
-    AG["Agent team (in process)"] -->|"from graphrag.backends import graph_search"| BK["backends.py<br/>registers arms from env"]
-    MC["MCP client"] --> MCP["mcp_server.py"]
-    BK --> RT["retrieve.py"]
-    MCP --> RT
-    RT -->|"1 validate input"| CT["contract.py"]
-    RT -->|"2 scope gate"| SC["scope.py"]
-    CO["corpus.py<br/>(census)"] --> SC
-    SC -.->|"out_of_scope / future_period"| ABS["abstain, no search"]
-    RT -->|"3 dispatch: graph"| GB["graph_backend.py<br/>full-text on Claim.quote"]
-    RT -->|"3 dispatch: structured"| SQ["structured_query_v1.py"]
-    RT -->|"3 dispatch: cypher (off)"| CB["cypher_backend.py<br/>model-written MATCH + guard"]
-    GB -->|"ownership question"| NB
-    GB -->|"subsidiary / segment question"| TR["traversal.py"]
-    TR --> NB["neighbours.py<br/>fixed allow-list"]
-    MCP -->|"graph_neighbours"| NB
-    GB --> NEO[("Neo4j")]
-    NB --> NEO
-    CB --> NEO
-    SQ --> DK[("DuckDB fact store")]
-    RT -->|"4 sort, rank, validate output"| OUT["evidence rows<br/>(or status + reason via search())"]
+    AG["Agent team (in process)<br/>backends.py registers the arms"] --> V
+    MC["MCP client<br/>mcp_server.py"] --> V
+
+    V["1 Validate input<br/>retrieve.py + contract.py"] --> G["2 Scope gate<br/>scope.py, census from corpus.py"]
+    G -.->|"out_of_scope / future_period"| ABS["abstain, no search"]
+    G -->|"in scope"| D{"3 Dispatch<br/>by tool"}
+
+    D -->|"graph"| OG
+    D -->|"structured"| SQ["structured_query_v1.py<br/>SQL on DuckDB fact store"]
+    D -->|"cypher (off)"| CB["cypher_backend.py<br/>model-written MATCH + guard<br/>on Neo4j"]
+
+    subgraph GA["graph arm: graph_backend.py, on Neo4j"]
+        OG["a Ownership question?<br/>check OWNS via neighbours.py"] -->|"no answer"| TR["b Subsidiary / segment question?<br/>traversal.py → neighbours.py"]
+        TR -->|"not that shape"| FT["c Full-text search<br/>on Claim.quote"]
+    end
+
+    OG -->|"abstain"| P
+    TR --> P
+    FT --> P
+    SQ --> P
+    CB --> P
+    P["4 Sort, rank, validate output<br/>retrieve.py + contract.py"] --> OUT["evidence rows<br/>(or status + reason via search())"]
 ```
 
 - Steps 1, 2 and 4 are the same for every arm; only step 3 differs.
-- Inside the graph arm the order is: ownership guard, then traversal, then full text. A
-  question the first two do not recognise falls through to full text.
+- Inside the graph arm, a → b → c: a question that a and b do not recognise falls through to
+  full text.
+- `graph_neighbours` over MCP calls `neighbours.py` directly, outside `retrieve.py` (none of steps 1–4).
 - The extraction pipeline's [step 10](../extraction_pipeline/README.md#step-10) loads the graph
   every graph path reads; [the graph](../extraction_pipeline/README.md#the-graph-what-step-10-loads)
   diagram there lists its nodes and edges.
