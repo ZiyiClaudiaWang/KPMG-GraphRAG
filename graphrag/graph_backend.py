@@ -145,6 +145,15 @@ _DERIVED_FILTERS = {"fiscal_year", "fiscal_period"}
 # return the same answer.
 _RISK_FILTERS = set(contract.RISK_FILTERS)
 
+# Every key this arm serves, however it serves it: as a property, as a derived
+# window, or by walking an edge. One declaration because there are two readers
+# — _check_filters, which accepts a call, and vocabulary.filters(), which tells
+# a caller in advance what will be accepted. They disagreed: vocabulary read
+# the property map and the derived set and nothing else, so it reported
+# risk_theme and risk_group as refused while the arm was serving both. A
+# caller reading the report would have switched risk filtering off for good.
+SERVED_FILTERS = frozenset(_FILTER_TO_PROPERTY) | _DERIVED_FILTERS | _RISK_FILTERS
+
 _YEAR_SPAN = 364
 _QUARTER_SPAN = 90
 _CALENDAR = None
@@ -250,8 +259,7 @@ def ensure_index(driver=None) -> None:
 def _check_filters(filters: dict) -> None:
     """Refuse a filter this graph cannot serve, by name and with a reason."""
     for key in filters:
-        if (key in _FILTER_TO_PROPERTY or key in _IGNORED_FILTERS
-                or key in _DERIVED_FILTERS or key in _RISK_FILTERS):
+        if key in SERVED_FILTERS or key in _IGNORED_FILTERS:
             continue
         reason = _UNSUPPORTED_FILTERS.get(key)
         if reason:

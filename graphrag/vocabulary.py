@@ -71,12 +71,12 @@ def filters(arm: str | None = None) -> dict:
     else:
         report["graph"] = _classify(
             contract.GRAPH_FILTERS,
-            # A key the arm serves without storing it as a property still
-            # narrows the query. fiscal_year and fiscal_period become a
-            # reporting_period_end window; reporting them as refused would be
-            # as wrong as reporting max_hops as applied, which this line used
-            # to do.
-            set(graph_backend._FILTER_TO_PROPERTY) | graph_backend._DERIVED_FILTERS,
+            # The arm's own declaration of what it serves, rather than a list
+            # rebuilt here. A key can be served three ways — as a property, as
+            # a derived window, or by walking an edge — and this line listed
+            # the first two. The third, the risk filters, was reported refused
+            # while the arm was serving it.
+            graph_backend.SERVED_FILTERS,
             graph_backend._IGNORED_FILTERS,
         )
 

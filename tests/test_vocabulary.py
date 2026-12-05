@@ -68,6 +68,44 @@ def test_a_key_the_arm_serves_without_storing_it_is_reported_as_applied():
         assert key in detail[vocabulary.APPLIED], key
 
 
+def test_a_key_the_arm_serves_by_walking_an_edge_is_reported_as_applied():
+    """risk_theme and risk_group are neither properties nor derived windows.
+
+    The arm serves them with an EXISTS subquery over HAS_RISK_THEME. This
+    module rebuilt the served set from the property map and the derived set
+    alone, so it reported both as refused while the arm was serving them —
+    and a caller reading the report would have stopped sending them.
+    """
+    graph_backend = pytest.importorskip("graphrag.graph_backend")
+    detail = vocabulary.filters("graph")
+    if "unavailable" in detail:
+        pytest.skip("graph arm is not importable here")
+    for key in contract.RISK_FILTERS:
+        assert key in detail[vocabulary.APPLIED], key
+
+
+def test_the_graph_report_agrees_with_what_the_arm_accepts():
+    """The report is a promise about a call that has not happened yet.
+
+    `_check_filters` decides whether a call is accepted; `filters()` says in
+    advance what will be. Nothing joined the two, so they drifted. This walks
+    every key the contract offers and asserts the answer is the same either
+    way, which is the only version of this test that cannot go stale.
+    """
+    graph_backend = pytest.importorskip("graphrag.graph_backend")
+    detail = vocabulary.filters("graph")
+    if "unavailable" in detail:
+        pytest.skip("graph arm is not importable here")
+    served = detail[vocabulary.APPLIED] + detail[vocabulary.IGNORED]
+    for key in contract.GRAPH_FILTERS:
+        try:
+            graph_backend._check_filters({key: "any value"})
+        except contract.FilterNotSupportedError:
+            assert key in detail[vocabulary.REFUSED], f"{key} is refused, reported otherwise"
+        else:
+            assert key in served, f"{key} is accepted, reported refused"
+
+
 def test_an_unknown_arm_is_refused_by_name():
     with pytest.raises(ValueError, match="no such arm"):
         vocabulary.filters("vector")
