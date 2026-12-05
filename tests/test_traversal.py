@@ -314,3 +314,56 @@ def test_filing_filters_take_a_list_and_compare_cik_zero_padded():
     assert not traversal._filing_matches(filing, {"form": ["10-Q"]})
     # The graph stores cik unpadded; the contract hands over ten digits.
     assert traversal._filing_matches(filing, {"cik": "0000320193"})
+
+
+# ---------- relationship completeness: is this the whole set, or part of it ----------
+
+def _walk_row(name, accession=ACC, index=0):
+    """One row as the walk query returns it, before it becomes evidence."""
+    return {
+        "relation_path": ["OWNS"],
+        "edge_props": [{"accession_number": accession, "evidence": "Exhibit 21",
+                        "name_as_filed": name}],
+        "outgoing_first": [True], "labels": ["Subsidiary"],
+        "props": {"sub_id": f"sub-{index}", "name": name}, "depth": 1,
+    }
+
+
+def test_a_cut_relationship_set_says_so():
+    """A relationship answer is a set. Cut to top_k it is a different answer
+    rather than a shorter one, and a caller counting rows answers with the cut.
+    Apple has 22 subsidiaries; at the contract default of 10 this returns 10,
+    and nothing in the row used to say so."""
+    walk = [_walk_row(f"Sub {n}", index=n) for n in range(5)]
+    rows = traversal.search("Which Apple subsidiaries are listed?", {}, 2, None,
+                            _Session(walk=walk))
+    assert len(rows) == 2
+    for row in rows:
+        assert row["metadata"]["relationship_total"] == 5
+        assert row["metadata"]["relationship_returned"] == 2
+        assert row["metadata"]["relationship_complete"] is False
+        assert row["metadata"]["relationship_truncated_by"] == "top_k"
+
+
+def test_a_whole_relationship_set_says_it_is_whole():
+    """The field a caller branches on before it counts anything."""
+    walk = [_walk_row(f"Sub {n}", index=n) for n in range(3)]
+    rows = traversal.search("Which Apple subsidiaries are listed?", {}, 10, None,
+                            _Session(walk=walk))
+    assert len(rows) == 3
+    assert all(r["metadata"]["relationship_complete"] is True for r in rows)
+    assert all(r["metadata"]["relationship_truncated_by"] is None for r in rows)
+    assert all(r["metadata"]["relationship_total"] == 3 for r in rows)
+
+
+def test_the_total_counts_what_survived_not_what_was_walked():
+    """A neighbour whose filing we no longer hold is dropped rather than
+    invented, so the total is counted after that. Counting before would
+    promise rows that were never returned and never could be."""
+    walk = [_walk_row("Kept", index=0),
+            _walk_row("Dropped", accession="0000000000-00-000000", index=1)]
+    rows = traversal.search("Which Apple subsidiaries are listed?", {}, 10, None,
+                            _Session(walk=walk))
+    assert len(rows) == 1
+    assert rows[0]["metadata"]["relationship_total"] == 1
+    assert rows[0]["metadata"]["relationship_complete"] is True

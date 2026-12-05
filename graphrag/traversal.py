@@ -336,7 +336,40 @@ def search(query: str, filters: dict, top_k: int, trace_id: str | None,
         # is both unreadable and a tell that nobody looked.
         rows = [to_evidence(_name_of(walked["entity"]), entry, filings, trace_id)
                 for entry in found]
-        return [row for row in rows if row is not None][:top_k]
+        rows = [row for row in rows if row is not None]
+        return _with_completeness(rows[:top_k], total=len(rows),
+                                  walk_truncated=bool(walked.get("truncated")))
+
+
+def _with_completeness(rows: list[dict], total: int, walk_truncated: bool) -> list[dict]:
+    """Say how many relationships there were, not just how many came back.
+
+    A relationship answer is a set, and a set cut to `top_k` is a different
+    answer rather than a shorter one. Apple has 22 subsidiaries; at the
+    contract default of 10 this returns 10 of them, and nothing in the row
+    said so — a caller counting rows answered "Apple has 10 subsidiaries" and
+    had no way to know it was wrong.
+
+    On every row rather than on the envelope, because the two functions the
+    Agent team imports return a bare list and never see an envelope. Repeated
+    on each row of one walk, which is the price of that.
+
+    `relationship_complete` is the field to branch on. It is False when the
+    rows were cut here AND when the walk itself hit its edge cap, because a
+    caller cannot act differently on those two and should not have to tell
+    them apart to be safe.
+    """
+    for row in rows:
+        row["metadata"].update({
+            "relationship_total": total,
+            "relationship_returned": len(rows),
+            "relationship_complete": len(rows) == total and not walk_truncated,
+            # Which of the two reasons, for a caller that wants to say why.
+            "relationship_truncated_by": (
+                "walk" if walk_truncated else
+                "top_k" if len(rows) < total else None),
+        })
+    return rows
 
 
 def _filing_matches(filing: dict, filters: dict) -> bool:
