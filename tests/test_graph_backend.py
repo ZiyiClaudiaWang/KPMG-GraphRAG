@@ -56,6 +56,8 @@ def _row(**overrides):
         "form": "10-K",
         "filing_date": "2026-07-29",
         "reporting_period_end": "2026-06-30",
+        "fiscal_year": 2026,
+        "fiscal_period": "FY",
         "cik": "0000789019",
         "company_name": "Microsoft Corporation",
         "ticker": "MSFT",
@@ -109,6 +111,36 @@ def test_a_claim_with_neither_pointer_gives_an_empty_list():
         _row(sentence_ids=None, context_unit_ids=None), trace_id=None
     )
     assert item["metadata"]["source_unit_ids"] == []
+
+
+def test_the_row_carries_the_filing_s_own_fiscal_labels():
+    """A row said when its period ended and never what the filer calls it.
+
+    So a caller asking for FY2026 could not tell from the row whether it got
+    FY2026, and the Agent team filled both fields back in from their own
+    request — which answers the question with the question. These come off the
+    Filing, which carries them for every one of the 313 we hold.
+    """
+    item = graph_backend._to_evidence(_row(), trace_id=None)
+    assert item["metadata"]["fiscal_year"] == 2026
+    assert item["metadata"]["fiscal_period"] == "FY"
+
+
+def test_a_graph_without_fiscal_labels_says_null_rather_than_guessing():
+    """Null is "this graph does not carry the label", which is not the same as
+    "this filing has no label". Deriving one from reporting_period_end here
+    would be the 364-day window again, in a place nobody would look for it."""
+    item = graph_backend._to_evidence(
+        _row(fiscal_year=None, fiscal_period=None), trace_id=None)
+    assert item["metadata"]["fiscal_year"] is None
+    assert item["metadata"]["fiscal_period"] is None
+
+
+def test_the_fiscal_labels_are_in_the_projection():
+    """The cypher arm builds its projection from this string at runtime, so a
+    field missing here is missing from both arms."""
+    assert "fl.fiscal_year AS fiscal_year" in graph_backend.SEARCH_CYPHER
+    assert "fl.fiscal_period AS fiscal_period" in graph_backend.SEARCH_CYPHER
 
 
 def test_spans_arrive_as_a_list_not_as_json_text():

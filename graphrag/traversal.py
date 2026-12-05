@@ -97,6 +97,7 @@ WHERE fl.accession_number IN $accessions
 RETURN fl.accession_number AS accession_number, fl.form AS form,
        fl.filing_date AS filing_date,
        fl.reporting_period_end AS reporting_period_end,
+       fl.fiscal_year AS fiscal_year, fl.fiscal_period AS fiscal_period,
        co.cik AS cik, co.name AS company_name, co.ticker AS ticker
 """
 
@@ -250,6 +251,12 @@ def to_evidence(entity: str, neighbour: dict, filings: dict,
             # Exhibit 21 relists a subsidiary annually, so the others say which
             # other years it was filed in.
             "provenance": [e.get("provenance") for e in via],
+            # The labels of the filing this edge was cited from, so a traversal
+            # row says which year it speaks for the same way a text row does.
+            # Exhibit 21 is filed annually and filers add and drop subsidiaries,
+            # so the year is part of the answer rather than a detail about it.
+            "fiscal_year": filing.get("fiscal_year"),
+            "fiscal_period": filing.get("fiscal_period"),
             # Said plainly so nobody reads it as a Section that exists.
             "section_id_is_minted": True,
         },

@@ -620,6 +620,12 @@ RETURN c.claim_id AS claim_id, c.quote AS quote, c.claim_type AS claim_type,
        [(c)-[:HAS_RISK_THEME]->(rt:RiskTheme) | rt.group_id] AS risk_groups,
        fl.accession_number AS accession_number, fl.form AS form,
        fl.filing_date AS filing_date, fl.reporting_period_end AS reporting_period_end,
+       // The filing's own fiscal labels. A row carried the date its period
+       // ended and never what the filer calls that period, so a caller asking
+       // for FY2026 could not tell from the row whether it got FY2026 — and
+       // the Agent team filled the two fields back in from their own request,
+       // which answers the question with the question.
+       fl.fiscal_year AS fiscal_year, fl.fiscal_period AS fiscal_period,
        co.cik AS cik, co.name AS company_name, co.ticker AS ticker
 ORDER BY score DESC
 """
@@ -700,6 +706,12 @@ def _to_evidence(row: dict, trace_id: str | None) -> dict[str, Any]:
             # edge would otherwise list its group twice.
             "risk_themes": sorted(set(row.get("risk_themes") or [])),
             "risk_groups": sorted(set(row.get("risk_groups") or [])),
+            # The filer's own label for the period this claim came from: the
+            # year its fiscal year ends in, and FY or Q1-Q3. Null on a graph
+            # loaded before the labels existed, which is a different thing
+            # from a filing that has no label.
+            "fiscal_year": row.get("fiscal_year"),
+            "fiscal_period": row.get("fiscal_period"),
             "hops": TRAVERSAL_HOPS,
         },
     }
