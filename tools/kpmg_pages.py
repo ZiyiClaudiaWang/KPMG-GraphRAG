@@ -8,6 +8,8 @@ NAV = [
     ("corpus-2026-11-20.html", "Corpus", "what is loaded in each arm"),
     ("metadata-labelling-2026-11-19.html", "Metadata labelling",
      "where an LLM would and would not help"),
+    ("integration-2026-12-04.html", "Integration",
+     "what the Agent can call, and what it gets back"),
 ]
 
 def nav_html(current: str) -> str:
