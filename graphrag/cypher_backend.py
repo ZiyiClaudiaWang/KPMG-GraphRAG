@@ -305,7 +305,7 @@ def search(query: str, filters: dict | None = None, top_k: int = 10,
         # The reason is None because validate_search_decision requires it, and
         # the decision dict takes no other keys — so *why* a query was blocked
         # reaches the caller through this log line and nowhere else. That gap is
-        # named in docs/text2cypher-scope.md and is a live interface question,
+        # named in docs/design/text2cypher-scope.md and is a live interface question,
         # not an oversight.
         _log_call(query, fragment, cypher, parsed, guarded, 0, started, str(exc))
         return {"status": "block", "reason": None, "results": []}

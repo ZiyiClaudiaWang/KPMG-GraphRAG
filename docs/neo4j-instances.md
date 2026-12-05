@@ -1,6 +1,6 @@
 # Which Neo4j instance is which
 
-18 November 2026.
+18 November 2026; updated 4 December.
 
 There are two Aura instances and nothing in this repository said which was
 which. The distinction lived in the name of a local dotenv file, so a claim
@@ -17,22 +17,31 @@ repo and never through a transcript.
 
 | Aura display name | Settings live in | Role |
 | --- | --- | --- |
-| `KPMG GraphRAG` | `extraction_pipeline/.env` | The one Eval and Agents are given. Score against this. |
-| `KPMG - GraphRAG - 2` | `.env.internal` | Ours. A second copy to load into without disturbing the first. |
+| `KPMG GraphRAG` | `extraction_pipeline/.env.canonical` | Canonical. The one Eval and Agents are given. Score against this. |
+| `KPMG - GraphRAG - 2` | `extraction_pipeline/.env.internal` | Internal. Load and test here first, without disturbing the canonical one. |
 
-## What the canonical instance holds, measured 29 November
+`extraction_pipeline/.env` is whichever one a pipeline run targets, so check it before every
+load or wipe. The dashboard and `tools/corpus_report.py` read `.env.canonical` and
+`.env.internal` directly, never `.env`.
 
-Scope `kelly-extraction-pilot-v2`, and it is the **only** scope present — the
-20-filing pilot is gone rather than sitting alongside it.
+## What the canonical instance holds
+
+Scope `kelly-extraction-pilot-v2`, and it is the **only** scope present. Both instances were
+wiped and reloaded on 3 December with the same data: 313 filings, 14 companies, plus step 9c
+Organizations, `MENTIONS` to Company and Organization, fiscal time on Section and on Claim links,
+and the cross-company `SIMILAR_TO` links.
+
+Counts measured 29 November, before that reload (Organization and the new edges are not in them):
 
 Claim 137,966 · Subsidiary 1,186 · Section 671 · Filing 313 · Segment 55 ·
 RiskTheme 32 · Company 14 · RiskGroup 7.
 
 `claim_quote_fulltext` is ONLINE on `Claim.quote`, so the graph arm answers.
 
-⚠️ `RiskFactor` and `CONCERNS_RISK` no longer exist — superseded by `RiskTheme`,
-`RiskGroup`, `HAS_RISK_THEME` and `IN_RISK_GROUP` on 26 November. Two claim-to-claim
-layers, `SAME_TEXT` and `NEAR_TEXT`, were also loaded and are not yet in the contract.
+Every node and edge type is drawn in
+[`extraction_pipeline/README.md`](../extraction_pipeline/README.md#the-graph-what-step-10-loads);
+the Claim-link layers and their counts are in
+[retrieval-contract.md](./retrieval-contract.md#cross-filing-claim-links).
 
 ### What they held, measured 18 November (superseded)
 
@@ -66,10 +75,9 @@ from graphrag import graph_backend
 graph_backend.ensure_index()   # safe to run again; IF NOT EXISTS
 ```
 
-## What neither instance can do
+## Two ways the graph arm reaches the data
 
-The data being present is not the same as the arm being able to reach it.
-`graph_search` runs one pattern:
+`graph_search` normally runs one pattern:
 
 ```cypher
 CALL db.index.fulltext.queryNodes($index, $lucene, {limit: $limit})
@@ -77,14 +85,12 @@ YIELD node AS c, score
 MATCH (co:Company)-[:FILES]->(fl:Filing)-[:CONTAINS]->(sec:Section)-[sup:SUPPORTS]->(c)
 ```
 
-The claim arrives from the full-text index. The three hops above it exist to
-fill the envelope — company, form, accession, filing date — not to answer
-anything. The arm never walks `OWNS` and never walks `CONCERNS_RISK`.
-
-So the nine Exhibit 21 questions fail for a retrieval reason, not a data one.
-Asking which subsidiaries a company owns returns sentences that mention a
-subsidiary, which is not the relationship. That gap is the case for the
-generated-Cypher arm in [text2cypher-scope.md](./text2cypher-scope.md).
+The claim arrives from the full-text index; the three hops above it fill the envelope —
+company, form, accession, filing date. A question about a relationship ("which subsidiaries
+does X own") is answered differently: `graphrag/traversal.py` walks `OWNS`, `HAS_SEGMENT`,
+`MENTIONS` or `HAS_RISK_THEME` through `neighbours()` and returns the result in the same
+envelope. Questions neither path anticipates are what the generated-Cypher arm is for —
+[design/text2cypher-scope.md](./design/text2cypher-scope.md).
 
 ## Before any demo
 

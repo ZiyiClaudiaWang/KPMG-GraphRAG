@@ -5,7 +5,7 @@ them against the sentence and matches them to the entity catalog (data/entity_ca
 built by step 6b, src/entities/catalog.py). Catalog IDs are assigned by code only, and nothing
 here writes to the graph.
 
-Matching (docs/claim-entity-linking.md, P1):
+Matching (docs/design/claim-entity-linking.md, P1):
   - Names are compared on match_key(): accents, case, punctuation, Unicode dashes, a leading
     "the"/"our", the legal form ("Inc.", "LLC") and a trailing "segment(s)" are ignored. So
     "Rockstar Games" matches Exhibit 21's "Rockstar Games, Inc.", and "Medical‑Surgical

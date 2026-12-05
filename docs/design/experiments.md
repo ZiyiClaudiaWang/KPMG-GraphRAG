@@ -1,5 +1,7 @@
 # GraphRAG Experiment Plan — SEC Filings
 
+> **Status, 4 Dec 2026.** The plan of 19–20 October, not updated since. What was built and measured by the freeze is in [freeze-2026-11-30.md](../freeze-2026-11-30.md).
+
 Oct 19, 2026 · @Lin. Rescoped 20 Oct against the ontology merged on 17 Oct and the repo as it stands.
 
 ## What changed in this revision
@@ -159,7 +161,7 @@ GLEIF first. It is the cheapest of the four and it fixes a known weakness in a m
 
 ## Seats
 
-Assigned against the second-hat structure in [assignments.md](./assignments.md), which
+Assigned against the second-hat structure in [assignments.md](../archive/assignments.md), which
 pairs every stream and says second hats should peak in different weeks from primaries.
 
 | ID | Experiment | Primary | Second |

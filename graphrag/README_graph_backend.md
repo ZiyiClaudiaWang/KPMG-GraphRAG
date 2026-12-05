@@ -24,12 +24,14 @@ and that score is what the envelope reports.
 
 ## Running it
 
-Load a filing with the extraction pipeline's step 8, then:
+Load a run with the extraction pipeline's [step 10](../extraction_pipeline/README.md#step-10)
+(`load`), then point the arm at that instance (the same values as
+`extraction_pipeline/.env.internal` or `.env.canonical`; on Aura the username is the instance id):
 
 ```bash
-export NEO4J_URI=bolt://localhost:7687
-export NEO4J_USER=neo4j
-export NEO4J_PASSWORD=sketchpass
+export NEO4J_URI=neo4j+s://<instance-id>.databases.neo4j.io
+export NEO4J_USERNAME=<instance-id>
+export NEO4J_PASSWORD=<password>
 
 python3 -c "
 from graphrag import graph_backend, retrieve
@@ -71,7 +73,7 @@ as infrastructure noise, while a filter this graph does not hold never becomes
 serveable. `retrieve._run` used to collapse the two, so both arrived as
 outages.
 
-Three answers that must stay distinct:
+Four answers that must stay distinct:
 
 - **evidence** — rows came back
 - **no evidence** — `[]`, the query ran and matched nothing

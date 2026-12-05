@@ -1,5 +1,7 @@
 # Retrieval implementation status — 25 Oct 2026
 
+> **Archived 4 Dec 2026, not maintained.** This is a snapshot of 25 October. Current state: [`graphrag/README.md`](../../graphrag/README.md) and [freeze-2026-11-30.md](../freeze-2026-11-30.md).
+
 This note records what can be completed on the `graphrag/data-access` branch **without
 inventing interfaces that belong to other workstreams**.
 

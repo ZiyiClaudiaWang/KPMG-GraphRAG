@@ -1,7 +1,9 @@
 # Ontology proposal — Claudia
 
+> **Archived 4 Dec 2026, not maintained.** This is the agreed ontology is the decision record [ontology-reconciliation.md](./ontology-reconciliation.md); what the graph loads today is drawn in [`extraction_pipeline/README.md`](../../extraction_pipeline/README.md#the-graph-what-step-10-loads).
+
 > First draft, 2026-10-14. A proposal against
-> [schema-ids-operations.md](./schema-ids-operations.md), which is the standing
+> [schema-ids-operations.md](../schema-ids-operations.md), which is the standing
 > schema.
 >
 > Three things here are not in the standing schema and should be taken into it: the

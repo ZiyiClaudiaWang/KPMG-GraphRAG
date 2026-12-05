@@ -38,7 +38,7 @@ Pairs 38 (JPMorgan Asset Management (UK) vs its Holdings (UK)) and 46 (Broker-De
 
 ## How this maps to the agreed ontology (PR #10)
 
-Follows the ontology in `docs/ontology-reconciliation.md`: PascalCase nodes, UPPER_SNAKE relationships.
+Follows the ontology in `docs/archive/ontology-reconciliation.md`: PascalCase nodes, UPPER_SNAKE relationships.
 
 | relationship_type | In the graph |
 | --- | --- |
@@ -81,7 +81,7 @@ Totals: **19 yes, 31 no.**
 
 ## Sources
 
-Exhibit 21 from each company's 10-Ks on SEC EDGAR: MSFT FY2017–FY2026, JPM FY2016–FY2025, AAPL FY2016–FY2025. "FY" is the fiscal year the 10-K covers; JPM files in February for the prior year. Text mentions and parent and sibling evidence come from MSFT 0000950170-25-100235 and JPM 0001628280-26-008131 (`docs/pilot-filings.md`); merger events come from the JPM FY2019 and FY2021 10-Ks.
+Exhibit 21 from each company's 10-Ks on SEC EDGAR: MSFT FY2017–FY2026, JPM FY2016–FY2025, AAPL FY2016–FY2025. "FY" is the fiscal year the 10-K covers; JPM files in February for the prior year. Text mentions and parent and sibling evidence come from MSFT 0000950170-25-100235 and JPM 0001628280-26-008131 (`docs/archive/pilot-filings.md`); merger events come from the JPM FY2019 and FY2021 10-Ks.
 
 ## Known limits
 

@@ -45,7 +45,7 @@ Worth knowing before proposing anything — several of our open items are closed
 
 ## Decision, 2026-10-13: we conform
 
-We adopt RAG's field names and shape. [architecture.md §7](./architecture.md#7--tool-signature-and-evidence-shape) is rewritten accordingly. We ask for two additive fields and nothing else.
+We adopt RAG's field names and shape. [architecture.md §7](../archive/architecture.md#7--tool-signature-and-evidence-shape) is rewritten accordingly. We ask for two additive fields and nothing else.
 
 ### What else still needs reconciling, beyond names
 

@@ -1,5 +1,7 @@
 # A real extraction run — MSFT FY2026, 2 Nov 2026
 
+> **Archived 4 Dec 2026, not maintained.** This is the 2 November pilot run on one filing. The current pipeline is [`extraction_pipeline/README.md`](../../extraction_pipeline/README.md); frozen runs are in [`runs/`](../../runs/).
+
 The claim pipeline (PR #35) run end to end on one filing, against the Data team's database
 rather than a fixture. Written down because three things were only knowable by running it:
 what the labeller actually decides, what a run costs, and whether a Claim can be located in

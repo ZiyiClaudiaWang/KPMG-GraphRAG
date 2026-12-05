@@ -1,5 +1,7 @@
 # Pilot filing manifest
 
+> **Archived 4 Dec 2026, not maintained.** This is the 16 October pilot manifest. The current filing list is [`extraction_pipeline/config/filings.yaml`](../../extraction_pipeline/config/filings.yaml).
+
 Prepared by CW, 2026-10-16.
 Related to #5 and PR #10.
 

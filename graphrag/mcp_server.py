@@ -1,10 +1,12 @@
 """Both retrieval arms, over MCP, so an agent can call them without our source tree.
 
-Three tools, each one a thin layer over something that already exists:
+Five tools, each one a thin layer over something that already exists:
 
     graph_search(query, filters, top_k, trace_id)       -> retrieve.search(tool="graph")
     structured_search(query, filters, top_k, trace_id)  -> retrieve.search(tool="structured")
+    graph_neighbours(entity, relation_types, depth, as_of) -> neighbours.neighbours()
     describe_filters()                                  -> vocabulary.filters()
+    describe_corpus()                                   -> corpus.corpus()
 
 Run it:
 
@@ -532,7 +534,7 @@ def _mock_corpus(mock) -> dict:
 def _configure_mock() -> dict[str, str]:
     """Serve the mock arms instead of the real ones.
 
-    So another team can integrate today. They get the same three tools, the
+    So another team can integrate today. They get the same tools, the
     same schemas and the same envelope, against three fixed Microsoft rows,
     with no credentials and no graph to reach. Since #103 the mock's shape
     matches the real arm field for field, so code written against this does

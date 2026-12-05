@@ -45,7 +45,7 @@ Three rules, taken from the sprint README and applied here:
 - [ ] `graphrag/cypher_backend.py` exports `search(query, filters, top_k, trace_id)`
 - [ ] A stubbed model returning hand-written Cypher produces contract-conforming
       evidence end to end, with no LLM call anywhere in the path
-- [ ] Every row of the failure table in [text2cypher-scope.md](../text2cypher-scope.md)
+- [ ] Every row of the failure table in [text2cypher-scope.md](../../design/text2cypher-scope.md)
       has a test: parse failure, guard rejection, valid-but-empty, timeout, database
       down, model down
 - [ ] The test module sorts after `tests/test_contract.py` and CI is green
@@ -75,8 +75,8 @@ Three rules, taken from the sprint README and applied here:
 ### Documentation plan for handoff
 
 - [ ] Names every document that must exist by the readout, and who writes it
-- [ ] Says which already exist and are stale — `docs/sprints/2026-11-09.md` and the
-      Subsidiary claim in `docs/dashboard-plan.md` are both known
+- [ ] Says which already exist and are stale — `docs/archive/sprints/2026-11-09.md` and the
+      Subsidiary claim in `docs/design/dashboard-plan.md` are both known
 - [ ] Includes the one test: someone outside the team clones the repo and runs both
       arms from what is written
 - **Closes when:** the list exists with names and dates against it.
@@ -225,7 +225,7 @@ Not a build item this week. The guard has nothing to sit on until step 1 lands.
 - [ ] Answered: does the guard refuse by raising, or by returning a reason the adapter
       turns into `[]`?
 - [ ] Answered: what one line does the log write per call, field by field?
-- [ ] Both answers are in [text2cypher-scope.md](../text2cypher-scope.md), not only in
+- [ ] Both answers are in [text2cypher-scope.md](../../design/text2cypher-scope.md), not only in
       a thread
 - **Closes when:** Adeline can build step 2 without asking either question again.
 

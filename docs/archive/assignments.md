@@ -1,5 +1,7 @@
 # Who owns what
 
+> **Archived 4 Dec 2026, not maintained.** This is the October seat plan, not updated since. Owners are tracked on the pinned task board issue on GitHub.
+
 Created 2026-10-13. Maps the open items in [action-items.md](./action-items.md) onto the seven seats in the team model.
 
 Seat labels stay fixed, so the plan survives a swap. Names go in the `Owner` lines and in the `Assignee` field on each task.
@@ -63,11 +65,11 @@ writes to the other team.
 | 7 | Was `retrieval_api.md` v0 signed off on 8 Oct? | RAG | Retrieval |
 | 8 | Ask for `section_id` and `quote` | RAG | Retrieval |
 | 9 | `section_coverage` for the 10-Qs, and `None` vs `"Unlabeled"` | RAG | Retrieval |
-| 10 | Schedule the section conversation — **four-way, not three.** [section-vocabulary.md](./section-vocabulary.md) lists four teams needing four granularities and UI is one of them, so holding it without them means running it twice | RAG, Data, Eval, UI | Extraction 2 |
-| 11 | Send [eval-ask.md](./eval-ask.md) — traversal tranche, M14, and merging the three corpora | Eval | Extraction 2 |
-| 12 | Send [agent-notes.md](./agent-notes.md), and tell them the mock exists | Agents | Retrieval |
+| 10 | Schedule the section conversation — **four-way, not three.** [section-vocabulary.md](../teams/section-vocabulary.md) lists four teams needing four granularities and UI is one of them, so holding it without them means running it twice | RAG, Data, Eval, UI | Extraction 2 |
+| 11 | Send [eval-ask.md](../teams/eval-ask.md) — traversal tranche, M14, and merging the three corpora | Eval | Extraction 2 |
+| 12 | Send [agent-notes.md](../teams/agent-notes.md), and tell them the mock exists | Agents | Retrieval |
 | 13 | Get a review slot for the structured tool contract | Agents | Structured |
-| 14 | Send [ui-notes.md](./ui-notes.md) — what a citation has to carry for a graph or XBRL answer to be auditable. **First find out who UI are and whether the renderer is built**; no repo of theirs is named anywhere in our docs, so we would be sending a change request to code we have never seen | UI | Extraction 2 |
+| 14 | Send [ui-notes.md](../teams/ui-notes.md) — what a citation has to carry for a graph or XBRL answer to be auditable. **First find out who UI are and whether the renderer is built**; no repo of theirs is named anywhere in our docs, so we would be sending a change request to code we have never seen | UI | Extraction 2 |
 
 Items 1–6 are one message, 7–9 are one, 11 and 12–13 one each. Four messages, about a morning.
 
@@ -136,14 +138,14 @@ seat has to be relieved, it is that one.
 
 ### Primary hat — ontology now, fuzzy entity resolution after
 
-- [ ] **Validate the four new nodes against the toy graph's filings**, with Extraction 1. Does `Section CONTAINS Section` hold for a 10-K Item 8? Is `Cell` the right grain for an Exhibit 21? See [schema-ids-operations.md](./schema-ids-operations.md)
+- [ ] **Validate the four new nodes against the toy graph's filings**, with Extraction 1. Does `Section CONTAINS Section` hold for a 10-K Item 8? Is `Cell` the right grain for an Exhibit 21? See [schema-ids-operations.md](../schema-ids-operations.md)
 - [ ] **Close the contested list.** `Event`, `Officer`, `FinancialMetric`, `Peer` — each needs a named question it unlocks, or it is cut. `RiskFactor` was already cut on 13 Oct, because Data's `section_types` has a `risk_factors` code
 - [ ] Confirm `PEER_OF` is sourced from SIC, or drop it
 - [ ] Then: subsidiary and segment-name matching
 
 ### Second hat — quality and evaluation
 
-- [ ] Specify what graph path each of the 19 candidate questions in [eval-ask.md](./eval-ask.md) should exercise, and which experiment each one scores. Eleven now name the filings they join, so this is concrete for those; the four blocked ones wait on the corpus. The co-lead sends the ask; this seat defines what "the graph can answer this" means in practice, and whether anything we plan to measure has no question behind it
+- [ ] Specify what graph path each of the 19 candidate questions in [eval-ask.md](../teams/eval-ask.md) should exercise, and which experiment each one scores. Eleven now name the filings they join, so this is concrete for those; the four blocked ones wait on the corpus. The co-lead sends the ask; this seat defines what "the graph can answer this" means in practice, and whether anything we plan to measure has no question behind it
 - [ ] From W8, judge extraction errors and help build the error taxonomy
 
 ---

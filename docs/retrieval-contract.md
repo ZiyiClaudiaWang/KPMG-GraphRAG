@@ -24,12 +24,15 @@ The same contract holds whether you call over MCP or import `graphrag.backends` 
 
 | Tool | Searches | Ask it |
 |------|----------|--------|
-| `graph_search(query, filters, top_k, trace_id)` | Claims extracted from filing prose, over a Neo4j full-text index on the claim sentence | What a company **said** — risks, commitments, descriptions |
+| `graph_search(query, filters, top_k, trace_id)` | Claims extracted from filing prose, over a Neo4j full-text index on the claim sentence. A question about ownership, segments or risk themes is answered by walking those edges instead, in the same envelope | What a company **said** — risks, commitments, descriptions |
 | `structured_search(query, filters, top_k, trace_id)` | An XBRL fact table in DuckDB, matched on concept and dimensions | What a company **reported** — a tagged number with its period |
-| `describe_filters()` | Nothing; it reports what the two arms do with each filter key | Before you send filters |
+| `graph_neighbours(entity, relation_types, depth, as_of)` | Named relationships around a company, segment, risk theme or subsidiary. Returns nodes with provenance, not evidence rows | What something is **connected to** |
+| `describe_filters()` | Nothing; it reports what the arms do with each filter key | Before you send filters |
 | `describe_corpus()` | Nothing; it reports which filers each arm holds | Once at startup, instead of keeping a company list |
 
-Both return evidence, never an answer. `cypher_search` — generated Cypher — exists as a seam and is not served: it raises until a backend registers, and a tool that always fails is worse than an absent one.
+The search tools return evidence, never an answer. All five are served over MCP; in process, import them from `graphrag.backends` (`neighbours`, `filters` and `corpus` are re-exported there).
+
+`cypher_search(query, filters, top_k, trace_id)` — generated Cypher — is a separate arm, in process only. It is off unless `CYPHER_ARM_ENABLED=1` and the caller supplies a query generator with `cypher_backend.configure_generator()`; none ships. Same arguments and envelope as `graph_search`, but never mixed with it.
 
 ## Cross-filing Claim links
 
@@ -97,17 +100,19 @@ For a year-over-year comparison, check the issuer, section and reporting windows
 
 An empty `results` on its own cannot tell you whether the arm looked and found nothing or declined to look. This can. An `answer` always carries evidence and never a reason; everything else carries a reason and no evidence.
 
-| `status` | `reason` | Meaning |
-|----------|----------|---------|
-| `answer` | `null` | Evidence found. Compose from it |
-| `abstain` | `missing_fact` | The arm looked and the corpus does not hold it |
-| `abstain` | `out_of_scope` | Not the kind of question this corpus answers |
-| `abstain` | `false_premise` | The question assumes something the filings contradict |
-| `abstain` | `fabricated_relationship` | It asserts a link that does not exist |
-| `clarify` | `ambiguous` | More than one reading; ask which |
-| `block` | `null` | The request is refused on policy grounds. No arm emits it today — it is in the vocabulary for the agent layer |
+| `status` | `reason` | Meaning | Emitted by |
+|----------|----------|---------|------------|
+| `answer` | `null` | Evidence found. Compose from it | Any arm |
+| `answer` | `false_premise` | The question assumes something the filings contradict; the evidence that corrects it is the answer | No arm yet |
+| `abstain` | `missing_fact` | The arm looked and the corpus does not hold it | `retrieve.py`, for any arm that returns no rows |
+| `abstain` | `out_of_scope` | A filings question about a filer we do not hold | Scope gate (`scope.py`), before any arm searches |
+| `abstain` | `future_period` | A period later than anything filed | Scope gate |
+| `abstain` | `off_topic` | Not about SEC filings at all | No arm yet |
+| `abstain` | `fabricated_relationship` | It asserts an ownership link that Exhibit 21 does not show | Graph arm, ownership guard |
+| `clarify` | `ambiguous` | More than one reading; ask which | No arm yet — for the agent layer |
+| `block` | `null` | Refused on policy grounds | Cypher arm, when its guard rejects a generated query; otherwise the agent layer |
 
-Richer non-score triggers are in review (#86) and land on this same seam, so they will appear here without the response shape changing.
+`contract.validate_search_decision()` enforces these pairs, so an arm cannot return a reason under the wrong status.
 
 ## Evidence fields
 
