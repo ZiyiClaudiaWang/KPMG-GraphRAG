@@ -1,10 +1,12 @@
 # Architecture & workflow — GraphRAG
 
+> **Archived 4 Dec 2026, not maintained.** This is the October design. Today's pipeline and routing are in the [root README](../../README.md#the-pipeline), the retrieval arms in [`graphrag/README.md`](../../graphrag/README.md), the tool signature and envelope in [retrieval-contract.md](../retrieval-contract.md).
+
 > Ported from Notion on 2026-10-13. Everything inside the GraphRAG boundary is ours; everything outside is a contract with another team.
 
 ## 1 · One shared corpus, two projections
 
-See the diagram in [data-contract.md](./data-contract.md#0--what-we-are-building) — same figure, same routing.
+See the diagram in [data-contract.md](../teams/data-contract.md#0--what-we-are-building) — same figure, same routing.
 
 | Source | Destination | Label | Example |
 |---|---|---|---|
@@ -123,7 +125,7 @@ two tools and gets two evidence lists back. Nothing on our side joins them.
 
 ## 4 · Ontology
 
-See [schema-ids-operations.md](./schema-ids-operations.md) — that document is canonical for schema, IDs, operations and question routing.
+See [schema-ids-operations.md](../schema-ids-operations.md) — that document is canonical for schema, IDs, operations and question routing.
 
 ## 5 · The temporal problem
 
@@ -163,7 +165,7 @@ The graph resolves *which* entity and *when*, the fact layer supplies the number
 
 ## 7 · Tool signature and evidence shape
 
-**Aligned to RAG's Retrieval API v0 on 2026-10-13.** Their contract shipped first, has conformance tests and three other consumers, so we adopt their names and shape rather than asking four teams to carry two vocabularies. We ask for two additive fields and nothing else. See [interface-rag-gap.md](./interface-rag-gap.md) for what changed and why.
+**Aligned to RAG's Retrieval API v0 on 2026-10-13.** Their contract shipped first, has conformance tests and three other consumers, so we adopt their names and shape rather than asking four teams to carry two vocabularies. We ask for two additive fields and nothing else. See [interface-rag-gap.md](../teams/interface-rag-gap.md) for what changed and why.
 
 ### Signatures
 
@@ -189,7 +191,7 @@ def structured_search(
 benchmark question after the Agent has rewritten the query. It is optional and opaque — we
 echo it and never parse it. Until the `search()` envelope exists it is returned at
 `metadata.trace_id` on every result, always present and null when unset. See
-[eval-reply.md](./eval-reply.md).
+[eval-reply.md](../teams/eval-reply.md).
 
 **Filters.** Their ten keys exactly — `ticker`, `cik`, `form`, `accession_number`, `filing_date`, `reporting_period_end`, `fiscal_year`, `fiscal_period`, `section`, `is_table` — with the same rules: a list means OR within a key, AND across keys, `None` is ignored, and `section` matches whole-word prefix on the canonical key.
 

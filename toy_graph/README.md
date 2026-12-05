@@ -1,7 +1,7 @@
 # CW draft ontology — executable schema probe
 
 This is the implementation companion to the proposed decisions in
-[ontology-reconciliation.md](../docs/ontology-reconciliation.md). It is pending
+[ontology-reconciliation.md](../docs/archive/ontology-reconciliation.md). It is pending
 team review, not a jointly signed-off ontology or a real extraction pipeline.
 
 The probe has **26 nodes, 30 relationships and eight node types**: Company,

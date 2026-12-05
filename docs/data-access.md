@@ -136,4 +136,4 @@ Anchor each claim on `accession_number` + `section_key`, not on the UUIDs, which
 
 - [Data team repo and README](https://github.com/michaelliruoxi/data_engineering_kpmg)
 - [Financial browsing schema](https://github.com/michaelliruoxi/data_engineering_kpmg/blob/main/docs/database-finance.md) and [diagram](https://github.com/michaelliruoxi/data_engineering_kpmg/blob/main/docs/database-finance.png)
-- [GraphRAG data contract](data-contract.md)
+- [GraphRAG data contract](teams/data-contract.md)

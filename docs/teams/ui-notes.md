@@ -82,5 +82,5 @@ Before that this is cheap. After it, it is rework.
 
 Related, if useful: [section-vocabulary.md](./section-vocabulary.md) has the full
 three-field proposal and why each team needs a different granularity —
-[architecture.md §7](./architecture.md#7--tool-signature-and-evidence-shape) has the
+[architecture.md §7](../archive/architecture.md#7--tool-signature-and-evidence-shape) has the
 evidence shape.

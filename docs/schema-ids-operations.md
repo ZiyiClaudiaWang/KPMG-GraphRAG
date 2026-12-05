@@ -81,7 +81,12 @@ Found 2026-10-13:
 
 ## Layer 1 · Ontology
 
-> **Settled 2026-10-17** in [ontology-reconciliation.md](./ontology-reconciliation.md),
+**What the graph loads today** — every node, edge and property — is drawn in
+[`extraction_pipeline/README.md`](../extraction_pipeline/README.md#the-graph-what-step-10-loads).
+This layer is the design behind it: which nodes earned a place, the question each one answers,
+and what was cut.
+
+> **Settled 2026-10-17** in [ontology-reconciliation.md](./archive/ontology-reconciliation.md),
 > decisions 2.1 to 2.8, initialled CW/AL. Node names are PascalCase, relationship types
 > are UPPER_SNAKE, and company-to-segment is `HAS_SEGMENT`. The tables below absorbed
 > the substance of 2.1 to 2.8 on 22 Oct: `Claim` and `RiskFactor` are in Settled,
@@ -108,6 +113,7 @@ it is now a column.
 | **Claim** | `claim_id` | "Which statements in X's risk disclosures state a present fact, which express a future expectation, and which hedge a possible outcome, and what wording supports each one?" Decision 2.3. The loader assigns `claim_id` from source and statement identity — never the model, never a chunk ID. Required properties are `quote`, `claim_type`, `accession_number`, `section_id` and `extraction_status`; evidence hangs off `Section -[:SUPPORTS]-> Claim` |
 | **RiskTheme** | `theme_id` | M06 — "Which risk factors appear in X's FY2023 10-K that were absent in FY2021?" The fine theme. 32 of them, each carrying `definition`, `taxonomy_version` and `ey_2016_category`. Reached by `Claim -[:HAS_RISK_THEME]-> RiskTheme`. **Replaces `RiskFactor`/`risk_id`, 26 Nov** — see the superseded row below. The key is `theme_id`; there is no `name` property |
 | **RiskGroup** | `group_id` | The coarse rollup over `RiskTheme`, 7 of them, reached by `RiskTheme -[:IN_RISK_GROUP]-> RiskGroup`. M18 — "which risk themes do X and Y have in common?" — is answerable at either resolution and which one it should use is open (#140) |
+| **Organization** | `org_id` | **Loaded 2 Dec (step 9c); question not yet named.** Specific organizations and government bodies a Claim names (Sony, the SEC, the FDA), one node per entity with first / last seen fiscal year, reached by `Claim -[:MENTIONS]-> Organization` |
 | **Document** | `accession_number` + `role` | **Unnamed.** Added 13 Oct from reading Data's `source_documents`. The argument is that Exhibit 21 has its own offset space, which is a reason it is *correct*, not a question it answers |
 | **Table** | `accession_number` + `table_key` | **Unnamed.** Added 13 Oct. Ex-21 and the segment note are tables rather than prose, but no question yet needs the table as an addressable thing |
 | **Cell** | `table_key` + `cell_key` | **Unnamed.** Added 13 Oct. Carries a required XPath in Data's schema. The candidate is citing a rendered figure and its XBRL fact together — nobody has written it as a question |
@@ -178,12 +184,15 @@ into one of 7 groups. **Both are loaded.** Measured on the canonical instance,
 into a primary theme, which every Claim of that risk factor carries; up to two
 secondary themes attach to their supporting sentences only.
 
-Two edges in the diagram above are **not** loaded: `AMENDS` and `PEER_OF`.
+**Loaded but not drawn above:** `Claim -[:MENTIONS]->` Subsidiary, Segment, Company (another
+pipeline company, by its whole name) and Organization, each carrying the filing's fiscal
+labels; and the Claim-to-Claim links `SAME_TEXT`, `NEAR_TEXT` and `SIMILAR_TO` (embeddings,
+cross-company only), whose rules and counts are in
+[retrieval-contract.md](./retrieval-contract.md#cross-filing-claim-links).
 
-The claim-to-claim layers `SAME_TEXT` (79,085) and `NEAR_TEXT` (32,323) are also
-loaded and are **not** in this contract yet — see #139. They are almost entirely
-within one company across filings, so they are a year-over-year primitive rather than
-a cross-company similarity layer.
+**Drawn above but not loaded:** `AMENDS`, `PEER_OF`, `CONSOLIDATED_INTO`,
+`Section -[:CONTAINS]-> Section`, and every edge touching `Document`, `Table`, `Cell` or
+`Fact`. Facts live in the DuckDB fact store instead.
 
 `PEER_OF` is sourced from the SIC code in EDGAR metadata, which is free and reliable. Self-declared peer groups live in DEF 14A proxies, which are not in scope. Sourced from SIC and stated as such, or it does not go in.
 
@@ -265,6 +274,10 @@ Comparison, percentages and growth rates belong here. They are computations over
 | `community_summary(level, topic)` | Pre-generated summary, member entities | Graph |
 | `search_text(query, filters)` | Chunks with source IDs | Vector — RAG team |
 
+Built as a named operation: `neighbours` (`graphrag/neighbours.py`, served as `graph_neighbours`).
+The structured rows are not separate functions: `structured_search` returns the facts, and the
+agent computes the comparison. `find_path`, `events_between` and `community_summary` are not built.
+
 **Never store a computed value as a Fact.** A stored growth rate has no XBRL provenance, so it cannot be cited back to a filing. And when a 10-K/A restates one of its inputs, the stored derivative is silently wrong with nothing marking it stale. Compute at query time, return the derived number **and both inputs**, cite the inputs.
 
 *Exception:* some ratios are themselves filed as XBRL facts — effective tax rate, for instance. Those are FACTs with their own concept. The test is whether the filer asserted it.
@@ -284,11 +297,11 @@ Comparison, percentages and growth rates belong here. They are computations over
 
 | Contract | Defined in | Agreed with | Due |
 |---|---|---|---|
-| Corpus schema | [data-contract.md](./data-contract.md) | Data | W3 |
-| XBRL fact schema | [data-contract.md](./data-contract.md) | Data | W3 |
+| Corpus schema | [data-contract.md](./teams/data-contract.md) | Data | W3 |
+| XBRL fact schema | [data-contract.md](./teams/data-contract.md) | Data | W3 |
 | ID scheme, provenance shapes | This document, Layer 0 | Data, RAG | W3 |
-| Evidence envelope | [architecture.md](./architecture.md#7--tool-signature-and-evidence-envelope) | RAG | W3 |
-| Tool signature | [architecture.md](./architecture.md#7--tool-signature-and-evidence-envelope) | Agents | W4 · INT-0 |
+| Evidence envelope | [retrieval-contract.md](./retrieval-contract.md#evidence-fields) | RAG | W3 |
+| Tool signature | [retrieval-contract.md](./retrieval-contract.md#the-tools) | Agents | W4 · INT-0 |
 | Operation catalog | This document, Layer 2 | Agents | W4–W6 |
 | Question routing | This document, Layer 3 | Agents, RAG | W6, then W10 |
 | Acceptance thresholds | Decision log | Eval | W4 |
@@ -296,4 +309,4 @@ Comparison, percentages and growth rates belong here. They are computations over
 | Chat API | Agents own it | Agents → UI | W5 |
 | Trace schema | Agents + RAG own it | Eval | W6 |
 
-The **evidence envelope** touches everything — UI renders from it, Eval scores from it, Agents compose from it. It is also the one that is contested: see [interface-rag-gap.md](./interface-rag-gap.md).
+The **evidence envelope** touches everything — UI renders from it, Eval scores from it, Agents compose from it. It uses the RAG team's field names, so all three retrieval tools return one shape; how that was settled is in [interface-rag-gap.md](./teams/interface-rag-gap.md).

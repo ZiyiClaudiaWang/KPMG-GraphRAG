@@ -121,8 +121,8 @@ periods each arm holds: `corpus.corpus("graph")` / `describe_corpus`.
 - The graph now carries fiscal labels on Section, on both ends of Claim links, and
   first / last seen on Subsidiary, Segment and Organization. The graph arm filters
   `fiscal_year` / `fiscal_period` on the Filing's labels only.
-- `docs/mcp-endpoint.md` and `docs/retrieval-internals.md` predate the Cypher arm,
-  traversal and the scope gate.
+- [`docs/archive/retrieval-internals.md`](../docs/archive/retrieval-internals.md) is the October
+  walkthrough of `retrieve.py`; it predates the Cypher arm, traversal and the scope gate.
 
 ## Further reading
 
@@ -131,7 +131,7 @@ periods each arm holds: `corpus.corpus("graph")` / `describe_corpus`.
 | [`docs/retrieval-contract.md`](../docs/retrieval-contract.md) | Every field, every filter, every `status` / `reason` — the reference |
 | [`README_graph_backend.md`](README_graph_backend.md) | The graph arm: query, filters it serves and refuses, how to run it |
 | [`docs/mcp-endpoint.md`](../docs/mcp-endpoint.md) | Running the MCP server |
-| [`docs/retrieval-internals.md`](../docs/retrieval-internals.md) | Inside `retrieve.py` and the structured layer, with diagrams (October) |
+| [`docs/archive/retrieval-internals.md`](../docs/archive/retrieval-internals.md) | Inside `retrieve.py` and the structured layer, with diagrams. October, archived |
 | [`docs/retrieval-measurement.md`](../docs/retrieval-measurement.md) | How the arms are measured |
-| [`docs/text2cypher-scope.md`](../docs/text2cypher-scope.md), [`docs/hybrid-retrieval-scope.md`](../docs/hybrid-retrieval-scope.md) | Scope of the Cypher arm and of hybrid retrieval |
+| [`docs/design/text2cypher-scope.md`](../docs/design/text2cypher-scope.md), [`docs/design/hybrid-retrieval-scope.md`](../docs/design/hybrid-retrieval-scope.md) | Scope of the Cypher arm and of hybrid retrieval |
 | [`structured/README_loader_v1.md`](../structured/README_loader_v1.md) | Building the fact store |

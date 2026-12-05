@@ -8,7 +8,7 @@
 > (14,380 edges in the 313-filing v2 graph). P2 was not done as proposed: step 7 now uses `label_v3` (fewer fields) and step 8b returns
 > typed mentions, but neither prompt gets `registrant` or `known_entities`.
 > Step numbers below follow the current pipeline (see the step table in
-> [`extraction_pipeline/README.md`](../extraction_pipeline/README.md)); the 18 Nov analysis
+> [`extraction_pipeline/README.md`](../../extraction_pipeline/README.md)); the 18 Nov analysis
 > itself is kept as written.
 
 ## 1. What the label step (step 5 then, step 7 now) did on 18 Nov with a sentence that names a subsidiary or segment

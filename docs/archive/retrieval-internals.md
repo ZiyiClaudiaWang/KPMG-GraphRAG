@@ -1,5 +1,7 @@
 # How retrieval works, file by file
 
+> **Archived 4 Dec 2026, not maintained.** This is the October walkthrough of `retrieve.py`, written before the Cypher arm, traversal and the scope gate. Current map: [`graphrag/README.md`](../../graphrag/README.md).
+
 Written 2026-10-28, for anyone reading the retrieval code for the first time.
 [architecture.md §3a](./architecture.md) shows where these pieces sit in the whole
 pipeline; this document is the inside of two of those boxes.

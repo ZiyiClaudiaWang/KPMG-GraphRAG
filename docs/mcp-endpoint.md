@@ -1,17 +1,15 @@
 # The MCP endpoint
 
-Both retrieval arms as MCP tools, so an agent can call them without importing us.
+Both retrieval arms, the graph traversal and two self-descriptions as MCP tools, so an agent can call them without importing us.
 
-`graphrag/mcp_server.py`. Three tools, each a thin layer over something that already exists — no new retrieval, no new ranking, no reshaping of what an arm returns.
+`graphrag/mcp_server.py`. Five tools — `graph_search`, `structured_search`, `graph_neighbours`, `describe_filters`, `describe_corpus` — each a thin layer over something that already exists: no new retrieval, no new ranking, no reshaping of what an arm returns. The fields, filters and decisions they share are in [retrieval-contract.md](./retrieval-contract.md).
 
 ## Running it
 
 ```bash
-pip install -r requirements-dev.txt          # the MCP SDK is in there now
-
-python3 -m graphrag.mcp_server               # stdio, for an agent on the same machine
-python3 -m graphrag.mcp_server --transport streamable-http --port 8000
-python3 -m graphrag.mcp_server --mock        # no credentials, no graph
+uv run --with-requirements requirements-dev.txt python -m graphrag.mcp_server          # stdio, for an agent on the same machine
+uv run --with-requirements requirements-dev.txt python -m graphrag.mcp_server --transport streamable-http --port 8000
+uv run --with-requirements requirements-dev.txt python -m graphrag.mcp_server --mock   # no credentials, no graph
 ```
 
 It prints which arms it registered before it starts serving, so a missing credential is something you see at startup rather than mid-question:
@@ -20,7 +18,10 @@ It prints which arms it registered before it starts serving, so a missing creden
 graph: registered
 structured: registered
 cypher: skipped: CYPHER_ARM_ENABLED is not set to 1
+scope: registered: 14 filers
 ```
+
+The URI and store path are left out of that line on purpose: on Aura the instance id in the hostname is also the username.
 
 Environment, same as `backends.py` reads today:
 
@@ -28,6 +29,7 @@ Environment, same as `backends.py` reads today:
 | --- | --- |
 | graph | `NEO4J_URI`, `NEO4J_USERNAME` (on Aura, the instance id — not `neo4j`), `NEO4J_PASSWORD`, optionally `NEO4J_DATABASE` |
 | structured | `MSFT_FACT_DB_PATH`, pointing at a DuckDB store a loader wrote |
+| scope gate | nothing extra: on whenever the graph corpus can be read; `SCOPE_GATE_DISABLED=1` turns it off |
 
 In an MCP client's config:
 
@@ -50,11 +52,19 @@ In an MCP client's config:
 
 Claims extracted from filing prose. Returns the sentence a filer wrote, with `section_id` naming where it came from. Ask it **what a company said** — risks, commitments, descriptions.
 
+A question shaped like a traversal — which subsidiaries a company owns, which claims fall under a risk theme — is walked over the graph's edges instead (`graphrag/traversal.py`) and comes back in the same envelope.
+
 ### `structured_search(query, filters?, top_k?, trace_id?)`
 
 The XBRL fact table. Returns a tagged number with its concept, period and dimensions, and `metadata.fact_id` naming the fact. Ask it **what a company reported**.
 
 A fact with no dimensions is the consolidated figure; one with dimensions is a slice of it. Summing both double-counts.
+
+### `graph_neighbours(entity, relation_types?, depth?, as_of?)`
+
+What a company, segment, risk theme or subsidiary is **connected to**. `entity` is a ticker, cik, `segment_id`, `theme_id`, `group_id` or a subsidiary name; more than one match fails, naming the matches. `relation_types` defaults to all of `OWNS`, `HAS_SEGMENT`, `MENTIONS` (claim to subsidiary or segment), `HAS_RISK_THEME` and `IN_RISK_GROUP`; anything else is refused by name. `depth` is 1 or 2, each depth capped at 200. `as_of` is a four-digit fiscal year and keeps only the edges that year's filings support.
+
+⚠️ It returns nodes, not evidence: a subsidiary has no quote to cite, so `via[].provenance` carries the accession number and source URL instead.
 
 ### `describe_filters()`
 
@@ -84,18 +94,7 @@ The arm's own envelope, item for item, under `results`. Nothing is renamed, resh
 }
 ```
 
-**`status` and `reason` are the abstention decision, and you want them.** `status` is `answer`, `abstain` or `clarify`. An answer always carries evidence and never a reason. Everything else carries a reason and no evidence:
-
-| status | reason | what it means |
-| --- | --- | --- |
-| `answer` | `null` | evidence found, compose from it |
-| `abstain` | `missing_fact` | the arm looked and the corpus does not hold it |
-| `abstain` | `out_of_scope` | not the kind of question this corpus answers |
-| `abstain` | `false_premise` | the question assumes something the filings contradict |
-| `abstain` | `fabricated_relationship` | it asserts a link that does not exist |
-| `clarify` | `ambiguous` | more than one reading, ask the user which |
-
-An empty `results` on its own cannot tell you whether the arm looked and found nothing or declined to look. The decision can. Richer non-score triggers are in review on #86 and land on this same seam, so they will appear here without the response shape changing.
+**`status` and `reason` are the abstention decision, and you want them.** `status` is `answer`, `abstain`, `clarify` or `block`. An empty `results` on its own cannot tell you whether the arm looked and found nothing or declined to look; the decision can. Today the scope gate abstains with `out_of_scope` (a filer we do not hold) or `future_period` (a period not yet filed) before any arm searches, the graph arm abstains with `fabricated_relationship` on an ownership link Exhibit 21 does not show, and an arm that finds nothing abstains with `missing_fact`. The full table, with which reasons no arm emits yet, is in [retrieval-contract.md](./retrieval-contract.md#the-decision-status-and-reason).
 
 `graphrag_commit` is the commit that served the call — same key the round 1 result files use. Eval already lags `main`, and with a second agent on the same endpoint there would otherwise be three parties disagreeing about which version produced a result. Quote it with any number you report.
 
@@ -111,15 +110,15 @@ source_url · chunking_version · extraction_version · index_version · metadat
 
 ## Hybrid retrieval
 
-**There is no hybrid arm, and no routing between the two.** Each tool is one retrieval strategy, and choosing between them is the caller's decision today — `graph_search` for what a company said, `structured_search` for what it reported. A question needing both takes two calls, and composing the two sets of evidence is the agent's job.
+**There is no hybrid arm, and no routing between the two search arms.** Each tool is one retrieval strategy, and choosing between them is the caller's decision — `graph_search` for what a company said, `structured_search` for what it reported. A question needing both takes two calls, and composing the two sets of evidence is the agent's job.
 
-Hybrid is scoped on #105/#106 and is a freeze decision rather than built work. When the GraphRAG-owned agent lands (#108), it joins this server as a fourth tool and *that* is where tool selection lives — so an agent calling it gets our routing rather than writing its own. The arms stay exposed alongside it, because Eval score them directly.
+Hybrid is scoped in [design/hybrid-retrieval-scope.md](./design/hybrid-retrieval-scope.md) and is not built. When the GraphRAG-owned agent lands (#108), it joins this server as one more tool and *that* is where tool selection lives — so an agent calling it gets our routing rather than writing its own. The arms stay exposed alongside it, because Eval score them directly.
 
-`cypher_search` — generated Cypher — is a third strategy, not a hybrid one, and is not exposed yet. See below.
+`cypher_search` — generated Cypher — is a third strategy, not a hybrid one, and is not served here. See below.
 
 ## Integration testing
 
-The stdio transport works today: point an MCP client at `python3 -m graphrag.mcp_server` with the environment above and all three tools answer. What it needs is the repo and the credentials, so the practical question is not whether the endpoint works but whose machine it runs on.
+The stdio transport works today: point an MCP client at `python3 -m graphrag.mcp_server` with the environment above and all five tools answer. What it needs is the repo and the credentials, so the practical question is not whether the endpoint works but whose machine it runs on.
 
 **You can start today with no credentials:**
 
@@ -127,7 +126,7 @@ The stdio transport works today: point an MCP client at `python3 -m graphrag.mcp
 python3 -m graphrag.mcp_server --mock
 ```
 
-Same three tools, same schemas, same envelope, same `status`/`reason` decision — served from three fixed Microsoft rows instead of the graph and the fact store. The mock registers at the same seam the real arms do, so a call still goes through `retrieve.py`: it stands in for a backend, not for the contract. Since #103 its shape matches the real arm field for field, so code written against `--mock` does not change when the credentials arrive.
+Same tools, same schemas, same envelope, same `status`/`reason` decision — the two search arms served from three fixed Microsoft rows instead of the graph and the fact store. `graph_neighbours` is not mocked: it still needs the live graph. The mock registers at the same seam the real arms do, so a call still goes through `retrieve.py`: it stands in for a backend, not for the contract. Since #103 its shape matches the real arm field for field, so code written against `--mock` does not change when the credentials arrive.
 
 Against real data it needs either credentials shared out of band or a hosted endpoint, and hosting is still the open decision.
 
@@ -149,7 +148,7 @@ A crash in the server itself is masked to `Error executing tool <name>` with not
 
 ## What is not here, and why
 
-**`cypher_search`.** The seam is on `main` since #67, but it raises until something registers a backend. A tool that always fails is worse than one that is not there. It goes in when `graphrag/cypher_backend.py` exists.
+**`cypher_search`.** `graphrag/cypher_backend.py` exists and registers in process when `CYPHER_ARM_ENABLED=1`, but no query generator ships with it, so without one it raises. A tool that always fails is worse than one that is not there, and the Aura credential can write, so a model-written query should not reach the shared instance through an endpoint other teams call. Scope: [design/text2cypher-scope.md](./design/text2cypher-scope.md).
 
 **Hosting.** Running this still needs the repo and the credentials, so "without our source tree" is only half true today — it removes the Python import, not the deployment. ⚠️ The Aura credential can write and this tier has no read-only user, so a hosted endpoint is a decision about write access, not just uptime.
 
@@ -157,7 +156,7 @@ A crash in the server itself is masked to `Error executing tool <name>` with not
 
 ## When the agent lands
 
-It joins this server as a fourth tool, taking a question and returning the same decision envelope plus a composed answer and the evidence behind it. The arms stay exposed beside it, because Eval score them directly.
+It joins this server as one more tool, taking a question and returning the same decision envelope plus a composed answer and the evidence behind it. The arms stay exposed beside it, because Eval score them directly.
 
 It will be a **consumer of the arms, not a third arm**. `retrieve._tool_config` knows `graph`, `structured` and `cypher`, and the agent sits beside the tools here, calling `retrieve.search` the same way they do — one validation layer, no MCP calling itself.
 

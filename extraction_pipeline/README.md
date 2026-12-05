@@ -3,9 +3,9 @@
 - Turns the Data team's section text of SEC 10-K and 10-Q filings ([Form 10-K][form-10k],
   [Form 10-Q][form-10q]) into a Neo4j graph of `Claim` nodes and the companies, subsidiaries,
   segments and risk themes they belong to or name.
-- Ontology: [`docs/ontology-reconciliation.md`](../docs/ontology-reconciliation.md) (decisions
-  [2.3](../docs/ontology-reconciliation.md#23-claim-with-a-type--take-it-from-the-proposal) and
-  [2.4](../docs/ontology-reconciliation.md#24-riskfactor--its-own-node-or-a-label-on-a-section)).
+- Ontology: [`docs/archive/ontology-reconciliation.md`](../docs/archive/ontology-reconciliation.md) (decisions
+  [2.3](../docs/archive/ontology-reconciliation.md#23-claim-with-a-type--take-it-from-the-proposal) and
+  [2.4](../docs/archive/ontology-reconciliation.md#24-riskfactor--its-own-node-or-a-label-on-a-section)).
 - Code does everything that must be exact and repeatable; the LLM only judges meaning.
 - Every run ends with one [review report](#review) of all steps.
 - Last updated 2 Dec 2026 by Kelly Zhou (segmentation `kelly_sentence_v17`, graph scope
@@ -422,7 +422,7 @@ Each module's docstring has the full rules; below is what each step does and wha
 <a id="step-9"></a>
 **[9] Build Claims** ([`src/build_claims.py`](src/build_claims.py))
 - One record per Claim: ontology fields, provenance, lead fields, risk fields (5, 5b), entity
-  links (6b, 8b; [`docs/claim-entity-linking.md`](../docs/claim-entity-linking.md), [#91][pr-91]).
+  links (6b, 8b; [`docs/design/claim-entity-linking.md`](../docs/design/claim-entity-linking.md), [#91][pr-91]).
 - `claim_id` = `unit_id`; a multi-fragment Claim (list group, page-break join) is matched by
   `source_fragments`, not `quote`. `claim_id_report.json`: ids added, gone or with a changed quote.
 - Segment / subsidiary mentions link by `match_status`

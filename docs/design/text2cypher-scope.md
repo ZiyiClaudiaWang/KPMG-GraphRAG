@@ -1,5 +1,7 @@
 # Text2Cypher — scope
 
+> **Status, 4 Dec 2026.** Built: `graphrag/cypher_backend.py` registers as `cypher_search` when `CYPHER_ARM_ENABLED=1`. No query generator ships, so it stays unavailable until a caller supplies one, and it is not served over MCP.
+
 1 December 2026. Owner: Adeline. Shadow: Alison. Reviewer: Kelly.
 
 **Revised again. This replaces the 19 November version**, which is kept below the
@@ -156,7 +158,7 @@ good and only one of its premises turned out to be false.
 > document calls "a traversal nothing reads" are now 59,585 `HAS_RISK_THEME` edges
 > over 32 themes. **The argument is unaffected and arguably stronger** — the arm
 > still walks none of them, and there is now more to walk. Only the numbers need
-> rereading. Current census: [`neo4j-instances.md`](./neo4j-instances.md).
+> rereading. Current census: [`neo4j-instances.md`](../neo4j-instances.md).
 
 ### What changed
 

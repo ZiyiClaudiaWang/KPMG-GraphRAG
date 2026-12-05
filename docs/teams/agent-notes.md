@@ -6,7 +6,7 @@ Draft, 2026-10-13.
 
 We have aligned `graph_search` and `structured_search` to RAG's Retrieval API v0. Same signature, same filters, same errors, same ordering rules, same evidence field names. If you have built against `retrieve()`, our two tools behave the same way.
 
-Full shape in [architecture.md §7](./architecture.md#7--tool-signature-and-evidence-shape).
+Full shape in [architecture.md §7](../archive/architecture.md#7--tool-signature-and-evidence-shape).
 
 ## Five things that change for you
 

@@ -1,5 +1,7 @@
 # Action items
 
+> **Archived 4 Dec 2026, not maintained.** This is the 13 October plan, not updated since. Open work is tracked on the pinned task board issue on GitHub.
+
 Rewritten 2026-10-13 after reading the Data and RAG repos. The earlier version had 58 items; most were asks for things another team had already built, or detail that belongs inside one of the five headings below.
 
 ## Where we actually stand
@@ -27,10 +29,10 @@ Imperfect is fine. Absent is not — W8 Eval round 1 scores what exists. The toy
 
 ## 2 · Data
 
-Read [data-team-state.md](./data-team-state.md) first. Sections, table-cell provenance with XPath, inline-XBRL cell-to-fact links, dimensions, namespaces, raw-plus-parsed values and `reports.full_text` are all already built.
+Read [data-team-state.md](../teams/data-team-state.md) first. Sections, table-cell provenance with XPath, inline-XBRL cell-to-fact links, dimensions, namespaces, raw-plus-parsed values and `reports.full_text` are all already built.
 
 - [x] **Read-only database credentials** — landed 25 Oct. The `graphrag` login reads their RDS directly; 448 filings from 280 companies on that date, backfill still running. How-to and a read-only CLI are in PR #24, open. Archaeology from migration files is no longer the only thing we know about their schema
-- [x] Withdraw the asks they have already satisfied — [data-contract.md](./data-contract.md) now opens with twelve of them
+- [x] Withdraw the asks they have already satisfied — [data-contract.md](../teams/data-contract.md) now opens with twelve of them
 - [ ] **Expose the natural key alongside the UUID**, so we anchor on `(report_id, section_key)` rather than a `gen_random_uuid()` that may not survive a rebuild. Ask whether `section_key` is content-derived or positional
 - [ ] **`basis` on facts**, or confirmation we derive it from `amendment_of_id`. Confirmed absent; our most load-bearing gap
 - [ ] **Note-level sections.** A new `section_types` code is an INSERT, but the parser also has to detect note boundaries and emit a row per note — inline XBRL marks them, so it is structural, but it is not free
@@ -43,13 +45,13 @@ Read [data-team-state.md](./data-team-state.md) first. Sections, table-cell prov
 - [ ] Was `retrieval_api.md` v0 signed off on 8 Oct?
 - [ ] Ask for **`section_id`** and **`quote`** — the only two things we cannot get from their schema
 - [ ] Two they can check in minutes: `section_coverage` for the 10-Qs, and whether unassignable text returns `None` (contract §5) or `"Unlabeled"` (`chunk.py:82`)
-- [ ] The three-way section conversation with Data and Eval — see [section-vocabulary.md](./section-vocabulary.md)
+- [ ] The three-way section conversation with Data and Eval — see [section-vocabulary.md](../teams/section-vocabulary.md)
 
 ## 4 · Eval
 
-Eval approved RAG's v0 on 14 Oct with six requests. Four touch us — see [eval-reply.md](./eval-reply.md).
+Eval approved RAG's v0 on 14 Oct with six requests. Four touch us — see [eval-reply.md](../teams/eval-reply.md).
 
-- [x] Send [eval-ask.md](./eval-ask.md) to Yulei Ding — **sent 22 Oct**. What it committed us to is recorded below
+- [x] Send [eval-ask.md](../teams/eval-ask.md) to Yulei Ding — **sent 22 Oct**. What it committed us to is recorded below
 - [ ] **The traversal tranche.** Gold Set v1 has no question requiring traversal, in 100. Without one, W8 cannot show the graph earned its place
 - [ ] **M14.** Gold Set v1 has ten abstention questions and all ten test a missing fact. None tests a fabricated relationship, which is the failure mode specific to our arm
 - [ ] Which pilot corpus is real — now three, not two: the six banks and industrials, our MSFT/JPM/AAPL/ADM pilot, or Eval's MSFT-plus-peers. They overlap by ticker, not by filing
@@ -62,12 +64,12 @@ Eval approved RAG's v0 on 14 Oct with six requests. Four touch us — see [eval-
 
 **Two things the ask commits us to**, decided 22 Oct when it was sent:
 
-- **Fri 23 Oct is external.** We promised Eval the graph path and the filings each of the nineteen questions joins, whatever they decide on the tranche. Eleven already name their filings in [eval-ask.md](./eval-ask.md), so eight remain. It is E0 on Extraction 2's W5 card and we chose to hold the card rather than slip it. If it slips, say so before the day rather than on it.
+- **Fri 23 Oct is external.** We promised Eval the graph path and the filings each of the nineteen questions joins, whatever they decide on the tranche. Eleven already name their filings in [eval-ask.md](../teams/eval-ask.md), so eight remain. It is E0 on Extraction 2's W5 card and we chose to hold the card rather than slip it. If it slips, say so before the day rather than on it.
 - **The `hops` labelling is ours if Eval says no.** We offered to take it. That offer was costed against 42 questions and Gold Set v1 makes it 100, so it is a card on the quality and evaluation hat, not a favour squeezed in around other work. We kept the offer because the field is the x-axis for both the retriever comparison and the `max_hops` default, and an ask that acknowledges no cost is how an ask gets quietly dropped.
 
 ## 5 · Agents
 
-- [ ] Send [agent-notes.md](./agent-notes.md) and point at the mock
+- [ ] Send [agent-notes.md](../teams/agent-notes.md) and point at the mock
 - [ ] **`structured_search` has no contract** — their §8 put XBRL out of v0 and nobody picked it up. Get a review slot
 - [ ] `answers` is gone; citations must branch on which provenance key is populated
 

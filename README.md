@@ -7,9 +7,8 @@ graph, and the retrieval tools that sit beside the RAG team's `retrieve()`:
 relationships. How to configure and call them is in [`graphrag/README.md`](graphrag/README.md).
 
 **Where to start:** the [live project doc](https://docs.google.com/document/d/1oHCqDc29aqyNmlk_cPwBgwo1Ogmz6PrLpV6jcVyPAVs/edit?tab=t.0)
-for the project as a whole; in this repo, [`docs/action-items.md`](docs/action-items.md) for
-what is open, then [`docs/README.md`](docs/README.md) for what every other document is and who
-agreed it. This repo is the canonical record — change things here.
+for the project as a whole; in this repo, [`docs/README.md`](docs/README.md) for what every
+document is and which ones are current. This repo is the canonical record — change things here.
 
 ---
 
@@ -26,7 +25,7 @@ contains. Four question shapes need it, and the fourth has no vector counterpart
 | **Supersession** | What did X report as FY2023 revenue as filed, and what did the 10-K/A restate it to? | Both values are in the corpus, both retrievable, both confident. Neither document says *I am the stale one* |
 
 The nineteen candidate questions, the graph path each one takes, and the filings each
-joins are in [`docs/eval-ask.md`](docs/eval-ask.md).
+joins are in [`docs/teams/eval-ask.md`](docs/teams/eval-ask.md).
 
 **The constraint on all of it:** traceability is not correctness. A pointer gets stamped
 whether or not the span supports the claim. An invented relationship still carries a
@@ -164,8 +163,7 @@ sections rather than one sentence. `Document`, `Table` and `Cell` are undecided.
 
 | Path | What |
 | --- | --- |
-| [`docs/`](docs/) | **The contracts.** Canonical. [`docs/README.md`](docs/README.md) says what each one is and who agreed it; [`action-items.md`](docs/action-items.md) is what is open |
-| [`docs/sprints/`](docs/sprints/) | One file per week — owners, done conditions, decisions the week is waiting on. Index: [`docs/sprints/README.md`](docs/sprints/README.md) |
+| [`docs/`](docs/) | **The contracts.** Current references at the top level, feature designs in [`design/`](docs/design/), agreements with other teams in [`teams/`](docs/teams/), superseded documents and the weekly sprint plans in [`archive/`](docs/archive/). Index: [`docs/README.md`](docs/README.md) |
 | [`extraction_pipeline/`](extraction_pipeline/) | Builds the graph from filing text. Its [README](extraction_pipeline/README.md) has the [steps](extraction_pipeline/README.md#steps), [the graph](extraction_pipeline/README.md#the-graph-what-step-10-loads) and [how to review a run](extraction_pipeline/README.md#review); entry point [`run_pipeline.py`](extraction_pipeline/run_pipeline.py) |
 | [`runs/`](runs/) | Frozen inputs and LLM replies of agreed pipeline runs, one folder per run, never edited after commit. Latest: [`2026-11_313filings_label-v3`](runs/2026-11_313filings_label-v3/); how to use them: [`runs/README.md`](runs/README.md) |
 | [`structured/`](structured/) | The fact store: loaders that build the DuckDB store ([`fact_loader_data_api.py`](structured/fact_loader_data_api.py), [`fact_loader_v1.py`](structured/fact_loader_v1.py), [README](structured/README_loader_v1.md)), and the query and concept matching over it ([`structured_query_v1.py`](structured/structured_query_v1.py), [`concept_match.py`](structured/concept_match.py)) |
@@ -199,9 +197,9 @@ uv run --with-requirements requirements-dev.txt python -m graphrag.mcp_server --
 
 | Team | Repo | Note |
 | --- | --- | --- |
-| Data | [`michaelliruoxi/data_engineering_kpmg`](https://github.com/michaelliruoxi/data_engineering_kpmg) | Filings, sections and XBRL facts in AWS RDS Postgres. Read [`docs/data-team-state.md`](docs/data-team-state.md) first |
+| Data | [`michaelliruoxi/data_engineering_kpmg`](https://github.com/michaelliruoxi/data_engineering_kpmg) | Filings, sections and XBRL facts in AWS RDS Postgres. How we connect: [`docs/data-access.md`](docs/data-access.md) |
 | RAG | [`Rachel-xs/KPMG_RAG`](https://github.com/Rachel-xs/KPMG_RAG) | Hybrid BM25 + dense retrieval. Final tag [`freeze-1130`](https://github.com/Rachel-xs/KPMG_RAG/tree/freeze-1130); contract v1.3 in [`docs/retrieval_api.md`](https://github.com/Rachel-xs/KPMG_RAG/blob/main/docs/retrieval_api.md) §21 |
-| Agents | [`yz5405/kpmg-agentic-backbone`](https://github.com/yz5405/kpmg-agentic-backbone) | Routes each question to RAG or to our arms ([`agent/tools/graphrag_tool.py`](https://github.com/yz5405/kpmg-agentic-backbone/blob/main/agent/tools/graphrag_tool.py) imports `graphrag.backends`). What changes for them: [`docs/agent-notes.md`](docs/agent-notes.md) |
+| Agents | [`yz5405/kpmg-agentic-backbone`](https://github.com/yz5405/kpmg-agentic-backbone) | Routes each question to RAG or to our arms ([`agent/tools/graphrag_tool.py`](https://github.com/yz5405/kpmg-agentic-backbone/blob/main/agent/tools/graphrag_tool.py) imports `graphrag.backends`). Seam doc: [`docs/teams/agent-call-18-nov.md`](docs/teams/agent-call-18-nov.md) |
 | Evaluation | [`thomassong0604-oss/kpmg-eval`](https://github.com/thomassong0604-oss/kpmg-eval) | Gold Set v2.2: [`Week 8/GOLD_SET_V2.md`](https://github.com/thomassong0604-oss/kpmg-eval/blob/main/Week%208/GOLD_SET_V2.md), questions in [`Week 8/data/benchmark_v2_2.jsonl`](https://github.com/thomassong0604-oss/kpmg-eval/blob/main/Week%208/data/benchmark_v2_2.jsonl). Final version: [`6df0876`](https://github.com/thomassong0604-oss/kpmg-eval/tree/6df087674214c19ce811a8a715ca3b7a9a6dc108), the last commit of 30 Nov |
 | UI | [`rz2833/Data-Practicum-Business-and-UI`](https://github.com/rz2833/Data-Practicum-Business-and-UI) | Financial Explorer. Interface: [`financial-explorer-source-v4.ipynb`](https://github.com/rz2833/Data-Practicum-Business-and-UI/blob/main/financial-explorer-source-v4.ipynb) |
 

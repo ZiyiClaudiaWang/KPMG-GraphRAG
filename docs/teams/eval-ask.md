@@ -53,7 +53,7 @@ question in v1 correctly and is caught only by M14.
 
 Three are now in play, overlapping by ticker but not by filing.
 
-| | this document assumed | GraphRAG pilot, [pilot-filings.md](./pilot-filings.md) | Eval Gold Set v1 |
+| | this document assumed | GraphRAG pilot, [pilot-filings.md](../archive/pilot-filings.md) | Eval Gold Set v1 |
 |---|---|---|---|
 | Companies | JPM, BAC, C, CAT, DE, HON | MSFT, JPM, AAPL, ADM | MSFT, AAPL, AMZN, META, NVDA |
 | Forms | mixed | 10-K, plus one 10-K/A pair | mostly 10-Q, plus MSFT FY2026 10-K |

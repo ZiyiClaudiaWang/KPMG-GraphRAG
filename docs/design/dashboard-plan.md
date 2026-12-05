@@ -1,6 +1,6 @@
 # Corpus dashboard — plan
 
-Status: built, in review on #77. Written 13 Nov 2026 as a proposal; the problems
+Status: built — [`tools/dashboard/`](../../tools/dashboard/README.md). Written 13 Nov 2026 as a proposal; the problems
 below are kept as written because they are what it was built to catch, with one
 correction from 16 Nov marked inline.
 Owner: Adeline. Reviewer: Kelly.

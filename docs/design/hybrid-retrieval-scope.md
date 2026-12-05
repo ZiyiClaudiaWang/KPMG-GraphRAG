@@ -1,7 +1,9 @@
 # Hybrid retrieval: scope
 
+> **Status, 4 Dec 2026.** Scope only; no hybrid arm is built. The agent calls each arm separately.
+
 **Original author:** Jacob (22 November 2026, #106) · **Revised:** Adeline, 1 December 2026
-**Tracks:** #105 · **Card:** Hybrid retrieval, `docs/sprints/2026-11-16-acceptance.md`
+**Tracks:** #105 · **Card:** Hybrid retrieval, `docs/archive/sprints/2026-11-16-acceptance.md`
 
 **Sections 1, 3, 4 and 5 are Jacob's and are substantially unchanged.** This revision
 writes section 2, which was a placeholder, and corrects two places where the design as
