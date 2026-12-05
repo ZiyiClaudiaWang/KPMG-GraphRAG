@@ -586,24 +586,42 @@ def panel_plan(top: int) -> int:
     return top + 50 + 2 * 88
 
 
-y = panel_end_to_end(30)
-for panel in (panel_two_teams, panel_seam, panel_call_path,
-              panel_filters, panel_proposed, panel_plan):
-    rule(y + 34)
-    y = panel(y + 60)
+def render(panels, label):
+    """One SVG per group of panels, so nothing has to be drawn twice.
 
-HEIGHT = y + 20
+    The architecture diagrams were on the page once as images and again as the
+    first two panels of a single tall SVG. Two renders of the same panels is a
+    second copy to keep in step, and the one at the top was a raster crop of
+    the one below it. Each group now draws itself once, from the same code.
 
-markers = "".join(
-    f'<marker id="m{c.lstrip("#")}" viewBox="0 0 10 10" refX="9" refY="5" '
-    f'markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
-    f'<path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>'
-    for c in ("#555", "#0a7a46", "#cfcfcf", "#8a5a00", "#9b1c1c")
-)
+    `parts` is module-level because every drawing helper appends to it, so a
+    second render has to start from an empty one.
+    """
+    global parts
+    parts = []
+    y = panels[0](30)
+    for panel in panels[1:]:
+        rule(y + 34)
+        y = panel(y + 60)
+    height = y + 20
 
-svg = (f'<svg viewBox="0 0 {W} {HEIGHT}" width="100%" role="img" '
-       f'aria-label="GraphRAG retrieval architecture and the seam with the Agent harness">'
-       f'<defs>{markers}</defs>' + "".join(parts) + '</svg>')
+    markers = "".join(
+        f'<marker id="m{c.lstrip("#")}" viewBox="0 0 10 10" refX="9" refY="5" '
+        f'markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+        f'<path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>'
+        for c in ("#555", "#0a7a46", "#cfcfcf", "#8a5a00", "#9b1c1c")
+    )
+    return (f'<svg viewBox="0 0 {W} {height}" width="100%" role="img" '
+            f'aria-label="{label}">'
+            f'<defs>{markers}</defs>' + "".join(parts) + '</svg>')
+
+
+ARCHITECTURE = render(
+    [panel_end_to_end, panel_two_teams],
+    "GraphRAG retrieval end to end, and the boundary with the Agent team")
+DETAIL = render(
+    [panel_seam, panel_call_path, panel_filters, panel_proposed, panel_plan],
+    "What the Agent can call, the call path, our filters, and what is left to build")
 
 PAGE = f"""<!doctype html><html lang=en><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
@@ -619,10 +637,6 @@ main{{padding:18px 20px 40px;background:#fff;margin:14px 20px;border:1px solid #
 .key{{padding:0 20px 28px;font-size:12px;color:#666;max-width:96ch}}
 .k{{display:inline-block;border-radius:4px;padding:1px 7px;font-size:11px;margin-right:6px}}
 code{{font-size:12px;background:#f4f4f4;padding:1px 4px;border-radius:3px}}
-figure{{margin:0 0 22px}}
-figure img{{width:100%;height:auto;border:1px solid #e4e4e4;border-radius:8px}}
-figcaption{{font-size:12px;color:#666;margin-top:6px}}
-figcaption a{{color:#0a3d91}}
 h2{{font-size:13px;margin:0 0 4px}}
 .lede{{font-size:12px;color:#666;margin:0 0 14px;max-width:96ch}}
 {NAV_CSS}
@@ -637,34 +651,20 @@ their proposed harness mapped onto what exists, and what we have left to build.
 Every status and count was measured against <code>main</code> at
 <code>8a382675</code>, the live Neo4j instance and the 313-filing fact store.
 Companion to the <a href="retrieval-state-2026-11-20.html">retrieval state</a>
-and <a href="corpus-2026-11-20.html">corpus</a> pages.
-<br>The two architecture panels on their own, for dropping into a deck:
-<a href="img/architecture-end-to-end-2026-12-04.png">our retrieval end to end</a>
-&middot;
-<a href="img/architecture-two-teams-2026-12-04.png">between the two teams</a>.</div>
+and <a href="corpus-2026-11-20.html">corpus</a> pages.</div>
 </header>
 <main>
-<h2>The two architecture diagrams</h2>
-<p class=lede>Here first, so they are not buried in the long diagram below.
-These are the same as panels 1 and 2 of it, exported as images &mdash; right-click
-to save either one into a deck.</p>
-<figure>
-<img src="img/architecture-end-to-end-2026-12-04.png"
-     alt="Our retrieval end to end: sources, extraction, load, two stores, three arms, contract, published surface, callers">
-<figcaption><strong>1 &middot; Our retrieval, end to end.</strong> Filing to
-answer, and who owns each step. Node and edge counts read from the live
-instance. &nbsp;<a href="img/architecture-end-to-end-2026-12-04.png">open full size</a></figcaption>
-</figure>
-<figure>
-<img src="img/architecture-two-teams-2026-12-04.png"
-     alt="Between the two teams: the runtime switch, our side, the contract, their side, and which pieces cross">
-<figcaption><strong>2 &middot; Between the two teams.</strong> The runtime switch
-that decides whether we are called at all, and which four of the eight agreed
-contract pieces cross the seam today. &nbsp;<a href="img/architecture-two-teams-2026-12-04.png">open full size</a></figcaption>
-</figure>
-<h2>Everything, as one diagram</h2>
-<p class=lede>Seven panels, widest first. The two above are panels 1 and 2.</p>
-{svg}</main>
+<h2>Architecture</h2>
+<p class=lede>Our retrieval end to end, and the boundary with the Agent team.
+Both are also hosted as images, for dropping into a deck:
+<a href="img/architecture-end-to-end-2026-12-04.png">end to end</a> &middot;
+<a href="img/architecture-two-teams-2026-12-04.png">between the two teams</a>.</p>
+{ARCHITECTURE}
+<h2>In detail</h2>
+<p class=lede>Panels 3 to 7: which of our entry points the Agent can call
+today, the call path stage by stage, our filter vocabulary, their proposed
+harness mapped onto what exists, and what we have left to build.</p>
+{DETAIL}</main>
 <div class=key>
 <span class="k" style="background:#dcf5e7;color:#0a7a46">callable now &mdash; and they call it</span>
 <span class="k" style="background:#fdf0d5;color:#8a5a00">callable now &mdash; nobody calls it yet</span>
@@ -689,4 +689,5 @@ both arms. The one defect to fix before anyone builds on it:
 """
 
 OUT.write_text(PAGE)
-print(f"wrote {OUT}  ({len(PAGE):,} bytes, svg {W}×{HEIGHT})")
+print(f"wrote {OUT}  ({len(PAGE):,} bytes, "
+      f"architecture {len(ARCHITECTURE):,} + detail {len(DETAIL):,})")
