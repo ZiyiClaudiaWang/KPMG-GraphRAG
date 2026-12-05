@@ -154,8 +154,12 @@ def linkbase_for(cik: str, accession_number: str, user_agent: str,
     nodash = accession_number.replace("-", "")
     if cache is not None:
         cached = sorted(cache.glob(f"{nodash}_*"))
-        if cached:
-            return cached[0].name.split("_", 1)[1], cached[0].read_text()
+        # A separate linkbase wins over a schema cached beside it. An earlier
+        # run that only knew about schemas can leave one here, and it holds no
+        # labels for the twelve filers that file them separately.
+        preferred = [p for p in cached if p.name.endswith("_lab.xml")] or cached
+        if preferred:
+            return preferred[0].name.split("_", 1)[1], preferred[0].read_text()
 
     base = f"https://www.sec.gov/Archives/edgar/data/{str(cik).lstrip('0')}/{nodash}"
     index = json.loads(_request(f"{base}/index.json", user_agent))

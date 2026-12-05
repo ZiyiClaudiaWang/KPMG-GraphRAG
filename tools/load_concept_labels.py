@@ -79,7 +79,7 @@ def collect(connection, user_agent, cache, one_10k_per_filer, verbose=True):
             failures.append((ticker, accession, f"{name} parsed to zero labels"))
             continue
         for row in parsed:
-            rows.append({**row, "ticker": ticker,
+            rows.append({**row, "ticker": ticker, "filing_date": str(filed),
                          "accession_number": accession, "source_file": name})
         if verbose:
             print(f"  {ticker} {filed} {name:<28} {len(parsed):>5} labels", flush=True)
@@ -95,7 +95,7 @@ def report(connection, rows):
     concept now has a name a reader could have typed.
     """
     store = {r[0] for r in connection.execute(
-        f"SELECT DISTINCT concept_name FROM financial_facts_v1").fetchall()}
+        "SELECT DISTINCT concept_name FROM financial_facts_v1").fetchall()}
     weight = dict(connection.execute(
         "SELECT concept_name, count(*) FROM financial_facts_v1 GROUP BY 1").fetchall())
     labelled = {r["concept_name"] for r in rows} & store
@@ -117,28 +117,66 @@ def report(connection, rows):
         print(f"  top {n:<5} by fact count  {hit:>7,}  ({hit/n:.1%})")
 
 
-def write(connection, rows):
-    import duckdb  # noqa: F401  (connection is already open; imported for clarity)
+def aggregate(rows):
+    """One row per concept, label, role and filer — not per filing.
 
+    A filer repeats the same label in every filing, so reading all 313 gives
+    eight copies of each. Counting them instead of storing them keeps the one
+    thing the repetition was worth: which wording a filer actually settled on.
+    Apple says "Net sales" in 23 filings; Alphabet has four spellings for the
+    same concept, and the counts are what separate them.
+
+    Grouped by `ticker` as well as by label, because a terse label is the
+    filer's own caption and pooling fourteen filers' captions onto one concept
+    is what makes `us-gaap:CommonStockValue` look like it has 117 names.
+    """
+    grouped: dict[tuple, dict] = {}
+    for row in rows:
+        key = (row["concept_name"], row["label"], row["label_role"], row["ticker"])
+        seen = grouped.get(key)
+        if seen is None:
+            grouped[key] = {"filings": 1,
+                            "first_filing_date": row["filing_date"],
+                            "last_filing_date": row["filing_date"],
+                            "last_accession": row["accession_number"],
+                            "taxonomy_version": row["taxonomy_version"]}
+            continue
+        seen["filings"] += 1
+        if row["filing_date"] < seen["first_filing_date"]:
+            seen["first_filing_date"] = row["filing_date"]
+        if row["filing_date"] >= seen["last_filing_date"]:
+            # The newest filing that used this wording, so every row cites one
+            # filing a reader can open rather than a count with no source.
+            seen["last_filing_date"] = row["filing_date"]
+            seen["last_accession"] = row["accession_number"]
+            seen["taxonomy_version"] = row["taxonomy_version"]
+    return [(concept, label, role, ticker, v["filings"], v["first_filing_date"],
+             v["last_filing_date"], v["last_accession"], v["taxonomy_version"])
+            for (concept, label, role, ticker), v in grouped.items()]
+
+
+def write(connection, rows):
+    records = aggregate(rows)
     connection.execute(f"DROP TABLE IF EXISTS {TABLE}")
     connection.execute(f"""
         CREATE TABLE {TABLE} (
-            concept_name      VARCHAR NOT NULL,
-            label             VARCHAR NOT NULL,
-            label_role        VARCHAR NOT NULL,
-            taxonomy_version  VARCHAR,
-            ticker            VARCHAR,
-            accession_number  VARCHAR,
-            source_file       VARCHAR
+            concept_name       VARCHAR NOT NULL,
+            label              VARCHAR NOT NULL,
+            label_role         VARCHAR NOT NULL,
+            ticker             VARCHAR NOT NULL,
+            filings            INTEGER NOT NULL,
+            first_filing_date  VARCHAR,
+            last_filing_date   VARCHAR,
+            last_accession     VARCHAR,
+            taxonomy_version   VARCHAR
         )""")
     connection.executemany(
-        f"INSERT INTO {TABLE} VALUES (?, ?, ?, ?, ?, ?, ?)",
-        [(r["concept_name"], r["label"], r["label_role"], r["taxonomy_version"],
-          r["ticker"], r["accession_number"], r["source_file"]) for r in rows])
+        f"INSERT INTO {TABLE} VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", records)
     connection.execute(
         "INSERT INTO store_meta_v1 VALUES ('concept_labels_source', "
         "'each filing''s own label linkbase') ON CONFLICT DO NOTHING")
-    print(f"\n  wrote {len(rows):,} rows to {TABLE}")
+    print(f"\n  wrote {len(records):,} rows to {TABLE}, "
+          f"read from {len(rows):,} filing-level labels")
 
 
 def main(argv=None):

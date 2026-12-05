@@ -137,3 +137,55 @@ def test_whitespace_in_a_label_is_collapsed():
     same text filed by another filer."""
     for row in concept_labels.labels_from_linkbase(SEPARATE):
         assert row["label"] == " ".join(row["label"].split())
+
+
+# ---------- aggregating filing-level labels into one row per filer ----------
+
+def _label(concept="us-gaap:Revenues", label="Net sales", role="terseLabel",
+           ticker="AAPL", filed="2026-01-01", accession="acc-1", version="2025"):
+    return {"concept_name": concept, "label": label, "label_role": role,
+            "ticker": ticker, "filing_date": filed, "accession_number": accession,
+            "taxonomy_version": version}
+
+
+def _aggregate(rows):
+    sys.path.insert(0, str(ROOT / "tools"))
+    import load_concept_labels
+    return load_concept_labels.aggregate(rows)
+
+
+def test_a_label_repeated_across_filings_becomes_one_row_with_a_count():
+    """A filer reports the same concept every quarter and names it the same
+    way, so reading all 313 filings gives eight copies of each label. The
+    count is what the repetition was worth; the copies are not."""
+    rows = _aggregate([_label(filed=f"2026-0{n}-01", accession=f"acc-{n}")
+                       for n in range(1, 5)])
+    assert len(rows) == 1
+    assert rows[0][4] == 4                      # filings
+    assert rows[0][5] == "2026-01-01"           # first
+    assert rows[0][6] == "2026-04-01"           # last
+
+
+def test_the_row_cites_the_newest_filing_that_used_that_wording():
+    """A count with no source is not evidence on this project. Newest rather
+    than oldest, so the citation is the one still in force."""
+    rows = _aggregate([_label(filed="2024-01-01", accession="old"),
+                       _label(filed="2026-01-01", accession="new"),
+                       _label(filed="2025-01-01", accession="middle")])
+    assert rows[0][7] == "new"
+
+
+def test_two_filers_with_the_same_wording_stay_two_rows():
+    """Pooling every filer's caption onto one concept is what makes
+    us-gaap:CommonStockValue look like it has 117 names."""
+    rows = _aggregate([_label(ticker="AAPL"), _label(ticker="MSFT")])
+    assert len(rows) == 2
+    assert {r[3] for r in rows} == {"AAPL", "MSFT"}
+
+
+def test_one_filer_rewording_keeps_both_spellings_and_their_counts():
+    """Alphabet has four spellings for revenue. Which one it mostly uses is
+    the signal, so neither can be dropped and the counts have to survive."""
+    rows = _aggregate([_label(label="Revenues", filed="2024-01-01")] * 3
+                      + [_label(label="Total revenues", filed="2026-01-01")])
+    assert {(r[1], r[4]) for r in rows} == {("Revenues", 3), ("Total revenues", 1)}
