@@ -7,6 +7,7 @@ itself is in [`docs/retrieval-contract.md`](../docs/retrieval-contract.md).
 ## Contents
 
 - [The arms](#the-arms)
+- [Workflow](#workflow)
 - [Turning them on](#turning-them-on)
 - [Calling them](#calling-them)
 - [Modules](#modules)
@@ -34,6 +35,41 @@ backend retrieves; it never touches the contract.
 **Unavailable is not empty.** An arm with no backend registered raises
 `RetrievalUnavailableError`, and a backend that fails is re-raised as unavailable,
 never flattened into `[]`. A broken database must not read as a missing fact.
+
+## Workflow
+
+One call, from caller to evidence:
+
+```mermaid
+flowchart TD
+    AG["Agent team (in process)"] -->|"from graphrag.backends import graph_search"| BK["backends.py<br/>registers arms from env"]
+    MC["MCP client"] --> MCP["mcp_server.py"]
+    BK --> RT["retrieve.py"]
+    MCP --> RT
+    RT -->|"1 validate input"| CT["contract.py"]
+    RT -->|"2 scope gate"| SC["scope.py"]
+    CO["corpus.py<br/>(census)"] --> SC
+    SC -.->|"out_of_scope / future_period"| ABS["abstain, no search"]
+    RT -->|"3 dispatch: graph"| GB["graph_backend.py<br/>full-text on Claim.quote"]
+    RT -->|"3 dispatch: structured"| SQ["structured_query_v1.py"]
+    RT -->|"3 dispatch: cypher (off)"| CB["cypher_backend.py<br/>model-written MATCH + guard"]
+    GB -->|"ownership question"| NB
+    GB -->|"subsidiary / segment question"| TR["traversal.py"]
+    TR --> NB["neighbours.py<br/>fixed allow-list"]
+    MCP -->|"graph_neighbours"| NB
+    GB --> NEO[("Neo4j")]
+    NB --> NEO
+    CB --> NEO
+    SQ --> DK[("DuckDB fact store")]
+    RT -->|"4 sort, rank, validate output"| OUT["evidence rows<br/>(or status + reason via search())"]
+```
+
+- Steps 1, 2 and 4 are the same for every arm; only step 3 differs.
+- Inside the graph arm the order is: ownership guard, then traversal, then full text. A
+  question the first two do not recognise falls through to full text.
+- The extraction pipeline's [step 10](../extraction_pipeline/README.md#step-10) loads the graph
+  every graph path reads; [the graph](../extraction_pipeline/README.md#the-graph-what-step-10-loads)
+  diagram there lists its nodes and edges.
 
 ## Turning them on
 
@@ -97,20 +133,23 @@ periods each arm holds: `corpus.corpus("graph")` / `describe_corpus`.
 
 ## Modules
 
-| File | What |
-| --- | --- |
-| `contract.py` | Evidence shape, validation, errors, ordering. Mirrors the RAG team's `rag/contract.py` |
-| `retrieve.py` | The public tools and `search()`; the seam where backends register |
-| `backends.py` | Registers the arms from the environment; the one import a caller needs |
-| `graph_backend.py` | The graph arm. Detail in [`README_graph_backend.md`](README_graph_backend.md) |
-| `traversal.py` | Detects traversal-shaped questions inside `graph_search` and answers them by walking edges |
-| `neighbours.py` | `neighbours(entity, relation_types, depth)` — one parameterised Cypher over a fixed allow-list |
-| `cypher_backend.py` | The Text2Cypher arm and its guard |
-| `scope.py` | Declines `out_of_scope` filers and `future_period` questions before any arm searches |
-| `corpus.py` | Which filers and fiscal periods each arm holds, read from the arm |
-| `vocabulary.py` | What each arm does with each filter key, derived from the arms |
-| `mcp_server.py` | The MCP server over all of the above |
-| `entity_resolution.py` | Conservative fuzzy matching for subsidiary and segment names (used by tools and tests, not at query time) |
+In the order a call meets them. Each layer only calls the ones below it.
+
+| # | Layer | File | What |
+| --- | --- | --- | --- |
+| 1 | Entry | `backends.py` | Registers the arms from the environment (graph, structured, cypher) and hands the scope gate its census; the one import an in-process caller needs |
+| 1 | Entry | `mcp_server.py` | The same tools over MCP. Searches go through `retrieve.py`; `graph_neighbours`, `describe_filters` and `describe_corpus` call layer 5 and `neighbours.py` directly |
+| 2 | Seam | `retrieve.py` | The public tools and `search()`: validates input, runs the scope gate, dispatches to the registered arm, then sorts, ranks and validates the output |
+| 2 | Seam | `contract.py` | Evidence shape, validation, errors, ordering, the `retrieval_method` each arm may stamp. Mirrors the RAG team's `rag/contract.py` |
+| 3 | Gate | `scope.py` | Declines `out_of_scope` filers and `future_period` questions before any arm searches. When unsure, answers |
+| 4a | Graph arm | `graph_backend.py` | One fixed Cypher: full-text index on `Claim.quote`, then `Company → Filing → Section → Claim`. Detail in [`README_graph_backend.md`](README_graph_backend.md) |
+| 4a | ↳ inside it | `traversal.py` | Spots a subsidiary or segment question and answers it by walking edges, as ordinary evidence rows |
+| 4a | ↳ inside it | `neighbours.py` | `neighbours(entity, relation_types, depth)`: one parameterised Cypher over a fixed relationship allow-list. Also used by the ownership guard and by MCP `graph_neighbours` |
+| 4b | Structured arm | [`structured/structured_query_v1.py`](../structured/structured_query_v1.py) | SQL over the DuckDB fact store (lives outside this folder) |
+| 4c | Cypher arm | `cypher_backend.py` | Text2Cypher: a model writes a `MATCH` fragment, a guard refuses writes, the envelope walk is appended. Off by default |
+| 5 | Self-description | `corpus.py` | Which filers and fiscal periods each arm holds, read from the arm. Also the census behind the scope gate |
+| 5 | Self-description | `vocabulary.py` | What each arm does with each filter key (applies, ignores, refuses) |
+| — | Not on the query path | `entity_resolution.py` | Conservative fuzzy matching for subsidiary and segment names, used by `tools/evaluate_entity_resolution.py` and tests only |
 
 ## Known gaps
 
