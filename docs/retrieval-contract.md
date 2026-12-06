@@ -7,6 +7,7 @@ The same contract holds whether you call over MCP or import `graphrag.backends` 
 ## Contents
 
 - [The tools](#the-tools)
+- [Use-case tools](#use-case-tools)
 - [Cross-filing Claim links](#cross-filing-claim-links)
 - [Arguments](#arguments)
 - [Filters: what each arm does with each key](#filters-what-each-arm-does-with-each-key)
@@ -29,10 +30,46 @@ The same contract holds whether you call over MCP or import `graphrag.backends` 
 | `graph_neighbours(entity, relation_types, depth, as_of)` | Named relationships around a company, segment, risk theme or subsidiary. Returns nodes with provenance, not evidence rows | What something is **connected to** |
 | `describe_filters()` | Nothing; it reports what the arms do with each filter key | Before you send filters |
 | `describe_corpus()` | Nothing; it reports which filers each arm holds | Once at startup, instead of keeping a company list |
+| `risk_compare`, `risk_change`, `relationships`, `ma_timeline` | Aggregates over the whole graph, no query text. See [Use-case tools](#use-case-tools) | Sets and comparisons: shared risks, changes over years, counterparties, deals |
 
-The search tools return evidence, never an answer. All five are served over MCP; in process, import them from `graphrag.backends` (`neighbours`, `filters` and `corpus` are re-exported there).
+The search tools return evidence, never an answer. All nine are served over MCP; in process, import them from `graphrag.backends` (`neighbours`, `filters`, `corpus` and the use-case tools are re-exported there).
 
 `cypher_search(query, filters, top_k, trace_id)` — generated Cypher — is a separate arm, in process only. It is off unless `CYPHER_ARM_ENABLED=1` and the caller supplies a query generator with `cypher_backend.configure_generator()`; none ships. Same arguments and envelope as `graph_search`, but never mixed with it.
+
+## Use-case tools
+
+Four tools for questions whose answer is a set or a comparison, which one evidence row per Claim cannot express. Code: [`graphrag/usecases.py`](../graphrag/usecases.py); name merging: [`graphrag/names.py`](../graphrag/names.py).
+
+| Tool | Arguments | `summary` holds |
+|---|---|---|
+| `risk_compare` | `tickers` (list, or `null` = all), `fiscal_year`, `mode`, `themes`, `max_evidence` | `shared`, `only` (per company), `absent` (per company), `missing_year` |
+| `risk_change` | `ticker`, `fiscal_years` (`null` = all), `mode`, `themes`, `max_evidence` | `years`, `appeared`, `disappeared`, `grew`, `shrank` |
+| `relationships` | `tickers`, `fiscal_year` (`null` = all years), `kind`, `include_10q`, `max_groups` | `shared`, `regulators_by_specificity`, `stopped_naming`, `started_naming` |
+| `ma_timeline` | `tickers` (`null` = all), `include_10q` | `timeline`: per company, `target`, `first_fy`, `last_fy`, `types` |
+
+**Envelope** (every tool):
+
+| Field | Meaning |
+|---|---|
+| `tool`, `params` | What was asked, after normalising (tickers upper-cased) |
+| `status`, `reason` | `answer`, or `abstain` with `out_of_scope` (ticker not in the graph) or `missing_fact` (no 10-K for that year) |
+| `complete` | `true` on an answer: `summary` covers every matching Claim, nothing capped |
+| `summary` | The sets and counts above |
+| `groups` | One per risk theme, entity or deal, with per-company counts and years. Each has `evidence`: a few contract evidence rows (the source sentences), `retrieval_method = neo4j_usecase_aggregate` |
+| `notes` | Caveats to pass on to the reader |
+| `trace_id` | Echoed |
+
+**Rules built in:**
+- Year-level answers read 10-K filings only (10-Qs repeat the same sentences). `include_10q` widens `relationships` and `ma_timeline`.
+- Risks count at the risk-factor grain (`risk_factor_id`). Evidence is the factor's lead sentence (`metadata.is_factor_lead`), or its first member when the lead is not a Claim.
+- `mode="coverage"` (default) counts primary and secondary themes: "does X disclose it". `mode="emphasis"` counts primary only: "how much weight".
+- `absent` is a grounded "no": the company has a 10-K that year and lists no risk factor under that theme.
+- `relationships` reads `MENTIONS` to Company and Organization. Types: `counterparty`, `regulator`, `court`. `role` is a display label only: never report a relationship change from it.
+- Regulators rank by `specificity`: how many pipeline companies name them, fewest first (SEC is 13, DEA is 2).
+- `ma_timeline` counts stated facts typed acquisition, divestiture or merger that name a target, read from the Claim's typed mentions. Executive bios are dropped. `first_fy` is the first filing in the corpus (from FY2021) naming the deal, not the deal date.
+- Name variants merge through the maps in `graphrag/names.py`; edit them there, no reload needed.
+
+**Example**: `risk_compare(["MSFT", "AAPL"], 2025, mode="emphasis")` → `shared` has 16 themes; `only.MSFT = ["artificial_intelligence", "catastrophic_events"]`.
 
 ## Cross-filing Claim links
 

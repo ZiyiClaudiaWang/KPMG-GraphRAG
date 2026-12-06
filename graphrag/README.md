@@ -23,6 +23,7 @@ itself is in [`docs/retrieval-contract.md`](../docs/retrieval-contract.md).
 | `structured_search` | `structured/structured_query_v1.py` | DuckDB fact store | What a company **reported** — a tagged XBRL number with concept, period and dimensions |
 | `cypher_search` | `cypher_backend.py` | Neo4j, via a model-written MATCH fragment behind a guard | Questions the fixed query does not anticipate. Off by default |
 | `graph_neighbours` | `neighbours.py` | Neo4j, fixed relationship allow-list | The raw nodes and edges around an entity. MCP only |
+| `risk_compare`, `risk_change`, `relationships`, `ma_timeline` | `usecases.py` | Neo4j aggregates, no query text | Sets and comparisons: shared or changing risk themes, counterparties and regulators, M&A. [Use-case tools](../docs/retrieval-contract.md#use-case-tools) |
 
 The two graph arms stay separate on purpose: `graph_search` runs one fixed query,
 `cypher_search` writes one per question, and scoring one should never return rows
@@ -70,6 +71,8 @@ flowchart TD
 - Inside the graph arm, a → b → c: a question that a and b do not recognise falls through to
   full text.
 - `graph_neighbours` over MCP calls `neighbours.py` directly, outside `retrieve.py` (none of steps 1–4).
+- The use-case tools also run outside `retrieve.py`: they check tickers and years themselves
+  and validate each evidence row against the contract.
 - The extraction pipeline's [step 10](../extraction_pipeline/README.md#step-10) loads the graph
   every graph path reads; [the graph](../extraction_pipeline/README.md#the-graph-what-step-10-loads)
   diagram there lists its nodes and edges.
@@ -121,8 +124,19 @@ env = retrieve.search("Oracle revenue 2025", tool="graph")
 env["status"], env["reason"]      # e.g. 'abstain', 'out_of_scope'
 ```
 
-**Over MCP** — five tools: `graph_search`, `structured_search`, `graph_neighbours`,
-`describe_filters`, `describe_corpus`.
+**Over MCP** — nine tools: `graph_search`, `structured_search`, `graph_neighbours`,
+`describe_filters`, `describe_corpus`, and the four use-case tools.
+
+**Use-case tools** — in process or over MCP; they return a summary plus evidence rows per group:
+
+```python
+from graphrag.backends import risk_compare, risk_change, relationships, ma_timeline
+
+risk_compare(["MSFT", "AAPL"], 2025, mode="emphasis")["summary"]["only"]
+risk_change("MCK")["summary"]["appeared"]                   # {'artificial_intelligence': 2024, ...}
+relationships(["MU", "WDC"], kind="counterparties")["summary"]["shared"]
+ma_timeline("CASY")["summary"]["timeline"]
+```
 
 ```bash
 python3 -m graphrag.mcp_server                                   # stdio
@@ -148,6 +162,7 @@ In the order a call meets them. Each layer only calls the ones below it.
 | 4a | Graph arm | `graph_backend.py` | One fixed Cypher: full-text index on `Claim.quote`, then `Company → Filing → Section → Claim`. Detail in [`README_graph_backend.md`](README_graph_backend.md) |
 | 4a | ↳ inside it | `traversal.py` | Spots a subsidiary or segment question and answers it by walking edges, as ordinary evidence rows |
 | 4a | ↳ inside it | `neighbours.py` | `neighbours(entity, relation_types, depth)`: one parameterised Cypher over a fixed relationship allow-list. Also used by the ownership guard and by MCP `graph_neighbours` |
+| 4a | Use cases | `usecases.py` | `risk_compare`, `risk_change`, `relationships`, `ma_timeline`: aggregate Cypher, then sets in Python. Name merging in `names.py` |
 | 4b | Structured arm | [`structured/structured_query_v1.py`](../structured/structured_query_v1.py) | SQL over the DuckDB fact store (lives outside this folder) |
 | 4c | Cypher arm | `cypher_backend.py` | Text2Cypher: a model writes a `MATCH` fragment, a guard refuses writes, the envelope walk is appended. Off by default |
 | 5 | Self-description | `corpus.py` | Which filers and fiscal periods each arm holds, read from the arm. Also the census behind the scope gate |
@@ -156,10 +171,11 @@ In the order a call meets them. Each layer only calls the ones below it.
 
 ## Known gaps
 
-- `neighbours.py` treats `MENTIONS` as Claim → Subsidiary or Segment only. The graph
-  now also loads `MENTIONS` to Company (another pipeline company) and to
-  Organization (step 9c), and `SIMILAR_TO` between companies; neither is in the
-  allow-list or the entity lookup yet.
+- `neighbours.py` follows `MENTIONS` to Subsidiary, Segment, Company and Organization, and
+  resolves an Organization by `org_id` or exact name (not by its `aliases`). `SIMILAR_TO`
+  is not in the allow-list.
+- The Agent's router sends comparison and relationship questions to the vector arm, so
+  the use-case tools are reached only when the Agent calls them by name.
 - The graph now carries fiscal labels on Section, on both ends of Claim links, and
   first / last seen on Subsidiary, Segment and Organization. The graph arm filters
   `fiscal_year` / `fiscal_period` on the Filing's labels only.
