@@ -56,6 +56,8 @@ from .retrieve import cypher_search, graph_search, structured_search  # noqa: F4
 from .corpus import corpus  # noqa: F401  (re-exported)
 from .retrieve import search  # noqa: F401  (re-exported)
 from .vocabulary import filters  # noqa: F401  (re-exported)
+from .usecases import (ma_timeline, relationships, risk_change,  # noqa: F401  (re-exported)
+                       risk_compare)
 
 __all__ = [
     "configure_from_env",
@@ -64,6 +66,11 @@ __all__ = [
     "cypher_search",
     "filters",
     "graph_search",
+    # The four use-case tools (graphrag/usecases.py). Same NEO4J_* variables as neighbours.
+    "ma_timeline",
+    "relationships",
+    "risk_change",
+    "risk_compare",
     # Re-exported like the search entry points so a caller imports one module.
     # It opens the graph driver itself from the same NEO4J_* variables, so it
     # needs no registration of its own.
