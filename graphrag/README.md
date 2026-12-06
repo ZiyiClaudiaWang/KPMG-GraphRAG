@@ -71,6 +71,7 @@ flowchart TD
 
     subgraph US["use-case tools: usecases.py, on Neo4j"]
         UC["risk_compare · risk_change<br/>relationships · ma_timeline"] --> AGG["aggregate Cypher, 10-K only<br/>sets and counts in Python"]
+        GF[("graph fields from extraction<br/>Organization.kind · Company.display_name<br/>Claim.deal_targets")] -.-> AGG
         AGG --> EV["evidence rows per group<br/>hydrated with the graph arm's fields"]
     end
     EV --> ENV["envelope: summary + groups + notes<br/>status / reason"]
@@ -174,7 +175,7 @@ In the order a call meets them. Each layer only calls the ones below it.
 | 4a | Graph arm | `graph_backend.py` | One fixed Cypher: full-text index on `Claim.quote`, then `Company → Filing → Section → Claim`. Detail in [`README_graph_backend.md`](README_graph_backend.md) |
 | 4a | ↳ inside it | `traversal.py` | Spots a subsidiary or segment question and answers it by walking edges, as ordinary evidence rows |
 | 4a | ↳ inside it | `neighbours.py` | `neighbours(entity, relation_types, depth)`: one parameterised Cypher over a fixed relationship allow-list. Also used by the ownership guard and by MCP `graph_neighbours` |
-| 4a | Use cases | `usecases.py` | `risk_compare`, `risk_change`, `relationships`, `ma_timeline`: aggregate Cypher, then sets in Python. Name merging in `names.py` |
+| 4a | Use cases | `usecases.py` | `risk_compare`, `risk_change`, `relationships`, `ma_timeline`: aggregate Cypher, then sets in Python. Names, kinds and deal targets are read as the extraction pipeline loaded them (steps 9c, 9d) |
 | 4b | Structured arm | [`structured/structured_query_v1.py`](../structured/structured_query_v1.py) | SQL over the DuckDB fact store (lives outside this folder) |
 | 4c | Cypher arm | `cypher_backend.py` | Text2Cypher: a model writes a `MATCH` fragment, a guard refuses writes, the envelope walk is appended. Off by default |
 | 5 | Self-description | `corpus.py` | Which filers and fiscal periods each arm holds, read from the arm. Also the census behind the scope gate |
