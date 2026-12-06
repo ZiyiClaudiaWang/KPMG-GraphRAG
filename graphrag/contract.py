@@ -111,6 +111,10 @@ RETRIEVAL_METHODS = {
 # the arm claiming one method for both.
 NEIGHBOURS_METHOD = "neo4j_graph_neighbours"
 
+# A row returned inside a use-case envelope (graphrag/usecases.py): a Claim
+# chosen by an aggregate query over the graph, not by text match or traversal.
+USECASE_METHOD = "neo4j_usecase_aggregate"
+
 # What the INT-0 mock writes. It stands in for whichever arm is being mocked,
 # so every arm may emit it, and the name says plainly that the row did not come
 # from a store. Keeping it in the permitted set rather than special-casing the
@@ -127,7 +131,8 @@ MOCK_METHOD = "mock_keyword_overlap"
 # own method had been riding on that accident since it was written. Listing the
 # permitted values makes an unknown one an error instead.
 ARM_METHODS = {
-    "graph": frozenset({RETRIEVAL_METHODS["graph"], NEIGHBOURS_METHOD, MOCK_METHOD}),
+    "graph": frozenset({RETRIEVAL_METHODS["graph"], NEIGHBOURS_METHOD, USECASE_METHOD,
+                        MOCK_METHOD}),
     "structured": frozenset({RETRIEVAL_METHODS["structured"], MOCK_METHOD}),
     "cypher": frozenset({RETRIEVAL_METHODS["cypher"], MOCK_METHOD}),
 }
