@@ -27,9 +27,11 @@ Steps, in order (the number is the README's):
                      (no LLM; the semantic layer is paid: --semantic or claim_links.semantic.compute)
   9c  organizations  organizations.jsonl: other organizations / government bodies named in Claims,
                      one entity per name and spelling (paid, small: sends only when named)
+  9d  deals          deals.jsonl: the acquisition / divestiture target each deal sentence names (no LLM)
   10  load           Neo4j (Claims, risk themes, subsidiaries, segments, organizations, mentions, Claim links)
 
   python run_pipeline.py --steps subsidiaries,load --dry-run   subsidiaries only, no database
+  python -m src.load --only organizations deals                rebuild those parts of a loaded graph
 
 After segment, the repeats check (src/checks/unit_repeats.py, no step reads it) writes
 data/checks/unit_repeats/. Every run ends with the review report of all steps,
@@ -53,12 +55,12 @@ import time
 from src import (build_claims, claim_links, clean, extract, fetch, filter_sections, headings, label, load,
                  page_breaks, segment, validate)
 from src.checks import report, unit_repeats
-from src.entities import catalog as entity_catalog, organizations, subsidiaries
+from src.entities import catalog as entity_catalog, deals, organizations, subsidiaries
 from src.risk import factors as risk_factors, themes as risk_themes
 
 STEPS = ["fetch", "page_breaks", "clean", "filter", "headings", "segment", "risk_factors", "risk_themes",
          "subsidiaries", "entity_catalog", "label", "validate", "extract", "build_claims",
-         "claim_links", "organizations", "load"]
+         "claim_links", "organizations", "deals", "load"]
 OPT_IN = {"page_breaks"}                  # paid; only when named in --steps
 SEND_WHEN_NAMED = {"risk_themes", "organizations"}   # paid; in a default run they read saved replies only
 
@@ -110,6 +112,7 @@ def main() -> None:
                                                force=args.force_links),
         "organizations": lambda: organizations.run(dry_run=args.dry_run, limit=args.limit, workers=args.workers,
                                                    send="organizations" in named),
+        "deals": deals.run,
         "load": lambda: load.run(dry_run=args.dry_run),
     }
     chosen = [s for s in STEPS if s in steps]

@@ -2,7 +2,7 @@
 
 Both retrieval arms, the graph traversal and two self-descriptions as MCP tools, so an agent can call them without importing us.
 
-`graphrag/mcp_server.py`. Five tools — `graph_search`, `structured_search`, `graph_neighbours`, `describe_filters`, `describe_corpus` — each a thin layer over something that already exists: no new retrieval, no new ranking, no reshaping of what an arm returns. The fields, filters and decisions they share are in [retrieval-contract.md](./retrieval-contract.md).
+`graphrag/mcp_server.py`. Nine tools — `graph_search`, `structured_search`, `graph_neighbours`, `describe_filters`, `describe_corpus`, and the use-case tools `risk_compare`, `risk_change`, `relationships`, `ma_timeline` — each a thin layer over a module that already exists, with no reshaping of what it returns. The fields, filters and decisions they share are in [retrieval-contract.md](./retrieval-contract.md).
 
 ## Running it
 
@@ -118,7 +118,7 @@ Hybrid is scoped in [design/hybrid-retrieval-scope.md](./design/hybrid-retrieval
 
 ## Integration testing
 
-The stdio transport works today: point an MCP client at `python3 -m graphrag.mcp_server` with the environment above and all five tools answer. What it needs is the repo and the credentials, so the practical question is not whether the endpoint works but whose machine it runs on.
+The stdio transport works today: point an MCP client at `python3 -m graphrag.mcp_server` with the environment above and all nine tools answer. What it needs is the repo and the credentials, so the practical question is not whether the endpoint works but whose machine it runs on.
 
 **You can start today with no credentials:**
 

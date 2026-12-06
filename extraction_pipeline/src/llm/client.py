@@ -15,26 +15,17 @@ Each step keeps its own ledger (usage_path) and its own folder of saved requests
 
 from __future__ import annotations
 
-import hashlib
 import json
 import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ..common import Paths, append_jsonl, data_dir, load_env, read_jsonl
+from ..common import Paths, append_jsonl, canonical, data_dir, digest, load_env, read_jsonl  # noqa: F401
 
 class StopRun(Exception):
     """Stop the run: budget reached, an uncertain earlier attempt, or a rejected reply."""
 
-
-def canonical(value) -> str:
-    """Compact, key-sorted JSON: the same value always gives the same text and hash."""
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-
-
-def digest(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def save_json(path: Path, value) -> None:

@@ -1,0 +1,49 @@
+# Step 9d (src/entities/deals.py): one deal under several names, and names that are no target.
+# Names are compared on match_key after display() (no "the"/"our", defined term or legal form),
+# so the spellings in data/checks/deals/deals.csv work as written.
+
+# One deal each; the first name is its display name.
+same:
+  - [Fikes / CEFCO, Fikes, Fikes Wholesale, CEFCO, CEFCO Convenience Stores, CEFCO Stores, Group Petroleum Services]
+  - [Circle K, 48 Circle K stores]
+  - [Rx Savings Solutions, RxSS]
+  - [Filtration Group, FGC]
+  - [Curtis Instruments, Curtis]
+  - [Core Ventures, Community Oncology Revitalization Enterprise Ventures]
+  - [Gearbox, Gearbox Entertainment, Gearbox Entertainment Company, acquisition of Gearbox in June 2024]
+  - [LORD, Lord]
+  - [Exotic Metals Forming, Exotic]
+  - [Composites and fuel containment (CFC), CFC, composites and fuel containment,
+     composites and fuel containment business, CFC business]
+  - [Renal Care Solutions, RCS, RCS business, Renal Care Solutions business]
+  - [Patient Monitoring and Respiratory Interventions (PMRI), PMRI, PMRI businesses,
+     Patient Monitoring and Respiratory Interventions, Patient Monitoring and Respiratory Interventions businesses]
+  - [Spot, Spot by NetApp, Spot by NetApp business]
+  - [Instaclustr, Instaclustr US Holding, Instaclustr US]
+  - [Nuance, Nuance Communications]
+  - [Rexall, Rexall Health]
+  - [MGM, MGM Holdings]
+  - [One Medical, 1Life Healthcare]
+  - [VIZIO, VIZIO Holding]
+  - [Flipkart, Flipkart Private, Flipkart noncontrolling interest holders]
+  - [PhonePe, PhonePe Private, former noncontrolling interest holders of PhonePe]
+  - [EOFlow, EOFlow Co.]
+  - [Walgreens Boots Alliance JV, WBA, Walgreens Boots Alliance, German pharmaceutical wholesale joint venture]
+  - [EU business, E.U., E.U. disposal group]
+  - [UK business, U.K., U.K. disposal group]
+  - [Norway business, Norway, Norway disposal group]
+  - [Lehi facility, Lehi]
+  - [Sandisk, 21.3 million shares of Sandisk common stock, Flash business unit, Flash, HDD and Flash business,
+     HDD and Flash business units]
+  - [IMFT, Intel's, Intel's noncontrolling interest, IMFT joint venture]
+  - [Mandiant, "Mandiant, Inc."]
+
+# Not a target: a cash-flow line, share counts, patents, or the buyer of a sale.
+drop:
+  - acquisitions of companies, net of cash acquired
+  - patent assets
+  - Zynga share
+  - Flexera Software        # buyers, not targets
+  - Texas Instruments
+  - TI
+  - IPR&D

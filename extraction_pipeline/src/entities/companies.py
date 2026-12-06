@@ -34,16 +34,14 @@ import csv
 import functools
 import re
 
-from .annotation import match_key
+from .names import bare_name, match_key
 
 VERSION = "company_mentions_v1"
 
 SELF_REFERENCES = frozenset({"the company", "company", "we", "us", "our", "ours", "companies", "the companies"})
-_DEFINED_TERM = re.compile(r"\s*\([^)]*\)\s*$")          # Google LLC ("Google")
 _POSSESSIVE = re.compile(r"[’']s$")
 _SEVERAL = re.compile(r"\s*(?:,\s*(?:and|or)\s+|,\s*|\s+(?:and|or|&)\s+)\s*", re.I)
 _PLATFORMS = re.compile(r"\s+platforms?$", re.I)
-_LEAD_THE = re.compile(r"^the\s+", re.I)
 
 
 def is_self_reference(text: str) -> bool:
@@ -79,7 +77,7 @@ def config() -> dict:
 
 
 def _one(text: str, names: dict) -> str | None:
-    text = _POSSESSIVE.sub("", _DEFINED_TERM.sub("", text.strip()))
+    text = _POSSESSIVE.sub("", bare_name(text))
     return names.get(match_key(text))
 
 
@@ -89,7 +87,7 @@ def named_companies(text: str, names: dict | None = None) -> list[str]:
     ticker = _one(text, names)
     if ticker:
         return [ticker]
-    rest = _PLATFORMS.sub("", _LEAD_THE.sub("", text.strip()))
+    rest = _PLATFORMS.sub("", bare_name(text))
     parts = [p for p in _SEVERAL.split(rest) if p]
     if len(parts) < 2:
         return []

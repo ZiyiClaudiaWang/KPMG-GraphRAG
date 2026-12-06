@@ -1,0 +1,52 @@
+# Step 9c (src/entities/organizations.py), applied after the LLM check: a person's decisions.
+# Names are compared on match_key, so any spelling seen in data/checks/organizations/entities.csv works.
+# Applying them changes no request: every saved reply still counts.
+
+# One entity each; the first name is its display name.
+same:
+  - [U.S. government, U.S. federal government, U.S. federal and state governments]
+  - [China, Chinese government]
+  - [S&P, "Standard & Poor's Ratings Services", S&P Global Ratings]
+  - [OECD, Organisation for Economic Co-operation and Development,
+     Organization for Economic Cooperation and Development (OECD) Inclusive Framework on Base Erosion and Profit Shifting,
+     "Organization for Economic Co-operation and Development G20 (“OECD/G20”) Inclusive Framework on Base Erosion and Profit Shifting",
+     OECD/G20 Inclusive Framework on Pillar Two]
+  - [BIS, U.S. Bureau of Industry and Security, Commerce Department’s Bureau of Industry and Security,
+     Bureau of Industry and Security (“BIS”) of the U.S. Department of Commerce]
+  - [OFAC, Office of Foreign Asset Control of the U.S. Department of the Treasury,
+     Treasury Department’s Office of Foreign Assets Control,
+     U.S. Department of the Treasury’s Office of Foreign Assets Control]
+  - [U.S. Department of the Treasury, U.S. Treasury]
+  - [HHS, Department of Health and Human Services, U.S. Department of HHS]
+  - [HHS OIG, Office of the Inspector General of the Department of Health and Human Services,
+     Health and Human Services Office of the Inspector General]
+  - [CMS, Centers for Medicare & Medicaid Services]
+  - [CDC, Centers for Disease Control and Prevention, U.S. Centers for Disease Control]
+  - [CAC, China’s Cyberspace Administration]
+  - [NMPA, China National Medical Product Administration]
+  - [Court of Justice of the EU, Court of Justice of the European Union, European Court of Justice]
+  - [Delaware Court of Chancery, Court of Chancery of the State of Delaware]
+  - [U.S. Tax Court, Tax Court Opinion, U.S. Tax Court Case]
+  - [U.S. District Court for the District of Columbia, D.C. District Court]
+  - [Samsung, Samsung Electronics Co., Ltd.]
+  - [CXMT, ChangXin Memory Technologies, Inc.]
+  - [ZMC, ZMC Advisors, L.P., ZelnickMedia]
+  - [Festo, Festo AG & Co., Festo SE & Co.]
+  - [Change Healthcare, Change, Change Healthcare JV]
+  - [ESRB, ESRB system]
+  - [Spot, Spot, Inc., Spot by NetApp]
+  - [Gearbox, Gearbox Entertainment Company, Inc.]
+  - [Curtis Instruments, Curtis, "Curtis Instruments, Inc."]
+  - [Rx Savings Solutions, RxSS, "Rx Savings Solutions, LLC"]
+  - [Rexall, Rexall Health]
+  - [HCA, "HCA Healthcare, Inc."]
+  - [Fikes / CEFCO, Fikes, CEFCO Convenience Stores]
+
+# Not one organization, whatever the check said.
+not_an_entity:
+  - X                       # 5 companies, roles other / location: the letter, or the platform without context
+  - U.K
+  - Netherlands
+  - U.S. federal income tax returns
+  - December 2021 U.S. FDA warning letter
+  - Agreements with the U.S. Environmental Protection Agency and certain states

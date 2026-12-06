@@ -108,10 +108,6 @@ class Run(unittest.TestCase):
             self.assertEqual((node["first_seen_fiscal_year"], node["last_seen_period_end"]), (2026, "2025-12-31"))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestCandidates(unittest.TestCase):
     def test_acronym_skips_possessive_s(self):
         self.assertEqual(org.acronym("standard and poor s"), "sp")
@@ -124,3 +120,59 @@ class TestCandidates(unittest.TestCase):
         self.assertIn(("moody s", "moody s investors service"), pairs)
         self.assertIn(("s and p", "standard and poor s"), pairs)
         self.assertNotIn(("moody s", "s and p"), pairs)
+
+
+class AfterCheck(unittest.TestCase):
+    """Rules and overrides applied after the check: they change no request."""
+
+    CFG = {"same": [["CXMT", "ChangXin Memory Technologies, Inc."]], "not_an_entity": ["X"]}
+
+    def test_us_spelling_and_overrides_merge(self):
+        info = {"tickers": Counter({"MU": 1})}
+        names = {k: info for k in ("u s district court for the district of delaware",
+                                   "united states district court for the district of delaware",
+                                   "cxmt", "changxin memory technologies", "sony")}
+        pairs = org.after_check_pairs(names, self.CFG)
+        self.assertEqual(pairs[("u s district court for the district of delaware",
+                                "united states district court for the district of delaware")][0], "auto")
+        self.assertEqual(pairs[("changxin memory technologies", "cxmt")][0], "manual")
+        self.assertEqual(len(pairs), 2)
+
+    def test_finish_sets_name_check_kind_owner(self):
+        ents = [{"keys": ["cxmt", "changxin memory technologies"], "name": "ChangXin", "entity_type": "organization",
+                 "check": "specific"},
+                {"keys": ["x"], "name": "X", "entity_type": "organization", "check": "specific"},
+                {"keys": ["delaware courts"], "name": "Delaware Courts", "entity_type": "government", "check": "specific"},
+                {"keys": ["mckesson canada"], "name": "McKesson Canada", "entity_type": "organization",
+                 "check": "specific"}]
+        from src.entities import companies
+        with patch.object(companies, "config", lambda: {"names": {"mckesson": "MCK"}}):
+            org.finish(ents, self.CFG)
+        self.assertEqual(ents[0]["name"], "CXMT")
+        self.assertEqual((ents[1]["check"], ents[1]["check_by"]), ("not_an_entity", "manual"))
+        self.assertEqual(ents[2]["kind"], "court")
+        self.assertEqual(ents[0]["kind"], "organization")
+        self.assertEqual(ents[3]["owner"], "MCK")
+
+    def test_step_10_skips_own_affiliates_and_careers(self):
+        import re
+        from src.entities import companies
+        mck = "0000927653"
+        cfg = {"names": {"mckesson": "MCK"}, "ciks": {"MCK": mck},
+               "executive_section": re.compile("executive officers", re.I)}
+        e = {"org_id": "o1", "owner": "MCK", "keys": ["mckesson canada"]}
+        sony = {"org_id": "o2", "owner": None, "keys": ["sony"]}
+        idx = {"mckesson canada": e, "sony": sony}
+
+        def c(cik, path="Item 1. Business"):
+            return {"typed_mentions": [mention("McKesson Canada"), mention("Sony")],
+                    "provenance": {"cik": cik, "section_path": path}}
+        with patch.object(companies, "config", lambda: cfg):
+            self.assertEqual([m["org_id"] for m in org.claim_mentions(c(mck), idx, set())], ["o2"])
+            self.assertEqual([m["org_id"] for m in org.claim_mentions(c("0000000001"), idx, set())], ["o1", "o2"])
+            self.assertEqual(org.claim_mentions(c("0000000001", "Executive Officers of the Registrant"),
+                                                idx, set()), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

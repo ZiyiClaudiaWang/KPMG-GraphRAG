@@ -16,7 +16,7 @@
 - [The graph](#the-graph-what-step-10-loads) · [Data](#data) · [Workflow](#workflow) · [Steps](#steps)
 - [Diagrams](#diagrams): [heading levels](#a-heading-levels-step-3b), [lists](#b-lists-step-4),
   [risk factors and themes](#c-risk-factors-and-themes-steps-5-and-5b),
-  [entities and mentions](#d-entities-and-mentions-steps-6-9), [ids and labels](#e-units-labels-and-claims),
+  [entities and mentions](#d-entities-and-mentions-steps-6-9d), [ids and labels](#e-units-labels-and-claims),
   [illustration](#f-illustration)
 - [Step details](#step-details) · [Unit ID and Claim ID](#unit-id-and-claim-id)
 - [Setup](#setup) · [Run](#run) · [Tests](#tests) · [Cost tracking](#cost-tracking) · [Review](#review)
@@ -48,14 +48,14 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    CO["<b>Company</b><br/>cik<br/>name<br/>ticker"]
+    CO["<b>Company</b><br/>cik<br/>name<br/>display_name<br/>ticker"]
     FI["<b>Filing</b><br/>accession_number<br/>cik<br/>form<br/>filing_date<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period<br/>fiscal_year_end<br/>dei_fiscal_year_focus<br/>dei_fiscal_period_focus"]
     SE["<b>Section</b><br/>section_id<br/>accession_number<br/>section_key<br/>section_type<br/>title<br/>part<br/>item<br/>xpath<br/>processing_set_id<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"]
-    CL["<b>Claim</b><br/>claim_id (= unit_id)<br/>quote<br/>claim_type<br/>multi_fragment<br/>accession_number<br/>section_id<br/>extraction_status<br/>context<br/>annotation_note<br/>subject_scope<br/>is_boilerplate<br/>time_reference<br/>event_type<br/>affected_object<br/>metrics_json<br/>typed_mentions_json<br/>is_lead_sentence<br/>risk_summary<br/>risk_factor_id<br/>risk_category_text<br/>risk_category_unit_id<br/>heading_risk_group<br/>risk_theme_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"]
+    CL["<b>Claim</b><br/>claim_id (= unit_id)<br/>quote<br/>claim_type<br/>multi_fragment<br/>accession_number<br/>section_id<br/>extraction_status<br/>context<br/>annotation_note<br/>subject_scope<br/>is_boilerplate<br/>time_reference<br/>event_type<br/>affected_object<br/>metrics_json<br/>typed_mentions_json<br/>deal_targets (step 9d)<br/>deals_version<br/>is_lead_sentence<br/>risk_summary<br/>risk_factor_id<br/>risk_category_text<br/>risk_category_unit_id<br/>heading_risk_group<br/>risk_theme_status<br/>reporting_period_end<br/>fiscal_year<br/>fiscal_period"]
     RT["<b>RiskTheme</b><br/>theme_id<br/>group_id<br/>definition<br/>ey_2016_category<br/>taxonomy_version"]
     RG["<b>RiskGroup</b><br/>group_id<br/>definition<br/>taxonomy_version"]
     SU["<b>Subsidiary</b><br/>sub_id<br/>name<br/>normalised_name<br/>entity_key<br/>parent_cik<br/>jurisdiction_raw<br/>country<br/>state_or_region<br/>first_seen_fiscal_year<br/>last_seen_fiscal_year<br/>first_seen_period_end<br/>last_seen_period_end<br/>extraction_status"]
-    ORG["<b>Organization</b><br/>org_id<br/>name<br/>entity_type (organization / government)<br/>aliases<br/>tickers<br/>mentions<br/>first_seen_fiscal_year<br/>last_seen_fiscal_year<br/>first_seen_period_end<br/>last_seen_period_end<br/>organizations_version<br/>extraction_status"]
+    ORG["<b>Organization</b><br/>org_id<br/>name<br/>entity_type (organization / government)<br/>kind (organization / government / court)<br/>owner (pipeline ticker or null)<br/>aliases<br/>tickers<br/>mentions<br/>first_seen_fiscal_year<br/>last_seen_fiscal_year<br/>first_seen_period_end<br/>last_seen_period_end<br/>organizations_version<br/>extraction_status"]
     SG["<b>Segment</b><br/>segment_id<br/>name<br/>aliases<br/>cik<br/>xbrl_members<br/>first_seen_fiscal_year<br/>last_seen_fiscal_year<br/>first_seen_period_end<br/>last_seen_period_end<br/>extraction_status"]
 
     CO -->|"<b>FILES</b>"| FI
@@ -75,6 +75,9 @@ flowchart LR
 - One Claim node per `claim_id` (= `unit_id`: one statement at one place). Claims and entity
   edges have `extraction_status: needs_review`.
 - No node per risk factor or heading: those are Claim properties (`risk_factor_id`, …).
+- No node per deal: a deal sentence's targets are a Claim property, `deal_targets` (step 9d).
+- `Company.display_name` is the first `registrant_names` entry in `config/entity_linking.yaml`
+  ("Walmart"); `name` stays as filed ("WALMART INC.").
 - Dotted: step 9b Claim links, per layer as `load.claim_links` says: `SAME_TEXT` and `NEAR_TEXT`
   in full, `SIMILAR_TO` only between two companies (2,828 links at 0.85).
 - Fiscal time: `fiscal_year` / `fiscal_period` from the RAG team's `fiscal_label()`
@@ -133,7 +136,11 @@ flowchart TD
     CAT --> CLM
     CLM -->|"9b Claim links"| LNK["Same / similar Claims"]
     CLM -->|"9c Organizations (LLM check)"| ORG["Other organizations,<br/>one entity per spelling"]
+    OO["organization_overrides.yaml<br/>(by hand)"] --> ORG
+    CLM -->|"9d Deals"| DEAL["Deal targets"]
+    DA["deal_aliases.yaml<br/>(by hand)"] --> DEAL
     ORG --> NEO
+    DEAL --> NEO
     CLM -->|"10 Load"| NEO[("Neo4j")]
     LNK -->|"layers switched on"| NEO
     SUB --> NEO
@@ -163,12 +170,14 @@ flowchart TD
 | [9](#step-9) | Build Claims (`build_claims`) | [`build_claims.py`](src/build_claims.py), [`entities/annotation.py`](src/entities/annotation.py), [`entities/companies.py`](src/entities/companies.py) | `output/claims.jsonl` | no |
 | [9b](#step-9b) | Claim links (`claim_links`) | [`claim_links.py`](src/claim_links.py) | `output/claim_links.jsonl` | semantic layer only: paid |
 | [9c](#step-9c) | Organizations (`organizations`) | [`entities/organizations.py`](src/entities/organizations.py) | `interim/organizations.jsonl` | paid, small; sends only when named |
+| [9d](#step-9d) | Deals (`deals`) | [`entities/deals.py`](src/entities/deals.py) | `interim/deals.jsonl` | no |
 | [10](#step-10) | Load (`load`) | [`load.py`](src/load.py), [`fiscal.py`](src/fiscal.py) | Neo4j | no |
 
 - Run order follows the table; a letter runs after its number (3b after 3), except 2b: it runs
   before 2, once, and step 2 reads its answers on every later run.
-- Shared code: [`common.py`](src/common.py) (paths, settings, ids), [`llm/`](src/llm/) (OpenAI client,
-  costs), [`checks/`](src/checks/) (the review report and the checks behind it; no step reads them).
+- Shared code: [`common.py`](src/common.py) (paths, settings, ids, `canonical` / `digest`),
+  [`entities/names.py`](src/entities/names.py) (the name keys every entity step compares on),
+  [`llm/`](src/llm/) (OpenAI client, costs), [`checks/`](src/checks/) (the review report and the checks behind it; no step reads them).
 - **Repeats** are a check, not a step: after step 4 the run writes `checks/unit_repeats/`
   ([`checks/unit_repeats.py`](src/checks/unit_repeats.py)); step 7 finds the same repeats itself to
   reuse labels (`label.reuse_repeats`, [`label/reuse.py`](src/label/reuse.py); [#88][pr-88]).
@@ -221,7 +230,7 @@ flowchart LR
     T -->|"IN_RISK_GROUP"| G["RiskGroup (7)"]
 ```
 
-### d. Entities and mentions (steps 6-9)
+### d. Entities and mentions (steps 6-9d)
 
 ```mermaid
 flowchart LR
@@ -240,6 +249,12 @@ flowchart LR
     LINK -->|"10"| MEN["Claim -MENTIONS-> Subsidiary | Segment"]
     HL -->|"10: found_by heading"| MEN
     CM -->|"10"| MC["Claim -MENTIONS-> Company<br/>{role}"]
+    EXT -->|"9c: organization / government<br/>outside the catalog"| ORGN["organizations.jsonl<br/>rules + LLM check"]
+    OO["organization_overrides.yaml"] -->|"9c: after the check"| ORGN
+    ORGN -->|"10: specific only; not the owner's<br/>own Claims, not executive sections"| MO["Claim -MENTIONS-> Organization<br/>{role}; node: kind, owner"]
+    EXT -->|"9d: acquired_or_divested,<br/>else the sentence text"| DL["deals.jsonl"]
+    DA["deal_aliases.yaml"] --> DL
+    DL -->|"10"| DT["Claim.deal_targets"]
 ```
 
 ### e. Units, labels and Claims
@@ -355,7 +370,7 @@ Each module's docstring has the full rules; below is what each step does and wha
   `differs_from_reference`, `overrules_heading`).
 
 <a id="step-6a"></a>
-**[6a] Subsidiaries** ([`src/entities/subsidiaries.py`](src/entities/subsidiaries.py); [diagram](#d-entities-and-mentions-steps-6-9))
+**[6a] Subsidiaries** ([`src/entities/subsidiaries.py`](src/entities/subsidiaries.py); [diagram](#d-entities-and-mentions-steps-6-9d))
 - Reads Exhibit 21 ([Reg. S-K Item 601(b)(21)][sk-601]) of every 10-K in `filings.yaml` from EDGAR
   (needs `SEC_USER_AGENT`); no LLM ([#34][pr-34]). An Exhibit 21 incorporated by reference reuses
   the 10-K it points to.
@@ -475,21 +490,45 @@ Each module's docstring has the full rules; below is what each step does and wha
   "Organisation" / "Organization", a longer name starting with the shorter "Moody's" /
   "Moody's Investors Service").
 - After the pair merges, an entity whose parts were checked differently goes by mentions.
+- After the check (no request changes, so every saved reply still counts):
+  - rule: "United States" / "US" spell "U.S." (decision `auto`);
+  - [`config/organization_overrides.yaml`](config/organization_overrides.yaml), by hand: `same`
+    (one entity, first name = display name) and `not_an_entity` (overrides the check), decision `manual`;
+  - `kind`: `court` for a government body whose name says so, else the entity type;
+  - `owner`: the pipeline company the name starts with ("McKesson Canada" → MCK).
 - Step 10 loads an entity only when the check says specific (`check` in `entities.csv`), with
   one `MENTIONS` edge per Claim that names it (role from step 8b); first / last seen on the node
-  from those Claims' filings.
+  from those Claims' filings. No edge from a Claim of the owner itself (its own affiliate), nor
+  from an executive-officers section (careers, not relationships).
 - A default run only reads saved replies; `--steps organizations` sends.
 - Review: `checks/organizations/` (`entities.csv`, `pairs.csv` with each decision, `dropped.csv`).
+
+<a id="step-9d"></a>
+**[9d] Deals** (no LLM; [`src/entities/deals.py`](src/entities/deals.py))
+- A deal sentence: a stated fact typed `acquisition`, `divestiture` or `merger` (steps 7, 8b).
+- Targets: 8b's named mentions with role `acquired_or_divested`; when 8b named none, the
+  capitalised name after a deal verb ("we acquired ... NeurOps Inc.", "completed the sale of
+  Asda"), only when the filer ("we", "our", "the Company") acts.
+- Left out: executive bios ("held roles at SanDisk until it was acquired by Western Digital"),
+  and `drop` in [`config/deal_aliases.yaml`](config/deal_aliases.yaml) (buyers, share counts).
+- One name per deal: `same` in `deal_aliases.yaml` ("Fikes", "CEFCO Stores" → "Fikes / CEFCO"),
+  then the most frequent spelling of each key ("Medical‑Surgical Solutions" = "... business").
+- Step 10 writes the targets on the Claim: `deal_targets`.
+- Review: `checks/deals/` (`deals.csv`: company × target, types, first / last period, an example;
+  `dropped.csv`).
 
 <a id="step-10"></a>
 **[10] Load** ([`src/load.py`](src/load.py))
 - One Claim node per `claim_id`; all `RiskTheme` / `RiskGroup` nodes; `Subsidiary` + `OWNS` per
   10-K; `Segment` + `HAS_SEGMENT` per filing; `Organization` (step 9c, `check: specific`);
   `MENTIONS` to Subsidiary, Segment, Company (`load.mentions_company`) and Organization
-  (`load.mentions_organization`); the Claim links switched on.
+  (`load.mentions_organization`); `Claim.deal_targets` (step 9d); the Claim links switched on.
 - Only adds and updates (Cypher [`MERGE`][neo4j-merge]); every node and edge has `pipeline_scope`.
   Ids that changed stay in the graph: `python -m src.load --wipe` before a reload.
 - Creates one composite index per node key first.
+- `--only companies organizations deals`: rebuild those parts of a loaded graph in minutes; each
+  part is cleared first (Organization nodes and their edges; `deal_targets`), so the result is
+  the same as a full load of those rows.
 - Fiscal labels ([`src/fiscal.py`](src/fiscal.py)): `fiscal_label()` copied from the RAG team's
   [`rag/ingest.py`][rag-ingest], from `reporting_period_end`, form and the company's fiscal year
   end (cover page DEI). `checks/fiscal/fiscal_labels.csv`: 4 differ from DEI, where DEI is early.
@@ -538,7 +577,9 @@ python run_pipeline.py --steps validate              # 8; then fill config/label
 python run_pipeline.py --steps validate,extract --dry-run   # 8b cost, after the overrides; then without
 python run_pipeline.py --steps build_claims,claim_links --semantic   # 9, 9b
 python run_pipeline.py --steps organizations --dry-run   # 9c cost; then without
+python run_pipeline.py --steps deals                 # 9d (no LLM)
 python run_pipeline.py --steps load --dry-run        # 10: load_preview.cypher; then without
+python -m src.load --only organizations deals        # 10, after editing an overrides / aliases file
 ```
 
 - Paid steps: dry run → `--limit 20` → read the replies → full run. A saved reply is never sent
