@@ -45,6 +45,9 @@ One call, from caller to evidence:
 flowchart TD
     AG["Agent team (in process)<br/>backends.py registers the arms"] --> V
     MC["MCP client<br/>mcp_server.py"] --> V
+    AG --> UC
+    MC --> UC
+    MC --> NB
 
     V["1 Validate input<br/>retrieve.py + contract.py"] --> G["2 Scope gate<br/>scope.py, census from corpus.py"]
     G -.->|"out_of_scope / future_period"| ABS["abstain, no search"]
@@ -65,14 +68,23 @@ flowchart TD
     SQ --> P
     CB --> P
     P["4 Sort, rank, validate output<br/>retrieve.py + contract.py"] --> OUT["evidence rows<br/>(or status + reason via search())"]
+
+    subgraph US["use-case tools: usecases.py, on Neo4j"]
+        UC["risk_compare · risk_change<br/>relationships · ma_timeline"] --> AGG["aggregate Cypher, 10-K only<br/>sets and counts in Python"]
+        AGG --> EV["evidence rows per group<br/>hydrated with the graph arm's fields"]
+    end
+    EV --> ENV["envelope: summary + groups + notes<br/>status / reason"]
+
+    NB["graph_neighbours<br/>neighbours.py"] --> NOUT["nodes and edges<br/>with provenance"]
 ```
 
 - Steps 1, 2 and 4 are the same for every arm; only step 3 differs.
 - Inside the graph arm, a → b → c: a question that a and b do not recognise falls through to
   full text.
 - `graph_neighbours` over MCP calls `neighbours.py` directly, outside `retrieve.py` (none of steps 1–4).
-- The use-case tools also run outside `retrieve.py`: they check tickers and years themselves
-  and validate each evidence row against the contract.
+- The use-case tools also run outside `retrieve.py`: they check tickers and years themselves,
+  answer `out_of_scope` / `missing_fact` in their envelope, and validate each evidence row
+  against the contract.
 - The extraction pipeline's [step 10](../extraction_pipeline/README.md#step-10) loads the graph
   every graph path reads; [the graph](../extraction_pipeline/README.md#the-graph-what-step-10-loads)
   diagram there lists its nodes and edges.
