@@ -73,14 +73,13 @@ Entities named in a heading above the Claim (step 6b, entities/headings.py):
 
 from __future__ import annotations
 
-import hashlib
 import json
 from collections import Counter
 
 from . import source_review
 from .entities import annotation as entity_annotation
 from .entities import companies
-from .common import UNIT_IDENTITY_VERSION, Paths, checks_dir, log, read_jsonl, write_jsonl
+from .common import UNIT_IDENTITY_VERSION, Paths, canonical, checks_dir, digest, log, read_jsonl, write_jsonl
 
 from .validate import CLAIM_TYPES, assessment, held_ids, reviewed_labels
 
@@ -92,14 +91,6 @@ NO_RISK = {"risk_factor_id": None, "risk_category_text": None, "risk_category_un
 STEP = "build_claims"
 
 POSTCHECK_POLICY_VERSION = "batch_review_v3"
-
-
-def canonical(value) -> str:
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-
-
-def digest(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 EXTRACT_FIELDS = ("metrics", "event_type", "affected_object")

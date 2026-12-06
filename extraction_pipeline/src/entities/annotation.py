@@ -45,7 +45,7 @@ A name that is both a subsidiary and a segment (Nike's Converse) links to both.
 import functools
 import re
 
-from .ex21.normalize import entity_key
+from .names import DEFINED_TERM as _DEFINED_TERM, match_key  # noqa: F401
 
 VERSION = "entity_mentions_v4"       # v3 (27 Nov 2026): dictionary hits inside an 8b product, geography, ... mention are not linked
                                      # v4 (2 Dec 2026): 8b organization mentions are matched too (kept only on a catalog hit)
@@ -67,27 +67,6 @@ AUTO_SOURCES = ("exhibit_21", "xbrl")
 LINKED = ("matched", "matched_auto")
 SEGMENT_CUE = re.compile(r"\bsegments?\b", re.I)
 SUBSIDIARY_CUE = re.compile(r"\bsubsidiar(?:y|ies)\b|\bwholly[- ]owned\b", re.I)
-# Hyphens and dashes (Pd), the soft hyphen, and trademark signs read as a space.
-_DASHES = re.compile(r"[­‐-―−﹘﹣－®™©]")
-_LEAD = re.compile(r"^(?:the|our)\s+")
-_DEFINED_TERM = re.compile(r"\s*\([^()]*\)\s*$")      # a trailing defined term: "... (CIFSA)"
-_TRAIL = re.compile(r"(?:\s+(?:reportable|operating|business))?\s+segments?$")
-
-
-def normalized(text):
-    return re.sub(r"\s+", " ", text).strip().casefold()
-
-
-def match_key(name: str) -> str:
-    """The key a mention and a catalog name are compared on (see the module docstring)."""
-    key = entity_key(_DASHES.sub(" ", name or ""))
-    prev = None
-    while prev != key:
-        prev = key
-        key = _TRAIL.sub("", _LEAD.sub("", key)).strip()
-    return key
-
-
 @functools.lru_cache(maxsize=1)
 def settings() -> dict:
     """config/entity_linking.yaml, with guard terms as match keys."""
