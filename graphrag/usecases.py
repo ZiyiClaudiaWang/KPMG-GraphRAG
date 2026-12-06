@@ -31,9 +31,12 @@ MODES = ("coverage", "emphasis")
 KINDS = {"all": None, "counterparties": "counterparty", "regulators": "regulator",
          "courts": "court"}
 MA_EVENTS = ["acquisition", "divestiture", "merger"]
+HYDRATE_BATCH = 200  # claim ids per evidence query; one large call timed out on Aura
 NOTES = {
     "risk": "Themes are model labels (step 5b); the quoted risk factor is the final word.",
     "role": "role is a display label only; the same sentence can get different roles across years.",
+    "label_only": "label_only: every sentence of the risk factor repeats the year before, only its theme label differs; "
+                  "not counted as a change.",
     "ma": "first_fy is the first 10-K in the corpus (from FY2021) naming the deal, not the deal date.",
 }
 
@@ -78,10 +81,11 @@ def _evidence(session, ids: list[str], tool: str, trace_id: str | None) -> dict[
     if not ids:
         return {}
     out = {}
-    for row in _session_run(session, _HYDRATE, ids=ids):
-        ev = gb._to_evidence(row, trace_id)
-        ev["metadata"].update(retrieval_method=METHOD, usecase=tool)
-        out[row["claim_id"]] = ev
+    for i in range(0, len(ids), HYDRATE_BATCH):
+        for row in _session_run(session, _HYDRATE, ids=ids[i:i + HYDRATE_BATCH]):
+            ev = gb._to_evidence(row, trace_id)
+            ev["metadata"].update(retrieval_method=METHOD, usecase=tool)
+            out[row["claim_id"]] = ev
     return out
 
 
@@ -217,13 +221,45 @@ def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "cover
     return _envelope(tool, params, summary, groups, [NOTES["risk"]], trace_id)
 
 
+# Each risk-factor sentence in a 10-K, and the earlier sentences it repeats
+# (same or near-same text), through 10-Q links if needed.
+_FACTOR_LINKS = """
+MATCH (co:Company {ticker: $ticker})-[:FILES]->(:Filing {form: '10-K'})-[:CONTAINS]->(:Section)
+      -[:SUPPORTS]->(a:Claim)
+WHERE a.risk_factor_id IS NOT NULL
+OPTIONAL MATCH (a)-[:SAME_TEXT|NEAR_TEXT*1..4]->(b:Claim)
+WHERE b.risk_factor_id IS NOT NULL
+RETURN a.risk_factor_id AS factor, a.claim_id AS member,
+       collect(DISTINCT [b.risk_factor_id, b.claim_id]) AS repeats
+"""
+
+
+def _carried_over(rows) -> dict[str, set]:
+    """Later factor -> earlier factors it repeats sentence for sentence, both ways."""
+    size, hits = Counter(), defaultdict(lambda: (set(), set()))
+    for r in rows:
+        size[r["factor"]] += 1
+        for g, member in r["repeats"]:
+            if g:
+                mine, theirs = hits[(r["factor"], g)]
+                mine.add(r["member"])
+                theirs.add(member)
+    links = defaultdict(set)
+    for (f, g), (mine, theirs) in hits.items():
+        if len(mine) == size[f] and len(theirs) == size[g]:
+            links[f].add(g)
+    return links
+
+
 def risk_change(ticker: str, fiscal_years: list[int] | None = None, mode: str = "coverage",
                 themes: list[str] | None = None, max_evidence: int = 4,
                 trace_id: str | None = None, session: Any = None) -> dict:
     """How one company's risk themes grow, shrink, appear or disappear across years.
 
     Stays at the theme level ("AI went from 2 risk factors to 5"); it does not
-    say which individual risk factor is new.
+    say which individual risk factor is new. A change where every sentence of
+    the risk factor repeats last year's and only its theme label differs is
+    reported under `label_only`, not as a change.
     """
     tool = "risk_change"
     if not isinstance(ticker, str) or not ticker.strip():
@@ -237,34 +273,83 @@ def risk_change(ticker: str, fiscal_years: list[int] | None = None, mode: str = 
     if len(held) < 2:
         return _abstain(tool, params, "missing_fact", "fewer than two 10-K years to compare", trace_id)
 
+    wanted = _themes(session, themes)
+    # Every theme, so each factor's full label set is known for the label-only check.
     series: dict[str, dict] = {}
-    for r in _risk_rows(session, [ticker], held, _themes(session, themes), mode):
-        s = series.setdefault(r["theme"], {"theme": r["theme"], "group": r["grp"], "by_year": {}})
-        s["by_year"][r["fy"]] = r["factors"]
+    labels: dict[str, set] = defaultdict(set)
+    year_of: dict[str, int] = {}
+    for r in _risk_rows(session, [ticker], held, _themes(session, None), mode):
+        for rf, _ in r["factors"]:
+            labels[rf].add(r["theme"])
+            year_of[rf] = r["fy"]
+        if r["theme"] in wanted:
+            s = series.setdefault(r["theme"], {"theme": r["theme"], "group": r["grp"], "by_year": {}})
+            s["by_year"][r["fy"]] = r["factors"]
+    links = _carried_over(_session_run(session, _FACTOR_LINKS, ticker=ticker))
 
     first, last = held[0], held[-1]
     groups = []
     for s in sorted(series.values(), key=lambda s: s["theme"]):
+        theme = s["theme"]
         counts = {y: len(s["by_year"].get(y, [])) for y in held}
         present = [y for y in held if counts[y]]
+        label_only, net = {}, 0
+        for prev, y in zip(held, held[1:]):
+            now = {rf for rf, _ in s["by_year"].get(y, [])}
+            before = {rf for rf, _ in s["by_year"].get(prev, [])}
+            gained = sum(1 for rf in now if _relabelled(_earlier(rf, prev, links, year_of), theme, labels))
+            lost = sum(1 for g in before if _relabelled(_later(g, y, links, year_of), theme, labels))
+            if gained or lost:
+                label_only[y] = {"gained": gained, "lost": lost}
+                net += gained - lost
+        change = counts[last] - counts[first]
         ends = list(dict.fromkeys([present[0], present[-1]]))
         picks = [p for y in ends for p in s["by_year"][y][:max_evidence]]
         groups.append({
-            "theme": s["theme"], "group": s["group"], "counts": counts,
+            "theme": theme, "group": s["group"], "counts": counts,
             "first_listed": present[0], "last_listed": present[-1],
-            "change": counts[last] - counts[first], "evidence": picks,
+            "change": change, "text_change": change - net, "label_only": label_only,
+            "evidence": picks,
         })
     _fill_evidence(session, groups, tool, trace_id)
 
+    def real_start(g):  # the first listing is not just a relabel of last year's text
+        return g["label_only"].get(g["first_listed"], {}).get("gained", 0) < g["counts"][g["first_listed"]]
+
+    def real_end(g):
+        nxt = held[held.index(g["last_listed"]) + 1]
+        return g["label_only"].get(nxt, {}).get("lost", 0) < g["counts"][g["last_listed"]]
+
     summary = {
         "ticker": ticker, "years": held, "mode": mode,
-        "appeared": {g["theme"]: g["first_listed"] for g in groups if not g["counts"][first]},
-        "disappeared": {g["theme"]: g["last_listed"] for g in groups if not g["counts"][last]},
-        "grew": {g["theme"]: g["change"] for g in groups if g["change"] > 0 and g["counts"][first]},
-        "shrank": {g["theme"]: g["change"] for g in groups if g["change"] < 0 and g["counts"][last]},
+        "appeared": {g["theme"]: g["first_listed"] for g in groups
+                     if not g["counts"][first] and real_start(g)},
+        "disappeared": {g["theme"]: g["last_listed"] for g in groups
+                        if not g["counts"][last] and real_end(g)},
+        "grew": {g["theme"]: g["text_change"] for g in groups
+                 if g["text_change"] > 0 and g["counts"][first]},
+        "shrank": {g["theme"]: g["text_change"] for g in groups
+                   if g["text_change"] < 0 and g["counts"][last]},
+        "label_only": {g["theme"]: sorted(g["label_only"]) for g in groups if g["label_only"]},
     }
-    groups.sort(key=lambda g: (-abs(g["change"]), g["theme"]))
-    return _envelope(tool, params, summary, groups, [NOTES["risk"]], trace_id)
+    groups.sort(key=lambda g: (-abs(g["text_change"]), g["theme"]))
+    notes = [NOTES["risk"], NOTES["label_only"]]
+    return _envelope(tool, params, summary, groups, notes, trace_id)
+
+
+def _earlier(rf: str, year: int, links, year_of) -> list:
+    """Factors in an earlier `year` whose lead sentence is the same (or near) as rf's."""
+    return [g for g in links.get(rf, ()) if year_of.get(g) == year]
+
+
+def _later(rf: str, year: int, links, year_of) -> list:
+    """Factors in a later `year` whose lead sentence is the same (or near) as rf's."""
+    return [f for f, earlier in links.items() if rf in earlier and year_of.get(f) == year]
+
+
+def _relabelled(same_text: list, theme: str, labels) -> bool:
+    """The text carried over, and none of its copies carry the theme."""
+    return bool(same_text) and not any(theme in labels[f] for f in same_text)
 
 
 def _fill_evidence(session, groups, tool, trace_id):
@@ -296,7 +381,9 @@ def _forms(include_10q: bool) -> list[str]:
 def _mention_rows(session, tickers, fy, forms=("10-K",)):
     out = []
     for r in _session_run(session, _MENTIONS, tickers=tickers, fy=fy, forms=list(forms)):
-        name = names.org(r["name"])
+        if r["target_ticker"]:
+            r["name"] = names.COMPANIES.get(r["target_ticker"], r["name"])
+        name = names.org(r["name"], r["ticker"])
         if name:
             kind = ("counterparty" if r["type"] != "government"
                     else "court" if names.COURT.search(name) else "regulator")
@@ -309,7 +396,7 @@ def _specificity(session) -> dict[str, int]:
     who = defaultdict(set)
     for r in _mention_rows(session, None, None):
         if r["type"] == "regulator":
-            who[r["name"]].add(r["ticker"])
+            who[names.key(r["name"])].add(r["ticker"])
     return {n: len(t) for n, t in who.items()}
 
 
@@ -338,8 +425,9 @@ def relationships(tickers: list[str] | str, fiscal_year: int | None = None, kind
     for r in _mention_rows(session, tickers, fiscal_year, _forms(include_10q)):
         if KINDS[kind] and r["type"] != KINDS[kind]:
             continue
-        e = stats.setdefault(r["name"], {"name": r["name"], "type": r["type"],
-                                         "ticker": r["target_ticker"], "by": {}})
+        e = stats.setdefault(names.key(r["name"]), {"name": r["name"], "type": r["type"],
+                                                    "ticker": r["target_ticker"], "by": {}})
+        e["ticker"] = e["ticker"] or r["target_ticker"]
         b = e["by"].setdefault(r["ticker"], {"years": set(), "claims": {}, "roles": Counter()})
         b["years"].add(r["fy"])
         b["claims"].setdefault(r["fy"], r["claim_id"])
@@ -358,7 +446,7 @@ def relationships(tickers: list[str] | str, fiscal_year: int | None = None, kind
                       "_ids": [b["claims"][ys[0]], b["claims"][ys[-1]]]}
         groups.append({"name": e["name"], "type": e["type"], "ticker": e["ticker"],
                        "n_companies": len(by),
-                       "specificity": spec.get(e["name"]) if e["type"] == "regulator" else None,
+                       "specificity": spec.get(names.key(e["name"])) if e["type"] == "regulator" else None,
                        "companies": by})
     groups.sort(key=lambda g: (-g["n_companies"],
                                g["specificity"] if g["specificity"] is not None else 99,
@@ -403,7 +491,6 @@ _MA = """
 MATCH (co:Company)-[:FILES]->(f:Filing)-[:CONTAINS]->(:Section)-[:SUPPORTS]->(c:Claim)
 WHERE f.form IN $forms AND ($tickers IS NULL OR co.ticker IN $tickers)
   AND c.claim_type = 'stated_fact' AND c.event_type IN $events
-  AND c.typed_mentions_json CONTAINS 'acquired_or_divested'
 RETURN co.ticker AS ticker, f.fiscal_year AS fy, c.claim_id AS claim_id, c.event_type AS event_type,
        c.quote AS quote, c.typed_mentions_json AS mentions,
        [(c)-[m:MENTIONS]->(t) WHERE t:Organization OR t:Subsidiary | [m.mention_text, t.name]] AS linked
@@ -412,7 +499,8 @@ RETURN co.ticker AS ticker, f.fiscal_year AS fy, c.claim_id AS claim_id, c.event
 
 def _targets(row) -> set[str]:
     """Deal names in one sentence. Reads the model's typed mentions, since 9c links
-    no Organization for a target that later became a subsidiary (Activision FY2022-23)."""
+    no Organization for a target that later became a subsidiary (Activision FY2022-23);
+    falls back to the sentence text when the model named no target."""
     if names.BIO.search(row["quote"] or ""):
         return set()
     linked = {names.key(text): name for text, name in row["linked"] or [] if text and name}
@@ -426,7 +514,7 @@ def _targets(row) -> set[str]:
             name = names.deal(linked.get(names.key(text), text))
         if name:
             out.add(name)
-    return out
+    return out or set(names.deals_in_text(row["quote"]))
 
 
 def ma_timeline(tickers: list[str] | str | None = None, include_10q: bool = False,

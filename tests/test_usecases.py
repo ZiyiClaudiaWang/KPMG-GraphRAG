@@ -24,8 +24,12 @@ class _Rows:
 class _Session:
     """Answers each use-case query by a marker in its Cypher."""
 
-    def __init__(self, years=None, risk=(), mentions=(), ma=(), claims=()):
+    def __init__(self, years=None, risk=(), mentions=(), ma=(), claims=(), links=()):
         self.years = years or {}
+        # (later factor, earlier factor): one-sentence factors repeating each other
+        self.links = [row for a, b in links for row in (
+            {"factor": a, "member": f"{a}-s", "repeats": [[b, f"{b}-s"]]},
+            {"factor": b, "member": f"{b}-s", "repeats": [[None, None]]})]
         self.risk, self.mentions, self.ma = list(risk), list(mentions), list(ma)
         self.claims = {c["claim_id"]: c for c in claims}
 
@@ -36,6 +40,8 @@ class _Session:
         if "MATCH (t:RiskTheme)" in cypher:
             return _Rows([{"theme": "ai", "grp": "tech"}, {"theme": "climate", "grp": "env"},
                           {"theme": "cyber", "grp": "tech"}])
+        if "SAME_TEXT|NEAR_TEXT" in cypher:
+            return _Rows(self.links)
         if "UNWIND $ids" in cypher:
             return _Rows([self.claims[i] for i in kw["ids"] if i in self.claims])
         if "HAS_RISK_THEME" in cypher:
@@ -92,6 +98,19 @@ def test_org_aliases_junk_and_courts():
     assert names.org("X") is None
     assert names.org("University of California, Berkeley") is None
     assert names.COURT.search("Court of Chancery of the State of Delaware")
+    assert names.org("Festo AG & Co.") == "Festo"
+    assert names.org("Micron Technology") == "Micron"
+    assert names.org("McKesson Canada", filer="MCK") is None  # the filer's own affiliate
+    assert names.key("United States District Court for the District of Delaware") == \
+        names.key("U.S. District Court for the District of Delaware")
+
+
+def test_deal_targets_read_from_text_only_when_the_filer_acts():
+    assert names.deals_in_text("On February 18, 2022, we acquired all the outstanding shares of "
+                               "privately-held NeurOps Inc.") == ["NeurOps"]
+    assert names.deals_in_text("In fiscal 2025, we completed the sale of our Canadian retail "
+                               "disposal group.") == ["Canadian retail disposal group"]
+    assert names.deals_in_text("Microsoft's acquisition of Activision Blizzard closed.") == []
 
 
 def test_bio_sentences_are_recognised():
@@ -144,6 +163,23 @@ def test_risk_change_appeared_and_disappeared():
     assert s["appeared"] == {"ai": 2025}
     assert s["disappeared"] == {"climate": 2024}
     assert next(g for g in env["groups"] if g["theme"] == "cyber")["counts"] == {2024: 1, 2025: 1}
+
+
+def test_risk_change_separates_relabels_from_real_changes():
+    # m4 (FY2025) repeats m3's text (FY2024); only m4 also got the climate label.
+    session = _Session(
+        years={"MSFT": [2024, 2025]},
+        risk=[_risk("MSFT", 2024, "cyber", "m3"), _risk("MSFT", 2025, "cyber", "m4"),
+              _risk("MSFT", 2025, "climate", "m4"), _risk("MSFT", 2025, "ai", "m1")],
+        links=[("m4", "m3")],
+        claims=[_claim("m1", rf="m1"), _claim("m3", fy=2024, rf="m3"), _claim("m4", rf="m4")])
+    env = uc.risk_change("MSFT", session=session)
+    _valid(env)
+    s = env["summary"]
+    assert s["appeared"] == {"ai": 2025}
+    assert s["label_only"] == {"climate": [2025]}
+    climate = next(g for g in env["groups"] if g["theme"] == "climate")
+    assert climate["change"] == 1 and climate["text_change"] == 0
 
 
 # ---------- use case 3 ----------

@@ -43,7 +43,7 @@ Four tools for questions whose answer is a set or a comparison, which one eviden
 | Tool | Arguments | `summary` holds |
 |---|---|---|
 | `risk_compare` | `tickers` (list, or `null` = all), `fiscal_year`, `mode`, `themes`, `max_evidence` | `shared`, `only` (per company), `absent` (per company), `missing_year` |
-| `risk_change` | `ticker`, `fiscal_years` (`null` = all), `mode`, `themes`, `max_evidence` | `years`, `appeared`, `disappeared`, `grew`, `shrank` |
+| `risk_change` | `ticker`, `fiscal_years` (`null` = all), `mode`, `themes`, `max_evidence` | `years`, `appeared`, `disappeared`, `grew`, `shrank`, `label_only` |
 | `relationships` | `tickers`, `fiscal_year` (`null` = all years), `kind`, `include_10q`, `max_groups` | `shared`, `regulators_by_specificity`, `stopped_naming`, `started_naming` |
 | `ma_timeline` | `tickers` (`null` = all), `include_10q` | `timeline`: per company, `target`, `first_fy`, `last_fy`, `types` |
 
@@ -64,9 +64,10 @@ Four tools for questions whose answer is a set or a comparison, which one eviden
 - Risks count at the risk-factor grain (`risk_factor_id`). Evidence is the factor's lead sentence (`metadata.is_factor_lead`), or its first member when the lead is not a Claim.
 - `mode="coverage"` (default) counts primary and secondary themes: "does X disclose it". `mode="emphasis"` counts primary only: "how much weight".
 - `absent` is a grounded "no": the company has a 10-K that year and lists no risk factor under that theme.
-- `relationships` reads `MENTIONS` to Company and Organization. Types: `counterparty`, `regulator`, `court`. `role` is a display label only: never report a relationship change from it.
+- `risk_change` ignores relabels: when every sentence of a risk factor repeats last year's (`SAME_TEXT` / `NEAR_TEXT`) and only its theme label differs, the change goes to `label_only`, not to `appeared` / `grew`. Each group has `change` (raw) and `text_change` (without relabels).
+- `relationships` reads `MENTIONS` to Company and Organization. Types: `counterparty`, `regulator`, `court`. The filer's own affiliates ("McKesson Canada", "NIKE Foundation") are dropped. `role` is a display label only: never report a relationship change from it.
 - Regulators rank by `specificity`: how many pipeline companies name them, fewest first (SEC is 13, DEA is 2).
-- `ma_timeline` counts stated facts typed acquisition, divestiture or merger that name a target, read from the Claim's typed mentions. Executive bios are dropped. `first_fy` is the first filing in the corpus (from FY2021) naming the deal, not the deal date.
+- `ma_timeline` counts stated facts typed acquisition, divestiture or merger that name a target, read from the Claim's typed mentions. When the model named no target, the name after the deal verb is read from the sentence, only if the filer ("we", "our", "the Company") is the actor. Executive bios are dropped. `first_fy` is the first filing in the corpus (from FY2021) naming the deal, not the deal date.
 - Name variants merge through the maps in `graphrag/names.py`; edit them there, no reload needed.
 
 **Example**: `risk_compare(["MSFT", "AAPL"], 2025, mode="emphasis")` → `shared` has 16 themes; `only.MSFT = ["artificial_intelligence", "catastrophic_events"]`.
