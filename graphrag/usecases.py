@@ -15,22 +15,23 @@ Rules built in (agreed in `claude/handoff-user-cases-retrieval.md`):
 - `mode="coverage"` counts primary and secondary themes, `"emphasis"` primary only;
 - `MENTIONS.role` is shown, never used to report a change;
 - regulators rank by specificity (fewest pipeline companies first).
+
+Names, kinds (counterparty / regulator / court) and deal targets come from the graph as the
+extraction pipeline merged and checked them (steps 9c and 9d); nothing is renamed here.
 """
 
 from __future__ import annotations
 
 import copy
-import json
 from collections import Counter, defaultdict
 from typing import Any
 
-from . import contract, graph_backend as gb, names
+from . import contract, graph_backend as gb
 
 METHOD = contract.USECASE_METHOD
 MODES = ("coverage", "emphasis")
 KINDS = {"all": None, "counterparties": "counterparty", "regulators": "regulator",
          "courts": "court"}
-MA_EVENTS = ["acquisition", "divestiture", "merger"]
 HYDRATE_BATCH = 200  # claim ids per evidence query; one large call timed out on Aura
 NOTES = {
     "risk": "Themes are model labels (step 5b); the quoted risk factor is the final word.",
@@ -369,8 +370,9 @@ WHERE f.form IN $forms AND (t:Organization OR t:Company) AND t <> co
   AND ($tickers IS NULL OR co.ticker IN $tickers)
   AND ($fy IS NULL OR f.fiscal_year = $fy)
 RETURN co.ticker AS ticker, f.fiscal_year AS fy, c.claim_id AS claim_id, m.role AS role,
-       coalesce(t.name, t.ticker) AS name, t.ticker AS target_ticker,
-       CASE WHEN t:Company THEN 'company' ELSE t.entity_type END AS type
+       coalesce(t.display_name, t.name, t.ticker) AS name, t.ticker AS target_ticker,
+       CASE WHEN t:Company OR coalesce(t.kind, t.entity_type) = 'organization' THEN 'counterparty'
+            WHEN t.kind = 'court' THEN 'court' ELSE 'regulator' END AS type
 """
 
 
@@ -379,16 +381,8 @@ def _forms(include_10q: bool) -> list[str]:
 
 
 def _mention_rows(session, tickers, fy, forms=("10-K",)):
-    out = []
-    for r in _session_run(session, _MENTIONS, tickers=tickers, fy=fy, forms=list(forms)):
-        if r["target_ticker"]:
-            r["name"] = names.COMPANIES.get(r["target_ticker"], r["name"])
-        name = names.org(r["name"], r["ticker"])
-        if name:
-            kind = ("counterparty" if r["type"] != "government"
-                    else "court" if names.COURT.search(name) else "regulator")
-            out.append({**r, "name": name, "type": kind})
-    return out
+    """Names come merged from the graph (step 9c, organization_overrides.yaml)."""
+    return _session_run(session, _MENTIONS, tickers=tickers, fy=fy, forms=list(forms))
 
 
 def _specificity(session) -> dict[str, int]:
@@ -396,7 +390,7 @@ def _specificity(session) -> dict[str, int]:
     who = defaultdict(set)
     for r in _mention_rows(session, None, None):
         if r["type"] == "regulator":
-            who[names.key(r["name"])].add(r["ticker"])
+            who[r["name"]].add(r["ticker"])
     return {n: len(t) for n, t in who.items()}
 
 
@@ -425,9 +419,8 @@ def relationships(tickers: list[str] | str, fiscal_year: int | None = None, kind
     for r in _mention_rows(session, tickers, fiscal_year, _forms(include_10q)):
         if KINDS[kind] and r["type"] != KINDS[kind]:
             continue
-        e = stats.setdefault(names.key(r["name"]), {"name": r["name"], "type": r["type"],
-                                                    "ticker": r["target_ticker"], "by": {}})
-        e["ticker"] = e["ticker"] or r["target_ticker"]
+        e = stats.setdefault(r["name"], {"name": r["name"], "type": r["type"],
+                                         "ticker": r["target_ticker"], "by": {}})
         b = e["by"].setdefault(r["ticker"], {"years": set(), "claims": {}, "roles": Counter()})
         b["years"].add(r["fy"])
         b["claims"].setdefault(r["fy"], r["claim_id"])
@@ -446,7 +439,7 @@ def relationships(tickers: list[str] | str, fiscal_year: int | None = None, kind
                       "_ids": [b["claims"][ys[0]], b["claims"][ys[-1]]]}
         groups.append({"name": e["name"], "type": e["type"], "ticker": e["ticker"],
                        "n_companies": len(by),
-                       "specificity": spec.get(names.key(e["name"])) if e["type"] == "regulator" else None,
+                       "specificity": spec.get(e["name"]) if e["type"] == "regulator" else None,
                        "companies": by})
     groups.sort(key=lambda g: (-g["n_companies"],
                                g["specificity"] if g["specificity"] is not None else 99,
@@ -489,39 +482,18 @@ def _claims(group: dict) -> int:
 
 _MA = """
 MATCH (co:Company)-[:FILES]->(f:Filing)-[:CONTAINS]->(:Section)-[:SUPPORTS]->(c:Claim)
-WHERE f.form IN $forms AND ($tickers IS NULL OR co.ticker IN $tickers)
-  AND c.claim_type = 'stated_fact' AND c.event_type IN $events
+WHERE f.form IN $forms AND ($tickers IS NULL OR co.ticker IN $tickers) AND c.deal_targets IS NOT NULL
 RETURN co.ticker AS ticker, f.fiscal_year AS fy, c.claim_id AS claim_id, c.event_type AS event_type,
-       c.quote AS quote, c.typed_mentions_json AS mentions,
-       [(c)-[m:MENTIONS]->(t) WHERE t:Organization OR t:Subsidiary | [m.mention_text, t.name]] AS linked
+       c.deal_targets AS targets
 """
-
-
-def _targets(row) -> set[str]:
-    """Deal names in one sentence. Reads the model's typed mentions, since 9c links
-    no Organization for a target that later became a subsidiary (Activision FY2022-23);
-    falls back to the sentence text when the model named no target."""
-    if names.BIO.search(row["quote"] or ""):
-        return set()
-    linked = {names.key(text): name for text, name in row["linked"] or [] if text and name}
-    out = set()
-    for m in json.loads(row["mentions"] or "[]"):
-        if m.get("role") != "acquired_or_divested" or m.get("reference_kind") != "named":
-            continue
-        text = m.get("mention_text") or ""
-        name = names.deal(text)
-        if name and names.key(name) == names.key(text):
-            name = names.deal(linked.get(names.key(text), text))
-        if name:
-            out.add(name)
-    return out or set(names.deals_in_text(row["quote"]))
 
 
 def ma_timeline(tickers: list[str] | str | None = None, include_10q: bool = False,
                 trace_id: str | None = None, session: Any = None) -> dict:
     """Each company's acquisitions and divestitures, by the first and last 10-K naming them.
 
-    Counts stated facts typed acquisition/divestiture/merger that name a target.
+    Reads Claim.deal_targets (extraction step 9d): stated facts typed acquisition, divestiture
+    or merger, with their targets merged and executive bios left out.
     `include_10q` adds deals first named in a 10-Q.
     """
     tool = "ma_timeline"
@@ -532,11 +504,10 @@ def ma_timeline(tickers: list[str] | str | None = None, include_10q: bool = Fals
         return _abstain(tool, params, "out_of_scope", why, trace_id)
 
     deals: dict[tuple, dict] = {}
-    for r in sorted(_session_run(session, _MA, tickers=tickers, events=MA_EVENTS,
-                                       forms=_forms(include_10q)),
+    for r in sorted(_session_run(session, _MA, tickers=tickers, forms=_forms(include_10q)),
                     key=lambda r: (r["fy"], r["claim_id"])):
-        for target in _targets(r):
-            d = deals.setdefault((r["ticker"], names.key(target)), {
+        for target in r["targets"]:
+            d = deals.setdefault((r["ticker"], target), {
                 "ticker": r["ticker"], "target": target, "types": set(),
                 "years": set(), "claims": [], "_first": r["claim_id"]})
             d["types"].add(r["event_type"])

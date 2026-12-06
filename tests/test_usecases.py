@@ -9,7 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from graphrag import contract, names  # noqa: E402
+from graphrag import contract  # noqa: E402
 from graphrag import usecases as uc  # noqa: E402
 
 
@@ -47,10 +47,10 @@ class _Session:
         if "HAS_RISK_THEME" in cypher:
             return _Rows([r for r in self.risk if r["ticker"] in kw["tickers"]
                           and r["fy"] in kw["years"] and r["theme"] in kw["themes"]])
-        if "MENTIONS]->(t)" in cypher and "typed_mentions_json" not in cypher:
+        if "MENTIONS]->(t)" in cypher:
             return _Rows([r for r in self.mentions
                           if kw["tickers"] is None or r["ticker"] in kw["tickers"]])
-        if "typed_mentions_json" in cypher:
+        if "deal_targets" in cypher:
             return _Rows(self.ma)
         raise AssertionError(cypher)
 
@@ -80,43 +80,6 @@ def _valid(env):
             contract.validate_evidence(row)
             assert row["metadata"]["retrieval_method"] == contract.USECASE_METHOD
     json.dumps(env)  # MCP-serialisable
-
-
-# ---------- names ----------
-
-def test_deal_variants_collapse_to_one_name():
-    for text in ["Fikes", '"Fikes"', "the Fikes acquisition", "CEFCO Stores, LLC"]:
-        assert names.deal(text) == "Fikes / CEFCO"
-    assert names.deal("CathWorks Ltd. (CathWorks)") == "CathWorks"
-    assert names.key("our acquisition of Playdots") == names.key("Playdots")
-    assert names.deal("acquisitions of companies, net of cash acquired") is None
-
-
-def test_org_aliases_junk_and_courts():
-    assert names.org("United States Department of Justice") == "U.S. Department of Justice"
-    assert names.org("Samsung Electronics Co., Ltd.") == "Samsung"
-    assert names.org("X") is None
-    assert names.org("University of California, Berkeley") is None
-    assert names.COURT.search("Court of Chancery of the State of Delaware")
-    assert names.org("Festo AG & Co.") == "Festo"
-    assert names.org("Micron Technology") == "Micron"
-    assert names.org("McKesson Canada", filer="MCK") is None  # the filer's own affiliate
-    assert names.key("United States District Court for the District of Delaware") == \
-        names.key("U.S. District Court for the District of Delaware")
-
-
-def test_deal_targets_read_from_text_only_when_the_filer_acts():
-    assert names.deals_in_text("On February 18, 2022, we acquired all the outstanding shares of "
-                               "privately-held NeurOps Inc.") == ["NeurOps"]
-    assert names.deals_in_text("In fiscal 2025, we completed the sale of our Canadian retail "
-                               "disposal group.") == ["Canadian retail disposal group"]
-    assert names.deals_in_text("Microsoft's acquisition of Activision Blizzard closed.") == []
-
-
-def test_bio_sentences_are_recognised():
-    assert names.BIO.search("Mr. Bhatia held several executive roles at SanDisk until it was acquired")
-    assert names.BIO.search("Prior to joining Western Digital, he served as CFO at Dialog")
-    assert not names.BIO.search("On October 13, 2023, we completed our acquisition of Activision")
 
 
 # ---------- use cases 1 and 2 ----------
@@ -184,7 +147,7 @@ def test_risk_change_separates_relabels_from_real_changes():
 
 # ---------- use case 3 ----------
 
-def _mention(ticker, fy, name, cid, type_="organization", role="competitor"):
+def _mention(ticker, fy, name, cid, type_="counterparty", role="competitor"):
     return {"ticker": ticker, "fy": fy, "claim_id": cid, "role": role, "name": name,
             "target_ticker": None, "type": type_}
 
@@ -192,13 +155,12 @@ def _mention(ticker, fy, name, cid, type_="organization", role="competitor"):
 def test_relationships_shared_regulators_and_changes():
     session = _Session(
         years={"MU": [2024, 2025], "WDC": [2024, 2025], "MCK": [2025]},
-        mentions=[_mention("MU", 2024, "Samsung Electronics Co., Ltd.", "c1"),
+        mentions=[_mention("MU", 2024, "Samsung", "c1"),
                   _mention("WDC", 2025, "Samsung", "c2", role="supplier"),
-                  _mention("MU", 2025, "X", "c3"),
-                  _mention("MU", 2025, "U.S. Department of Commerce", "c4", "government", "authority"),
-                  _mention("MCK", 2025, "U.S. Department of Commerce", "c5", "government"),
-                  _mention("MU", 2025, "BIS", "c6", "government"),
-                  _mention("MU", 2025, "Federal Court of Canada", "c7", "government")],
+                  _mention("MU", 2025, "U.S. Department of Commerce", "c4", "regulator", "authority"),
+                  _mention("MCK", 2025, "U.S. Department of Commerce", "c5", "regulator"),
+                  _mention("MU", 2025, "BIS", "c6", "regulator"),
+                  _mention("MU", 2025, "Federal Court of Canada", "c7", "court")],
         claims=[_claim(c, t) for c, t in [("c1", "MU"), ("c2", "WDC"), ("c4", "MU"),
                                           ("c6", "MU"), ("c7", "MU")]])
     env = uc.relationships(["MU", "WDC"], session=session)
@@ -216,21 +178,11 @@ def test_relationships_shared_regulators_and_changes():
 
 # ---------- use case 4 ----------
 
-def _ma(ticker, fy, cid, text, quote="We completed the acquisition.", linked=()):
-    return {"ticker": ticker, "fy": fy, "claim_id": cid, "event_type": "acquisition",
-            "quote": quote, "linked": [list(x) for x in linked],
-            "mentions": json.dumps([{"mention_text": text, "role": "acquired_or_divested",
-                                     "reference_kind": "named"}])}
-
-
-def test_ma_timeline_merges_names_and_drops_bios():
-    session = _Session(
-        years={"CASY": [2025, 2026], "MU": [2025]},
-        ma=[_ma("CASY", 2025, "k1", "Fikes"), _ma("CASY", 2026, "k2", "CEFCO Stores, LLC"),
-            _ma("MU", 2025, "k3", "SanDisk Corporation",
-                quote="Mr. Bhatia held roles at SanDisk until it was acquired by Western Digital."),
-            _ma("CASY", 2025, "k4", "Minit Mart LLC", linked=[("Minit Mart LLC", "Minit Mart")])],
-        claims=[_claim(c, "CASY") for c in ("k1", "k2", "k4")])
+def test_ma_timeline_groups_graph_targets():
+    rows = [{"ticker": "CASY", "fy": fy, "claim_id": cid, "event_type": "acquisition", "targets": t}
+            for fy, cid, t in [(2025, "k1", ["Fikes / CEFCO"]), (2026, "k2", ["Fikes / CEFCO"]),
+                               (2025, "k4", ["Minit Mart"])]]
+    session = _Session(years={"CASY": [2025, 2026]}, ma=rows, claims=[_claim(c, "CASY") for c in ("k1", "k2", "k4")])
     env = uc.ma_timeline(session=session)
     _valid(env)
     assert env["summary"]["timeline"] == {"CASY": [
