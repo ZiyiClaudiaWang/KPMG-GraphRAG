@@ -79,7 +79,12 @@ SHARED_FILTERS = frozenset({
 # know an id before seeing one.
 RISK_FILTERS = frozenset({"risk_theme", "risk_group"})
 
-GRAPH_FILTERS = SHARED_FILTERS | {"max_hops"} | RISK_FILTERS
+# Served by walking Claim-[:MENTIONS]->Segment. The structured arm has taken
+# `segment` since it was written, so a caller filtering by segment had to know
+# which arm it was talking to. Now neither does.
+SEGMENT_FILTERS = frozenset({"segment"})
+
+GRAPH_FILTERS = SHARED_FILTERS | {"max_hops"} | RISK_FILTERS | SEGMENT_FILTERS
 STRUCTURED_FILTERS = SHARED_FILTERS | {"concept", "segment", "basis"}
 # The generated-Cypher arm takes the same keys as the graph arm. It is a
 # separate name because the two arms answer differently, not because they are

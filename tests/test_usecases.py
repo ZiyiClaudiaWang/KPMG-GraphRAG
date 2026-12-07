@@ -24,7 +24,9 @@ class _Rows:
 class _Session:
     """Answers each use-case query by a marker in its Cypher."""
 
-    def __init__(self, years=None, risk=(), mentions=(), ma=(), claims=(), links=()):
+    def __init__(self, years=None, risk=(), mentions=(), ma=(), claims=(), links=(),
+                 segments=(), segment_claims=()):
+        self.segments, self.segment_claims = list(segments), list(segment_claims)
         self.years = years or {}
         # (later factor, earlier factor): one-sentence factors repeating each other
         self.links = [row for a, b in links for row in (
@@ -52,6 +54,14 @@ class _Session:
                           if kw["tickers"] is None or r["ticker"] in kw["tickers"]])
         if "deal_targets" in cypher:
             return _Rows(self.ma)
+        if "HAS_SEGMENT" in cypher:
+            return _Rows([r for r in self.segments
+                          if (kw["tickers"] is None or r["ticker"] in kw["tickers"])
+                          and (not kw["annual_only"] or r["fp"] == "FY")])
+        if "MENTIONS]->(sg:Segment)" in cypher:
+            return _Rows([r for r in self.segment_claims
+                          if r["ticker"] in kw["tickers"]
+                          and r["segment_id"] in kw["segment_ids"]])
         raise AssertionError(cypher)
 
 
@@ -226,3 +236,66 @@ def test_ma_timeline_groups_graph_targets():
     fikes = env["groups"][0]
     assert fikes["n_sentences"] == 3
     assert [r["metadata"]["claim_id"] for r in fikes["evidence"]] == ["k1", "k2"]      # the dated, priced sentence first
+
+
+# ---------- use case 5: segments ----------
+
+def _seg(ticker, name, fy, fp="FY", sid=None):
+    return {"ticker": ticker, "name": name, "segment_id": sid or name.lower().replace(" ", "-"),
+            "xbrl_members": [], "fy": fy, "fp": fp, "accession_number": "0000000000-25-000001"}
+
+
+def _segment_session():
+    return _Session(
+        years={"MSFT": [2025, 2026]},
+        segments=[_seg("MSFT", "Intelligent Cloud", 2025), _seg("MSFT", "Intelligent Cloud", 2026),
+                  _seg("MSFT", "Agents And Infra", 2027, "Q1")],
+        segment_claims=[{"ticker": "MSFT", "segment_id": "intelligent-cloud",
+                         "name": "Intelligent Cloud", "fy": 2026, "claim_id": "s1",
+                         "quote": "Intelligent Cloud revenue increased."},
+                        {"ticker": "MSFT", "segment_id": "intelligent-cloud",
+                         "name": "Intelligent Cloud", "fy": 2026, "claim_id": "s2",
+                         "quote": "Revenue increased."}],
+        claims=[_claim("s1", quote="Intelligent Cloud revenue increased."),
+                _claim("s2", quote="Revenue increased.")])
+
+
+def test_segment_timeline_reports_years_and_periods():
+    env = uc.segment_timeline("MSFT", trace_id="t", session=_segment_session())
+    _valid(env)
+    cloud = next(g for g in env["groups"] if g["segment"] == "Intelligent Cloud")
+    assert (cloud["first_fy"], cloud["last_fy"]) == (2025, 2026)
+    assert cloud["periods"] == ["FY2025 FY", "FY2026 FY"]
+
+
+def test_a_restructure_shows_as_stopped_and_started():
+    """The old segments end, the new ones begin in the same newest year."""
+    env = uc.segment_timeline("MSFT", trace_id="t", session=_segment_session())
+    assert env["summary"]["stopped_reporting"] == {"MSFT": ["Intelligent Cloud"]}
+    assert env["summary"]["started_reporting"] == {"MSFT": ["Agents And Infra"]}
+
+
+def test_a_newest_year_of_one_quarter_says_so():
+    """Calling a single 10-Q a full year would overstate the restructure."""
+    env = uc.segment_timeline("MSFT", trace_id="t", session=_segment_session())
+    new = next(g for g in env["groups"] if g["segment"] == "Agents And Infra")
+    assert new["latest_year_filings"] == 1
+    assert new["periods"] == ["FY2027 Q1"]
+
+
+def test_excluding_10q_hides_a_restructure_still_only_in_a_quarter():
+    """include_10q defaults True for exactly this reason."""
+    env = uc.segment_timeline("MSFT", include_10q=False, trace_id="t", session=_segment_session())
+    assert [g["segment"] for g in env["groups"]] == ["Intelligent Cloud"]
+
+
+def test_segment_evidence_prefers_a_sentence_that_names_the_segment():
+    """MENTIONS is edge-level, so the newest claim may not describe the segment."""
+    env = uc.segment_timeline("MSFT", trace_id="t", session=_segment_session())
+    cloud = next(g for g in env["groups"] if g["segment"] == "Intelligent Cloud")
+    assert "Intelligent Cloud" in cloud["evidence"][0]["quote"]
+
+
+def test_segment_timeline_abstains_out_of_scope():
+    env = uc.segment_timeline("INTC", trace_id="t", session=_segment_session())
+    assert (env["status"], env["reason"]) == ("abstain", "out_of_scope")

@@ -145,6 +145,10 @@ _DERIVED_FILTERS = {"fiscal_year", "fiscal_period"}
 # return the same answer.
 _RISK_FILTERS = set(contract.RISK_FILTERS)
 
+# Served by walking Claim-[:MENTIONS]->Segment, so also neither a property
+# nor derived. _segment_clause builds it.
+_SEGMENT_FILTERS = set(contract.SEGMENT_FILTERS)
+
 # Every key this arm serves, however it serves it: as a property, as a derived
 # window, or by walking an edge. One declaration because there are two readers
 # — _check_filters, which accepts a call, and vocabulary.filters(), which tells
@@ -152,7 +156,8 @@ _RISK_FILTERS = set(contract.RISK_FILTERS)
 # the property map and the derived set and nothing else, so it reported
 # risk_theme and risk_group as refused while the arm was serving both. A
 # caller reading the report would have switched risk filtering off for good.
-SERVED_FILTERS = frozenset(_FILTER_TO_PROPERTY) | _DERIVED_FILTERS | _RISK_FILTERS
+SERVED_FILTERS = (frozenset(_FILTER_TO_PROPERTY) | _DERIVED_FILTERS
+                  | _RISK_FILTERS | _SEGMENT_FILTERS)
 
 _YEAR_SPAN = 364
 _QUARTER_SPAN = 90
@@ -232,13 +237,14 @@ def close() -> None:
     one's taxonomy and fiscal calendar — and a wrong answer that needs no query
     is the hardest kind to notice.
     """
-    global _driver, _CALENDAR, _FISCAL_LABELS, _RISK_VOCABULARY
+    global _driver, _CALENDAR, _FISCAL_LABELS, _RISK_VOCABULARY, _SEGMENT_VOCABULARY
     if _driver is not None:
         _driver.close()
         _driver = None
     _CALENDAR = None
     _FISCAL_LABELS = None
     _RISK_VOCABULARY = None
+    _SEGMENT_VOCABULARY = None
 
 
 def ensure_index(driver=None) -> None:
@@ -456,12 +462,81 @@ def _risk_clause(filters: dict) -> tuple[list[str], dict]:
     return clauses, params
 
 
+_SEGMENT_VOCABULARY = None
+
+
+def _segment_vocabulary(driver=None) -> dict[str, str]:
+    """Every segment name and id in the graph, keyed by its casefolded spelling.
+
+    Read once and cached, like the risk taxonomy. Aliases are included because
+    a filing writes "Intelligent Cloud" and XBRL writes a member tag, and a
+    caller should be able to send either.
+    """
+    global _SEGMENT_VOCABULARY
+    if _SEGMENT_VOCABULARY is None:
+        driver = driver or connect()
+        with driver.session(database=_database) as session:
+            rows = session.run(
+                "MATCH (sg:Segment) RETURN sg.segment_id AS segment_id, sg.name AS name, "
+                "coalesce(sg.aliases, []) AS aliases, coalesce(sg.xbrl_members, []) AS members"
+            ).data()
+        vocabulary = {}
+        for row in rows:
+            for spelling in [row["name"], row["segment_id"], *row["aliases"], *row["members"]]:
+                if spelling:
+                    vocabulary[str(spelling).casefold()] = row["segment_id"]
+        _SEGMENT_VOCABULARY = vocabulary
+    return _SEGMENT_VOCABULARY
+
+
+def _check_segment_values(filters: dict, driver=None) -> None:
+    """Refuse a segment this graph does not report, and name what is valid.
+
+    Letting an unknown value through returns zero rows, which the envelope
+    reports as `missing_fact` — a filing that says nothing, rather than a
+    filter nobody serves. That is the defect #134 fixed for sections.
+    """
+    known = _segment_vocabulary(driver)
+    value = filters["segment"]
+    values = list(value) if isinstance(value, (list, tuple, set)) else [value]
+    unknown = [v for v in values if str(v).casefold() not in known]
+    if unknown:
+        names = sorted({n for n in known if " " in n})  # the readable spellings
+        raise ValueError(
+            f"segment={unknown[0]!r} is not reported in this graph. "
+            f"Valid values include: {', '.join(names[:12])}"
+        )
+
+
+def _segment_clause(filters: dict) -> tuple[list[str], dict]:
+    """Keep claims that name one of these segments.
+
+    An EXISTS subquery for the same reason as the risk clause: a claim can
+    mention several segments, and joining them in would return it once each.
+    Values are resolved to segment ids first, so a name, an alias and an XBRL
+    member all reach the same rows.
+    """
+    if "segment" not in filters:
+        return [], {}
+    value = filters["segment"]
+    values = list(value) if isinstance(value, (list, tuple, set)) else [value]
+    if not values:
+        raise ValueError("segment is an empty list; give at least one value or drop the filter")
+    known = _segment_vocabulary()
+    ids = sorted({known[str(v).casefold()] for v in values if str(v).casefold() in known})
+    return ([f"EXISTS {{ MATCH (c)-[:MENTIONS]->(sg:Segment) WHERE sg.segment_id IN $segment }}"],
+            {"segment": ids})
+
+
 def _where_clause(filters: dict) -> tuple[str, dict]:
     """Turn the supported filters into Cypher and its parameters."""
     clauses, params = [], {}
     risk_clauses, risk_params = _risk_clause(filters)
     clauses.extend(risk_clauses)
     params.update(risk_params)
+    segment_clauses, segment_params = _segment_clause(filters)
+    clauses.extend(segment_clauses)
+    params.update(segment_params)
     if "fiscal_year" in filters or "fiscal_period" in filters:
         clause, fiscal_params = _fiscal_clause(filters)
         clauses.append(clause)
@@ -817,6 +892,8 @@ def search(query: str, filters: dict | None = None, top_k: int = 10,
     # is the caller's mistake and must not look like an empty corpus.
     if set(filters) & contract.RISK_FILTERS:
         _check_risk_values(filters, driver)
+    if set(filters) & contract.SEGMENT_FILTERS:
+        _check_segment_values(filters, driver)
 
     try:
         with driver.session(database=_database) as session:

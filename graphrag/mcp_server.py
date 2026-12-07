@@ -1,13 +1,16 @@
 """Both retrieval arms, over MCP, so an agent can call them without our source tree.
 
-Nine tools, each one a thin layer over something that already exists:
+Twelve tools, each one a thin layer over something that already exists:
 
     graph_search(query, filters, top_k, trace_id)       -> retrieve.search(tool="graph")
     structured_search(query, filters, top_k, trace_id)  -> retrieve.search(tool="structured")
     graph_neighbours(entity, relation_types, depth, as_of) -> neighbours.neighbours()
     describe_filters()                                  -> vocabulary.filters()
     describe_corpus()                                   -> corpus.corpus()
-    risk_compare / risk_change / relationships / ma_timeline -> usecases.*
+    describe_capabilities()                              -> capability.capabilities()
+    resolve_terms(terms, kinds)                         -> capability.resolve()
+    risk_compare / risk_change / relationships / ma_timeline / segment_timeline
+                                                        -> usecases.*
 
 Run it:
 
@@ -568,9 +571,26 @@ def resolve_terms(terms: list[str], kinds: list[str] | None = None) -> ResolveRe
     return report
 
 
+def segment_timeline(tickers: list[str] | None = None, include_10q: bool = True,
+                     trace_id: str | None = None) -> UseCaseResponse:
+    """Each company's reported segments, and the years and periods each was reported in.
+
+    A segment whose `last_fy` is behind the company's newest reported year
+    stopped being reported, and one whose `first_fy` is that newest year has
+    just started: together those are a restructure. `summary.stopped_reporting`
+    and `summary.started_reporting` name both sides.
+
+    `include_10q` defaults to True, unlike the other tools, because segments
+    are reported quarterly and a restructure reaches a 10-Q first. Read
+    `latest_year_filings` before calling the newest year a full year — one
+    means it is a single quarter.
+    """
+    return _stamped(usecases.segment_timeline(tickers, include_10q, trace_id))
+
+
 TOOLS = (graph_search, structured_search, graph_neighbours,
          describe_filters, describe_corpus, describe_capabilities, resolve_terms,
-         risk_compare, risk_change, relationships, ma_timeline)
+         risk_compare, risk_change, relationships, ma_timeline, segment_timeline)
 
 
 # What the arms raise on purpose, and a caller can act on: a filter this arm

@@ -97,6 +97,17 @@ TOOLS: dict[str, dict[str, Any]] = {
             "missing_fact": "no company names any of `names`",
         },
     },
+    "segment_timeline": {
+        "answers": "Which segments a company reports, in which years and periods, and which it "
+                   "started or stopped reporting.",
+        "params": {
+            "tickers": {"type": "list[str] | null", "values_from": "ticker", "default": None,
+                        "null_means": "every company"},
+            "include_10q": {"type": "bool", "default": True,
+                            "note": "defaults True here: a restructure reaches a 10-Q first"},
+        },
+        "abstains": {"out_of_scope": "a ticker that is not in the graph"},
+    },
     "ma_timeline": {
         "answers": "Acquisitions and divestitures per company, with the first and last filing naming each.",
         "params": {
@@ -116,6 +127,8 @@ RULES = (
     "`label_only` is the same text as last year with a different label. It is not a new or dropped risk.",
     "`role` is a display label. Never report a relationship change from a role change.",
     "`ma_timeline.first_fy` is the first filing naming the deal, not the deal date. Data starts at FY2021.",
+    "`segment_timeline` first_fy and last_fy are the filings reporting the segment, not when it "
+    "was created or closed. Check `latest_year_filings`: one means the newest year is a single quarter.",
 )
 
 

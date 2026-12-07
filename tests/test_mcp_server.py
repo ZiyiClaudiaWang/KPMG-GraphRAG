@@ -183,7 +183,8 @@ def test_the_published_tools_are_the_ones_we_mean(server):
     assert names == {"graph_search", "structured_search", "graph_neighbours",
                      "describe_filters", "describe_corpus", "describe_capabilities",
                      "resolve_terms",
-                     "risk_compare", "risk_change", "relationships", "ma_timeline"}
+                     "risk_compare", "risk_change", "relationships", "ma_timeline",
+                     "segment_timeline"}
 
 
 def test_cypher_is_not_published(server):
