@@ -125,7 +125,8 @@ class TestCandidates(unittest.TestCase):
 class AfterCheck(unittest.TestCase):
     """Rules and overrides applied after the check: they change no request."""
 
-    CFG = {"same": [["CXMT", "ChangXin Memory Technologies, Inc."]], "not_an_entity": ["X"]}
+    CFG = {"same": [["CXMT", "ChangXin Memory Technologies, Inc."]], "not_an_entity": ["X"],
+           "owner": {"MSFT": ["GitHub"]}}
 
     def test_us_spelling_and_overrides_merge(self):
         info = {"tickers": Counter({"MU": 1})}
@@ -144,7 +145,8 @@ class AfterCheck(unittest.TestCase):
                 {"keys": ["x"], "name": "X", "entity_type": "organization", "check": "specific"},
                 {"keys": ["delaware courts"], "name": "Delaware Courts", "entity_type": "government", "check": "specific"},
                 {"keys": ["mckesson canada"], "name": "McKesson Canada", "entity_type": "organization",
-                 "check": "specific"}]
+                 "check": "specific"},
+                {"keys": ["github"], "name": "GitHub", "entity_type": "organization", "check": "specific"}]
         from src.entities import companies
         with patch.object(companies, "config", lambda: {"names": {"mckesson": "MCK"}}):
             org.finish(ents, self.CFG)
@@ -153,6 +155,7 @@ class AfterCheck(unittest.TestCase):
         self.assertEqual(ents[2]["kind"], "court")
         self.assertEqual(ents[0]["kind"], "organization")
         self.assertEqual(ents[3]["owner"], "MCK")
+        self.assertEqual(ents[4]["owner"], "MSFT")
 
     def test_step_10_skips_own_affiliates_and_careers(self):
         import re
@@ -172,6 +175,8 @@ class AfterCheck(unittest.TestCase):
             self.assertEqual([m["org_id"] for m in org.claim_mentions(c("0000000001"), idx, set())], ["o1", "o2"])
             self.assertEqual(org.claim_mentions(c("0000000001", "Executive Officers of the Registrant"),
                                                 idx, set()), [])
+            # the filing's Exhibit 21 lists one of Sony's names: Sony is the filer's own there
+            self.assertEqual([m["org_id"] for m in org.claim_mentions(c("0000000001"), idx, {"sony"})], ["o1"])
 
 
 if __name__ == "__main__":
