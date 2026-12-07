@@ -14,7 +14,7 @@ themes of the old `config/risk_themes.csv` / `risk_theme_map.csv` (26 Nov 2026).
 ## Design (26 Nov 2026)
 
 - Each risk factor (a lead and the units under it) is classified once: one primary theme, and up
-  to two secondary themes, each with the sentences that support it.
+  to four secondary themes (two before prompt v2, 6 Dec 2026), each with the sentences that support it.
 - Every Claim of the risk factor gets the primary theme (`scope: risk_factor`). A secondary theme
   goes only to its supporting sentences (`scope: sentence`).
 - The model picks fine themes only; the group follows from `themes.csv`.

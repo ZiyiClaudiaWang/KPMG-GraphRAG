@@ -2,7 +2,7 @@
 
 Input : data/interim/risk_factors.jsonl and risk_assignments.jsonl (step 5),
         data/output/sentences.jsonl (step 4, the units' text), config/risk_taxonomy/themes.csv,
-        prompts/risk_themes_v1.txt
+        prompts/risk_themes_v2.txt
 Output: data/interim/risk_themes.jsonl                  one row per risk factor the model answered
         data/output/usage_risk_themes.jsonl             this step's spend (its own budget_usd)
         data/checks/risk_themes/requests.csv            one row per risk factor: its request, reply saved?
@@ -10,7 +10,7 @@ Output: data/interim/risk_themes.jsonl                  one row per risk factor 
 
 One request per risk factor (step 5 defines them): the lead and its units as s1, s2, ... and the
 32 themes of themes.csv with their definitions. The model returns one primary theme (or
-"unknown") and up to two secondary themes, each with the sentence ids that support it. It picks
+"unknown") and up to four secondary themes, each with the sentence ids that support it. It picks
 themes only, never groups, and is shown neither the filing's heading nor reference_labels.csv.
 
 Separate from step 7 (label) on purpose: the unit is a whole risk factor, not a section batch,
@@ -47,9 +47,9 @@ from .taxonomy import category_key
 
 STEP = "risk_themes"
 RUNNER_VERSION = "kelly_risk_themes_v1"
-PROMPT_VERSION = "risk_themes_v1"
+PROMPT_VERSION = "risk_themes_v2"     # v2: up to four secondary themes (v1: two)
 SHOWN_PREFILTERS = risk_factors.MEMBER_PREFILTERS   # shown to the model = the members of the risk factor
-MAX_SECONDARY = 2
+MAX_SECONDARY = 4
 
 THEME_SOURCE = "llm"           # HAS_RISK_THEME.source: themes come from this step
 THEME_STATUSES = ["classified", "unknown", "not_classified", "no_risk_factor", "not_a_claim", "risk_summary"]
@@ -86,9 +86,10 @@ def shown(rf: dict, max_units: int) -> list[dict]:
 
 
 def answer_room(n_units: int, cfg: dict) -> int:
-    """Output tokens a reply may use. Two secondary themes may list every sentence id ("s85", about
-    4 tokens each), so the room grows with the risk factor: a cut reply stops the run."""
-    return max(int(cfg.get("answer_tokens", 300)), 100 + 8 * n_units)
+    """Output tokens a reply may use. The secondary themes together may list every sentence id
+    ("s85", about 4 tokens each) more than once, so the room grows with the risk factor: a cut
+    reply stops the run."""
+    return max(int(cfg.get("answer_tokens", 300)), 100 + 12 * n_units)
 
 
 def plans(factors: list[dict], cfg: dict) -> list[dict]:
@@ -129,7 +130,7 @@ def unique(todo: list[dict]) -> list[dict]:
 
 def expected_answer_tokens(todo: list[dict]) -> list[int]:
     """About 15 tokens for the primary theme and 25 per secondary with a few ids, plus the envelope."""
-    return [70 for _ in todo]
+    return [110 for _ in todo]
 
 
 # ---------- replies ----------
@@ -138,7 +139,7 @@ def answer(plan: dict, record: dict) -> tuple[list[str], list[str], dict | None]
     """(problems that reject the reply, notes on parts dropped, the result in unit_ids).
 
     Dropped, with a note: a secondary equal to the primary or to an earlier secondary, more than
-    two, sentence ids that were not sent, a secondary left with no sentence.
+    MAX_SECONDARY, sentence ids that were not sent, a secondary left with no sentence.
     """
     from ..llm.client import parse_reply
     problems, parsed = parse_reply(record["raw_response"], schema(list(risk_taxonomy.themes()))["schema"],

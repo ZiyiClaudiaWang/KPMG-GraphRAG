@@ -43,8 +43,8 @@ Four tools for questions whose answer is a set or a comparison, which one eviden
 | Tool | Arguments | `summary` holds |
 |---|---|---|
 | `risk_compare` | `tickers` (list, or `null` = all), `fiscal_year`, `mode`, `themes`, `max_evidence` | `shared`, `only` (per company), `absent` (per company), `missing_year` |
-| `risk_change` | `ticker`, `fiscal_years` (`null` = all), `mode`, `themes`, `max_evidence` | `years`, `appeared`, `disappeared`, `grew`, `shrank`, `label_only` |
-| `relationships` | `tickers`, `fiscal_year` (`null` = all years), `kind`, `include_10q`, `max_groups` | `shared`, `regulators_by_specificity`, `stopped_naming`, `started_naming` |
+| `risk_change` | `ticker`, `fiscal_years` (`null` = all), `mode`, `themes`, `max_evidence` | `years`, `appeared`, `disappeared`, `intermittent`, `grew`, `shrank`, `label_only` |
+| `relationships` | `tickers` (`null` = all), `fiscal_year` (`null` = all years), `kind`, `include_10q`, `max_groups`, `names` | `shared`, `regulators_by_specificity`, `stopped_naming`, `started_naming` |
 | `ma_timeline` | `tickers` (`null` = all), `include_10q` | `timeline`: per company, `target`, `first_fy`, `last_fy`, `types` |
 
 **Envelope** (every tool):
@@ -52,7 +52,7 @@ Four tools for questions whose answer is a set or a comparison, which one eviden
 | Field | Meaning |
 |---|---|
 | `tool`, `params` | What was asked, after normalising (tickers upper-cased) |
-| `status`, `reason` | `answer`, or `abstain` with `out_of_scope` (ticker not in the graph) or `missing_fact` (no 10-K for that year) |
+| `status`, `reason` | `answer`, or `abstain` with `out_of_scope` (ticker not in the graph) or `missing_fact` (no 10-K for that year; fewer than two companies to compare; no company names `names`) |
 | `complete` | `true` on an answer: `summary` covers every matching Claim, nothing capped |
 | `summary` | The sets and counts above |
 | `groups` | One per risk theme, entity or deal, with per-company counts and years. Each has `evidence`: a few contract evidence rows (the source sentences), `retrieval_method = neo4j_usecase_aggregate` |
@@ -62,15 +62,19 @@ Four tools for questions whose answer is a set or a comparison, which one eviden
 **Rules built in:**
 - Year-level answers read 10-K filings only (10-Qs repeat the same sentences). `include_10q` widens `relationships` and `ma_timeline`.
 - Risks count at the risk-factor grain (`risk_factor_id`). Evidence is the factor's lead sentence (`metadata.is_factor_lead`), or its first member when the lead is not a Claim.
-- `mode="coverage"` (default) counts primary and secondary themes: "does X disclose it". `mode="emphasis"` counts primary only: "how much weight".
-- `absent` is a grounded "no": the company has a 10-K that year and lists no risk factor under that theme.
+- `mode="emphasis"` counts primary themes only: "how much weight", "how do they differ". `mode="coverage"` counts primary and secondary themes: "does X disclose it at all".
+  - `risk_compare` defaults to `emphasis`: with up to four secondary themes per risk factor (step 5b v2), peers share almost every theme under coverage (MU / WDC FY2025: 30 of 32).
+  - `risk_change` defaults to `coverage`.
+- `absent`: the company has a 10-K that year and none of its risk factors carries the theme label. It is a "no" about labels, not about text: Apple's FY2025 10-K mentions climate change in sentences labelled `catastrophic_events` (natural disasters).
+- `risk_change`: `appeared` = not in the first year, in the last; `disappeared` = the reverse; `intermittent` = only in some middle years.
 - `risk_change` ignores relabels: when every sentence of a risk factor repeats last year's (`SAME_TEXT` / `NEAR_TEXT`) and only its theme label differs, the change goes to `label_only`, not to `appeared` / `grew`. Each group has `change` (raw) and `text_change` (without relabels).
-- `relationships` reads `MENTIONS` to Company and Organization. Types from `Organization.kind`: `counterparty`, `regulator`, `court`. A company's own affiliates and executive bios have no edge (step 9c). `role` is a display label only: never report a relationship change from it.
+- `relationships(None, names=["Sony"])`: which companies name Sony, and from / to which year.
+- `relationships` reads `MENTIONS` to Company and Organization. Types from `Organization.kind`: `counterparty`, `regulator`, `court`. A company's own affiliates (name, `owner` list, or its Exhibit 21 in that filing) and executive or board bios have no edge (step 9c). `role` is a display label only: never report a relationship change from it.
 - Regulators rank by `specificity`: how many pipeline companies name them, fewest first (SEC is 13, DEA is 2).
-- `ma_timeline` reads `Claim.deal_targets` (step 9d): stated facts typed acquisition, divestiture or merger, executive bios left out. `first_fy` is the first filing in the corpus (from FY2021) naming the deal, not the deal date.
+- `ma_timeline` reads `Claim.deal_targets` (step 9d): stated facts typed acquisition, divestiture or merger, executive bios left out. `first_fy` is the first filing in the corpus (from FY2021) naming the deal, not the deal date; announced and completed are not separated. Each group's evidence is the first and last year's sentence that best dates or prices the deal.
 - Name variants are merged in extraction (step 9c `config/organization_overrides.yaml`, step 9d `config/deal_aliases.yaml`); after an edit, rerun the step and `python -m src.load --only organizations deals`.
 
-**Example**: `risk_compare(["MSFT", "AAPL"], 2025, mode="emphasis")` → `shared` has 16 themes; `only.MSFT = ["artificial_intelligence", "catastrophic_events"]`.
+**Example**: `risk_compare(["MSFT", "AAPL"], 2025)` → `shared` has 16 themes; `only.MSFT = ["artificial_intelligence", "catastrophic_events"]`.
 
 ## Cross-filing Claim links
 

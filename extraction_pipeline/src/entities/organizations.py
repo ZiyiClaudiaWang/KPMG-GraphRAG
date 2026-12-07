@@ -38,15 +38,16 @@ so this step merges the spellings into one entity, in four parts:
    - config/organization_overrides.yaml, a person's decisions: `same` (one entity; the first
      name is its display name) and `not_an_entity` (overrides the check), decision manual;
    - kind: court for a government body whose name says so, else the entity_type;
-   - owner: the pipeline company whose name the entity starts with ("McKesson Canada" -> MCK).
-     Step 10 links no Claim of the owner itself to it: a company's own affiliate is not an
-     outside party.
+   - owner: the pipeline company whose name the entity starts with ("McKesson Canada" -> MCK),
+     or the overrides' `owner` list (GitHub -> MSFT). Step 10 links no Claim of the owner itself
+     to it: a company's own affiliate is not an outside party.
 
 An entity's org_id is uuid5 of its type and its longest, most frequent name key. Step 10 loads
 an entity (Organization node) only when the check said it is specific (check = specific), and
-a MENTIONS edge from each Claim that names it (role from step 8b) where the closed catalog does
-not cover the name for that filing, the Claim is not about careers (executive section), and the
-filer is not the entity's owner. A default run only reads saved replies; it sends when the step
+a MENTIONS edge from each Claim that names it (role from step 8b) where the closed catalog
+covers none of the entity's names for that filing (Exhibit 21: Nuance is MSFT's own from the
+filings that list "Nuance Communications, Inc.", an outside party before), the Claim is not
+about careers (executive section), and the filer is not the entity's owner. A default run only reads saved replies; it sends when the step
 is named (`--steps organizations`).
 """
 
@@ -284,12 +285,14 @@ def entities(names: dict, root: dict[str, str]) -> list[dict]:
 # ---------- after the check ----------
 
 def overrides() -> dict:
-    """config/organization_overrides.yaml: {"same": [[names]], "not_an_entity": [names]}."""
+    """config/organization_overrides.yaml: {"same": [[names]], "not_an_entity": [names],
+    "owner": {ticker: [names]}}."""
     try:
         cfg = load_config("organization_overrides") or {}
     except FileNotFoundError:
         cfg = {}
-    return {"same": cfg.get("same") or [], "not_an_entity": cfg.get("not_an_entity") or []}
+    return {"same": cfg.get("same") or [], "not_an_entity": cfg.get("not_an_entity") or [],
+            "owner": cfg.get("owner") or {}}
 
 
 def name_key(name: str) -> str:
@@ -312,9 +315,13 @@ def after_check_pairs(names: dict, cfg: dict) -> dict[tuple, tuple]:
     return pairs
 
 
-def owner(keys: list[str]) -> str | None:
-    """The pipeline company whose name an entity's name starts with ("mckesson canada" -> MCK)."""
+def owner(keys: list[str], cfg: dict) -> str | None:
+    """The overrides' owner of one of these names, else the pipeline company whose name an
+    entity's name starts with ("mckesson canada" -> MCK)."""
     from .companies import config as company_config
+    for ticker, names in cfg.get("owner", {}).items():
+        if {name_key(n) for n in names} & set(keys):
+            return ticker
     for k in keys:
         for name, ticker in company_config()["names"].items():
             if k.startswith(name + " "):
@@ -332,7 +339,7 @@ def finish(ents: list[dict], cfg: dict) -> None:
             e["check"] = "not_an_entity"
             e["check_by"] = "manual"
         e["kind"] = "court" if e["entity_type"] == "government" and COURT.search(e["name"]) else e["entity_type"]
-        e["owner"] = owner(e["keys"])
+        e["owner"] = owner(e["keys"], cfg)
 
 
 # ---------- requests ----------
@@ -528,7 +535,9 @@ def index() -> dict[str, dict]:
 
 def claim_mentions(claim: dict, idx: dict[str, dict], closed: set[str]) -> list[dict]:
     """The entities a Claim names: one per org_id, the first mention's text and role. None for a
-    Claim about careers (executive section), nor the filer's own affiliates."""
+    Claim about careers (executive section), nor the filer's own affiliates: the entity's owner,
+    or an entity one of whose names the filing's closed catalog covers ("Nuance" when Exhibit 21
+    lists "Nuance Communications, Inc.")."""
     from .companies import config as company_config
     if not idx:
         return []
@@ -546,7 +555,7 @@ def claim_mentions(claim: dict, idx: dict[str, dict], closed: set[str]) -> list[
             continue
         key, _ = mention_key(m, closed)
         e = idx.get(key) if key else None
-        if e is None or e["org_id"] in seen or (filer and e.get("owner") == filer):
+        if e is None or e["org_id"] in seen or (filer and e.get("owner") == filer) or closed & set(e["keys"]):
             continue
         seen.add(e["org_id"])
         out.append({"org_id": e["org_id"], "mention_text": m["mention_text"], "role": m.get("role"),

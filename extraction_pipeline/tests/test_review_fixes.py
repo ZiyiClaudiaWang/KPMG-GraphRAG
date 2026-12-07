@@ -112,7 +112,7 @@ class RiskThemeAnswerRoom(unittest.TestCase):
     def test_room_grows_with_the_risk_factor(self):
         cfg = {"answer_tokens": 300}
         self.assertEqual(answer_room(5, cfg), 300)
-        self.assertEqual(answer_room(85, cfg), 780)
+        self.assertEqual(answer_room(85, cfg), 1120)
 
 
 class ProgressLine(unittest.TestCase):

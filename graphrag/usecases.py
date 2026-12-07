@@ -12,7 +12,9 @@ group carries a few contract evidence rows as its source sentences.
 Rules built in (agreed in `claude/handoff-user-cases-retrieval.md`):
 - year-level questions read 10-K filings only;
 - risks count at the risk-factor grain (`risk_factor_id`), not by sentence;
-- `mode="coverage"` counts primary and secondary themes, `"emphasis"` primary only;
+- `mode="emphasis"` counts primary themes only, `"coverage"` primary and secondary; `risk_compare`
+  defaults to emphasis (with up to four secondaries, peers share almost every theme under
+  coverage), `risk_change` to coverage;
 - `MENTIONS.role` is shown, never used to report a change;
 - regulators rank by specificity (fewest pipeline companies first).
 
@@ -23,6 +25,7 @@ extraction pipeline merged and checked them (steps 9c and 9d); nothing is rename
 from __future__ import annotations
 
 import copy
+import re
 from collections import Counter, defaultdict
 from typing import Any
 
@@ -35,10 +38,13 @@ KINDS = {"all": None, "counterparties": "counterparty", "regulators": "regulator
 HYDRATE_BATCH = 200  # claim ids per evidence query; one large call timed out on Aura
 NOTES = {
     "risk": "Themes are model labels (step 5b); the quoted risk factor is the final word.",
+    "absent": "absent: no risk factor of that 10-K carries the theme label; the text may still mention "
+              "the topic inside a risk factor labelled otherwise.",
     "role": "role is a display label only; the same sentence can get different roles across years.",
     "label_only": "label_only: every sentence of the risk factor repeats the year before, only its theme label differs; "
                   "not counted as a change.",
-    "ma": "first_fy is the first 10-K in the corpus (from FY2021) naming the deal, not the deal date.",
+    "ma": "first_fy is the first 10-K in the corpus (from FY2021) naming the deal, not the deal date; "
+          "announced and completed are not separated.",
 }
 
 
@@ -173,12 +179,13 @@ def _factor_evidence(session, factor_pairs, tool, trace_id) -> list[dict]:
     return rows
 
 
-def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "coverage",
+def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "emphasis",
                  themes: list[str] | None = None, max_evidence: int = 4,
                  trace_id: str | None = None, session: Any = None) -> dict:
     """Which risk themes companies share in one fiscal year, and which only one lists.
 
     `tickers=None` compares every company in the graph ("who lists climate change").
+    `mode="coverage"` for "does X disclose it at all"; the default, emphasis, for differences.
     `themes` takes theme_ids or group_ids. Counts are risk factors per company.
     """
     tool = "risk_compare"
@@ -191,6 +198,10 @@ def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "cover
     held = sorted(t for t, ys in years.items() if fiscal_year in ys)
     if not held:
         return _abstain(tool, params, "missing_fact", f"no 10-K for FY{fiscal_year}", trace_id)
+    if tickers and len(tickers) > 1 and len(held) < 2:
+        missing = ", ".join(sorted(set(tickers) - set(held)))
+        return _abstain(tool, params, "missing_fact", f"no FY{fiscal_year} 10-K for {missing}: nothing to compare",
+                        trace_id)
 
     rows = _risk_rows(session, held, [fiscal_year], universe, mode)
     by_theme: dict[str, dict] = {}
@@ -219,7 +230,7 @@ def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "cover
         # A grounded "no": the company lists no risk factor under these themes.
         "absent": {tk: sorted(set(universe) - s) for tk, s in sets.items()},
     }
-    return _envelope(tool, params, summary, groups, [NOTES["risk"]], trace_id)
+    return _envelope(tool, params, summary, groups, [NOTES["risk"], NOTES["absent"]], trace_id)
 
 
 # Each risk-factor sentence in a 10-K, and the earlier sentences it repeats
@@ -324,9 +335,12 @@ def risk_change(ticker: str, fiscal_years: list[int] | None = None, mode: str = 
     summary = {
         "ticker": ticker, "years": held, "mode": mode,
         "appeared": {g["theme"]: g["first_listed"] for g in groups
-                     if not g["counts"][first] and real_start(g)},
+                     if not g["counts"][first] and g["counts"][last] and real_start(g)},
         "disappeared": {g["theme"]: g["last_listed"] for g in groups
-                        if not g["counts"][last] and real_end(g)},
+                        if g["counts"][first] and not g["counts"][last] and real_end(g)},
+        # listed in some middle years only: neither a new risk nor a dropped one
+        "intermittent": {g["theme"]: [y for y in held if g["counts"][y]] for g in groups
+                         if not g["counts"][first] and not g["counts"][last]},
         "grew": {g["theme"]: g["text_change"] for g in groups
                  if g["text_change"] > 0 and g["counts"][first]},
         "shrank": {g["theme"]: g["text_change"] for g in groups
@@ -394,8 +408,8 @@ def _specificity(session) -> dict[str, int]:
     return {n: len(t) for n, t in who.items()}
 
 
-def relationships(tickers: list[str] | str, fiscal_year: int | None = None, kind: str = "all",
-                  include_10q: bool = False, max_groups: int = 50,
+def relationships(tickers: list[str] | str | None = None, fiscal_year: int | None = None, kind: str = "all",
+                  include_10q: bool = False, max_groups: int = 50, names: list[str] | str | None = None,
                   trace_id: str | None = None, session: Any = None) -> dict:
     """Outside parties each company names: shared ones, regulators, and who stopped being named.
 
@@ -404,20 +418,26 @@ def relationships(tickers: list[str] | str, fiscal_year: int | None = None, kind
     pipeline companies first.
     Without `fiscal_year` the answer spans all years, with first/last year per name.
     `include_10q` adds 10-Q mentions (more recent deals, e.g. AMZN-OpenAI); 10-K only by default.
+    `names` keeps only entities whose name contains one of them ("Sony"): with `tickers=None`,
+    "which companies name Sony".
     """
     tool = "relationships"
     if kind not in KINDS:
         raise ValueError(f"kind must be one of {tuple(KINDS)}")
     tickers = _tickers(tickers)
+    names = [names] if isinstance(names, str) else names
     params = {"tickers": tickers, "fiscal_year": fiscal_year, "kind": kind,
-              "include_10q": include_10q}
+              "include_10q": include_10q, "names": names}
     years = _years(session, tickers)
     if why := _out_of_scope(tickers, years):
         return _abstain(tool, params, "out_of_scope", why, trace_id)
+    tickers = tickers or sorted(years)
 
     stats: dict[str, dict] = {}
     for r in _mention_rows(session, tickers, fiscal_year, _forms(include_10q)):
         if KINDS[kind] and r["type"] != KINDS[kind]:
+            continue
+        if names and not any(n.casefold() in r["name"].casefold() for n in names):
             continue
         e = stats.setdefault(r["name"], {"name": r["name"], "type": r["type"],
                                          "ticker": r["target_ticker"], "by": {}})
@@ -426,7 +446,9 @@ def relationships(tickers: list[str] | str, fiscal_year: int | None = None, kind
         b["claims"].setdefault(r["fy"], r["claim_id"])
         b["roles"][r["role"] or "-"] += 1
     if not stats:
-        return _abstain(tool, params, "missing_fact", "no named counterparties or regulators", trace_id)
+        return _abstain(tool, params, "missing_fact",
+                        "no company names " + " / ".join(names) if names else "no named counterparties or regulators",
+                        trace_id)
 
     spec = _specificity(session)
     groups = []
@@ -484,8 +506,17 @@ _MA = """
 MATCH (co:Company)-[:FILES]->(f:Filing)-[:CONTAINS]->(:Section)-[:SUPPORTS]->(c:Claim)
 WHERE f.form IN $forms AND ($tickers IS NULL OR co.ticker IN $tickers) AND c.deal_targets IS NOT NULL
 RETURN co.ticker AS ticker, f.fiscal_year AS fy, c.claim_id AS claim_id, c.event_type AS event_type,
-       c.deal_targets AS targets
+       c.deal_targets AS targets, c.quote AS quote
 """
+
+# A sentence that dates the deal or prices it beats one that only refers to it.
+_DATED = re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|"
+                    r"December)\b(?:\s+\d{1,2},)?\s+\d{4}|\b(?:fiscal|FY)\s*\d{4}")
+_PRICED = re.compile(r"\$\s?\d")
+
+
+def _deal_score(quote: str) -> tuple:
+    return (bool(_DATED.search(quote or "")) + bool(_PRICED.search(quote or "")), -len(quote or ""))
 
 
 def ma_timeline(tickers: list[str] | str | None = None, include_10q: bool = False,
@@ -508,18 +539,22 @@ def ma_timeline(tickers: list[str] | str | None = None, include_10q: bool = Fals
                     key=lambda r: (r["fy"], r["claim_id"])):
         for target in r["targets"]:
             d = deals.setdefault((r["ticker"], target), {
-                "ticker": r["ticker"], "target": target, "types": set(),
-                "years": set(), "claims": [], "_first": r["claim_id"]})
+                "ticker": r["ticker"], "target": target, "types": set(), "years": set(), "claims": [],
+                "_first": (r["fy"], r), "_last": (r["fy"], r)})
             d["types"].add(r["event_type"])
             d["years"].add(r["fy"])
             d["claims"].append(r["claim_id"])
-            d["_last"] = r["claim_id"]
+            # the best sentence of the first year, and of the last year
+            if r["fy"] == d["_first"][0] and _deal_score(r["quote"]) > _deal_score(d["_first"][1]["quote"]):
+                d["_first"] = (r["fy"], r)
+            if r["fy"] > d["_last"][0] or _deal_score(r["quote"]) > _deal_score(d["_last"][1]["quote"]):
+                d["_last"] = (r["fy"], r)
 
     groups = sorted(deals.values(), key=lambda d: (d["ticker"], min(d["years"]), d["target"]))
-    found = _evidence(session, [i for d in groups for i in (d["_first"], d["_last"])], tool, trace_id)
+    found = _evidence(session, [d[k][1]["claim_id"] for d in groups for k in ("_first", "_last")], tool, trace_id)
     for d in groups:
         ys = sorted(d.pop("years"))
-        ids = [d.pop("_first"), d.pop("_last")]
+        ids = [d.pop("_first")[1]["claim_id"], d.pop("_last")[1]["claim_id"]]
         d.update(types=sorted(d["types"]), first_fy=ys[0], last_fy=ys[-1], years=ys,
                  n_sentences=len(set(d.pop("claims"))))
         d["evidence"] = _ranked([copy.deepcopy(found[i]) for i in dict.fromkeys(ids) if i in found])

@@ -459,14 +459,15 @@ def _stamped(env: dict) -> UseCaseResponse:
     return env
 
 
-def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "coverage",
+def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "emphasis",
                  themes: list[str] | None = None, max_evidence: int = 4,
                  trace_id: str | None = None) -> UseCaseResponse:
     """Risk themes companies share in one fiscal year, and themes only one of them lists.
 
-    `tickers=None` compares every company. `mode`: "coverage" (primary and
-    secondary themes; "does X disclose it") or "emphasis" (primary only).
-    `themes` takes theme or group ids. `summary.absent` is a grounded "no".
+    `tickers=None` compares every company. `mode`: "emphasis" (default, primary
+    themes only; "how do they differ") or "coverage" (primary and secondary;
+    "does X disclose it"). `themes` takes theme or group ids. `summary.absent`
+    means no risk factor carries the label, not that the text never mentions it.
     """
     return _stamped(usecases.risk_compare(tickers, fiscal_year, mode, themes, max_evidence, trace_id))
 
@@ -478,17 +479,18 @@ def risk_change(ticker: str, fiscal_years: list[int] | None = None, mode: str = 
     return _stamped(usecases.risk_change(ticker, fiscal_years, mode, themes, max_evidence, trace_id))
 
 
-def relationships(tickers: list[str], fiscal_year: int | None = None, kind: str = "all",
-                  include_10q: bool = False, max_groups: int = 50,
+def relationships(tickers: list[str] | None = None, fiscal_year: int | None = None, kind: str = "all",
+                  include_10q: bool = False, max_groups: int = 50, names: list[str] | None = None,
                   trace_id: str | None = None) -> UseCaseResponse:
     """Counterparties, regulators and courts each company names; shared ones; who stopped being named.
 
     `kind`: all, counterparties, regulators or courts. Regulators rank by
     specificity (named by the fewest pipeline companies first). `role` is a
-    display label only — never report a relationship change from it.
+    display label only — never report a relationship change from it. `names` keeps entities whose
+    name contains one of them; with `tickers=None` it answers "which companies name Sony".
     """
     return _stamped(usecases.relationships(tickers, fiscal_year, kind, include_10q,
-                                           max_groups, trace_id))
+                                           max_groups, names, trace_id))
 
 
 def ma_timeline(tickers: list[str] | None = None, include_10q: bool = False,

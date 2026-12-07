@@ -32,8 +32,9 @@ company_mentions:
     WMT: [Wal-Mart, Wal-Mart Stores]
     INTC: [Intel, Intel Corporation]             # on hold: linked once INTC has a Company node
     CAH: [Cardinal Health, "Cardinal Health, Inc."]
-  # A Claim in a section whose path matches this is about people (careers), not companies.
-  executive_section: "executive officers|directors and executive officers"
+  # A Claim in a section whose path matches this is about people (careers), not companies
+  # (AMZN lists its board, with each director's former employer, under "Board of Directors").
+  executive_section: "executive officers|directors and executive officers|board of directors"
 
 # Segment names that are also places or everyday words. Such a hit counts only when the
 # sentence says "segment(s)", or the name is followed by one of guard_context_after

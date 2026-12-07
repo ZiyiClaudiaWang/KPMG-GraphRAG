@@ -222,7 +222,7 @@ flowchart LR
     U["Item 1A unit"] -.->|"5: level-1 heading above"| CAT["risk category<br/>'Business Risks'"]
     CAT -->|"risk_category_map.csv"| HG["heading_risk_group"]
     U -.->|"5: lead above, to the next lead<br/>or heading at its level"| RF["risk factor<br/>risk_factor_id = lead's unit_id"]
-    RF -->|"5b: one request"| TH["primary theme: all its units<br/>secondary themes: their sentences"]
+    RF -->|"5b: one request"| TH["primary theme: all its units<br/>up to 4 secondary themes: their sentences"]
     U -->|"9"| CL["Claim"]
     TH --> CL
     HG -->|"compared: agrees_with_heading"| CL
@@ -251,7 +251,7 @@ flowchart LR
     CM -->|"10"| MC["Claim -MENTIONS-> Company<br/>{role}"]
     EXT -->|"9c: organization / government<br/>outside the catalog"| ORGN["organizations.jsonl<br/>rules + LLM check"]
     OO["organization_overrides.yaml"] -->|"9c: after the check"| ORGN
-    ORGN -->|"10: specific only; not the owner's<br/>own Claims, not executive sections"| MO["Claim -MENTIONS-> Organization<br/>{role}; node: kind, owner"]
+    ORGN -->|"10: specific only; not the owner's<br/>own Claims, not its Exhibit 21 names,<br/>not executive / board sections"| MO["Claim -MENTIONS-> Organization<br/>{role}; node: kind, owner"]
     EXT -->|"9d: acquired_or_divested,<br/>else the sentence text"| DL["deals.jsonl"]
     DA["deal_aliases.yaml"] --> DL
     DL -->|"10"| DT["Claim.deal_targets"]
@@ -363,7 +363,9 @@ Each module's docstring has the full rules; below is what each step does and wha
 **[5b] Risk themes** (paid; [`src/risk/themes.py`](src/risk/themes.py))
 - One request per risk factor: its sentences and the 32 themes
   ([`themes.csv`](config/risk_taxonomy/themes.csv)). The model returns one primary theme (or
-  `unknown`) and up to two secondary themes with their sentences; it never sees the heading.
+  `unknown`) and up to four secondary themes with their sentences; it never sees the heading.
+  Prompt v2 ([`risk_themes_v2.txt`](prompts/risk_themes_v2.txt)) raised two to four: a long risk
+  factor covering trade, a pandemic and climate lost the third topic.
 - A default run only reads saved replies; it sends when named (`--steps risk_themes`). Same text
   in another filing = same request, paid once.
 - Review: `checks/risk_themes/risk_factor_themes.csv` (`review`: `not_classified`, `unknown`,
@@ -493,13 +495,18 @@ Each module's docstring has the full rules; below is what each step does and wha
 - After the check (no request changes, so every saved reply still counts):
   - rule: "United States" / "US" spell "U.S." (decision `auto`);
   - [`config/organization_overrides.yaml`](config/organization_overrides.yaml), by hand: `same`
-    (one entity, first name = display name) and `not_an_entity` (overrides the check), decision `manual`;
+    (one entity, first name = display name), `not_an_entity` (overrides the check), decision
+    `manual`; `owner` (the filer's own business under another name: GitHub → MSFT);
   - `kind`: `court` for a government body whose name says so, else the entity type;
-  - `owner`: the pipeline company the name starts with ("McKesson Canada" → MCK).
+  - `owner`: the overrides' `owner`, else the pipeline company the name starts with
+    ("McKesson Canada" → MCK).
 - Step 10 loads an entity only when the check says specific (`check` in `entities.csv`), with
   one `MENTIONS` edge per Claim that names it (role from step 8b); first / last seen on the node
-  from those Claims' filings. No edge from a Claim of the owner itself (its own affiliate), nor
-  from an executive-officers section (careers, not relationships).
+  from those Claims' filings. No edge:
+  - from a Claim of the owner itself (its own affiliate);
+  - from a filing whose Exhibit 21 lists one of the entity's names (Nuance is MSFT's own from
+    the filings that list "Nuance Communications, Inc.", an outside party before);
+  - from an executive-officers or board-of-directors section (careers, not relationships).
 - A default run only reads saved replies; `--steps organizations` sends.
 - Review: `checks/organizations/` (`entities.csv`, `pairs.csv` with each decision, `dropped.csv`).
 
@@ -526,9 +533,9 @@ Each module's docstring has the full rules; below is what each step does and wha
 - Only adds and updates (Cypher [`MERGE`][neo4j-merge]); every node and edge has `pipeline_scope`.
   Ids that changed stay in the graph: `python -m src.load --wipe` before a reload.
 - Creates one composite index per node key first.
-- `--only companies organizations deals`: rebuild those parts of a loaded graph in minutes; each
-  part is cleared first (Organization nodes and their edges; `deal_targets`), so the result is
-  the same as a full load of those rows.
+- `--only companies organizations deals themes`: rebuild those parts of a loaded graph in
+  minutes; each part is cleared first (Organization nodes and their edges; `deal_targets`;
+  `HAS_RISK_THEME` edges), so the result is the same as a full load of those rows.
 - Fiscal labels ([`src/fiscal.py`](src/fiscal.py)): `fiscal_label()` copied from the RAG team's
   [`rag/ingest.py`][rag-ingest], from `reporting_period_end`, form and the company's fiscal year
   end (cover page DEI). `checks/fiscal/fiscal_labels.csv`: 4 differ from DEI, where DEI is early.
@@ -580,6 +587,7 @@ python run_pipeline.py --steps organizations --dry-run   # 9c cost; then without
 python run_pipeline.py --steps deals                 # 9d (no LLM)
 python run_pipeline.py --steps load --dry-run        # 10: load_preview.cypher; then without
 python -m src.load --only organizations deals        # 10, after editing an overrides / aliases file
+python -m src.load --only themes                     # 10, after 5b and 9 ran again
 ```
 
 - Paid steps: dry run → `--limit 20` → read the replies → full run. A saved reply is never sent
@@ -773,7 +781,7 @@ reference [[EY 2016]][ey-2016]; details in [its README](config/risk_taxonomy/REA
 | [`reference_labels.csv`](config/risk_taxonomy/reference_labels.csv) | a draft primary theme per lead text (title only) | not loaded; compared in step 5b's review file |
 
 - The model picks themes, never groups. One primary theme per risk factor on all its Claims;
-  up to two secondaries on their sentences only.
+  up to four secondaries on their sentences only.
 - **To add a company:** run step 5, add its `unmapped` category texts to `risk_category_map.csv`,
   run step 5b for its risk factors (saved replies are reused).
 - Merge notes with Claudia's code (the five-filing handoff):

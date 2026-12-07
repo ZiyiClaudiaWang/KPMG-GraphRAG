@@ -66,6 +66,12 @@ class Run(unittest.TestCase):
         load.load_parts(Session(), rows, ["deals"], "scope")
         self.assertEqual(ran, [("MATCH", 0), ("UNWIND", 1)])                 # cleared, then merged
 
+        ran.clear()
+        theme = {"theme_id": "tax", "rank": "primary", "scope": "risk_factor"}
+        load.load_parts(Session(), {"claim_themes": [{"claim_id": "c1", "risk_theme_status": "classified",
+                                                      "risk_themes": [theme]}]}, ["themes"], "scope")
+        self.assertEqual(ran, [("MATCH", 0), ("UNWIND", 1)])
+
 
 if __name__ == "__main__":
     unittest.main()
