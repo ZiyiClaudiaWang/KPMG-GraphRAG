@@ -478,17 +478,18 @@ def risk_change(ticker: str, fiscal_years: list[int] | None = None, mode: str = 
     return _stamped(usecases.risk_change(ticker, fiscal_years, mode, themes, max_evidence, trace_id))
 
 
-def relationships(tickers: list[str], fiscal_year: int | None = None, kind: str = "all",
-                  include_10q: bool = False, max_groups: int = 50,
+def relationships(tickers: list[str] | None = None, fiscal_year: int | None = None, kind: str = "all",
+                  include_10q: bool = False, max_groups: int = 50, names: list[str] | None = None,
                   trace_id: str | None = None) -> UseCaseResponse:
     """Counterparties, regulators and courts each company names; shared ones; who stopped being named.
 
     `kind`: all, counterparties, regulators or courts. Regulators rank by
     specificity (named by the fewest pipeline companies first). `role` is a
-    display label only — never report a relationship change from it.
+    display label only — never report a relationship change from it. `names` keeps entities whose
+    name contains one of them; with `tickers=None` it answers "which companies name Sony".
     """
     return _stamped(usecases.relationships(tickers, fiscal_year, kind, include_10q,
-                                           max_groups, trace_id))
+                                           max_groups, names, trace_id))
 
 
 def ma_timeline(tickers: list[str] | None = None, include_10q: bool = False,

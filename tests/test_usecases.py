@@ -110,6 +110,9 @@ def test_risk_compare_shared_only_absent():
 
 def test_risk_compare_abstains_and_refuses():
     session = _risk_session()
+    session.years["AAPL"] = [2024]           # one side has no 10-K that year: nothing to compare
+    assert uc.risk_compare(["MSFT", "AAPL"], 2025, session=session)["reason"] == "missing_fact"
+    session = _risk_session()
     assert uc.risk_compare(["XOM"], 2025, session=session)["reason"] == "out_of_scope"
     assert uc.risk_compare(["MSFT"], 2019, session=session)["reason"] == "missing_fact"
     with pytest.raises(ValueError, match="unknown risk theme"):
@@ -126,6 +129,17 @@ def test_risk_change_appeared_and_disappeared():
     assert s["appeared"] == {"ai": 2025}
     assert s["disappeared"] == {"climate": 2024}
     assert next(g for g in env["groups"] if g["theme"] == "cyber")["counts"] == {2024: 1, 2025: 1}
+
+
+def test_risk_change_intermittent_is_neither_new_nor_dropped():
+    session = _Session(years={"MSFT": [2023, 2024, 2025]},
+                       risk=[_risk("MSFT", y, "cyber", f"c{y}") for y in (2023, 2024, 2025)]
+                       + [_risk("MSFT", 2024, "ai", "a1")],
+                       claims=[_claim(f"c{y}", fy=y, rf=f"c{y}") for y in (2023, 2024, 2025)]
+                       + [_claim("a1", fy=2024, rf="a1")])
+    s = uc.risk_change("MSFT", session=session)["summary"]
+    assert s["intermittent"] == {"ai": [2024]}
+    assert "ai" not in s["appeared"] and "ai" not in s["disappeared"]
 
 
 def test_risk_change_separates_relabels_from_real_changes():
@@ -174,19 +188,26 @@ def test_relationships_shared_regulators_and_changes():
     assert {g["type"] for g in env["groups"]} == {"counterparty", "regulator", "court"}
     only = uc.relationships("MU", kind="regulators", session=session)
     assert {g["type"] for g in only["groups"]} == {"regulator"}
+    who = uc.relationships(None, names="samsung", session=session)        # who names Samsung
+    assert [g["name"] for g in who["groups"]] == ["Samsung"]
+    assert uc.relationships(None, names="Sony", session=session)["reason"] == "missing_fact"
 
 
 # ---------- use case 4 ----------
 
 def test_ma_timeline_groups_graph_targets():
-    rows = [{"ticker": "CASY", "fy": fy, "claim_id": cid, "event_type": "acquisition", "targets": t}
-            for fy, cid, t in [(2025, "k1", ["Fikes / CEFCO"]), (2026, "k2", ["Fikes / CEFCO"]),
-                               (2025, "k4", ["Minit Mart"])]]
-    session = _Session(years={"CASY": [2025, 2026]}, ma=rows, claims=[_claim(c, "CASY") for c in ("k1", "k2", "k4")])
+    rows = [{"ticker": "CASY", "fy": fy, "claim_id": cid, "event_type": "acquisition", "targets": t, "quote": q}
+            for fy, cid, t, q in [(2025, "k0", ["Fikes / CEFCO"], "Fikes added stores."),
+                                  (2025, "k1", ["Fikes / CEFCO"], "On November 1, 2023, we acquired Fikes for $1.1 billion."),
+                                  (2026, "k2", ["Fikes / CEFCO"], "Fikes stores performed well."),
+                                  (2025, "k4", ["Minit Mart"], "We acquired Minit Mart.")]]
+    session = _Session(years={"CASY": [2025, 2026]}, ma=rows,
+                       claims=[_claim(c, "CASY") for c in ("k0", "k1", "k2", "k4")])
     env = uc.ma_timeline(session=session)
     _valid(env)
     assert env["summary"]["timeline"] == {"CASY": [
         {"target": "Fikes / CEFCO", "first_fy": 2025, "last_fy": 2026, "types": ["acquisition"]},
         {"target": "Minit Mart", "first_fy": 2025, "last_fy": 2025, "types": ["acquisition"]}]}
     fikes = env["groups"][0]
-    assert fikes["n_sentences"] == 2 and len(fikes["evidence"]) == 2
+    assert fikes["n_sentences"] == 3
+    assert [r["metadata"]["claim_id"] for r in fikes["evidence"]] == ["k1", "k2"]      # the dated, priced sentence first
