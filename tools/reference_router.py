@@ -12,6 +12,19 @@ missing something.
 Deliberately kept to intent words plus `resolve()`. It does no parsing of its
 own beyond years, because every rule added here is a rule that goes stale the
 way a hand-written company list does.
+
+Two limits it does not try to fix, both better handled by a model than by
+more rules here:
+
+- Entity names in free text. `relationships(names=...)` is not a vocabulary,
+  so the candidates are capitalised runs. "SK hynix" is half lower case and
+  is lost, which answers "who names Samsung or SK hynix" about Samsung
+  alone. Finding names in a sentence is a model's job, not a regex's.
+- A company outside the corpus. "What has Intel acquired?" fills no ticker
+  and asks about every company rather than abstaining, for the reason in
+  `graphrag/capability.py`.
+
+Both are in the misses rather than hidden: run with --misses to see them.
 """
 
 from __future__ import annotations

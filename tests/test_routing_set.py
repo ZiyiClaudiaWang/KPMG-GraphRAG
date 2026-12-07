@@ -85,3 +85,23 @@ def test_the_set_is_valid_json_lines():
     for line in Path(measure.SET).read_text().splitlines():
         if line.strip():
             json.loads(line)
+
+
+def test_the_reference_router_finds_only_one_of_two_named_entities(monkeypatch):
+    """Known limit of the worked example, pinned so the number is explainable.
+
+    A `names` search is free text, so the candidates are capitalised runs.
+    "SK hynix" is half lower case, so only Samsung survives and the question
+    is answered about one competitor instead of two. Finding entity names in
+    a sentence is a model's job, not a regex's.
+    """
+    router = pytest.importorskip("tools.reference_router")
+    monkeypatch.setattr(capability, "_filers", lambda: [
+        {"ticker": "MU", "company_name": "Micron Technology, Inc.", "fiscal_years": [2025]},
+    ])
+    monkeypatch.setattr(capability, "_graph_backend", lambda: type(
+        "FakeBackend", (), {"_risk_vocabulary": staticmethod(
+            lambda: {"risk_theme": set(), "risk_group": set()})}))
+
+    _, params = router.route("Which companies name Samsung or SK hynix as competitors?")
+    assert params["names"] == ["Samsung"], "fix the router, then this test"

@@ -175,3 +175,17 @@ def test_a_possessive_resolves_to_the_company(graph):
     """"Apple's risk factors" loses its apostrophe and would otherwise miss."""
     assert capability.resolve(["Micron's"])["terms"]["Micron's"]["matches"]["ticker"] == ["MU"]
     assert capability.resolve(["Casey's"])["terms"]["Casey's"]["matches"]["ticker"] == ["CASY"]
+
+
+def test_a_company_outside_the_corpus_looks_the_same_as_a_non_company(graph):
+    """Known limit, pinned so it is a decision rather than a surprise.
+
+    Intel is a real company we do not hold; widget is not a company. Both
+    come back unresolved, so a router cannot tell from this call that it
+    should abstain out_of_scope for Intel. Separating them needs a list of
+    companies outside the corpus, which we do not have.
+    """
+    report = capability.resolve(["Intel", "widget"])["terms"]
+    assert report["Intel"]["status"] == "unresolved"
+    assert report["widget"]["status"] == "unresolved"
+    assert report["Intel"]["matches"] == report["widget"]["matches"] == {}

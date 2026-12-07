@@ -555,6 +555,13 @@ def resolve_terms(terms: list[str], kinds: list[str] | None = None) -> ResolveRe
     than being narrowed, so ask rather than pick one.
 
     `kinds` limits the search to any of ticker, risk_theme or risk_group.
+
+    ⚠️ A company outside the corpus resolves to nothing, the same as a word
+    that is not a company. "Intel" and "widget" are both unresolved. So an
+    unresolved capitalised name is a reason to ask the reader, not a reason
+    to call a tool with no ticker — that would answer about every company
+    instead of saying Intel is not held. Compare against
+    `describe_capabilities().vocabularies.ticker` for what is held.
     """
     report = capability.resolve(terms, kinds)
     report["graphrag_commit"] = commit()

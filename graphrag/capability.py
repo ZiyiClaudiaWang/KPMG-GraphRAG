@@ -13,6 +13,14 @@ out of date instead of several.
 word that matches two things comes back as ambiguous with both, because
 picking one of them silently is how a question about one company gets
 answered about another.
+
+Known limit: a company we do not hold resolves to nothing, exactly like a
+word that is not a company at all. "What has Intel acquired?" therefore
+fills no ticker, and a router reading this will call the tool for every
+company instead of abstaining `out_of_scope` for Intel. Telling the two
+apart needs a list of companies outside the corpus, which we do not have.
+Until then, a router should treat a capitalised name that resolves to
+nothing as a reason to ask rather than to widen the search.
 """
 
 from __future__ import annotations
