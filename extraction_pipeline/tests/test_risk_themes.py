@@ -116,13 +116,16 @@ class TestRiskFactors(unittest.TestCase):
                    '{"theme_id": "competition", "sentence_ids": ["s1"]},'
                    '{"theme_id": "currency", "sentence_ids": ["s9"]},'
                    '{"theme_id": "tax", "sentence_ids": ["s2"]},'
-                   '{"theme_id": "macroeconomic", "sentence_ids": ["s2"]}]}}')
+                   '{"theme_id": "macroeconomic", "sentence_ids": ["s2"]},'
+                   '{"theme_id": "customers_brand", "sentence_ids": ["s1"]},'
+                   '{"theme_id": "supply_chain", "sentence_ids": ["s2"]}]}}')
         record = {"raw_response": {"choices": [{"finish_reason": "stop", "message": {"content": content}}]}}
         problems, notes, result = risk_themes.answer(plan, record)
         self.assertEqual(problems, [])
-        self.assertEqual(result["secondary_themes"], [{"theme_id": "costs_pricing_margins", "unit_ids": ["A1-u3"]},
-                                                      {"theme_id": "tax", "unit_ids": ["A1-u2"]}])
-        self.assertEqual(len(notes), 5)       # s9 dropped (twice), repeat, currency left empty, beyond two
+        self.assertEqual([t["theme_id"] for t in result["secondary_themes"]],
+                         ["costs_pricing_margins", "tax", "macroeconomic", "customers_brand"])
+        self.assertEqual(result["secondary_themes"][0]["unit_ids"], ["A1-u3"])
+        self.assertEqual(len(notes), 5)       # s9 dropped (twice), repeat, currency left empty, beyond four
 
 
 class TestTaxonomyFiles(unittest.TestCase):

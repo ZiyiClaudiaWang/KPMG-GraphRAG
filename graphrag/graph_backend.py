@@ -431,7 +431,7 @@ def _risk_clause(filters: dict) -> tuple[list[str], dict]:
     """Keep claims whose risk factor was classified under a theme or group.
 
     An EXISTS subquery rather than a MATCH in the main pattern, because a claim
-    can carry several themes — one primary for its risk factor and up to two
+    can carry several themes — one primary for its risk factor and up to four
     secondaries at sentence scope — and joining them in would return the claim
     once per theme. The envelope de-duplicates on nothing, so that would be a
     row count nobody could explain.

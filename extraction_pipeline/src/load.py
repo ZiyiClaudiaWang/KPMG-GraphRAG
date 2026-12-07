@@ -47,11 +47,13 @@ Loaded when load.mentions_organization is true and data/interim/organizations.js
 
 Company.display_name: the first registrant_names entry of config/entity_linking.yaml.
 Organization.kind (organization / government / court) and owner come from step 9c; no MENTIONS
-edge runs from a Claim of the owner itself or from an executive-officers section.
+edge runs from a Claim of the owner itself, from a filing whose Exhibit 21 lists the entity, or
+from an executive-officers or board section (organizations.claim_mentions).
 Claim.deal_targets: the acquisition / divestiture targets of a deal sentence (step 9d).
 
---only companies organizations deals: rebuild those parts of a loaded graph (PARTS); each is
-cleared first, so the result equals a full load of those rows.
+--only companies organizations deals themes: rebuild those parts of a loaded graph (PARTS); each
+is cleared first, so the result equals a full load of those rows. themes: every HAS_RISK_THEME
+edge and Claim.risk_theme_status, after step 5b and 9 ran again.
 
 Fiscal time (src/fiscal.py, the RAG team's fiscal_label()): Filing gets fiscal_year,
 fiscal_period, fiscal_year_end ('MMDD') and the filing's own dei_fiscal_year_focus /
@@ -123,6 +125,14 @@ from .entities.subsidiaries import read_rows as subsidiary_rows
 STEP = "load"
 BATCH = 500
 
+THEME_EDGES = """
+WITH c, r
+UNWIND r.risk_themes AS t
+MATCH (k:RiskTheme {theme_id: t.theme_id, pipeline_scope: $scope})
+MERGE (c)-[y:HAS_RISK_THEME {pipeline_scope: $scope}]->(k)
+SET y.rank = t.rank, y.scope = t.scope, y.source = t.source, y.agrees_with_heading = t.agrees_with_heading,
+    y.model = t.model, y.taxonomy_version = t.taxonomy_version, y.extraction_status = 'needs_review'"""
+
 QUERIES = {
     "companies": """
 UNWIND $rows AS r
@@ -178,12 +188,7 @@ WITH c, r
 MATCH (s:Section {section_id: r.section_id, pipeline_scope: $scope})
 MERGE (s)-[x:SUPPORTS {pipeline_scope: $scope}]->(c)
 SET x += r.provenance
-WITH c, r
-UNWIND r.risk_themes AS t
-MATCH (k:RiskTheme {theme_id: t.theme_id, pipeline_scope: $scope})
-MERGE (c)-[y:HAS_RISK_THEME {pipeline_scope: $scope}]->(k)
-SET y.rank = t.rank, y.scope = t.scope, y.source = t.source, y.agrees_with_heading = t.agrees_with_heading,
-    y.model = t.model, y.taxonomy_version = t.taxonomy_version, y.extraction_status = 'needs_review'""",
+""" + THEME_EDGES,
     "subsidiaries": """
 UNWIND $rows AS r
 MERGE (s:Subsidiary {sub_id: r.sub_id, pipeline_scope: $scope})
@@ -266,6 +271,14 @@ SET x += r.props"""
 
 # --only: rebuild some parts on a loaded graph. Each part first clears what it owns, so the
 # result is the same as a full load of those rows.
+# Used by --only only: a full load sets these with the Claim (QUERIES["claims"]).
+PART_QUERIES = {
+    "claim_themes": """
+UNWIND $rows AS r
+MATCH (c:Claim {claim_id: r.claim_id, pipeline_scope: $scope})
+SET c.risk_theme_status = r.risk_theme_status""" + THEME_EDGES,
+}
+
 PARTS = {
     "companies": {"queries": ["companies"], "clear": []},
     "organizations": {"queries": ["organizations", "mentions_organization"],
@@ -273,6 +286,8 @@ PARTS = {
     "deals": {"queries": ["deal_targets"],
               "clear": ["MATCH (c:Claim {pipeline_scope: $scope}) WHERE c.deal_targets IS NOT NULL "
                         "REMOVE c.deal_targets, c.deals_version"]},
+    "themes": {"queries": ["claim_themes"],
+               "clear": ["MATCH (:Claim {pipeline_scope: $scope})-[y:HAS_RISK_THEME]->() DELETE y"]},
 }
 
 COUNT_QUERY = """
@@ -560,11 +575,15 @@ def part_rows(parts: list[str]) -> dict[str, list[dict]]:
                 if first:
                     companies[first["cik"]] = company_row(first)
         rows["companies"] = list(companies.values())
-    occurrences = list(read_jsonl(Paths.claims())) if {"organizations", "deals"} & set(parts) else []
+    occurrences = list(read_jsonl(Paths.claims())) if {"organizations", "deals", "themes"} & set(parts) else []
     if "organizations" in parts:
         rows["organizations"], rows["mentions_organization"] = organization_rows(occurrences, fiscal.labels())
     if "deals" in parts:
         rows["deal_targets"] = deal_rows([{"claim_id": c} for c in dict.fromkeys(o["claim_id"] for o in occurrences)])
+    if "themes" in parts:
+        rows["claim_themes"] = [{k: c[k] for k in ("claim_id", "risk_theme_status", "risk_themes")}
+                                for c in merge_occurrences(occurrences, {})
+                                if c["risk_themes"] or c["risk_theme_status"]]
     return rows
 
 
@@ -674,7 +693,7 @@ def load_parts(session, rows: dict[str, list[dict]], parts: list[str], scope: st
         for name in PARTS[part]["queries"]:
             data = rows[name]
             for i in range(0, len(data), BATCH):
-                session.run(QUERIES[name], rows=data[i:i + BATCH], scope=scope).consume()
+                session.run({**QUERIES, **PART_QUERIES}[name], rows=data[i:i + BATCH], scope=scope).consume()
             log(STEP, f"{part}: {name} {len(data)} rows merged")
 
 

@@ -148,7 +148,8 @@ STEPS = [
     {"id": "risk_themes", "num": "5b", "label": "Risk themes", "code": ["risk/themes.py"],
      "llm": "paid, sends only when named",
      "results": lambda: [Paths.risk_themes()],
-     "inputs": lambda: [Paths.risk_factors(), risk_taxonomy.folder(), SRC / "risk" / "themes.py"],
+     "inputs": lambda: [Paths.risk_factors(), risk_taxonomy.folder(), SRC / "risk" / "themes.py",
+                        PROMPTS_DIR / f"{risk_themes.PROMPT_VERSION}.txt"],
      "checks": [(risk_themes.factors_path, "one row per risk factor; filter on `review` (not_classified, unknown, "
                                            "differs_from_reference, overrules_heading)"),
                 (lambda: checks_dir("risk_themes") / "requests.csv",
