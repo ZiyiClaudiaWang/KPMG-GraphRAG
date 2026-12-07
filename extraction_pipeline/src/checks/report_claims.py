@@ -254,6 +254,26 @@ def organizations_numbers() -> tuple[dict, list, list]:
     return m, [], lines
 
 
+# ---------------------------------------------------------------- 9d deals ----
+
+def deals_numbers() -> tuple[dict, list, list]:
+    if not Paths.deals().exists():
+        return {}, [], []
+    rows = list(read_jsonl(Paths.deals()))
+    by = Counter(r["found_by"] for r in rows)
+    m = {"deal_sentences": len(rows), **{f"found_by_{k}": by[k] for k in ("model", "text")}}
+    for name in ("deals", "dropped"):
+        path = checks_dir("deals") / f"{name}.csv"
+        if path.exists():
+            with open(path, encoding="utf-8-sig", newline="") as f:
+                got = list(csv.DictReader(f))
+            if name == "deals":
+                m["company_x_target"] = len(got)
+            else:
+                m.update({f"left_out_{k.replace(' ', '_')}": v for k, v in sorted(Counter(r["reason"] for r in got).items())})
+    return m, [], []
+
+
 # ---------------------------------------------------------------- 10 load ----
 
 def load_numbers() -> tuple[dict, list, list]:
@@ -288,4 +308,4 @@ def numbers(units: list[dict]) -> dict:
     return {"label": label_numbers(units), "validate": validate_numbers(reviewed, expected),
             "extract": extract_numbers(expected), "build_claims": build_claims_numbers(claims, expected),
             "claim_links": claim_links_numbers({c["claim_id"] for c in claims}),
-            "organizations": organizations_numbers(), "load": load_numbers()}
+            "organizations": organizations_numbers(), "deals": deals_numbers(), "load": load_numbers()}
