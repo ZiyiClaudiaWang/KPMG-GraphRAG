@@ -62,17 +62,19 @@ Four tools for questions whose answer is a set or a comparison, which one eviden
 **Rules built in:**
 - Year-level answers read 10-K filings only (10-Qs repeat the same sentences). `include_10q` widens `relationships` and `ma_timeline`.
 - Risks count at the risk-factor grain (`risk_factor_id`). Evidence is the factor's lead sentence (`metadata.is_factor_lead`), or its first member when the lead is not a Claim.
-- `mode="coverage"` (default) counts primary and secondary themes: "does X disclose it". `mode="emphasis"` counts primary only: "how much weight".
-- `absent`: the company has a 10-K that year and none of its risk factors carries the theme label. It is a "no" about labels, not about text: Apple's FY2025 10-K mentions climate change inside a risk factor labelled `international_geopolitical`.
+- `mode="emphasis"` counts primary themes only: "how much weight", "how do they differ". `mode="coverage"` counts primary and secondary themes: "does X disclose it at all".
+  - `risk_compare` defaults to `emphasis`: with up to four secondary themes per risk factor (step 5b v2), peers share almost every theme under coverage (MU / WDC FY2025: 30 of 32).
+  - `risk_change` defaults to `coverage`.
+- `absent`: the company has a 10-K that year and none of its risk factors carries the theme label. It is a "no" about labels, not about text: Apple's FY2025 10-K mentions climate change in sentences labelled `catastrophic_events` (natural disasters).
 - `risk_change`: `appeared` = not in the first year, in the last; `disappeared` = the reverse; `intermittent` = only in some middle years.
 - `risk_change` ignores relabels: when every sentence of a risk factor repeats last year's (`SAME_TEXT` / `NEAR_TEXT`) and only its theme label differs, the change goes to `label_only`, not to `appeared` / `grew`. Each group has `change` (raw) and `text_change` (without relabels).
 - `relationships(None, names=["Sony"])`: which companies name Sony, and from / to which year.
-- `relationships` reads `MENTIONS` to Company and Organization. Types from `Organization.kind`: `counterparty`, `regulator`, `court`. A company's own affiliates and executive bios have no edge (step 9c). `role` is a display label only: never report a relationship change from it.
+- `relationships` reads `MENTIONS` to Company and Organization. Types from `Organization.kind`: `counterparty`, `regulator`, `court`. A company's own affiliates (name, `owner` list, or its Exhibit 21 in that filing) and executive or board bios have no edge (step 9c). `role` is a display label only: never report a relationship change from it.
 - Regulators rank by `specificity`: how many pipeline companies name them, fewest first (SEC is 13, DEA is 2).
 - `ma_timeline` reads `Claim.deal_targets` (step 9d): stated facts typed acquisition, divestiture or merger, executive bios left out. `first_fy` is the first filing in the corpus (from FY2021) naming the deal, not the deal date; announced and completed are not separated. Each group's evidence is the first and last year's sentence that best dates or prices the deal.
 - Name variants are merged in extraction (step 9c `config/organization_overrides.yaml`, step 9d `config/deal_aliases.yaml`); after an edit, rerun the step and `python -m src.load --only organizations deals`.
 
-**Example**: `risk_compare(["MSFT", "AAPL"], 2025, mode="emphasis")` → `shared` has 16 themes; `only.MSFT = ["artificial_intelligence", "catastrophic_events"]`.
+**Example**: `risk_compare(["MSFT", "AAPL"], 2025)` → `shared` has 16 themes; `only.MSFT = ["artificial_intelligence", "catastrophic_events"]`.
 
 ## Cross-filing Claim links
 

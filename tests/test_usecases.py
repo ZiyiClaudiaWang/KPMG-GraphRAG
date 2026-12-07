@@ -108,6 +108,21 @@ def test_risk_compare_shared_only_absent():
     assert leads == {"a1": False, "a2": True, "m2": True}
 
 
+def test_risk_compare_defaults_to_emphasis(monkeypatch):
+    seen = []
+    real = uc._session_run
+
+    def spy(session, cypher, **kw):
+        if "primary_only" in kw:
+            seen.append(kw["primary_only"])
+        return real(session, cypher, **kw)
+    monkeypatch.setattr(uc, "_session_run", spy)
+    uc.risk_compare(["MSFT", "AAPL"], 2025, session=_risk_session())
+    uc.risk_compare(["MSFT", "AAPL"], 2025, mode="coverage", session=_risk_session())
+    uc.risk_change("MSFT", session=_risk_session())
+    assert seen == [True, False, False]
+
+
 def test_risk_compare_abstains_and_refuses():
     session = _risk_session()
     session.years["AAPL"] = [2024]           # one side has no 10-K that year: nothing to compare

@@ -12,7 +12,9 @@ group carries a few contract evidence rows as its source sentences.
 Rules built in (agreed in `claude/handoff-user-cases-retrieval.md`):
 - year-level questions read 10-K filings only;
 - risks count at the risk-factor grain (`risk_factor_id`), not by sentence;
-- `mode="coverage"` counts primary and secondary themes, `"emphasis"` primary only;
+- `mode="emphasis"` counts primary themes only, `"coverage"` primary and secondary; `risk_compare`
+  defaults to emphasis (with up to four secondaries, peers share almost every theme under
+  coverage), `risk_change` to coverage;
 - `MENTIONS.role` is shown, never used to report a change;
 - regulators rank by specificity (fewest pipeline companies first).
 
@@ -177,12 +179,13 @@ def _factor_evidence(session, factor_pairs, tool, trace_id) -> list[dict]:
     return rows
 
 
-def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "coverage",
+def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "emphasis",
                  themes: list[str] | None = None, max_evidence: int = 4,
                  trace_id: str | None = None, session: Any = None) -> dict:
     """Which risk themes companies share in one fiscal year, and which only one lists.
 
     `tickers=None` compares every company in the graph ("who lists climate change").
+    `mode="coverage"` for "does X disclose it at all"; the default, emphasis, for differences.
     `themes` takes theme_ids or group_ids. Counts are risk factors per company.
     """
     tool = "risk_compare"

@@ -145,7 +145,7 @@ env["status"], env["reason"]      # e.g. 'abstain', 'out_of_scope'
 ```python
 from graphrag.backends import risk_compare, risk_change, relationships, ma_timeline
 
-risk_compare(["MSFT", "AAPL"], 2025, mode="emphasis")["summary"]["only"]
+risk_compare(["MSFT", "AAPL"], 2025)["summary"]["only"]          # primary themes (emphasis)
 risk_change("MCK")["summary"]["appeared"]                   # {'artificial_intelligence': 2024, ...}
 relationships(["MU", "WDC"], kind="counterparties")["summary"]["shared"]
 ma_timeline("CASY")["summary"]["timeline"]

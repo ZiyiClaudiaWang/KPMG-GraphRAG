@@ -459,14 +459,15 @@ def _stamped(env: dict) -> UseCaseResponse:
     return env
 
 
-def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "coverage",
+def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "emphasis",
                  themes: list[str] | None = None, max_evidence: int = 4,
                  trace_id: str | None = None) -> UseCaseResponse:
     """Risk themes companies share in one fiscal year, and themes only one of them lists.
 
-    `tickers=None` compares every company. `mode`: "coverage" (primary and
-    secondary themes; "does X disclose it") or "emphasis" (primary only).
-    `themes` takes theme or group ids. `summary.absent` is a grounded "no".
+    `tickers=None` compares every company. `mode`: "emphasis" (default, primary
+    themes only; "how do they differ") or "coverage" (primary and secondary;
+    "does X disclose it"). `themes` takes theme or group ids. `summary.absent`
+    means no risk factor carries the label, not that the text never mentions it.
     """
     return _stamped(usecases.risk_compare(tickers, fiscal_year, mode, themes, max_evidence, trace_id))
 
