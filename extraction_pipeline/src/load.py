@@ -45,6 +45,14 @@ specific, with name, entity_type, aliases (every spelling), tickers and mentions
 mention_text, role (step 8b's), entity_type, found_by ["model"] and organizations_version.
 Loaded when load.mentions_organization is true and data/interim/organizations.jsonl exists.
 
+Company.display_name: the first registrant_names entry of config/entity_linking.yaml.
+Organization.kind (organization / government / court) and owner come from step 9c; no MENTIONS
+edge runs from a Claim of the owner itself or from an executive-officers section.
+Claim.deal_targets: the acquisition / divestiture targets of a deal sentence (step 9d).
+
+--only companies organizations deals: rebuild those parts of a loaded graph (PARTS); each is
+cleared first, so the result equals a full load of those rows.
+
 Fiscal time (src/fiscal.py, the RAG team's fiscal_label()): Filing gets fiscal_year,
 fiscal_period, fiscal_year_end ('MMDD') and the filing's own dei_fiscal_year_focus /
 dei_fiscal_period_focus; Section, Claim, OWNS, HAS_SEGMENT and every MENTIONS get
@@ -106,7 +114,8 @@ import json
 import os
 
 from . import fiscal
-from .entities import organizations
+from .entities import deals, organizations
+from .entities.annotation import settings as linking_settings
 from .common import Paths, filings, load_env, log, read_jsonl, settings
 from .risk import taxonomy as risk_taxonomy
 from .entities.subsidiaries import read_rows as subsidiary_rows
@@ -118,7 +127,7 @@ QUERIES = {
     "companies": """
 UNWIND $rows AS r
 MERGE (c:Company {cik: r.cik, pipeline_scope: $scope})
-SET c.name = r.name, c.ticker = r.ticker""",
+SET c.name = r.name, c.ticker = r.ticker, c.display_name = r.display_name""",
     "filings": """
 UNWIND $rows AS r
 MERGE (f:Filing {accession_number: r.accession_number, pipeline_scope: $scope})
@@ -224,7 +233,8 @@ SET m += r.props""",
     "organizations": """
 UNWIND $rows AS r
 MERGE (o:Organization {org_id: r.org_id, pipeline_scope: $scope})
-SET o.name = r.name, o.entity_type = r.entity_type, o.aliases = r.aliases, o.tickers = r.tickers,
+SET o.name = r.name, o.entity_type = r.entity_type, o.kind = r.kind, o.owner = r.owner,
+    o.aliases = r.aliases, o.tickers = r.tickers,
     o.mentions = r.mentions, o.organizations_version = r.version, o.extraction_status = 'needs_review',
     o.first_seen_fiscal_year = r.first_seen_fiscal_year, o.last_seen_fiscal_year = r.last_seen_fiscal_year,
     o.first_seen_period_end = r.first_seen_period_end, o.last_seen_period_end = r.last_seen_period_end""",
@@ -241,6 +251,10 @@ MATCH (o:Company {cik: r.entity_id, pipeline_scope: $scope})
 MERGE (c)-[m:MENTIONS {pipeline_scope: $scope}]->(o)
 SET m += r.props""",
 }
+QUERIES["deal_targets"] = """
+UNWIND $rows AS r
+MATCH (c:Claim {claim_id: r.claim_id, pipeline_scope: $scope})
+SET c.deal_targets = r.targets, c.deals_version = r.version"""
 # Step 9b Claim links: one query per layer (a relationship type cannot be a parameter).
 for _layer, _rel in (("exact", "SAME_TEXT"), ("edit", "NEAR_TEXT"), ("semantic", "SIMILAR_TO")):
     QUERIES[f"claim_links_{_layer}"] = f"""
@@ -249,6 +263,17 @@ MATCH (a:Claim {{claim_id: r.from_claim_id, pipeline_scope: $scope}})
 MATCH (b:Claim {{claim_id: r.to_claim_id, pipeline_scope: $scope}})
 MERGE (a)-[x:{_rel} {{pipeline_scope: $scope}}]->(b)
 SET x += r.props"""
+
+# --only: rebuild some parts on a loaded graph. Each part first clears what it owns, so the
+# result is the same as a full load of those rows.
+PARTS = {
+    "companies": {"queries": ["companies"], "clear": []},
+    "organizations": {"queries": ["organizations", "mentions_organization"],
+                      "clear": ["MATCH (o:Organization {pipeline_scope: $scope}) DETACH DELETE o"]},
+    "deals": {"queries": ["deal_targets"],
+              "clear": ["MATCH (c:Claim {pipeline_scope: $scope}) WHERE c.deal_targets IS NOT NULL "
+                        "REMOVE c.deal_targets, c.deals_version"]},
+}
 
 COUNT_QUERY = """
 MATCH (n {pipeline_scope: $scope})
@@ -455,6 +480,7 @@ def organization_rows(occurrences: list[dict], labels: dict[str, dict]) -> tuple
         return [], []
     closed = organizations.closed_keys()
     nodes = {e["org_id"]: {"org_id": e["org_id"], "name": e["name"], "entity_type": e["entity_type"],
+                           "kind": e.get("kind") or e["entity_type"], "owner": e.get("owner"),
                            "aliases": e["names"], "tickers": e["tickers"], "mentions": e["mentions"],
                            "version": e.get("version")} for e in idx.values()}
     edges, seen = [], set()
@@ -513,6 +539,42 @@ def claim_link_rows(labels: dict[str, dict] | None = None) -> dict[str, list[dic
     return out
 
 
+def display_name(ticker: str, name: str) -> str:
+    """The first registrant name in config/entity_linking.yaml ("Walmart"), else the filed name."""
+    return (linking_settings()["registrant_names"].get(ticker) or [name])[0]
+
+
+def company_row(section: dict) -> dict:
+    return {"cik": section["cik"], "name": section["company_name"], "ticker": section["ticker"],
+            "display_name": display_name(section["ticker"], section["company_name"])}
+
+
+def part_rows(parts: list[str]) -> dict[str, list[dict]]:
+    """The rows of these PARTS only: reads what they need, not the whole load."""
+    rows: dict[str, list[dict]] = {}
+    if "companies" in parts:
+        companies = {}
+        for f in filings():
+            if Paths.cleaned(f).exists():
+                first = next(iter(read_jsonl(Paths.cleaned(f))), None)
+                if first:
+                    companies[first["cik"]] = company_row(first)
+        rows["companies"] = list(companies.values())
+    occurrences = list(read_jsonl(Paths.claims())) if {"organizations", "deals"} & set(parts) else []
+    if "organizations" in parts:
+        rows["organizations"], rows["mentions_organization"] = organization_rows(occurrences, fiscal.labels())
+    if "deals" in parts:
+        rows["deal_targets"] = deal_rows([{"claim_id": c} for c in dict.fromkeys(o["claim_id"] for o in occurrences)])
+    return rows
+
+
+def deal_rows(claims: list[dict]) -> list[dict]:
+    """Step 9d targets of the Claims being loaded."""
+    idx = deals.index()
+    return [{"claim_id": c["claim_id"], "targets": idx[c["claim_id"]], "version": deals.VERSION}
+            for c in claims if c["claim_id"] in idx]
+
+
 def build_rows() -> dict[str, list[dict]]:
     roles = {u["unit_id"]: u["role"] for u in read_jsonl(Paths.sentences())} \
         if Paths.sentences().exists() else {}
@@ -542,7 +604,7 @@ def build_rows() -> dict[str, list[dict]]:
                 "filing_date": str(sec["filing_date"]), "reporting_period_end": str(sec["reporting_period_end"]),
                 "cik": sec["cik"], **fiscal.graph_props(labels.get(sec["accession_number"])),
             }
-            companies[sec["cik"]] = {"cik": sec["cik"], "name": sec["company_name"], "ticker": sec["ticker"]}
+            companies[sec["cik"]] = company_row(sec)
 
     version = risk_taxonomy.version() if claims else None
     groups = [{"group_id": g, "definition": row["definition"], "taxonomy_version": version}
@@ -564,7 +626,8 @@ def build_rows() -> dict[str, list[dict]]:
             "subsidiaries": with_span(with_fiscal(subsidiaries, labels), "sub_id"),
             "segments": with_span(with_fiscal(segment_rows(), labels), "segment_id"),
             "mentions_subsidiary": mentions["subsidiary"], "mentions_segment": mentions["segment"],
-            "mentions_company": mentions["company"], "organizations": orgs, "mentions_organization": org_mentions}
+            "mentions_company": mentions["company"], "organizations": orgs, "mentions_organization": org_mentions,
+            "deal_targets": deal_rows(claims)}
 
 
 def write_preview(rows: dict[str, list[dict]], scope: str) -> None:
@@ -603,13 +666,35 @@ def expected_size(rows: dict[str, list[dict]]) -> tuple[int, int]:
     return nodes, relationships
 
 
-def run(dry_run: bool = False, wipe: bool = False) -> None:
+def load_parts(session, rows: dict[str, list[dict]], parts: list[str], scope: str) -> None:
+    """--only: clear and reload these parts (PARTS) on a graph that is already loaded."""
+    for part in parts:
+        for q in PARTS[part]["clear"]:
+            session.run(q, scope=scope).consume()
+        for name in PARTS[part]["queries"]:
+            data = rows[name]
+            for i in range(0, len(data), BATCH):
+                session.run(QUERIES[name], rows=data[i:i + BATCH], scope=scope).consume()
+            log(STEP, f"{part}: {name} {len(data)} rows merged")
+
+
+def run(dry_run: bool = False, wipe: bool = False, only: list[str] | None = None) -> None:
     scope = settings()["load"]["scope"]
     if wipe:
         driver, database = connect()
         with driver, driver.session(database=database) as session:
             summary = session.run(WIPE_QUERY, scope=scope).consume()
             log(STEP, f"deleted {summary.counters.nodes_deleted} nodes with pipeline_scope={scope}")
+        return
+
+    if only:
+        rows = part_rows(only)
+        log(STEP, "rows: " + ", ".join(f"{k}={len(v)}" for k, v in rows.items()))
+        if dry_run:
+            return
+        driver, database = connect()
+        with driver, driver.session(database=database) as session:
+            load_parts(session, rows, only, scope)
         return
 
     rows = build_rows()
@@ -654,8 +739,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="write the queries to a file, connect to nothing")
     parser.add_argument("--wipe", action="store_true", help="delete all nodes with this pipeline_scope")
+    parser.add_argument("--only", nargs="+", choices=sorted(PARTS),
+                        help="rebuild only these parts of a loaded graph (each is cleared first)")
     args = parser.parse_args()
-    run(dry_run=args.dry_run, wipe=args.wipe)
+    run(dry_run=args.dry_run, wipe=args.wipe, only=args.only)
 
 
 if __name__ == "__main__":

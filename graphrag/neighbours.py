@@ -30,7 +30,7 @@ from . import contract
 RELATIONS: dict[str, str] = {
     "OWNS": "Company owns Subsidiary, as listed in Exhibit 21",
     "HAS_SEGMENT": "Company reports Segment",
-    "MENTIONS": "Claim names a Subsidiary or Segment",
+    "MENTIONS": "Claim names a Subsidiary, Segment, another pipeline Company or an Organization",
     "HAS_RISK_THEME": "Claim is classified under a RiskTheme",
     "IN_RISK_GROUP": "RiskTheme rolls up into a RiskGroup",
 }
@@ -44,6 +44,7 @@ ENTRY_POINTS: list[tuple[str, tuple[str, ...]]] = [
     ("RiskTheme", ("theme_id",)),
     ("RiskGroup", ("group_id",)),
     ("Subsidiary", ("sub_id", "name", "normalised_name")),
+    ("Organization", ("org_id", "name")),
 ]
 
 MAX_DEPTH = 2
@@ -65,6 +66,7 @@ _NODE_FIELDS: dict[str, tuple[str, ...]] = {
     "Segment": ("segment_id", "name", "cik"),
     "RiskTheme": ("theme_id", "group_id", "definition", "ey_2016_category"),
     "RiskGroup": ("group_id", "definition"),
+    "Organization": ("org_id", "name", "entity_type", "aliases"),
     "Claim": ("claim_id", "quote", "claim_type", "accession_number", "section_id"),
 }
 
@@ -74,6 +76,7 @@ _PROVENANCE_FIELDS = (
     "accession_number", "source_url", "evidence", "reporting_period_end",
     "name_as_filed", "mention_text", "match_status", "found_by",
     "model", "taxonomy_version", "rank", "scope", "source", "extraction_status",
+    "role", "fiscal_year", "fiscal_period",
 )
 
 
@@ -158,8 +161,8 @@ def resolve(session: Any, entity: str) -> dict:
             if len(rows) > 1:
                 raise EntityAmbiguous(entity, [_node(r) for r in rows])
             return _node(rows[0])
-    raise EntityNotFound(f"no Company, Segment, RiskTheme, RiskGroup or "
-                         f"Subsidiary matches {entity!r}")
+    raise EntityNotFound(f"no Company, Segment, RiskTheme, RiskGroup, "
+                         f"Subsidiary or Organization matches {entity!r}")
 
 
 def _node(row: dict) -> dict:
@@ -207,6 +210,7 @@ _IDENTITY_FIELD = {
     "Segment": "segment_id",
     "RiskTheme": "theme_id",
     "RiskGroup": "group_id",
+    "Organization": "org_id",
     "Claim": "claim_id",
 }
 

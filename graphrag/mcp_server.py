@@ -1,12 +1,13 @@
 """Both retrieval arms, over MCP, so an agent can call them without our source tree.
 
-Five tools, each one a thin layer over something that already exists:
+Nine tools, each one a thin layer over something that already exists:
 
     graph_search(query, filters, top_k, trace_id)       -> retrieve.search(tool="graph")
     structured_search(query, filters, top_k, trace_id)  -> retrieve.search(tool="structured")
     graph_neighbours(entity, relation_types, depth, as_of) -> neighbours.neighbours()
     describe_filters()                                  -> vocabulary.filters()
     describe_corpus()                                   -> corpus.corpus()
+    risk_compare / risk_change / relationships / ma_timeline -> usecases.*
 
 Run it:
 
@@ -71,7 +72,7 @@ except ImportError:  # pragma: no cover - 3.12+ without typing_extensions
     from typing import TypedDict
 
 from . import (backends, contract, corpus as corpus_module,
-               neighbours as neighbours_module, retrieve, vocabulary)
+               neighbours as neighbours_module, retrieve, usecases, vocabulary)
 
 _ROOT = Path(__file__).resolve().parent.parent
 
@@ -438,8 +439,70 @@ def graph_neighbours(
     return report
 
 
+class UseCaseResponse(TypedDict):
+    """What the four use-case tools return. Fields: docs/retrieval-contract.md#use-case-tools."""
+
+    tool: str
+    params: dict[str, Any]
+    status: str
+    reason: str | None
+    complete: bool
+    summary: dict[str, Any]
+    groups: list[dict[str, Any]]
+    notes: list[str]
+    trace_id: str | None
+    graphrag_commit: str
+
+
+def _stamped(env: dict) -> UseCaseResponse:
+    env["graphrag_commit"] = commit()
+    return env
+
+
+def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "coverage",
+                 themes: list[str] | None = None, max_evidence: int = 4,
+                 trace_id: str | None = None) -> UseCaseResponse:
+    """Risk themes companies share in one fiscal year, and themes only one of them lists.
+
+    `tickers=None` compares every company. `mode`: "coverage" (primary and
+    secondary themes; "does X disclose it") or "emphasis" (primary only).
+    `themes` takes theme or group ids. `summary.absent` is a grounded "no".
+    """
+    return _stamped(usecases.risk_compare(tickers, fiscal_year, mode, themes, max_evidence, trace_id))
+
+
+def risk_change(ticker: str, fiscal_years: list[int] | None = None, mode: str = "coverage",
+                themes: list[str] | None = None, max_evidence: int = 4,
+                trace_id: str | None = None) -> UseCaseResponse:
+    """How one company's risk themes grow, shrink, appear or disappear across 10-K years."""
+    return _stamped(usecases.risk_change(ticker, fiscal_years, mode, themes, max_evidence, trace_id))
+
+
+def relationships(tickers: list[str], fiscal_year: int | None = None, kind: str = "all",
+                  include_10q: bool = False, max_groups: int = 50,
+                  trace_id: str | None = None) -> UseCaseResponse:
+    """Counterparties, regulators and courts each company names; shared ones; who stopped being named.
+
+    `kind`: all, counterparties, regulators or courts. Regulators rank by
+    specificity (named by the fewest pipeline companies first). `role` is a
+    display label only — never report a relationship change from it.
+    """
+    return _stamped(usecases.relationships(tickers, fiscal_year, kind, include_10q,
+                                           max_groups, trace_id))
+
+
+def ma_timeline(tickers: list[str] | None = None, include_10q: bool = False,
+                trace_id: str | None = None) -> UseCaseResponse:
+    """Acquisitions and divestitures per company, by the first and last filing naming them.
+
+    `first_fy` is when the deal first appears in the corpus (from FY2021), not the deal date.
+    """
+    return _stamped(usecases.ma_timeline(tickers, include_10q, trace_id))
+
+
 TOOLS = (graph_search, structured_search, graph_neighbours,
-         describe_filters, describe_corpus)
+         describe_filters, describe_corpus,
+         risk_compare, risk_change, relationships, ma_timeline)
 
 
 # What the arms raise on purpose, and a caller can act on: a filter this arm
@@ -567,7 +630,7 @@ def _configure_mock() -> dict[str, str]:
 
 
 def build_server():
-    """The MCP server, with the three tools registered.
+    """The MCP server, with every tool in TOOLS registered.
 
     Imported lazily so the module above can be tested, and the arms called,
     without the MCP SDK installed.

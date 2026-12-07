@@ -7,21 +7,9 @@ entity_review      checks of the model's entity mentions against those names (st
 The functions are hers, unchanged, so outputs match her run.
 """
 
-import hashlib
-import json
 import re
 
-
-def canonical(value):
-    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
-
-
-def digest(text):
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
-def norm(text):
-    return re.sub(r"\s+", " ", text).strip().casefold()
+from .common import canonical, digest, normalized as norm  # noqa: F401  (her names, kept)
 
 
 def source_vocabulary(sources):

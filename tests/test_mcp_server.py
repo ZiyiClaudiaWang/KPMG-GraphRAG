@@ -181,7 +181,8 @@ def test_the_published_tools_are_the_ones_we_mean(server):
     import asyncio
     names = {t.name for t in asyncio.run(server.list_tools())}
     assert names == {"graph_search", "structured_search", "graph_neighbours",
-                     "describe_filters", "describe_corpus"}
+                     "describe_filters", "describe_corpus",
+                     "risk_compare", "risk_change", "relationships", "ma_timeline"}
 
 
 def test_cypher_is_not_published(server):

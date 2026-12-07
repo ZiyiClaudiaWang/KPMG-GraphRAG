@@ -32,11 +32,22 @@ so this step merges the spellings into one entity, in four parts:
    specific organization or government body (false for "OEMs", "SEC filings", "Corporate"),
    and are the two names of each candidate pair the same one.
 
+5. After the check (no request changes, so every saved reply still counts):
+   - rule: "United States" / "US" spell "U.S." ("United States District Court for the District
+     of Delaware" / "U.S. District Court ..."), decision auto;
+   - config/organization_overrides.yaml, a person's decisions: `same` (one entity; the first
+     name is its display name) and `not_an_entity` (overrides the check), decision manual;
+   - kind: court for a government body whose name says so, else the entity_type;
+   - owner: the pipeline company whose name the entity starts with ("McKesson Canada" -> MCK).
+     Step 10 links no Claim of the owner itself to it: a company's own affiliate is not an
+     outside party.
+
 An entity's org_id is uuid5 of its type and its longest, most frequent name key. Step 10 loads
 an entity (Organization node) only when the check said it is specific (check = specific), and
 a MENTIONS edge from each Claim that names it (role from step 8b) where the closed catalog does
-not cover the name for that filing. A default run only reads saved replies; it sends when the
-step is named (`--steps organizations`).
+not cover the name for that filing, the Claim is not about careers (executive section), and the
+filer is not the entity's owner. A default run only reads saved replies; it sends when the step
+is named (`--steps organizations`).
 """
 
 from __future__ import annotations
@@ -48,8 +59,9 @@ import re
 import uuid
 from collections import Counter, defaultdict
 
-from .annotation import match_key
-from ..common import PROMPTS_DIR, Paths, Progress, checks_dir, data_dir, log, read_jsonl, write_csv, write_jsonl
+from .names import bare_name, match_key
+from ..common import (PROMPTS_DIR, Paths, Progress, checks_dir, data_dir, load_config, log, read_jsonl,
+                      write_csv, write_jsonl)
 from ..llm import cost as llm_cost
 
 STEP = "organizations"
@@ -64,14 +76,14 @@ STOP = {"board of directors", "board", "management", "company", "companies", "go
         "commission", "court", "courts", "district court", "agency", "agencies", "regulators", "u s",
         "united states", "us", "congress"}
 GENERIC = re.compile(r"^(our|certain|other|various|some|many|these|such|third[- ]party|several|any|all)\s", re.I)
-THE = re.compile(r"^the\s+", re.I)
-TRAIL = re.compile(r"\s*\([^()]*\)\s*$")
 FINANCE = re.compile(r"\b(credit agreement|credit facility|term loan|indenture|notes|debentures|obligor group|"
                      r"guarantors|commercial paper|revolving)\b")
 SMALL = {"of", "the", "and", "for", "on", "in", "de", "la", "&"}
 DEFINED = re.compile(r"((?:[A-Z][\w&.'’\-]*\s+(?:(?:of|the|and|for|on|de|&)\s+)?){0,8}[A-Z][\w&.'’\-]*)\s*"
                      r"\((?:the\s+|collectively,?\s+)?[\"“]([^\"”]{2,40})[\"”]\)")
-CHECK_FIELDS = ["org_id", "name", "entity_type", "check", "mentions", "companies", "tickers", "roles", "names",
+COURT = re.compile(r"\b(courts?|tribunal|circuit|judges?)\b", re.I)
+US_SPELLING = re.compile(r"^(united states|us) ")
+CHECK_FIELDS = ["org_id", "name", "entity_type", "kind", "owner", "check", "mentions", "companies", "tickers", "roles", "names",
                 "merged_keys", "example"]
 PAIR_FIELDS = ["a", "b", "evidence", "decision", "a_mentions", "b_mentions", "a_tickers", "b_tickers"]
 
@@ -90,11 +102,6 @@ def closed_keys() -> dict[str, set[str]]:
             for acc in e["accessions"]:
                 out[acc] |= keys
     return out
-
-
-def bare_name(text: str) -> str:
-    """"the U.S. Securities and Exchange Commission (SEC)" -> "U.S. Securities and Exchange Commission"."""
-    return TRAIL.sub("", THE.sub("", text.strip())).strip("\"“”' ")
 
 
 def mention_key(mention: dict, closed: set[str]) -> tuple[str | None, str]:
@@ -274,6 +281,60 @@ def entities(names: dict, root: dict[str, str]) -> list[dict]:
     return out
 
 
+# ---------- after the check ----------
+
+def overrides() -> dict:
+    """config/organization_overrides.yaml: {"same": [[names]], "not_an_entity": [names]}."""
+    try:
+        cfg = load_config("organization_overrides") or {}
+    except FileNotFoundError:
+        cfg = {}
+    return {"same": cfg.get("same") or [], "not_an_entity": cfg.get("not_an_entity") or []}
+
+
+def name_key(name: str) -> str:
+    return match_key(bare_name(name))
+
+
+def after_check_pairs(names: dict, cfg: dict) -> dict[tuple, tuple]:
+    """(a, b) -> (decision, evidence) for merges that need no request: U.S. spelling, overrides."""
+    pairs = {}
+    by_us = defaultdict(list)
+    for k in names:
+        by_us[US_SPELLING.sub("u s ", k)].append(k)
+    for group in by_us.values():
+        for b in group[1:]:
+            pairs[tuple(sorted((group[0], b)))] = ("auto", "U.S. spelling (after the check)")
+    for group in cfg["same"]:
+        keys = [k for k in dict.fromkeys(name_key(n) for n in group) if k in names]
+        for b in keys[1:]:
+            pairs[tuple(sorted((keys[0], b)))] = ("manual", "organization_overrides.yaml same")
+    return pairs
+
+
+def owner(keys: list[str]) -> str | None:
+    """The pipeline company whose name an entity's name starts with ("mckesson canada" -> MCK)."""
+    from .companies import config as company_config
+    for k in keys:
+        for name, ticker in company_config()["names"].items():
+            if k.startswith(name + " "):
+                return ticker
+    return None
+
+
+def finish(ents: list[dict], cfg: dict) -> None:
+    """Display names and not_an_entity from the overrides; kind and owner."""
+    display = {name_key(n): group[0] for group in cfg["same"] for n in group}
+    dropped = {name_key(n) for n in cfg["not_an_entity"]}
+    for e in ents:
+        e["name"] = next((display[k] for k in e["keys"] if k in display), e["name"])
+        if dropped & set(e["keys"]):
+            e["check"] = "not_an_entity"
+            e["check_by"] = "manual"
+        e["kind"] = "court" if e["entity_type"] == "government" and COURT.search(e["name"]) else e["entity_type"]
+        e["owner"] = owner(e["keys"])
+
+
 # ---------- requests ----------
 
 def schema() -> dict:
@@ -411,7 +472,9 @@ def write(names, dropped, pairs, ent_plans, pair_plans, client) -> None:
         verdict = said.get(f"{a}||{b}")
         decided[(a, b)] = ("auto" if d == "auto" else "not_checked" if verdict is None
                            else "llm_same" if verdict else "llm_different", why)
-    root = clusters(names, [p for p, (d, _) in decided.items() if d in ("auto", "llm_same")])
+    cfg = overrides()
+    decided.update(after_check_pairs(names, cfg))
+    root = clusters(names, [p for p, (d, _) in decided.items() if d in ("auto", "llm_same", "manual")])
     ents = entities(names, root)
     checked = {e["canonical_key"]: said.get(e["canonical_key"]) for e in entities(
         names, clusters(names, [p for p, (d, _) in pairs.items() if d == "auto"]))}
@@ -424,10 +487,13 @@ def write(names, dropped, pairs, ent_plans, pair_plans, client) -> None:
                 votes[checked[k]] += sizes[k]
         e["check"] = ("not_checked" if votes[None] or not votes else
                       "specific" if votes[True] >= votes[False] else "not_an_entity")
+        e["check_by"] = "llm"
         e["version"] = VERSION
+    finish(ents, cfg)
     write_jsonl(Paths.organizations(), ents)
     folder = checks_dir(STEP)
-    write_csv(folder / "entities.csv", [{**{k: e[k] for k in ("org_id", "name", "entity_type", "check", "mentions")},
+    write_csv(folder / "entities.csv", [{**{k: e[k] for k in ("org_id", "name", "entity_type", "kind", "owner",
+                                                                "check", "mentions")},
                                          "example": e["examples"][0] if e["examples"] else "",
                                          "companies": len(e["tickers"]), "tickers": " ".join(e["tickers"]),
                                          "roles": "; ".join(f"{r} {n}" for r, n in list(e["roles"].items())[:4]),
@@ -461,9 +527,16 @@ def index() -> dict[str, dict]:
 
 
 def claim_mentions(claim: dict, idx: dict[str, dict], closed: set[str]) -> list[dict]:
-    """The entities a Claim names: one per org_id, the first mention's text and role."""
+    """The entities a Claim names: one per org_id, the first mention's text and role. None for a
+    Claim about careers (executive section), nor the filer's own affiliates."""
+    from .companies import config as company_config
     if not idx:
         return []
+    cfg = company_config()
+    prov = claim.get("provenance") or {}
+    if cfg["executive_section"].search(prov.get("section_path") or ""):
+        return []
+    filer = next((t for t, cik in cfg["ciks"].items() if cik == prov.get("cik")), None)
     linked = {m["mention_text"] for m in claim.get("entity_mentions") or []
               if m.get("match_status") in ("matched", "matched_auto")}
     linked |= {m["mention_text"] for m in claim.get("company_mentions") or []}
@@ -473,7 +546,7 @@ def claim_mentions(claim: dict, idx: dict[str, dict], closed: set[str]) -> list[
             continue
         key, _ = mention_key(m, closed)
         e = idx.get(key) if key else None
-        if e is None or e["org_id"] in seen:
+        if e is None or e["org_id"] in seen or (filer and e.get("owner") == filer):
             continue
         seen.add(e["org_id"])
         out.append({"org_id": e["org_id"], "mention_text": m["mention_text"], "role": m.get("role"),

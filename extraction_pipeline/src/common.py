@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import os
+import re
 import uuid
 from functools import lru_cache
 from pathlib import Path
@@ -15,6 +17,22 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]  # the extraction_pipeline/ folder
 CONFIG_DIR = ROOT / "config"
 PROMPTS_DIR = ROOT / "prompts"
+
+
+# ---------- text helpers ----------
+
+def canonical(value) -> str:
+    """Compact, key-sorted JSON: the same value always gives the same text and hash."""
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def digest(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def normalized(text: str) -> str:
+    """Whitespace collapsed, case folded."""
+    return re.sub(r"\s+", " ", text).strip().casefold()
 
 
 # ---------- source text ----------
@@ -152,6 +170,7 @@ class Paths:
     claim_id_report = staticmethod(lambda: data_dir() / "output" / "claim_id_report.json")  # step 9
     claim_links = staticmethod(lambda: data_dir() / "output" / "claim_links.jsonl")        # step 9b
     organizations = staticmethod(lambda: data_dir() / "interim" / "organizations.jsonl")  # step 9c
+    deals = staticmethod(lambda: data_dir() / "interim" / "deals.jsonl")                  # step 9d
     usage_claim_links = staticmethod(lambda: data_dir() / "output" / "usage_claim_links.jsonl")  # step 9b
     cypher = staticmethod(lambda: data_dir() / "output" / "load_preview.cypher")           # step 10
 
