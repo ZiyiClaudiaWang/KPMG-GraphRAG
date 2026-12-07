@@ -181,7 +181,8 @@ def test_the_published_tools_are_the_ones_we_mean(server):
     import asyncio
     names = {t.name for t in asyncio.run(server.list_tools())}
     assert names == {"graph_search", "structured_search", "graph_neighbours",
-                     "describe_filters", "describe_corpus",
+                     "describe_filters", "describe_corpus", "describe_capabilities",
+                     "resolve_terms",
                      "risk_compare", "risk_change", "relationships", "ma_timeline"}
 
 
@@ -409,3 +410,21 @@ def test_graph_neighbours_names_why_an_entity_failed(server):
     from graphrag import mcp_server, neighbours
     assert neighbours.EntityNotFound in mcp_server.ANTICIPATED
     assert neighbours.EntityAmbiguous in mcp_server.ANTICIPATED
+
+
+def test_mode_and_kind_publish_their_allowed_values(server):
+    """A caller filling arguments reads the schema, not the docstring.
+
+    Published as a bare string, `mode` tells a model nothing about emphasis
+    and coverage, and it has to guess the two words from prose.
+    """
+    import asyncio
+    from graphrag import usecases
+
+    tools = {t.name: t for t in asyncio.run(server.list_tools())}
+    for tool, argument, source in (("risk_compare", "mode", usecases.MODES),
+                                   ("risk_change", "mode", usecases.MODES),
+                                   ("relationships", "kind", tuple(usecases.KINDS))):
+        published = tools[tool].input_schema["properties"][argument]
+        assert set(published["enum"]) == set(source), f"{tool}.{argument}"
+        assert published["default"] in published["enum"]
