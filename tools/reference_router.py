@@ -36,6 +36,8 @@ from graphrag import capability
 # Intent words, most specific first. The first list with a hit wins, so
 # "when did Take-Two acquire Zynga" reads as M&A rather than as a date.
 INTENTS = (
+    ("segment_timeline", ("segment", "segments", "business unit", "reporting unit",
+                          "segment structure")),
     ("ma_timeline", ("acquir", "divest", "divestiture", "disposal", "m&a", "deal",
                      "bought", "buy", "buying", "sold", "sell", "disposed")),
     ("relationships", ("regulator", "court", "counterpart", "competitor", "rival",
@@ -104,7 +106,7 @@ def intent(question: str) -> str | None:
 
 
 def route(question: str):
-    """Return (tool, params), or None when the question is not one of these four."""
+    """Return (tool, params), or None when the question is not one of these five."""
     tool = intent(question)
     if tool is None:
         return None
@@ -112,7 +114,7 @@ def route(question: str):
     tickers, themes = found.get("ticker", []), found.get("risk_theme", [])
     found_years = years(question)
 
-    if tool == "ma_timeline":
+    if tool in {"ma_timeline", "segment_timeline"}:
         return tool, {"tickers": tickers or None}
 
     if tool == "relationships":
