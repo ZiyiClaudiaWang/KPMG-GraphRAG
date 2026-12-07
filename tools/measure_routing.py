@@ -22,7 +22,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-SET = Path(__file__).resolve().parent.parent / "tests" / "data" / "routing_set_v1.jsonl"
+SET = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "routing_set_v1.jsonl"
 
 
 def load(path: Path) -> list[dict]:
