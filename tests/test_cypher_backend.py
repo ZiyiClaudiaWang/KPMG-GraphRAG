@@ -256,6 +256,46 @@ def test_a_filter_the_graph_cannot_serve_is_refused_by_name():
         cb.search("anything", filters={"max_hops": 2})
 
 
+def test_a_theme_this_graph_does_not_hold_is_refused_before_the_model_runs(monkeypatch):
+    """This arm checked filter names and not their values.
+
+    An unknown theme reached the query, matched nothing, and the envelope
+    reported `missing_fact` — a filing that says nothing, rather than a value
+    nobody serves. Refused before the generator so a bad filter costs no model
+    call.
+    """
+    monkeypatch.setattr(graph_backend, "_RISK_VOCABULARY",
+                        {"risk_theme": {"cybersecurity"}, "risk_group": {"operational"}})
+    generated = []
+    cb.configure_generator(lambda q, f: generated.append(q) or GOOD)
+
+    with pytest.raises(ValueError, match="climate_change"):
+        cb.search("anything", filters={"risk_theme": "climate_change"})
+    assert generated == [], "the generator ran on a filter we could refuse for free"
+
+
+def test_a_segment_this_graph_does_not_report_is_refused_on_this_arm_too(monkeypatch):
+    """The same check, for the filter that arrived after it was written."""
+    monkeypatch.setattr(graph_backend, "_SEGMENT_VOCABULARY",
+                        {"intelligent cloud": "msft:intelligent-cloud"})
+    cb.configure_generator(lambda q, f: GOOD)
+
+    with pytest.raises(ValueError, match="Gaming"):
+        cb.search("anything", filters={"segment": "Gaming"})
+
+
+def test_a_value_the_graph_does_hold_still_runs(monkeypatch):
+    """The check refuses what is unknown and gets out of the way otherwise."""
+    monkeypatch.setattr(graph_backend, "_RISK_VOCABULARY",
+                        {"risk_theme": {"cybersecurity"}, "risk_group": {"operational"}})
+    session = _FakeSession()
+    _use(monkeypatch, session)
+    cb.configure_generator(lambda q, f: GOOD)
+
+    cb.search("anything", filters={"risk_theme": "cybersecurity"})
+    assert session.cypher, "a valid filter value should reach the graph"
+
+
 # ---------- through the wrapper ----------
 
 def test_the_block_decision_survives_the_wrapper(monkeypatch):

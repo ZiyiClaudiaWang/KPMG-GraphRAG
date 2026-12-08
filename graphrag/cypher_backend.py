@@ -251,6 +251,13 @@ def search(query: str, filters: dict | None = None, top_k: int = 10,
             "no Cypher generator is configured; call configure_generator() first"
         )
 
+    # Values, not just names. Before the generator runs, because a filter value
+    # this graph does not hold is the caller's mistake either way and there is
+    # no reason to spend a model call proving it. The ValueError travels: this
+    # function catches only CypherGuardError and QueryGenerationError, so a bad
+    # value does not come back dressed as a generator fault.
+    graph_backend._check_filter_values(filters)
+
     started = time.monotonic()
     fragment = cypher = None
     parsed = guarded = False

@@ -508,6 +508,27 @@ def _check_segment_values(filters: dict, driver=None) -> None:
         )
 
 
+def _check_filter_values(filters: dict, driver=None) -> None:
+    """Refuse a bad value for any filter that has a vocabulary.
+
+    `_check_filters` reads the filter NAMES; this reads their VALUES. Two
+    separate checks because a key this arm cannot serve is refusable without
+    touching the graph, and a value is not — the taxonomy and the segment list
+    are read from the graph itself, so this must run after connect.
+
+    One entry point rather than a call per filter, because both arms reach it
+    and the next filter with a vocabulary has to be added in one place. The
+    cypher arm had checked names and not values, so an unknown theme or
+    segment reached it as zero rows and the envelope reported `missing_fact`
+    — a filing that says nothing, rather than a value nobody serves. That is
+    #134, which this repo has now fixed three times.
+    """
+    if set(filters) & contract.RISK_FILTERS:
+        _check_risk_values(filters, driver)
+    if set(filters) & contract.SEGMENT_FILTERS:
+        _check_segment_values(filters, driver)
+
+
 def _segment_clause(filters: dict) -> tuple[list[str], dict]:
     """Keep claims that name one of these segments.
 
@@ -890,10 +911,7 @@ def search(query: str, filters: dict | None = None, top_k: int = 10,
     driver = connect()
     # After connect, because the taxonomy is read from the graph. A bad value
     # is the caller's mistake and must not look like an empty corpus.
-    if set(filters) & contract.RISK_FILTERS:
-        _check_risk_values(filters, driver)
-    if set(filters) & contract.SEGMENT_FILTERS:
-        _check_segment_values(filters, driver)
+    _check_filter_values(filters, driver)
 
     try:
         with driver.session(database=_database) as session:
