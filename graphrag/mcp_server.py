@@ -1,13 +1,16 @@
 """Both retrieval arms, over MCP, so an agent can call them without our source tree.
 
-Nine tools, each one a thin layer over something that already exists:
+Twelve tools, each one a thin layer over something that already exists:
 
     graph_search(query, filters, top_k, trace_id)       -> retrieve.search(tool="graph")
     structured_search(query, filters, top_k, trace_id)  -> retrieve.search(tool="structured")
     graph_neighbours(entity, relation_types, depth, as_of) -> neighbours.neighbours()
     describe_filters()                                  -> vocabulary.filters()
     describe_corpus()                                   -> corpus.corpus()
-    risk_compare / risk_change / relationships / ma_timeline -> usecases.*
+    describe_capabilities()                              -> capability.capabilities()
+    resolve_terms(terms, kinds)                         -> capability.resolve()
+    risk_compare / risk_change / relationships / ma_timeline / segment_timeline
+                                                        -> usecases.*
 
 Run it:
 
@@ -59,7 +62,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 # pydantic builds the published output schema from these, and below Python
 # 3.12 it can only read a TypedDict from typing_extensions — typing's own
@@ -71,7 +74,7 @@ try:
 except ImportError:  # pragma: no cover - 3.12+ without typing_extensions
     from typing import TypedDict
 
-from . import (backends, contract, corpus as corpus_module,
+from . import (backends, capability, contract, corpus as corpus_module,
                neighbours as neighbours_module, retrieve, usecases, vocabulary)
 
 _ROOT = Path(__file__).resolve().parent.parent
@@ -459,7 +462,8 @@ def _stamped(env: dict) -> UseCaseResponse:
     return env
 
 
-def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "emphasis",
+def risk_compare(tickers: list[str] | None, fiscal_year: int,
+                 mode: Literal["emphasis", "coverage"] = "emphasis",
                  themes: list[str] | None = None, max_evidence: int = 4,
                  trace_id: str | None = None) -> UseCaseResponse:
     """Risk themes companies share in one fiscal year, and themes only one of them lists.
@@ -472,14 +476,16 @@ def risk_compare(tickers: list[str] | None, fiscal_year: int, mode: str = "empha
     return _stamped(usecases.risk_compare(tickers, fiscal_year, mode, themes, max_evidence, trace_id))
 
 
-def risk_change(ticker: str, fiscal_years: list[int] | None = None, mode: str = "coverage",
+def risk_change(ticker: str, fiscal_years: list[int] | None = None,
+                mode: Literal["coverage", "emphasis"] = "coverage",
                 themes: list[str] | None = None, max_evidence: int = 4,
                 trace_id: str | None = None) -> UseCaseResponse:
     """How one company's risk themes grow, shrink, appear or disappear across 10-K years."""
     return _stamped(usecases.risk_change(ticker, fiscal_years, mode, themes, max_evidence, trace_id))
 
 
-def relationships(tickers: list[str] | None = None, fiscal_year: int | None = None, kind: str = "all",
+def relationships(tickers: list[str] | None = None, fiscal_year: int | None = None,
+                  kind: Literal["all", "counterparties", "regulators", "courts"] = "all",
                   include_10q: bool = False, max_groups: int = 50, names: list[str] | None = None,
                   trace_id: str | None = None) -> UseCaseResponse:
     """Counterparties, regulators and courts each company names; shared ones; who stopped being named.
@@ -502,9 +508,89 @@ def ma_timeline(tickers: list[str] | None = None, include_10q: bool = False,
     return _stamped(usecases.ma_timeline(tickers, include_10q, trace_id))
 
 
+class CapabilitiesResponse(TypedDict):
+    """What `describe_capabilities` returns."""
+
+    tools: dict[str, Any]
+    vocabularies: dict[str, list[Any]]
+    rules: list[str]
+    graphrag_commit: str
+
+
+class ResolvedTerm(TypedDict):
+    """One term `resolve_terms` was asked about."""
+
+    matches: dict[str, list[str]]
+    status: str
+
+
+class ResolveResponse(TypedDict):
+    """What `resolve_terms` returns."""
+
+    terms: dict[str, ResolvedTerm]
+    vocabularies_searched: list[str]
+    graphrag_commit: str
+
+
+def describe_capabilities() -> CapabilitiesResponse:
+    """What the four use-case tools take, and every value each argument accepts.
+
+    Call it once at startup instead of keeping a company list, a theme list or
+    a set of accepted arguments by hand. `vocabularies` is read from the arms,
+    so it cannot go stale: `ticker`, `fiscal_year`, `risk_theme`, `risk_group`,
+    `mode` and `kind` are the values the tools will accept.
+
+    `tools` gives each tool's parameters, which vocabulary fills each one, and
+    what the tool abstains on. `rules` are the caveats that belong in an answer
+    built from these tools.
+    """
+    report = capability.capabilities()
+    report["graphrag_commit"] = commit()
+    return report
+
+
+def resolve_terms(terms: list[str], kinds: list[str] | None = None) -> ResolveResponse:
+    """Turn words a reader used into the ids the use-case tools take.
+
+    "climate" becomes `climate_change`, "Casey's" becomes `CASY`. Each term
+    comes back with `status`: resolved for one match, ambiguous for several,
+    unresolved for none. An ambiguous term keeps all its candidates rather
+    than being narrowed, so ask rather than pick one.
+
+    `kinds` limits the search to any of ticker, risk_theme or risk_group.
+
+    ⚠️ A company outside the corpus resolves to nothing, the same as a word
+    that is not a company. "Intel" and "widget" are both unresolved. So an
+    unresolved capitalised name is a reason to ask the reader, not a reason
+    to call a tool with no ticker — that would answer about every company
+    instead of saying Intel is not held. Compare against
+    `describe_capabilities().vocabularies.ticker` for what is held.
+    """
+    report = capability.resolve(terms, kinds)
+    report["graphrag_commit"] = commit()
+    return report
+
+
+def segment_timeline(tickers: list[str] | None = None, include_10q: bool = True,
+                     trace_id: str | None = None) -> UseCaseResponse:
+    """Each company's reported segments, and the years and periods each was reported in.
+
+    A segment whose `last_fy` is behind the company's newest reported year
+    stopped being reported, and one whose `first_fy` is that newest year has
+    just started: together those are a restructure. `summary.stopped_reporting`
+    and `summary.started_reporting` name both sides.
+
+    `include_10q` defaults to True, unlike the other tools, because segments
+    are reported quarterly and a restructure reaches a 10-Q first. Read
+    `latest_year_filings` before calling the newest year a full year — one
+    means it is a single quarter.
+    """
+    return _stamped(usecases.segment_timeline(tickers, include_10q, trace_id))
+
+
 TOOLS = (graph_search, structured_search, graph_neighbours,
-         describe_filters, describe_corpus,
-         risk_compare, risk_change, relationships, ma_timeline)
+         describe_filters, describe_corpus, describe_capabilities, resolve_terms,
+         risk_compare, risk_change, relationships, ma_timeline, segment_timeline)
 
 
 # What the arms raise on purpose, and a caller can act on: a filter this arm

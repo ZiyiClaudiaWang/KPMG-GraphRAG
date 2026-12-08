@@ -53,14 +53,19 @@ from .retrieve import cypher_search, graph_search, structured_search  # noqa: F4
 # Re-exported rather than left in three modules because the Agent team imports
 # two of these six and hand-maintains a ticker list instead of calling
 # `corpus`. That is not a capability gap; it is four import lines nobody wrote.
+from .capability import capabilities, resolve  # noqa: F401  (re-exported)
 from .corpus import corpus  # noqa: F401  (re-exported)
 from .retrieve import search  # noqa: F401  (re-exported)
 from .vocabulary import filters  # noqa: F401  (re-exported)
 from .usecases import (ma_timeline, relationships, risk_change,  # noqa: F401  (re-exported)
-                       risk_compare)
+                       risk_compare, segment_timeline)
 
 __all__ = [
     "configure_from_env",
+    # What the four use-case tools take, and a resolver from a reader's words
+    # to the ids they take (graphrag/capability.py).
+    "capabilities",
+    "resolve",
     # The rest of the MCP server's published surface, re-exported above.
     "corpus",
     "cypher_search",
@@ -71,6 +76,7 @@ __all__ = [
     "relationships",
     "risk_change",
     "risk_compare",
+    "segment_timeline",
     # Re-exported like the search entry points so a caller imports one module.
     # It opens the graph driver itself from the same NEO4J_* variables, so it
     # needs no registration of its own.

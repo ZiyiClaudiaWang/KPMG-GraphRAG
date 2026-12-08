@@ -102,3 +102,59 @@ def test_a_dead_store_is_still_an_outage():
     retrieve.configure_structured_backend(backend)
     with pytest.raises(contract.RetrievalUnavailableError):
         retrieve.structured_search("revenue")
+
+
+# --- the segment filter -----------------------------------------------------
+
+def test_an_unknown_segment_is_refused_by_name(monkeypatch):
+    """Letting it through returns zero rows, which reads as a filing that says
+    nothing rather than a filter nobody serves. That is #134 again."""
+    from graphrag import graph_backend as gb
+
+    monkeypatch.setattr(gb, "_segment_vocabulary",
+                        lambda driver=None: {"intelligent cloud": "sg-1"})
+    with pytest.raises(ValueError, match="Nonexistent"):
+        gb._check_segment_values({"segment": "Nonexistent Cloud"})
+
+
+def test_a_segment_name_alias_and_xbrl_member_reach_the_same_rows(monkeypatch):
+    from graphrag import graph_backend as gb
+
+    monkeypatch.setattr(gb, "_segment_vocabulary", lambda driver=None: {
+        "intelligent cloud": "sg-1", "msft:intelligentcloudmember": "sg-1"})
+    for spelling in ("Intelligent Cloud", "MSFT:IntelligentCloudMember"):
+        clauses, params = gb._segment_clause({"segment": spelling})
+        assert params == {"segment": ["sg-1"]}
+        assert "MENTIONS]->(sg:Segment)" in clauses[0]
+
+
+def test_the_segment_filter_is_an_exists_subquery_not_a_join(monkeypatch):
+    """A claim can mention several segments; a join would return it once each."""
+    from graphrag import graph_backend as gb
+
+    monkeypatch.setattr(gb, "_segment_vocabulary", lambda driver=None: {"a": "sg-1"})
+    clauses, _ = gb._segment_clause({"segment": ["a"]})
+    assert clauses[0].startswith("EXISTS {")
+
+
+def test_an_empty_segment_list_is_refused(monkeypatch):
+    from graphrag import graph_backend as gb
+
+    monkeypatch.setattr(gb, "_segment_vocabulary", lambda driver=None: {})
+    with pytest.raises(ValueError, match="empty list"):
+        gb._segment_clause({"segment": []})
+
+
+def test_the_graph_arm_declares_segment_as_served():
+    from graphrag import graph_backend as gb
+
+    assert "segment" in gb.SERVED_FILTERS
+
+
+def test_both_arms_now_take_segment():
+    """The structured arm has always taken it, so a caller had to know which
+    arm it was talking to before it could filter by segment."""
+    from graphrag import contract
+
+    assert "segment" in contract.GRAPH_FILTERS
+    assert "segment" in contract.STRUCTURED_FILTERS

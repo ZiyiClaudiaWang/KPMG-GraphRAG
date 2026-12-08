@@ -45,6 +45,8 @@ NOTES = {
                   "not counted as a change.",
     "ma": "first_fy is the first 10-K in the corpus (from FY2021) naming the deal, not the deal date; "
           "announced and completed are not separated.",
+    "segment": "first_fy and last_fy are the filings that report the segment, not when it was created "
+               "or closed; the newest year may be a single quarter, so read latest_year_filings.",
 }
 
 
@@ -569,4 +571,127 @@ def ma_timeline(tickers: list[str] | str | None = None, include_10q: bool = Fals
     return _envelope(tool, params, summary, groups, [NOTES["ma"]], trace_id)
 
 
-TOOLS = {f.__name__: f for f in (risk_compare, risk_change, relationships, ma_timeline)}
+# --- use case 5: segment timeline --------------------------------------------
+
+# HAS_SEGMENT carries no `form`, so the annual filings are the edges whose
+# fiscal_period is FY. Filtering on form here would accept every edge and
+# make include_10q silently do nothing.
+_SEGMENTS = """
+MATCH (co:Company)-[r:HAS_SEGMENT]->(sg:Segment)
+WHERE ($tickers IS NULL OR co.ticker IN $tickers)
+  AND ($annual_only = false OR r.fiscal_period = 'FY')
+RETURN co.ticker AS ticker, sg.name AS name, sg.segment_id AS segment_id,
+       sg.xbrl_members AS xbrl_members, r.fiscal_year AS fy, r.fiscal_period AS fp,
+       r.accession_number AS accession_number
+"""
+
+# A claim naming the segment, for the quote. The newest is the one a reader
+# wants, so order by year and take the last.
+_SEGMENT_CLAIMS = """
+MATCH (co:Company)-[:FILES]->(f:Filing)-[:CONTAINS]->(:Section)-[:SUPPORTS]->(c:Claim)
+MATCH (c)-[:MENTIONS]->(sg:Segment)
+WHERE co.ticker IN $tickers AND sg.segment_id IN $segment_ids
+RETURN co.ticker AS ticker, sg.segment_id AS segment_id, sg.name AS name,
+       f.fiscal_year AS fy, c.claim_id AS claim_id, c.quote AS quote
+ORDER BY f.fiscal_year, c.claim_id
+"""
+
+
+def segment_timeline(tickers: list[str] | str | None = None, include_10q: bool = True,
+                     trace_id: str | None = None, session: Any = None) -> dict:
+    """Each company's reported segments, and the fiscal years and periods each was reported in.
+
+    Reads the HAS_SEGMENT edge, which carries `fiscal_year` and `fiscal_period`
+    per filing. A segment whose `last_fy` is behind the company's latest filing
+    stopped being reported — that is how a restructure shows up.
+
+    `include_10q` defaults to True here, unlike the other tools: segments are
+    reported quarterly, and a restructure appears in a 10-Q first. The newest
+    year is often a single quarter, so read `periods` before calling it a year.
+    """
+    tool = "segment_timeline"
+    tickers = _tickers(tickers)
+    params = {"tickers": tickers, "include_10q": include_10q}
+    years = _years(session, tickers)
+    if why := _out_of_scope(tickers, years):
+        return _abstain(tool, params, "out_of_scope", why, trace_id)
+
+    found: dict[tuple, dict] = {}
+    for r in _session_run(session, _SEGMENTS, tickers=tickers, annual_only=not include_10q):
+        if r["fy"] is None:
+            continue
+        key = (r["ticker"], r["segment_id"])
+        seg = found.setdefault(key, {
+            "ticker": r["ticker"], "segment": r["name"], "segment_id": r["segment_id"],
+            "xbrl_members": sorted(r["xbrl_members"] or []), "years": set(), "periods": set()})
+        seg["years"].add(r["fy"])
+        seg["periods"].add(f'FY{r["fy"]} {r["fp"]}' if r["fp"] else f'FY{r["fy"]}')
+
+    groups = sorted(found.values(), key=lambda s: (s["ticker"], min(s["years"]), s["segment"]))
+    quotes = _segment_quotes(session, groups, tool, trace_id)
+    for seg in groups:
+        ys = sorted(seg.pop("years"))
+        periods = sorted(seg.pop("periods"))
+        seg.update(first_fy=ys[0], last_fy=ys[-1], years=ys, periods=periods,
+                   # How many filings carry the newest year. One means the year
+                   # is a single quarter, and calling it a full year would
+                   # overstate it — which is what MSFT's FY2027 looks like.
+                   latest_year_filings=sum(1 for p in periods if p.startswith(f"FY{ys[-1]}")))
+        seg["evidence"] = _ranked(quotes.get((seg["ticker"], seg["segment_id"]), []))
+
+    timeline = defaultdict(list)
+    for seg in groups:
+        timeline[seg["ticker"]].append({k: seg[k] for k in
+                                        ("segment", "first_fy", "last_fy", "latest_year_filings")})
+    # Measured against the newest year this company reports a segment for, not
+    # against its newest 10-K: a restructure appears in a 10-Q first, so the
+    # 10-K year would hide exactly the change this tool exists to show.
+    latest = {t: max(s["last_fy"] for s in groups if s["ticker"] == t)
+              for t in {s["ticker"] for s in groups}}
+    summary = {
+        "companies": sorted(years), "n_segments": len(groups),
+        "timeline": dict(sorted(timeline.items())),
+        "stopped_reporting": {t: sorted(s["segment"] for s in groups
+                                        if s["ticker"] == t and s["last_fy"] < latest.get(t, 0))
+                              for t in sorted(latest) if any(s["ticker"] == t and
+                                                             s["last_fy"] < latest.get(t, 0)
+                                                             for s in groups)},
+        "started_reporting": {t: sorted(s["segment"] for s in groups
+                                        if s["ticker"] == t and s["first_fy"] == latest.get(t, 0))
+                              for t in sorted(latest) if any(s["ticker"] == t and
+                                                             s["first_fy"] == latest.get(t, 0)
+                                                             for s in groups)},
+    }
+    if not groups:
+        summary["why"] = "no reported segment carries a fiscal year"
+    return _envelope(tool, params, summary, groups, [NOTES["segment"]], trace_id)
+
+
+def _segment_quotes(session, groups, tool, trace_id) -> dict[tuple, list[dict]]:
+    """The newest claim naming each segment, hydrated into contract evidence.
+
+    A segment node has no quote of its own, so the evidence is a sentence that
+    names it. Without one the group would cite nothing, and a row with no
+    provenance is dropped rather than invented.
+    """
+    if not groups:
+        return {}
+    newest: dict[tuple, str] = {}
+    best: dict[tuple, tuple] = {}
+    rows = _session_run(session, _SEGMENT_CLAIMS,
+                        tickers=sorted({s["ticker"] for s in groups}),
+                        segment_ids=sorted({s["segment_id"] for s in groups}))
+    for r in rows:  # ordered oldest first, so the last write wins
+        key = (r["ticker"], r["segment_id"])
+        # A sentence that says the segment's name describes it; one that only
+        # mentions it in passing was picked because MENTIONS is edge-level.
+        rank = ((r["name"] or "").casefold() in (r["quote"] or "").casefold(), r["fy"])
+        if key not in best or rank >= best[key]:
+            best[key], newest[key] = rank, r["claim_id"]
+    hydrated = _evidence(session, list(newest.values()), tool, trace_id)
+    return {key: [copy.deepcopy(hydrated[claim_id])]
+            for key, claim_id in newest.items() if claim_id in hydrated}
+
+
+TOOLS = {f.__name__: f for f in (risk_compare, risk_change, relationships, ma_timeline,
+                                 segment_timeline)}
