@@ -167,6 +167,21 @@ def test_resolve_says_why_when_the_graph_is_down(monkeypatch):
     assert report["terms"] == {}
 
 
+def test_the_outage_report_keeps_every_key_resolve_publishes(monkeypatch):
+    """One shape, so a caller tests `unavailable` rather than every key.
+
+    `vocabularies_searched` is in the published ResolveResponse, and an outage
+    is the one path a caller integrating against a live graph cannot try.
+    """
+    def unreachable():
+        raise LookupError("cannot reach the graph")
+
+    monkeypatch.setattr(capability, "_filers", unreachable)
+    live = capability.resolve(["Micron"], kinds=["ticker"])
+    assert live["vocabularies_searched"] == ["ticker"]
+    assert set(live) - {"unavailable"} == {"terms", "vocabularies_searched"}
+
+
 def test_a_single_string_is_accepted_like_a_list(graph):
     assert capability.resolve("Micron")["terms"]["Micron"]["matches"]["ticker"] == ["MU"]
 

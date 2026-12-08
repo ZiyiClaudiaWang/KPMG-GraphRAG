@@ -70,9 +70,9 @@ from typing import Any, Literal
 # schema cannot be built; it publishes nothing, which is exactly the silent
 # hole this module declares types to close. CI runs 3.11, and it caught it.
 try:
-    from typing_extensions import TypedDict
+    from typing_extensions import NotRequired, TypedDict
 except ImportError:  # pragma: no cover - 3.12+ without typing_extensions
-    from typing import TypedDict
+    from typing import NotRequired, TypedDict
 
 from . import (backends, capability, contract, corpus as corpus_module,
                neighbours as neighbours_module, retrieve, usecases, vocabulary)
@@ -509,12 +509,19 @@ def ma_timeline(tickers: list[str] | None = None, include_10q: bool = False,
 
 
 class CapabilitiesResponse(TypedDict):
-    """What `describe_capabilities` returns."""
+    """What `describe_capabilities` returns.
+
+    Every key but `unavailable` is always present. When the graph cannot be
+    reached, `vocabularies` still carries the values that are not read from it
+    (`mode`, `kind`) and `unavailable` says why the rest are missing — so a
+    caller tests one key rather than handling a second shape.
+    """
 
     tools: dict[str, Any]
     vocabularies: dict[str, list[Any]]
     rules: list[str]
     graphrag_commit: str
+    unavailable: NotRequired[str]
 
 
 class ResolvedTerm(TypedDict):
@@ -525,11 +532,16 @@ class ResolvedTerm(TypedDict):
 
 
 class ResolveResponse(TypedDict):
-    """What `resolve_terms` returns."""
+    """What `resolve_terms` returns.
+
+    Same rule as `CapabilitiesResponse`: every key but `unavailable` is always
+    present. On an outage `terms` is empty rather than absent.
+    """
 
     terms: dict[str, ResolvedTerm]
     vocabularies_searched: list[str]
     graphrag_commit: str
+    unavailable: NotRequired[str]
 
 
 def describe_capabilities() -> CapabilitiesResponse:

@@ -300,7 +300,12 @@ def resolve(terms: list[str] | str, kinds: list[str] | None = None) -> dict:
         vocab = vocabularies()
         filers = _filers()
     except Exception as exc:
-        return {"unavailable": f"{type(exc).__name__}: {exc}", "terms": {}}
+        # `vocabularies_searched` is published as always present, so it is
+        # returned here too. A caller reading the schema should not have to
+        # handle a second shape on the one path it cannot test against a
+        # live graph. `capabilities()` keeps its declared keys the same way.
+        return {"terms": {}, "vocabularies_searched": wanted,
+                "unavailable": f"{type(exc).__name__}: {exc}"}
 
     out: dict[str, Any] = {}
     for term in terms:
