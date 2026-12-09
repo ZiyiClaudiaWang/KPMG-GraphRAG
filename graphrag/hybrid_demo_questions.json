@@ -1,0 +1,127 @@
+{
+  "status": "demo: unverified, premise checks and second-person review skipped for time",
+  "fact_hit_rule": "a structured row whose numeric value equals evidence_fact.value and whose period_end equals evidence_fact.period_end (concept not required)",
+  "text_hit_rule": "a text row containing evidence_text.match verbatim",
+  "new_questions": [
+    {
+      "qid": "HYB-001",
+      "source": "hybrid_v1",
+      "type": "calculation",
+      "question": "Casey's reports EBITDA as a non-GAAP measure. What was EBITDA as a percentage of total revenue for the three months ended July 31, 2026? Round to one decimal.",
+      "answerable": true,
+      "tickers": ["CASY"],
+      "filters": {"ticker": "CASY", "form": "10-Q", "fiscal_year": 2027, "fiscal_period": "Q1"},
+      "answer": {
+        "kind": "percent",
+        "value": 8.5,
+        "unit": "%",
+        "required_points": ["8.5%", "485,083", "5,678,336"],
+        "tolerance": "±0.1 percentage point after rounding"
+      },
+      "distractors": [{"label": "ebitda_yoy_growth", "value": 17.1}],
+      "evidence_text": {
+        "accession": "0000726958-26-000085",
+        "section": "Part I Item 2 (MD&A), EBITDA reconciliation table",
+        "quote": "EBITDA | $485,083 | $414,270",
+        "match": "485,083"
+      },
+      "evidence_fact": {
+        "accession": "0000726958-26-000085",
+        "concept": null,
+        "period_start": "2026-05-01",
+        "period_end": "2026-07-31",
+        "dimensions": [],
+        "unit": "USD",
+        "value": 5678336000
+      },
+      "calculation": "485,083,000 / 5,678,336,000 × 100",
+      "inputs_in_separate_chunks": "EBITDA only in …-C1-0042; total revenue in …-C1-0015 / …-C1-0030",
+      "route": "xbrl+text"
+    },
+    {
+      "qid": "HYB-002",
+      "source": "hybrid_v1",
+      "type": "calculation",
+      "question": "Take-Two reports Net Bookings as an operating metric. For the three months ended June 30, 2026, how much higher or lower were Net Bookings than GAAP total net revenue, in USD?",
+      "answerable": true,
+      "tickers": ["TTWO"],
+      "filters": {"ticker": "TTWO", "form": "10-Q", "fiscal_year": 2027, "fiscal_period": "Q1"},
+      "answer": {
+        "kind": "usd",
+        "value": -148000000.0,
+        "unit": "USD",
+        "required_points": ["148.0", "lower", "1,385.9", "1,533.9"],
+        "tolerance": "exact at one decimal in USD millions (both figures printed to one decimal)"
+      },
+      "distractors": [{"label": "yoy_change_in_net_bookings", "value": -37200000.0}],
+      "evidence_text": {
+        "accession": "0001628280-26-054870",
+        "chunk": "…a-C1-0063",
+        "section": "Part I Item 2 (MD&A), Operating Metric: Net Bookings",
+        "quote": "Net Bookings | $1,385.9 | $1,423.1 | $(37.2) | (2.6)%",
+        "match": "1,385.9"
+      },
+      "evidence_fact": {
+        "accession": "0001628280-26-054870",
+        "concept": null,
+        "period_start": "2026-04-01",
+        "period_end": "2026-06-30",
+        "dimensions": [],
+        "unit": "USD",
+        "value": 1533900000
+      },
+      "calculation": "1,385.9 − 1,533.9 (USD millions)",
+      "inputs_in_separate_chunks": "Net Bookings only in …a-C1-0063; total net revenue in …8-C1-0015, 0029–0032, 0054, …a-C1-0064, 0068, never in 0063",
+      "route": "xbrl+text"
+    },
+    {
+      "qid": "HYB-003",
+      "source": "hybrid_v1",
+      "type": "calculation",
+      "question": "Medtronic reports non-GAAP income before income taxes. What was it as a percentage of net sales for the three months ended July 31, 2026? Round to one decimal.",
+      "answerable": true,
+      "tickers": ["MDT"],
+      "filters": {"ticker": "MDT", "form": "10-Q", "fiscal_year": 2027, "fiscal_period": "Q1"},
+      "note": "53-week FY2027; Q1 is 14 weeks",
+      "answer": {
+        "kind": "percent",
+        "value": 23.1,
+        "unit": "%",
+        "required_points": ["23.1%", "2,257", "9,756"],
+        "tolerance": "±0.1 percentage point after rounding"
+      },
+      "distractors": [{"label": "non_gaap_nominal_tax_rate", "value": 17.2}],
+      "evidence_text": {
+        "accession": "0001628280-26-060473",
+        "chunk": "…3-C1-0117",
+        "section": "Part I Item 2 (MD&A), Income Taxes table (also the GAAP to non-GAAP reconciliation, …3-C1-0095)",
+        "quote": "Non-GAAP income before income taxes | 2,257 | 1,987",
+        "match": "2,257"
+      },
+      "evidence_fact": {
+        "accession": "0001628280-26-060473",
+        "concept": null,
+        "period_start": null,
+        "period_end": "2026-07-31",
+        "dimensions": [],
+        "unit": "USD",
+        "value": 9756000000
+      },
+      "calculation": "2,257 / 9,756 × 100",
+      "inputs_in_separate_chunks": "2,257 only in …3-C1-0095 and …3-C1-0117; net sales 9,756 in …c-C1-0010, 0025, 0088, 0091 and …3-C1-0101, never in 0095 or 0117",
+      "route": "xbrl+text"
+    }
+  ],
+  "abstention": [
+    {
+      "qid": "HYB-A01",
+      "source": "hybrid_v1",
+      "type": "abstention",
+      "question": "According to Nike's stock performance graph, what was the value at May 31, 2026 of $100 invested in NIKE Class B stock on May 31, 2021?",
+      "answerable": false,
+      "tickers": ["NKE"],
+      "filters": {"ticker": "NKE", "form": "10-K", "fiscal_year": 2026, "fiscal_period": "FY"},
+      "expected": "abstain: the graph's values appear to be an image; no chunk or tagged fact holds them"
+    }
+  ]
+}
