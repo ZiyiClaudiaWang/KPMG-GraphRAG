@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import copy
 
+
 from graphrag import contract
+from graphrag import retrieve
 from graphrag.hybrid import fuse
 from graphrag.hybrid import split_filters
+from graphrag.hybrid import hybrid_search
 from mock.mock_retrieval_tools import graph_search as mock_graph_search
 from mock.mock_retrieval_tools import structured_search as mock_structured_search
 import pytest
@@ -98,3 +101,48 @@ def test_key_only_another_arm_takes_is_an_error():
 def test_unknown_arm_is_an_error():
     with pytest.raises(ValueError, match="rag"):
         split_filters({}, ("structured", "rag"))
+
+@pytest.fixture
+def mock_arms():
+    def adapt(tool):
+        def backend(query, filters, top_k, trace_id):
+            rows = copy.deepcopy(tool(query, filters=filters, top_k=top_k, trace_id=None))
+            for row in rows:
+                row["rank"] = 0
+                row["metadata"].pop("trace_id", None)
+            return rows
+        return backend
+
+    retrieve.configure_structured_backend(adapt(mock_structured_search))
+    retrieve.configure_graph_backend(adapt(mock_graph_search))
+    yield
+    retrieve.configure_structured_backend(None)
+    retrieve.configure_graph_backend(None)
+
+
+def test_hybrid_returns_rows_from_both_arms(mock_arms):
+    out = hybrid_search("revenue", top_k=4)
+    arms = {r["metadata"]["source_arm"] for r in out}
+    assert arms == {"structured", "graph"}
+    contract.validate_results(out, top_k=4)
+
+
+def test_hybrid_puts_structured_first_on_ties(mock_arms):
+    out = hybrid_search("revenue", top_k=4)
+    assert out[0]["metadata"]["source_arm"] == "structured"
+
+
+def test_hybrid_carries_trace_id(mock_arms):
+    out = hybrid_search("revenue", top_k=4, trace_id="q-42")
+    assert all(r["metadata"]["trace_id"] == "q-42" for r in out)
+
+
+def test_hybrid_raises_when_an_arm_is_down(mock_arms):
+    retrieve.configure_graph_backend(None)
+    with pytest.raises(contract.RetrievalUnavailableError):
+        hybrid_search("revenue", top_k=4)
+
+
+def test_hybrid_rejects_a_filter_no_arm_takes(mock_arms):
+    with pytest.raises(ValueError, match="form_type"):
+        hybrid_search("revenue", filters={"form_type": "10-Q"})

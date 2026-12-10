@@ -11,6 +11,10 @@ ARM_FILTERS = {
     "graph": contract.GRAPH_FILTERS,
 }
 
+ARM_SEARCH = {
+    "structured": retrieve.structured_search,
+    "graph": retrieve.graph_search,
+}
 
 def split_filters(filters, arms):
     """Give each arm only the filter keys it accepts.
@@ -59,7 +63,14 @@ def fuse(lists, top_k, k=60):
 
 
 
-def hybrid_search(query, filters=None, top_k=10, trace_id=None,
-                  arms=("structured", "graph")):
-    """The tool: split filters, call each arm, fuse, validate."""
-    ...
+def hybrid_search(query, filters=None, top_k=10, trace_id=None, arms=("structured", "graph")):
+
+               
+    top_k = contract.validate_top_k(top_k)
+    per_arm = split_filters(filters, arms)
+    lists = {arm: ARM_SEARCH[arm](query, per_arm[arm], top_k, trace_id) for arm in arms}
+    out = fuse(lists, top_k)
+    contract.validate_results(out, top_k)
+    return out 
+
+
