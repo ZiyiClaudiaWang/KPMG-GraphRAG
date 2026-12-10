@@ -4,9 +4,10 @@ import copy
 
 from graphrag import contract
 from graphrag.hybrid import fuse
+from graphrag.hybrid import split_filters
 from mock.mock_retrieval_tools import graph_search as mock_graph_search
 from mock.mock_retrieval_tools import structured_search as mock_structured_search
-
+import pytest
 
 def _arm_rows(mock, n):
     """n contract-valid rows from a mock arm, each with its own rank, score and id."""
@@ -66,3 +67,34 @@ def test_output_passes_contract():
     out = fuse(lists, top_k=4)
     contract.validate_results(out, top_k=4)
     assert [r["rank"] for r in out] == [1, 2, 3, 4]
+
+def test_shared_key_reaches_every_arm():
+    out = split_filters({"ticker": "CASY"}, ("structured", "graph"))
+    assert out == {"structured": {"ticker": "CASY"}, "graph": {"ticker": "CASY"}}
+
+
+def test_arm_specific_keys_reach_only_their_arm():
+    out = split_filters({"ticker": "CASY", "concept": "Revenues", "max_hops": 2},
+                        ("structured", "graph"))
+    assert out["structured"] == {"ticker": "CASY", "concept": "Revenues"}
+    assert out["graph"] == {"ticker": "CASY", "max_hops": 2}
+
+
+def test_no_filters_gives_empty_dict_per_arm():
+    assert split_filters(None, ("structured", "graph")) == {"structured": {}, "graph": {}}
+
+
+def test_unknown_key_is_an_error_not_dropped():
+    with pytest.raises(ValueError, match="form_type"):
+        split_filters({"form_type": "10-Q"}, ("structured", "graph"))
+
+
+def test_key_only_another_arm_takes_is_an_error():
+    # concept is structured-only; asking graph alone for it must not silently drop it
+    with pytest.raises(ValueError, match="concept"):
+        split_filters({"concept": "Revenues"}, ("graph",))
+
+
+def test_unknown_arm_is_an_error():
+    with pytest.raises(ValueError, match="rag"):
+        split_filters({}, ("structured", "rag"))

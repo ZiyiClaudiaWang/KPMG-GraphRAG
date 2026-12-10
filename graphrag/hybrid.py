@@ -6,10 +6,35 @@ from . import contract
 from . import retrieve
 import pandas as pd 
 
+ARM_FILTERS = {
+    "structured": contract.STRUCTURED_FILTERS,
+    "graph": contract.GRAPH_FILTERS,
+}
+
 
 def split_filters(filters, arms):
-    """Give each arm only the filter keys it accepts."""
-    ...
+    """Give each arm only the filter keys it accepts.
+
+    A key no requested arm accepts is an error, not a silently wider search.
+    """
+    unknown = [a for a in arms if a not in ARM_FILTERS]
+    if unknown:
+        raise ValueError(f"unknown arm(s): {', '.join(unknown)}; "
+                         f"expected one of {', '.join(sorted(ARM_FILTERS))}")
+
+
+    filters = filters or {}
+
+    accepted = set().union(*(ARM_FILTERS[a] for a in arms))
+    rejected = set(filters) - accepted
+    if rejected:
+        raise ValueError(f"filter key(s) no requested arm accepts: {', '.join(sorted(rejected))}")
+
+    ret = {}
+    for arm in arms:
+        allowed = ARM_FILTERS[arm]
+        ret[arm] = {key: value for key, value in filters.items() if key in allowed}
+    return ret
 
 
 def fuse(lists, top_k, k=60):
@@ -32,7 +57,6 @@ def fuse(lists, top_k, k=60):
     return pile
 
 
-    return pile
 
 
 def hybrid_search(query, filters=None, top_k=10, trace_id=None,
