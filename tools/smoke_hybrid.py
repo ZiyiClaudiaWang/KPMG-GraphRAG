@@ -4,6 +4,9 @@ from graphrag.backends import configure_from_env
 from graphrag import retrieve
 from graphrag.hybrid import hybrid_search
 
+import logging
+logging.getLogger("neo4j").setLevel(logging.ERROR)
+
 pprint(configure_from_env())   # per arm: registered, or why not
 
 Q = "net income"
@@ -12,8 +15,8 @@ F = {"ticker": "CASY", "fiscal_year": 2027, "fiscal_period": "Q1"}
 ARMS = [
     ("structured", retrieve.structured_search),
     ("graph", retrieve.graph_search),
-    ("hybrid (structured only)",
-     lambda q, f, k, t: hybrid_search(q, f, k, t, arms=("structured",))),
+    ("hybrid",
+     lambda q, f, k, t: hybrid_search(q, f, k, t, arms=("structured", "graph"))),
 ]
 
 for name, fn in ARMS:
